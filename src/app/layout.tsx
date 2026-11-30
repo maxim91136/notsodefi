@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  appleWebApp: { title: "NotSoDeFi" },
 };
 
 const jsonLd = {
