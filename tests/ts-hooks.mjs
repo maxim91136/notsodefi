@@ -13,7 +13,7 @@ const { registerHooks, createRequire, stripTypeScriptTypes } = nodeModule;
 function transpile(file, code) {
   if (typeof stripTypeScriptTypes === 'function' && file.endsWith('.ts')) {
     try {
-      return stripTypeScriptTypes(code, { mode: 'transform' });
+      return stripTypeScriptTypes(code, { mode: 'strip' });
     } catch {
       // fall through to the typescript package
     }

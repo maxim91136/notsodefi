@@ -2,11 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-const { calculateTotalScore, calculateProjectScores, getScoreFromMapping } =
+const { calculateTotalScore, calculateProjectScores, getScoreFromMapping, getCriteriaByCategory, getCriterionById } =
   await import('../src/lib/framework/scoring.ts');
 const { SCORE_WEIGHTS } = await import('../src/lib/framework/types.ts');
 const { getAllCriteria } = await import('../src/lib/framework/scoring.ts');
-const { projects } = await import('../src/lib/data/projects/index.ts');
+const { projects, getProjectById, getProjectsByScore } = await import('../src/lib/data/projects/index.ts');
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -83,4 +83,36 @@ test('Bitcoin is the benchmark: highest total score of all projects', () => {
     assert.ok(btc.scores.totalScore >= p.scores.totalScore,
       `${p.id} (${p.scores.totalScore}) beats bitcoin (${btc.scores.totalScore})`);
   }
+});
+
+test('getScoreFromMapping: constant score, zero-width range, value on the last max, outside range', () => {
+  // constant (non-interpolated) score
+  assert.equal(getScoreFromMapping(3, [{ min: 0, max: 10, score: 7 }]), 7);
+  // zero-width range with interpolation falls back to the first score
+  assert.equal(getScoreFromMapping(5, [{ min: 5, max: 5, score: [2, 9] }, { min: 5, max: 10, score: [2, 9] }]), 2);
+  // value exactly on the last max: array score -> upper end, constant -> the constant
+  assert.equal(getScoreFromMapping(10, [{ min: 0, max: 10, score: [0, 10] }]), 10);
+  assert.equal(getScoreFromMapping(10, [{ min: 0, max: 10, score: 4 }]), 4);
+  // below every range, no mappings
+  assert.equal(getScoreFromMapping(-1, [{ min: 0, max: 10, score: [0, 10] }]), 0);
+  assert.equal(getScoreFromMapping(1, []), 0);
+});
+
+test('criteria lookup by category and by id', () => {
+  const all = getAllCriteria();
+  const byCat = ['chain', 'control', 'fairness'].flatMap((c) => getCriteriaByCategory(c));
+  assert.equal(byCat.length, all.length);
+  for (const c of all) assert.equal(getCriterionById(c.id), c);
+  assert.equal(getCriterionById('does-not-exist'), undefined);
+});
+
+test('project lookup and sorting', () => {
+  assert.equal(getProjectById('bitcoin')?.id, 'bitcoin');
+  assert.equal(getProjectById('does-not-exist'), undefined);
+  const desc = getProjectsByScore();
+  const asc = getProjectsByScore('chainScore', 'asc');
+  assert.equal(desc.length, projects.length);
+  for (let i = 1; i < desc.length; i++) assert.ok(desc[i - 1].scores.totalScore >= desc[i].scores.totalScore);
+  for (let i = 1; i < asc.length; i++) assert.ok(asc[i - 1].scores.chainScore <= asc[i].scores.chainScore);
+  assert.notEqual(desc, projects, 'sorting must not mutate the original list');
 });
