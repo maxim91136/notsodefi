@@ -5,7 +5,7 @@
  * Measures technical and economic decentralization of the chain.
  */
 
-import { Criterion } from '../types';
+import type { Criterion } from '../types';
 
 export const chainCriteria: Criterion[] = [
   {

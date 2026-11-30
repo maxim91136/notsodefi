@@ -8,7 +8,7 @@
  * Last assessed: 2025-12-28
  */
 
-import { Project } from '@/lib/framework';
+import type { Project } from '@/lib/framework';
 import { calculateProjectScores } from '@/lib/framework';
 
 /**

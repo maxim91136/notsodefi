@@ -6,7 +6,7 @@
  * Transitioned to Proof-of-Stake in 2022 (The Merge).
  */
 
-import { Project } from '@/lib/framework';
+import type { Project } from '@/lib/framework';
 import { calculateProjectScores } from '@/lib/framework';
 
 // Raw assessment values (null = N/A, not applicable)

@@ -5,7 +5,7 @@
  * Measures launch, distribution, and governance fairness.
  */
 
-import { Criterion } from '../types';
+import type { Criterion } from '../types';
 
 export const fairnessCriteria: Criterion[] = [
   {

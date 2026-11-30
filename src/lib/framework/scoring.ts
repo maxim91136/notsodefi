@@ -6,10 +6,10 @@
  */
 
 import {
-  Criterion,
-  CriterionScore,
-  ProjectScores,
-  ScoreMapping,
+  type Criterion,
+  type CriterionScore,
+  type ProjectScores,
+  type ScoreMapping,
   SCORE_WEIGHTS,
 } from './types';
 import { chainCriteria } from './criteria/chain';

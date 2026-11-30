@@ -16,7 +16,7 @@
  * After launch, DAGlabs dissolved and IP was waived. Now community-run.
  */
 
-import { Project } from '@/lib/framework';
+import type { Project } from '@/lib/framework';
 import { calculateProjectScores } from '@/lib/framework';
 
 // Raw assessment values (null = N/A, not applicable)

@@ -2,7 +2,7 @@
  * Projects Data Index
  */
 
-import { Project } from '@/lib/framework';
+import type { Project } from '@/lib/framework';
 import { bitcoin } from './bitcoin';
 import { ethereum } from './ethereum';
 import { litecoin } from './litecoin';

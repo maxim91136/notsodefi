@@ -1,12 +1,33 @@
-// Lets `node --test` load the TypeScript sources directly. Uses the existing
-// `typescript` devDependency to transpile .ts files and resolves the `@/` alias
-// and extensionless relative imports. No extra dependencies.
-import { registerHooks, createRequire } from 'node:module';
+// Lets `node --test` load the TypeScript sources directly and resolves the `@/`
+// alias and extensionless relative imports. Types are stripped with the built-in
+// `stripTypeScriptTypes` (Node >= 22.13), so no `npm ci` is needed. The
+// `typescript` devDependency is only a fallback (e.g. for .tsx or non-erasable
+// syntax) and is loaded lazily.
+import * as nodeModule from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const ts = createRequire(import.meta.url)('typescript');
+const { registerHooks, createRequire, stripTypeScriptTypes } = nodeModule;
+
+function transpile(file, code) {
+  if (typeof stripTypeScriptTypes === 'function' && file.endsWith('.ts')) {
+    try {
+      return stripTypeScriptTypes(code, { mode: 'transform' });
+    } catch {
+      // fall through to the typescript package
+    }
+  }
+  const ts = createRequire(import.meta.url)('typescript');
+  return ts.transpileModule(code, {
+    fileName: file,
+    compilerOptions: {
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ES2022,
+      jsx: ts.JsxEmit.ReactJSX,
+    },
+  }).outputText;
+}
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
 
 registerHooks({
@@ -29,15 +50,7 @@ registerHooks({
   load(url, context, nextLoad) {
     if (url.startsWith('file:') && /\.tsx?$/.test(url)) {
       const file = fileURLToPath(url);
-      const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), {
-        fileName: file,
-        compilerOptions: {
-          module: ts.ModuleKind.ESNext,
-          target: ts.ScriptTarget.ES2022,
-          jsx: ts.JsxEmit.ReactJSX,
-        },
-      });
-      return { format: 'module', source: outputText, shortCircuit: true };
+      return { format: 'module', source: transpile(file, readFileSync(file, 'utf8')), shortCircuit: true };
     }
     return nextLoad(url, context);
   },

@@ -5,7 +5,7 @@
  * Measures power and control structures around the protocol.
  */
 
-import { Criterion } from '../types';
+import type { Criterion } from '../types';
 
 export const controlCriteria: Criterion[] = [
   {

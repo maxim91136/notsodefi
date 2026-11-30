@@ -7,7 +7,7 @@
  * Maintained by ETC Cooperative and community.
  */
 
-import { Project } from '@/lib/framework';
+import type { Project } from '@/lib/framework';
 import { calculateProjectScores } from '@/lib/framework';
 
 // Raw assessment values (null = N/A, not applicable)
