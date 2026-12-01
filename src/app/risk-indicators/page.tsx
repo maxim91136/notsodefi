@@ -102,7 +102,7 @@ export default function RiskIndicatorsPage() {
         </p>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-gray-700">
@@ -165,7 +165,7 @@ export default function RiskIndicatorsPage() {
             href="https://github.com/maxim91136/notsodefi"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-400 hover:text-blue-300"
+            className="text-blue-400 hover:text-blue-300 underline"
           >
             Submit a Pull Request
           </a>

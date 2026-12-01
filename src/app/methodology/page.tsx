@@ -146,7 +146,7 @@ export default function MethodologyPage() {
             <strong> equally weighted</strong>. Here&apos;s what the scores mean:
           </p>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/20">

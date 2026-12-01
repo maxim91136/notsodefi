@@ -87,7 +87,7 @@ export default function SPOFPage() {
       <h2 className={`text-xl font-bold mb-4 ${tierInfo.color}`}>
         {tierInfo.icon} {tierInfo.label} ({entries.length})
       </h2>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-700">
@@ -157,6 +157,7 @@ export default function SPOFPage() {
           className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500"
         />
         <select
+          aria-label="Filter by type"
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as SPOFType | 'all')}
           className="bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500"
@@ -214,7 +215,7 @@ export default function SPOFPage() {
             href="https://github.com/maxim91136/notsodefi"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-400 hover:text-blue-300"
+            className="text-blue-400 hover:text-blue-300 underline"
           >
             Submit a Pull Request
           </a>

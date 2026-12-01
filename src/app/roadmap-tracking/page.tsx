@@ -124,7 +124,7 @@ export default function BrokenPromisesPage() {
         <h2 className={`text-xl font-bold mb-4 ${info.color}`}>
           {info.icon} {info.label} ({entries.length})
         </h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-700">
@@ -194,6 +194,7 @@ export default function BrokenPromisesPage() {
           className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500"
         />
         <select
+          aria-label="Filter by verdict"
           value={verdictFilter}
           onChange={(e) => setVerdictFilter(e.target.value as Verdict | 'all')}
           className="bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500"
@@ -277,7 +278,7 @@ export default function BrokenPromisesPage() {
             href="https://github.com/maxim91136/notsodefi"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-400 hover:text-blue-300"
+            className="text-blue-400 hover:text-blue-300 underline"
           >
             Submit a Pull Request
           </a>

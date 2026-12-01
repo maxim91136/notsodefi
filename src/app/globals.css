@@ -41,3 +41,8 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
 }
+
+/* Barrierefreiheit (WCAG 1.4.3): schwache Grautöne auf dunklem Grund auf mindestens 4,5 : 1 anheben.
+   Bewusst außerhalb der Tailwind-Ebenen, damit diese Regeln die Hilfsklassen überschreiben. */
+.text-white\/20, .text-white\/30, .text-white\/40, .text-white\/50 { color: rgb(255 255 255 / 0.64); }
+.text-gray-500, .text-gray-600 { color: #99a1af; }

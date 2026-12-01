@@ -356,12 +356,10 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       <table className="w-full">
         <thead className="sticky top-0 bg-black z-10">
           <tr className="border-b border-white/10">
-            <th className="w-8 py-3 px-2">
+            <th className="w-8 py-3 px-2" aria-label="Compare column - select up to 3 projects">
               <span
                 className="text-white/30 text-xs"
                 title="Compare up to 3 projects"
-                aria-label="Compare column - select up to 3 projects"
-                role="columnheader"
               >
                 ⚖<span className="sr-only"> Compare</span>
               </span>
@@ -392,21 +390,21 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               Total<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-blue-400/70 cursor-pointer hover:text-blue-300"
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-blue-400 cursor-pointer hover:text-blue-300"
               onClick={() => toggleSort('chain')}
               title="Technical Decentralization (40%): Nakamoto Coefficient, Stake Concentration, Client Diversity, Infrastructure"
             >
               Chain<SortIcon field="chain" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-purple-400/70 cursor-pointer hover:text-purple-300"
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-purple-400 cursor-pointer hover:text-purple-300"
               onClick={() => toggleSort('control')}
               title="Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill-Switch"
             >
               Control<SortIcon field="control" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-green-400/70 cursor-pointer hover:text-green-300"
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-green-400 cursor-pointer hover:text-green-300"
               onClick={() => toggleSort('fairness')}
               title="Token Distribution Fairness (20%): Insider Allocation, Governance Accessibility"
             >
