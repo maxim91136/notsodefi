@@ -77,6 +77,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <noscript>
+          <p className="p-4 text-center text-sm text-white/80 bg-white/10">
+            NotSoDeFi scores how decentralized crypto projects really are. Live data and the calculator load only with JavaScript;
+            without it you see the static pages.{' '}
+            <span lang="de">Ohne JavaScript sind nur die festen Seiten sichtbar; Live-Daten und Rechner laden erst mit JavaScript.</span>
+          </p>
+        </noscript>
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
