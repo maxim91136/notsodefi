@@ -12,6 +12,25 @@ export default function HomePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Plain-language intro */}
+      <section aria-labelledby="intro-heading" className="mb-12 max-w-3xl mx-auto rounded-xl bg-white/5 border border-white/10 p-6">
+        <h2 id="intro-heading" className="text-sm font-mono uppercase tracking-wider text-white/60 mb-3">In plain words</h2>
+        <p className="text-white/80 mb-3">
+          Many crypto projects call themselves &ldquo;decentralized&rdquo; (no single person or company in charge). This site checks that claim
+          with public data and gives each project a score from 0 to 10. So you can see who really holds the power before you trust a project.
+        </p>
+        <p className="text-white/60 text-sm mb-3">
+          Two terms you will see: a <strong className="text-white/80">premine</strong> means coins were created for the founders
+          before the public could get any, and a <strong className="text-white/80">kill-switch</strong> means one party can stop or
+          change the network on its own.
+        </p>
+        <p lang="de" className="text-white/60 text-sm">
+          Auf Deutsch: Viele Krypto-Projekte nennen sich &bdquo;dezentral&ldquo;. Diese Seite prüft das mit öffentlichen Daten und bewertet
+          jedes Projekt von 0 bis 10. So siehst du, wer wirklich die Macht hat, bevor du einem Projekt vertraust. Die Seite ist
+          auf Englisch und keine Anlageberatung.
+        </p>
+      </section>
+
       {/* Bitcoin Benchmark */}
       <section className="mb-12">
         <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-orange-500/10 to-orange-500/0 border border-orange-500/20">
