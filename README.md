@@ -22,6 +22,8 @@ Live: **[notsodefi.com](https://notsodefi.com)**
 - **Compare Mode** - Select up to 3 projects for side-by-side comparison
 - **Network Data** - Daily API fetches, cached in Cloudflare KV
 - **Since your last visit** - The home page shows what changed (nodes, mining pool shares, cloud hosting) since you were last here; the snapshot stays in your browser
+- **[Learn](https://notsodefi.com/learn)** - Beginner guide with an interactive Nakamoto coefficient game
+- **[History](https://notsodefi.com/history)** - Daily snapshots of the public network numbers (`data/history.json`), trend charts on every project page, and an [Atom feed](https://notsodefi.com/feed.xml)
 - **Embeddable badges** - `https://notsodefi.com/badge/<project>.svg`, with copy-paste snippets on every project page
 - **Finder** - Rank the projects with your own weights for network, control and fair launch (a personal view; the official score stays unchanged)
 - **Filter & Search** - By category, consensus type, or name
@@ -80,7 +82,7 @@ Some criteria may be N/A depending on the consensus type.
 | Litecoin | LTC | PoW | [Blockchair](https://blockchair.com) |
 | Monero | XMR | PoW | [Blockchair](https://blockchair.com) |
 
-Data is fetched daily via GitHub Actions and stored in Cloudflare KV. If a provider is temporarily unreachable, the last known values are kept and marked as stale instead of being hidden.
+Data is fetched daily via GitHub Actions and stored in Cloudflare KV. A second daily workflow (`history.yml`) saves a snapshot of the public numbers into `data/history.json`. If a provider is temporarily unreachable, the last known values are kept and marked as stale instead of being hidden.
 
 **API Endpoints:**
 - `/api/metrics?project=xxx` - Current metrics from KV
