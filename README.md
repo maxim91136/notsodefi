@@ -77,7 +77,7 @@ Some criteria may be N/A depending on the consensus type.
 | Litecoin | LTC | PoW | [Blockchair](https://blockchair.com) |
 | Monero | XMR | PoW | [Blockchair](https://blockchair.com) |
 
-Data is fetched daily via GitHub Actions and stored in Cloudflare KV.
+Data is fetched daily via GitHub Actions and stored in Cloudflare KV. If a provider is temporarily unreachable, the last known values are kept and marked as stale instead of being hidden.
 
 **API Endpoints:**
 - `/api/metrics?project=xxx` - Current metrics from KV
@@ -95,9 +95,14 @@ npm run dev
 # Build for production
 npm run build
 
+# Run the tests (scoring formula; needs Node >= 22.15)
+npm test
+
 # Create a release
 ./scripts/release.sh 1.0.1
 ```
+
+Tests live in `tests/` and use the built-in Node test runner (no extra dependencies). They cover the scoring formula in `src/lib/framework` (weights 0.4 / 0.4 / 0.2, the B5 = 0 cap, Bitcoin as the benchmark) and run in CI on every push and pull request.
 
 ## Project Structure
 
@@ -118,6 +123,8 @@ src/
     │   └── fetchers/      # API fetcher classes
     └── utils/             # Helper functions
 
+tests/                      # Unit tests for the scoring formula (npm test)
+
 functions/
 └── api/                    # Cloudflare Pages Functions
     ├── metrics.js         # GET /api/metrics?project=xxx
@@ -128,6 +135,7 @@ functions/
 
 - Next.js 16 (Static Export)
 - TypeScript
+- Node.js built-in test runner
 - Tailwind CSS
 - Cloudflare Pages + KV
 
