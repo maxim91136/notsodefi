@@ -1,0 +1,12 @@
+/* Pull to refresh (home-screen app only, see frisch.js) */
+.frisch{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:9999;display:flex;align-items:center;gap:8px;
+  padding:7px 14px 7px 9px;border-radius:999px;background:#18181b;color:#fafafa;border:1px solid #ffffff33;
+  white-space:nowrap;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 6px 18px #000a;pointer-events:none;
+  opacity:0;transform:translate(-50%,calc(var(--zug,0px) - 60px));transition:opacity .15s}
+.frisch.sichtbar,.frisch.laedt{opacity:1}
+.frisch-ring{width:20px;height:20px;border-radius:50%;
+  background:conic-gradient(#dc2626 calc(var(--p,0) * 1%),#ffffff33 0);
+  -webkit-mask:radial-gradient(circle,transparent 6px,#000 7px);mask:radial-gradient(circle,transparent 6px,#000 7px)}
+.frisch.laedt .frisch-ring{background:conic-gradient(#dc2626 28%,#ffffff33 0);animation:frisch-dreh .8s linear infinite}
+@keyframes frisch-dreh{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.frisch{transition:none}.frisch.laedt .frisch-ring{animation:none}}
