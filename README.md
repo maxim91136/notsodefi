@@ -85,6 +85,7 @@ Data is fetched daily via GitHub Actions and stored in Cloudflare KV. If a provi
 **API Endpoints:**
 - `/api/metrics?project=xxx` - Current metrics from KV
 - `/api/all-metrics` - All project metrics
+- `/scores.json` - Current scores of all projects (static file, CORS open)
 
 ## Development
 
