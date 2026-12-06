@@ -42,3 +42,4 @@ next-env.d.ts
 
 # data files (stored in Cloudflare KV, not git)
 /data/*.json
+!/data/history.json

@@ -3,8 +3,49 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
+interface NavItem {
+  href: string;
+  label: string;
+  external?: boolean;
+}
+
+const PRIMARY: NavItem[] = [
+  { href: '/projects', label: 'Projects' },
+  { href: '/learn', label: 'Learn' },
+  { href: '/finder', label: 'Finder' },
+  { href: '/calculator', label: 'Calculator' },
+  { href: '/history', label: 'History' },
+];
+
+const MORE: NavItem[] = [
+  { href: '/methodology', label: 'Methodology' },
+  { href: '/problems', label: 'Observations' },
+  { href: '/risk-indicators', label: 'Risk Indicators' },
+  { href: '/spof', label: 'SPOF' },
+  { href: '/roadmap-tracking', label: 'Roadmaps' },
+  { href: 'https://github.com/maxim91136/notsodefi', label: 'GitHub', external: true },
+];
+
+const linkClass = 'text-sm text-white/70 hover:text-white transition-colors';
+
+function NavLink({ item, onClick, className = linkClass }: { item: NavItem; onClick?: () => void; className?: string }) {
+  if (item.external) {
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
+        {item.label}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} onClick={onClick} className={className}>
+      {item.label}
+    </Link>
+  );
+}
+
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-lg">
@@ -20,151 +61,74 @@ export function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden sm:flex items-center gap-6">
-            <Link
-              href="/projects"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              Projects
-            </Link>
-            <Link
-              href="/calculator"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              Calculator
-            </Link>
-            <Link
-              href="/finder"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              Finder
-            </Link>
-            <Link
-              href="/methodology"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              Methodology
-            </Link>
-            <Link
-              href="/problems"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              Observations
-            </Link>
-            <Link
-              href="/risk-indicators"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              Risk Indicators
-            </Link>
-            <Link
-              href="/spof"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              SPOF
-            </Link>
-            <Link
-              href="/roadmap-tracking"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              Roadmaps
-            </Link>
-            <a
-              href="https://github.com/maxim91136/notsodefi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              GitHub
-            </a>
+          <nav className="hidden md:flex items-center gap-6" aria-label="Main">
+            {PRIMARY.map((item) => (
+              <NavLink key={item.href} item={item} />
+            ))}
+            <div className="relative" onKeyDown={(e) => e.key === 'Escape' && setMoreOpen(false)}>
+              <button
+                type="button"
+                aria-expanded={moreOpen}
+                aria-haspopup="true"
+                onClick={() => setMoreOpen((v) => !v)}
+                className={`${linkClass} inline-flex items-center gap-1`}
+              >
+                More <span aria-hidden="true">▾</span>
+              </button>
+              {moreOpen && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Close menu"
+                    tabIndex={-1}
+                    className="fixed inset-0 z-40 cursor-default"
+                    onClick={() => setMoreOpen(false)}
+                  />
+                  <div className="absolute right-0 z-50 mt-3 w-48 rounded-xl border border-white/10 bg-black/95 p-2 shadow-xl">
+                    {MORE.map((item) => (
+                      <NavLink
+                        key={item.href}
+                        item={item}
+                        onClick={() => setMoreOpen(false)}
+                        className="block rounded px-3 py-2 text-sm text-white/70 hover:bg-white/5 hover:text-white transition-colors"
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
           </nav>
 
-          {/* Mobile Hamburger */}
+          {/* Mobile menu button */}
           <button
-            className="sm:hidden p-2 text-white/70 hover:text-white transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            type="button"
+            className="md:hidden p-2 text-white/70 hover:text-white"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((v) => !v)}
           >
-            {mobileMenuOpen ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              {mobileMenuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              ) : (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+              )}
+            </svg>
           </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="sm:hidden border-t border-white/10 py-3 max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <nav className="md:hidden py-4 border-t border-white/10" aria-label="Main (mobile)">
             <div className="flex flex-col gap-1">
-              <Link
-                href="/projects"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                Projects
-              </Link>
-              <Link
-                href="/calculator"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                Calculator
-              </Link>
-              <Link
-                href="/finder"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                Finder
-              </Link>
-              <Link
-                href="/methodology"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                Methodology
-              </Link>
-              <Link
-                href="/problems"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                Observations
-              </Link>
-              <Link
-                href="/risk-indicators"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                Risk Indicators
-              </Link>
-              <Link
-                href="/spof"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                SPOF
-              </Link>
-              <Link
-                href="/roadmap-tracking"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                Roadmaps
-              </Link>
-              <a
-                href="https://github.com/maxim91136/notsodefi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
-              >
-                GitHub
-              </a>
+              {[...PRIMARY, ...MORE].map((item) => (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
+                />
+              ))}
             </div>
           </nav>
         )}

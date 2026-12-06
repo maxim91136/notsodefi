@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, Badge } from '@/components/ui';
 import { ScoreSummary, CriterionRow } from '@/components/scores';
-import { NetworkData } from '@/components/data';
+import { NetworkData, TrendCard } from '@/components/data';
+import { PROJECT_ID_TO_KV_KEY } from '@/lib/config/projects';
 import { getProjectById, projects } from '@/lib/data';
 import { getCriteriaByCategory } from '@/lib/framework';
 import { formatDate } from '@/lib/utils';
@@ -82,6 +83,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <div className="mb-4">
         <NetworkData projectId={project.id} />
       </div>
+
+      {/* Daily trend of the tracked numbers */}
+      {PROJECT_ID_TO_KV_KEY[project.id] && <TrendCard projectKey={PROJECT_ID_TO_KV_KEY[project.id]} />}
 
       {/* Notes */}
       {project.notes && project.notes.length > 0 && (

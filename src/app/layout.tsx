@@ -34,6 +34,9 @@ export const metadata: Metadata = {
     description:
       'A framework for objectively measuring blockchain and protocol decentralization.',
   },
+  alternates: {
+    types: { 'application/atom+xml': 'https://notsodefi.com/feed.xml' },
+  },
   robots: {
     index: true,
     follow: true,

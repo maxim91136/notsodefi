@@ -48,6 +48,11 @@ registerHooks({
     return nextResolve(specifier, context);
   },
   load(url, context, nextLoad) {
+    // `import x from '...json'` in the sources (Next.js allows it without an import attribute).
+    if (url.startsWith('file:') && url.endsWith('.json') && !context.importAttributes?.type) {
+      const json = readFileSync(fileURLToPath(url), 'utf8');
+      return { format: 'module', source: `export default ${json};`, shortCircuit: true };
+    }
     if (url.startsWith('file:') && /\.tsx?$/.test(url)) {
       const file = fileURLToPath(url);
       return { format: 'module', source: transpile(file, readFileSync(file, 'utf8')), shortCircuit: true };

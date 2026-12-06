@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui';
 import { getAllCriteria, CATEGORIES } from '@/lib/framework';
 import { bitcoin } from '@/lib/data/projects/bitcoin';
 import { VisitDigest } from '@/components/data';
+import { Leaderboard } from '@/components/projects';
 
 export default function HomePage() {
   const criteria = getAllCriteria();
@@ -13,60 +14,15 @@ export default function HomePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      {/* Plain-language intro */}
-      <section aria-labelledby="intro-heading" className="mb-12 max-w-3xl mx-auto rounded-xl bg-white/5 border border-white/10 p-6">
-        <h2 id="intro-heading" className="text-sm font-mono uppercase tracking-wider text-white/60 mb-3">In plain words</h2>
-        <p className="text-white/80 mb-3">
-          Many crypto projects call themselves &ldquo;decentralized&rdquo; (no single person or company in charge). This site checks that claim
-          with public data and gives each project a score from 0 to 10. So you can see who really holds the power before you trust a project.
-        </p>
-        <p className="text-white/60 text-sm mb-3">
-          Two terms you will see: a <strong className="text-white/80">premine</strong> means coins were created for the founders
-          before the public could get any, and a <strong className="text-white/80">kill-switch</strong> means one party can stop or
-          change the network on its own.
-        </p>
-        <p lang="de" className="text-white/60 text-sm">
-          Auf Deutsch: Viele Krypto-Projekte nennen sich &bdquo;dezentral&ldquo;. Diese Seite prüft das mit öffentlichen Daten und bewertet
-          jedes Projekt von 0 bis 10. So siehst du, wer wirklich die Macht hat, bevor du einem Projekt vertraust. Die Seite ist
-          auf Englisch und keine Anlageberatung.
-        </p>
-      </section>
-
-      {/* Returning visitors: what changed since the last visit (browser-local) */}
-      <VisitDigest />
-
-      {/* Bitcoin Benchmark */}
-      <section className="mb-12">
-        <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-orange-500/10 to-orange-500/0 border border-orange-500/20">
-          <p className="text-orange-400/80 text-sm font-mono uppercase tracking-wider mb-4">The Benchmark</p>
-          <div className="flex items-center justify-center gap-6 mb-4">
-            <Image
-              src="/bitcoin-logo.svg"
-              alt="Bitcoin"
-              width={64}
-              height={64}
-              className="flex-shrink-0"
-            />
-            <span className="text-5xl font-bold text-orange-400">{bitcoin.scores.totalScore}</span>
-            <div className="text-left">
-              <p className="text-2xl font-bold text-white">Bitcoin</p>
-              <p className="text-white/50 text-sm">15+ years, no premine, no foundation, no kill-switch</p>
-            </div>
-          </div>
-          <p className="text-white/40 text-sm max-w-xl mx-auto">
-            Launched in 2009 without premine, VC funding, or foundation structure. Currently the highest-scoring project in this framework.
-          </p>
-        </div>
-      </section>
-
       {/* Hero */}
-      <section className="text-center mb-20">
+      <section className="text-center mb-12">
+        <h1 className="sr-only">NotSoDeFi.com: measuring real decentralization</h1>
         <Image
           src="/logo.jpg"
           alt="NotSoDeFi.com"
           width={500}
           height={414}
-          className="mx-auto mb-6 rounded-xl"
+          className="mx-auto mb-6 rounded-xl w-full max-w-xs h-auto"
           priority
         />
         <p className="text-lg text-white/50 max-w-3xl mx-auto mb-8">
@@ -103,8 +59,65 @@ export default function HomePage() {
           >
             Score Calculator
           </Link>
+          <Link
+            href="/learn"
+            className="px-6 py-3 bg-white/10 text-white font-medium rounded-lg hover:bg-white/20 transition-colors border border-white/20"
+          >
+            New here? Learn
+          </Link>
         </div>
       </section>
+
+      {/* Live ranking */}
+      <Leaderboard />
+
+      {/* Returning visitors: what changed since the last visit (browser-local) */}
+      <VisitDigest />
+
+
+      {/* Bitcoin Benchmark */}
+      <section className="mb-12">
+        <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-orange-500/10 to-orange-500/0 border border-orange-500/20">
+          <p className="text-orange-400/80 text-sm font-mono uppercase tracking-wider mb-4">The Benchmark</p>
+          <div className="flex items-center justify-center gap-6 mb-4">
+            <Image
+              src="/bitcoin-logo.svg"
+              alt="Bitcoin"
+              width={64}
+              height={64}
+              className="flex-shrink-0"
+            />
+            <span className="text-5xl font-bold text-orange-400">{bitcoin.scores.totalScore}</span>
+            <div className="text-left">
+              <p className="text-2xl font-bold text-white">Bitcoin</p>
+              <p className="text-white/50 text-sm">15+ years, no premine, no foundation, no kill-switch</p>
+            </div>
+          </div>
+          <p className="text-white/40 text-sm max-w-xl mx-auto">
+            Launched in 2009 without premine, VC funding, or foundation structure. Currently the highest-scoring project in this framework.
+          </p>
+        </div>
+      </section>
+
+      {/* Plain-language intro */}
+      <section aria-labelledby="intro-heading" className="mb-12 max-w-3xl mx-auto rounded-xl bg-white/5 border border-white/10 p-6">
+        <h2 id="intro-heading" className="text-sm font-mono uppercase tracking-wider text-white/60 mb-3">In plain words</h2>
+        <p className="text-white/80 mb-3">
+          Many crypto projects call themselves &ldquo;decentralized&rdquo; (no single person or company in charge). This site checks that claim
+          with public data and gives each project a score from 0 to 10. So you can see who really holds the power before you trust a project.
+        </p>
+        <p className="text-white/60 text-sm mb-3">
+          Two terms you will see: a <strong className="text-white/80">premine</strong> means coins were created for the founders
+          before the public could get any, and a <strong className="text-white/80">kill-switch</strong> means one party can stop or
+          change the network on its own.
+        </p>
+        <p lang="de" className="text-white/60 text-sm">
+          Auf Deutsch: Viele Krypto-Projekte nennen sich &bdquo;dezentral&ldquo;. Diese Seite prüft das mit öffentlichen Daten und bewertet
+          jedes Projekt von 0 bis 10. So siehst du, wer wirklich die Macht hat, bevor du einem Projekt vertraust. Die Seite ist
+          auf Englisch und keine Anlageberatung.
+        </p>
+      </section>
+
 
       {/* Framework Overview */}
       <section className="mb-20">
