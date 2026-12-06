@@ -6,6 +6,10 @@
 
 - [Home](https://notsodefi.com/): overview and ranking
 - [Projects](https://notsodefi.com/projects): all assessed networks (Bitcoin, Ethereum, Litecoin, Monero, Dogecoin, Bitcoin Cash, Kaspa, Ethereum Classic) with scores
+- [Learn](https://notsodefi.com/learn): beginner guide with an interactive Nakamoto coefficient game
+- [Finder](https://notsodefi.com/finder): rank projects with your own weights
+- [History](https://notsodefi.com/history): daily snapshots and trend charts (Atom feed at /feed.xml)
+- [Scores as JSON](https://notsodefi.com/scores.json): current scores of all projects, CORS open
 - [Methodology](https://notsodefi.com/methodology): the framework, criteria and weights
 - [Calculator](https://notsodefi.com/calculator): compute a score with your own inputs
 - [Known problems](https://notsodefi.com/problems): documented limitations across blockchain systems

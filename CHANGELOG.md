@@ -2,6 +2,29 @@
 
 All notable changes to the NotSoDeFi.com Framework.
 
+## [2.0.0] - 2026-12-06
+
+### Added
+- Measuring-instrument design system in the Dreier Labs style (aubergine, cream, chrome, IBM Plex bundled locally).
+- New logo mark, instrument-panel header image, favicon, Apple icon and social preview image.
+- Analog gauge as the score display (replaces the ring), with a hammer-head pointer and segment readout.
+- Learn page with an interactive Nakamoto coefficient game.
+- Finder: rank projects with your own weights (personal view, official score unchanged).
+- History: daily snapshots (`data/history.json`), trend charts, Atom feed at `/feed.xml`.
+- "Since your last visit" box on the home page (snapshot stays in the browser).
+- Embeddable score badges (`/badge/<project>.svg`) and `/scores.json`.
+- Home page leads with the ranking; header reorganised with a "More" menu.
+- Unit tests (`npm test`) and a CI test workflow.
+
+### Changed
+- Signal colours follow the palette: teal = distributed, yellow = caution, orange/red = central control.
+- Text contrast on the dark ground raised to at least 4.5 : 1.
+- Fonts are served from the app (no Google Fonts request).
+
+### Security
+- Dependencies updated; `npm audit` reports no known vulnerabilities.
+- Workflows hardened (`persist-credentials: false`, token-based push).
+
 ## [1.0.1] - 2026-08-22
 
 ### Changed

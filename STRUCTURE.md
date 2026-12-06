@@ -10,19 +10,26 @@ src/
 │   │   ├── page.tsx              # Projects overview/comparison
 │   │   └── [id]/
 │   │       └── page.tsx          # Single project detail
-│   └── calculator/
-│       └── page.tsx              # Interactive score calculator
+│   ├── calculator/               # Interactive score calculator
+│   ├── learn/                    # Beginner guide + Nakamoto game
+│   ├── finder/                   # Personal re-weighting of the scores
+│   ├── history/                  # Daily snapshots and trends
+│   ├── badge/[file]/route.ts     # Embeddable SVG badges
+│   ├── scores.json/route.ts      # All scores as static JSON
+│   ├── feed.xml/route.ts         # Atom feed of changes
+│   ├── methodology/ problems/ risk-indicators/ spof/ roadmap-tracking/
+│   └── terms/ privacy/ disclaimer/
 │
 ├── components/
 │   ├── ui/                       # Reusable UI primitives
 │   │   ├── Card.tsx
 │   │   ├── Badge.tsx
-│   │   ├── Slider.tsx
-│   │   └── ScoreRing.tsx
+│   │   ├── ErrorBoundary.tsx
+│   │   └── ScoreRing.tsx         # Analog gauge (0-10)
 │   ├── layout/                   # Layout components
 │   │   ├── Header.tsx
-│   │   ├── Footer.tsx
-│   │   └── Navigation.tsx
+│   │   └── Footer.tsx
+│   ├── data/                     # NetworkData, VisitDigest, Sparkline, TrendCard, NakamotoGame
 │   ├── scores/                   # Score display components
 │   │   ├── ScoreCard.tsx         # Individual score display
 │   │   ├── ScoreSummary.tsx      # All 3 scores overview
@@ -30,7 +37,7 @@ src/
 │   └── projects/                 # Project-specific components
 │       ├── ProjectCard.tsx
 │       ├── ProjectTable.tsx
-│       └── ComparisonView.tsx
+│       └── Leaderboard.tsx
 │
 ├── lib/
 │   ├── framework/                # Core framework logic
@@ -42,6 +49,7 @@ src/
 │   │       ├── chain.ts          # A1-A4: Chain Score
 │   │       ├── control.ts        # B5-B8: Control Score
 │   │       └── fairness.ts       # C1-C2: Fairness Score
+│   ├── changes.ts history.ts finder.ts badge.ts nakamoto.ts   # Features
 │   ├── data/                     # Static data
 │   │   ├── projects/             # Individual project files
 │   │   │   ├── bitcoin.ts
@@ -53,9 +61,14 @@ src/
 │       └── colors.ts             # Score color helpers
 │
 └── hooks/                        # React hooks
-    ├── useProjects.ts
-    └── useScoreCalculator.ts
+    └── useMetrics.ts
 ```
+
+Also: `public/` (logo mark, panel image, `_headers`), `data/history.json`, `tests/`, `scripts/`, `functions/api/`.
+
+## Design
+
+Tokens and palette overrides live in `src/app/globals.css`; fonts come from `@fontsource` (IBM Plex). See "Design" in README.md.
 
 ## Naming Conventions
 

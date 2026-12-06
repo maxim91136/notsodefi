@@ -2,7 +2,7 @@
 #
 # NotSoDeFi.com Release Script
 # Usage: ./scripts/release.sh <version>
-# Example: ./scripts/release.sh 0.3.0-rc3
+# Example: ./scripts/release.sh 2.0.0
 #
 
 set -e
@@ -18,7 +18,7 @@ NC='\033[0m' # No Color
 if [ -z "$1" ]; then
     echo -e "${RED}Error: Version argument required${NC}"
     echo "Usage: ./scripts/release.sh <version>"
-    echo "Example: ./scripts/release.sh 0.3.0-rc3"
+    echo "Example: ./scripts/release.sh 2.0.0"
     exit 1
 fi
 
@@ -114,7 +114,7 @@ feat: v${VERSION}
 
 $(grep -A 20 "\[${VERSION}\]" CHANGELOG.md | head -20)
 
-Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 EOF
 )"
 echo -e "  ${GREEN}✓${NC} Committed"

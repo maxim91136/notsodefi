@@ -32,6 +32,10 @@ Live: **[notsodefi.com](https://notsodefi.com)**
 - **[SPOF Analysis](https://notsodefi.com/spof)** - Single Point of Failure analysis
 - **[Roadmap Tracking](https://notsodefi.com/roadmap-tracking)** - Progressive decentralization timelines
 
+## Design
+
+Version 2.0 gives the site a measuring-instrument look in the Dreier Labs style: aubergine wall, cream ink, chrome edges, analog gauges for the scores (a hammer-head pointer on a 0 to 10 dial) and segment readouts. IBM Plex Mono (titles, numbers) and IBM Plex Sans (text) are bundled with the app via `@fontsource`, so no third-party font host is contacted. The design tokens live in `src/app/globals.css`; the logo mark and the panel header image are `public/logo-mark.svg` and `public/panel.svg`. Text on the dark ground keeps a contrast of at least 4.5 : 1.
+
 ## The Framework
 
 Three scores, fourteen criteria. Projects with admin kill-switches (B5=0) are capped at 1.0.
@@ -105,7 +109,7 @@ npm run build
 npm test
 
 # Create a release
-./scripts/release.sh 1.0.1
+./scripts/release.sh 2.0.0
 ```
 
 Tests live in `tests/` and use the built-in Node test runner (no extra dependencies). They cover the scoring formula in `src/lib/framework` (weights 0.4 / 0.4 / 0.2, the B5 = 0 cap, Bitcoin as the benchmark) and run in CI on every push and pull request.
@@ -118,8 +122,9 @@ src/
 ├── components/             # React components
 │   ├── data/              # Data display (NetworkData, ApiStatusCard)
 │   ├── layout/            # Header, Footer
+│   ├── projects/          # ProjectCard, ProjectTable, Leaderboard
 │   ├── scores/            # Score display components
-│   └── ui/                # Base UI components
+│   └── ui/                # Base UI (ScoreRing is the analog gauge)
 ├── hooks/                  # React hooks (useMetrics)
 └── lib/
     ├── framework/         # Scoring logic & criteria
@@ -142,7 +147,8 @@ functions/
 - Next.js 16 (Static Export)
 - TypeScript
 - Node.js built-in test runner
-- Tailwind CSS
+- Tailwind CSS 4
+- IBM Plex (self-hosted via @fontsource)
 - Cloudflare Pages + KV
 
 ## Contributing
