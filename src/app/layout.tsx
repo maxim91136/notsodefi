@@ -87,6 +87,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <script src="/frisch.js" defer />
       </body>
     </html>
   );
