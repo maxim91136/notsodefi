@@ -23,6 +23,7 @@ Live: **[notsodefi.com](https://notsodefi.com)**
 - **Network Data** - Daily API fetches, cached in Cloudflare KV
 - **Since your last visit** - The home page shows what changed (nodes, mining pool shares, cloud hosting) since you were last here; the snapshot stays in your browser
 - **Embeddable badges** - `https://notsodefi.com/badge/<project>.svg`, with copy-paste snippets on every project page
+- **Finder** - Rank the projects with your own weights for network, control and fair launch (a personal view; the official score stays unchanged)
 - **Filter & Search** - By category, consensus type, or name
 - **[Known Problems](https://notsodefi.com/problems)** - Documented limitations across all blockchain systems
 - **[Risk Indicators](https://notsodefi.com/risk-indicators)** - Marketing claims vs. observable patterns
