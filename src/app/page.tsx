@@ -22,30 +22,13 @@ export default function HomePage() {
           alt="NotSoDeFi.com"
           width={500}
           height={414}
-          className="mx-auto mb-6 rounded-xl w-full max-w-xs h-auto"
+          className="mx-auto mb-6 rounded-xl w-full max-w-[10rem] h-auto"
           priority
         />
-        <p className="text-lg text-white/50 max-w-3xl mx-auto mb-8">
+        <p className="text-lg text-white/50 max-w-3xl mx-auto mb-6">
           <span className="text-white/80 font-semibold">This framework measures decentralization across three dimensions:</span>{' '}
           consensus control, governance power, and fund distribution. Projects are scored based on whether single entities hold disproportionate influence in these areas.
         </p>
-        <p className="text-sm text-white/40 max-w-2xl mx-auto mb-8">
-          This framework currently covers protocols without a controlling legal entity. Coverage may expand as methodology is refined.
-        </p>
-
-        {/* Core Principles */}
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
-          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-white/80">
-            Verify the data
-          </span>
-          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-white/80">
-            Data-driven metrics
-          </span>
-          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-white/80">
-            Decentralization ≠ Price
-          </span>
-        </div>
-
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href="/projects"
@@ -70,6 +53,23 @@ export default function HomePage() {
 
       {/* Live ranking */}
       <Leaderboard />
+
+      <div className="mb-12 text-center">
+        <p className="text-sm text-white/40 max-w-2xl mx-auto mb-4">
+          This framework currently covers protocols without a controlling legal entity. Coverage may expand as methodology is refined.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 ">
+          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-white/80">
+            Verify the data
+          </span>
+          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-white/80">
+            Data-driven metrics
+          </span>
+          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-mono text-white/80">
+            Decentralization ≠ Price
+          </span>
+        </div>
+      </div>
 
       {/* Returning visitors: what changed since the last visit (browser-local) */}
       <VisitDigest />
