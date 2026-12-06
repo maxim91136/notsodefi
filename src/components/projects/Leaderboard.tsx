@@ -27,7 +27,13 @@ export function Leaderboard() {
                 <span className={`font-mono text-lg ${getScoreTextColor(p.scores.totalScore)}`}>{p.scores.totalScore.toFixed(1)}</span>
               </div>
               <div className="mt-2 h-1.5 rounded bg-white/10" aria-hidden="true">
-                <div className="h-1.5 rounded bg-white/60" style={{ width: `${Math.min(100, p.scores.totalScore * 10)}%` }} />
+                <div
+                  className="h-1.5 rounded"
+                  style={{
+                    width: `${Math.min(100, p.scores.totalScore * 10)}%`,
+                    backgroundColor: p.scores.totalScore >= 7 ? '#3BB0AA' : p.scores.totalScore >= 4 ? '#F2B544' : '#EE6C2B',
+                  }}
+                />
               </div>
             </Link>
           </li>

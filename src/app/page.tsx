@@ -17,13 +17,13 @@ export default function HomePage() {
       {/* Hero */}
       <section className="text-center mb-12">
         <h1 className="sr-only">NotSoDeFi.com: measuring real decentralization</h1>
-        <Image
-          src="/logo.jpg"
-          alt="NotSoDeFi.com"
-          width={500}
-          height={414}
-          className="mx-auto mb-6 rounded-xl w-full max-w-[10rem] h-auto"
-          priority
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/panel.svg"
+          width={400}
+          height={140}
+          alt="Instrument panel with three gauges: Chain, Control, Fairness"
+          className="mx-auto mb-8 w-full max-w-md h-auto drop-shadow-[0_18px_30px_rgba(0,0,0,0.55)]"
         />
         <p className="text-lg text-white/50 max-w-3xl mx-auto mb-6">
           <span className="text-white/80 font-semibold">This framework measures decentralization across three dimensions:</span>{' '}
@@ -32,7 +32,7 @@ export default function HomePage() {
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href="/projects"
-            className="px-6 py-3 bg-white text-black font-medium rounded-lg hover:bg-white/90 transition-colors"
+            className="px-6 py-3 bg-white text-black font-medium rounded-lg font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors"
           >
             View Projects
           </Link>
@@ -195,7 +195,7 @@ export default function HomePage() {
         </p>
         <Link
           href="/projects"
-          className="px-8 py-3 bg-white text-black font-medium rounded-lg hover:bg-white/90 transition-colors"
+          className="px-8 py-3 bg-white text-black font-medium rounded-lg font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors"
         >
           Explore Projects
         </Link>

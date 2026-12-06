@@ -48,15 +48,19 @@ export function Header() {
   const [moreOpen, setMoreOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-lg">
+    <header className="chrome-edge sticky top-0 z-50 bg-black/80 backdrop-blur-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <Link href="/" className="text-xl font-bold">
-              <span className="text-white">NotSo</span>
-              <span className="text-red-500">DeFi</span>
-              <span className="text-white">.com</span>
+            <Link href="/" className="flex items-center gap-2.5 font-mono text-xl font-semibold tracking-tight" aria-label="NotSoDeFi.com, home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo-mark.svg" width={36} height={36} alt="" className="h-9 w-9 flex-none" />
+              <span>
+                <span className="text-white">NotSo</span>
+                <span style={{ color: '#F05442' }}>DeFi</span>
+                <span className="text-white">.com</span>
+              </span>
             </Link>
           </div>
 
