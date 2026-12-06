@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui';
 import { getAllCriteria, CATEGORIES } from '@/lib/framework';
 import { bitcoin } from '@/lib/data/projects/bitcoin';
+import { VisitDigest } from '@/components/data';
 
 export default function HomePage() {
   const criteria = getAllCriteria();
@@ -30,6 +31,9 @@ export default function HomePage() {
           auf Englisch und keine Anlageberatung.
         </p>
       </section>
+
+      {/* Returning visitors: what changed since the last visit (browser-local) */}
+      <VisitDigest />
 
       {/* Bitcoin Benchmark */}
       <section className="mb-12">
