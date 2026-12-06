@@ -64,3 +64,15 @@ test('daysBetween', () => {
   assert.equal(daysBetween(0, 3 * 86400_000 + 5), 3);
   assert.equal(daysBetween(10, 5), 0);
 });
+
+test('badge svg: escaped name, score and color by range', async () => {
+  const { badgeSvg, badgeColor } = await import('../src/lib/badge.ts');
+  const svg = badgeSvg('A<B>&"C', 8.14);
+  assert.ok(svg.startsWith('<svg '));
+  assert.ok(svg.includes('A&lt;B&gt;&amp;&quot;C 8.1/10'));
+  assert.ok(!/<script|javascript:|on[a-z]+=/i.test(svg));
+  assert.equal(badgeColor(9), '#2ea043');
+  assert.equal(badgeColor(5), '#c69026');
+  assert.equal(badgeColor(2), '#d4691e');
+  assert.equal(badgeColor(1), '#d1242f');
+});

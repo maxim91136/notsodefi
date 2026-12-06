@@ -160,6 +160,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </Card>
       </div>
 
+      {/* Embeddable badge */}
+      <Card className="mt-12">
+        <CardHeader>
+          <h2 className="font-semibold text-white">Embed this score</h2>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/badge/${project.id}.svg`} alt={`NotSoDeFi score badge for ${project.name}`} height={20} />
+          <p className="text-sm text-white/60">Show the current score on your own site or README. The badge updates with each release of this site.</p>
+          <p className="text-xs text-white/40 mb-1">Markdown</p>
+          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`[![NotSoDeFi score](https://notsodefi.com/badge/${project.id}.svg)](https://notsodefi.com/projects/${project.id})`}</pre>
+          <p className="text-xs text-white/40 mb-1">HTML</p>
+          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`<a href="https://notsodefi.com/projects/${project.id}"><img src="https://notsodefi.com/badge/${project.id}.svg" alt="NotSoDeFi score" height="20"></a>`}</pre>
+        </CardContent>
+      </Card>
+
       {/* Sources */}
       {project.sources && project.sources.length > 0 && (
         <Card className="mt-12">
