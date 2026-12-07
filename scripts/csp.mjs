@@ -56,6 +56,8 @@ function main() {
   let regeln = 0, ausgabe = "\n# Erzeugt von scripts/csp.mjs, nicht von Hand ändern\n";
   for (const f of htmlDateien(OUT).sort()) {
     const rel = relative(OUT, f);
+    // Schutz: absolute Meta-URLs (og:image usw.) dürfen nie auf eine lokale Adresse zeigen (Brief #179).
+    if (/https?:\/\/localhost[:/]/.test(readFileSync(f, "utf8"))) throw new Error(rel + " enthält eine localhost-Adresse (metadataBase prüfen)");
     if (rel === "404.html" || rel === "_not-found.html") continue;
     const csp = richtlinie(inlineSkripte(readFileSync(f, "utf8")));
     const zeile = "  Content-Security-Policy: " + csp;

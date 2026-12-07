@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
@@ -9,7 +9,12 @@ import { Header } from '@/components/layout';
 import { Footer } from '@/components/layout';
 import './globals.css';
 
+export const viewport: Viewport = {
+  themeColor: '#150d19',
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://notsodefi.com'),
   title: 'NotSoDeFi.com – Measuring Real Decentralization',
   description:
     'A framework for objectively measuring blockchain and protocol decentralization. Chain Score, Control Score, Fairness Score.',

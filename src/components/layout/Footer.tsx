@@ -33,14 +33,7 @@ export function Footer() {
             <span className="mx-1.5">·</span>
             <span className="font-mono text-white/70">v{version}</span>
             <span className="mx-1.5">·</span>
-            <a
-              href="https://github.com/maxim91136"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/60 hover:text-white transition-colors"
-            >
-              maxim91136
-            </a>
+            <span className="text-white/60">© 2026 Steve Dreier</span>
             <span className="mx-1.5">·</span>
             <a href="https://dreierlabs.com" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors">
               Dreier Labs™
