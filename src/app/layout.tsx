@@ -10,12 +10,12 @@ import { Footer } from '@/components/layout';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'NotSoDeFi.com - Measuring Real Decentralization',
+  title: 'NotSoDeFi.com – Measuring Real Decentralization',
   description:
     'A framework for objectively measuring blockchain and protocol decentralization. Chain Score, Control Score, Fairness Score.',
   keywords: ['decentralization', 'blockchain', 'crypto', 'DeFi', 'analysis'],
   openGraph: {
-    title: 'NotSoDeFi.com - Measuring Real Decentralization',
+    title: 'NotSoDeFi.com – Measuring Real Decentralization',
     description:
       'A framework for objectively measuring blockchain and protocol decentralization.',
     url: 'https://notsodefi.com',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NotSoDeFi.com - Measuring Real Decentralization',
+    title: 'NotSoDeFi.com – Measuring Real Decentralization',
     description:
       'A framework for objectively measuring blockchain and protocol decentralization.',
   },

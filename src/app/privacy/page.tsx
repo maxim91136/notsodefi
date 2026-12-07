@@ -40,7 +40,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           Browser storage: the box &ldquo;Since your last visit&rdquo; on the home page saves a small snapshot of public network
-          numbers (for example node counts) in your browser&apos;s local storage, so it can show what changed. It stays on your
+          numbers (for example node counts) in your browser&rsquo;s local storage, so it can show what changed. It stays on your
           device, is never sent to a server, and you can delete it with the &ldquo;Forget it&rdquo; button there.
         </p>
       </div>

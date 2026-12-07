@@ -5,7 +5,7 @@ import { ApiStatusCard } from '@/components/data';
 import { getProjectsByScore } from '@/lib/data';
 
 export const metadata = {
-  title: 'Projects - NotSoDeFi.com',
+  title: 'Projects – NotSoDeFi.com',
   description: 'Compare decentralization scores across blockchain projects.',
 };
 
@@ -21,12 +21,16 @@ export default function ProjectsPage() {
       </div>
 
       <h1 className="text-4xl font-bold mb-4">Projects</h1>
-      <p className="text-white/60 max-w-2xl mb-8">
-        Decentralization scores for major blockchain projects. Scores are calculated
-        using 14 criteria across 3 categories: Chain (technical), Control (governance),
-        and Fairness (premine, token concentration, governance control). Projects with admin kill-switches are capped at 1.0.
-        Click any project to see the detailed breakdown. This is an educational tool, not financial advice.
-      </p>
+      <div className="mb-8 max-w-2xl space-y-3 text-white/60">
+        <p>
+          Decentralization scores for major blockchain projects. Each score combines 14 criteria in three categories:
+          Chain (technical), Control (governance) and Fairness (premine, token concentration, governance control).
+        </p>
+        <p>
+          Projects with an admin kill switch are capped at 1.0. Click any project for the detailed breakdown.
+          This is an educational tool, not financial advice.
+        </p>
+      </div>
 
       <Card>
         <CardContent className="p-0">

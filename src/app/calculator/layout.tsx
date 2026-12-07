@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Calculator - NotSoDeFi.com',
+  title: 'Calculator – NotSoDeFi.com',
   description: 'Calculate decentralization scores using the NotSoDeFi framework. Input metrics and get Chain, Control, and Fairness scores.',
 };
 

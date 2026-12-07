@@ -399,7 +399,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
             <th
               className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-purple-400 cursor-pointer hover:text-purple-300"
               onClick={() => toggleSort('control')}
-              title="Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill-Switch"
+              title="Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill Switch"
             >
               Control<SortIcon field="control" sortField={sortField} sortDir={sortDir} />
             </th>
@@ -449,7 +449,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                     <span className="text-xs sm:text-sm text-white/40 hidden sm:inline">{project.symbol}</span>
                   )}
                   {project.scores.killSwitchActive && (
-                    <span className="text-red-500 text-xs" title="Kill-Switch Active - Score capped at 1.0">⚠️</span>
+                    <span className="text-red-500 text-xs" title="Kill Switch Active - Score capped at 1.0">⚠️</span>
                   )}
                 </div>
               </td>
@@ -482,7 +482,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               <td className="hidden lg:table-cell py-4 px-4 text-center">
                 <span
                   className="text-white/70 cursor-help"
-                  title="Org Influence, Code Control, Brand, Treasury, Kill-Switch"
+                  title="Org Influence, Code Control, Brand, Treasury, Kill Switch"
                 >
                   {project.scores.controlScore.toFixed(1)}
                 </span>

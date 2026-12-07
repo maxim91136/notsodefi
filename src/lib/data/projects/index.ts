@@ -27,7 +27,7 @@ export function getProjectsByScore(
     const bScore = b.scores[sortBy];
     const primaryDiff = order === 'desc' ? bScore - aScore : aScore - bScore;
 
-    // If scores are equal, use uncappedScore as tiebreaker (for kill-switch capped projects)
+    // If scores are equal, use uncappedScore as tiebreaker (for kill switch capped projects)
     if (primaryDiff === 0) {
       return order === 'desc'
         ? b.scores.uncappedScore - a.scores.uncappedScore

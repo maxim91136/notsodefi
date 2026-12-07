@@ -103,7 +103,7 @@ export function VisitDigest() {
 
       {view.state === 'first' && (
         <p className="text-white/70 text-sm">
-          Welcome. Your browser now remembers today&apos;s network numbers. Come back later and this box shows what changed:
+          Welcome. Your browser now remembers today&rsquo;s network numbers. Come back later and this box shows what changed:
           nodes, mining pool shares, cloud hosting and more.
         </p>
       )}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service - NotSoDeFi.com',
+  title: 'Terms of Service – NotSoDeFi.com',
   description: 'Terms of Service for NotSoDeFi.com decentralization analysis platform.',
 };
 

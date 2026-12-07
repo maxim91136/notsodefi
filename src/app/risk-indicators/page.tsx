@@ -94,7 +94,7 @@ export default function RiskIndicatorsPage() {
       <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4 mb-8">
         <p className="text-gray-300 text-sm">
           <strong>Note:</strong> Marketing language often differs from technical implementation.
-          These patterns are generalizations - individual projects vary. Always verify claims using
+          These patterns are generalizations – individual projects vary. Always verify claims using
           on-chain data on our{' '}
           <Link href="/projects" className="underline hover:text-white">
             projects page
@@ -121,7 +121,7 @@ export default function RiskIndicatorsPage() {
                 className="border-b border-gray-800 hover:bg-gray-800/50 transition-colors"
               >
                 <td className="py-4 px-4">
-                  <span className="text-white font-mono">&quot;{item.marketing}&quot;</span>
+                  <span className="text-white font-mono">&ldquo;{item.marketing}&rdquo;</span>
                 </td>
                 <td className="py-4 px-4">
                   <span className="text-gray-300">{item.pattern}</span>

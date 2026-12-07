@@ -21,11 +21,11 @@ interface SPOFEntry extends SPOFData {
 // SPOF-specific data only - scores come from projects dynamically
 const spofDataRaw: SPOFData[] = [
   // Unkillable
-  { symbol: 'BTC', spofType: 'none', element: '-', deathScenario: 'Unkillable' },
-  { symbol: 'XMR', spofType: 'none', element: '-', deathScenario: 'Unkillable' },
-  { symbol: 'DOGE', spofType: 'none', element: '-', deathScenario: 'Unkillable' },
-  { symbol: 'BCH', spofType: 'none', element: '-', deathScenario: 'Unkillable' },
-  { symbol: 'LTC', spofType: 'none', element: '-', deathScenario: 'Unkillable' },
+  { symbol: 'BTC', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
+  { symbol: 'XMR', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
+  { symbol: 'DOGE', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
+  { symbol: 'BCH', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
+  { symbol: 'LTC', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
   { symbol: 'KAS', spofType: 'none', element: 'Small dev team', deathScenario: 'Survivable via open source' },
   { symbol: 'ETC', spofType: 'none', element: 'Small community', deathScenario: 'Survives as zombie chain' },
 
@@ -143,7 +143,7 @@ export default function SPOFPage() {
         <p className="text-yellow-200 text-sm">
           <strong>Disclaimer:</strong> This analysis is based on publicly available data and documentation.
           It is provided for educational purposes only and does not constitute financial advice.
-          All assessments represent our methodology&apos;s output based on observable data, not accusations.
+          All assessments represent our methodology&rsquo;s output based on observable data, not accusations.
           Project structures may change. <a href="https://github.com/maxim91136/notsodefi" target="_blank" rel="noopener noreferrer" className="underline">Submit corrections with evidence</a>.
         </p>
       </div>
@@ -191,19 +191,19 @@ export default function SPOFPage() {
         <ul className="space-y-2 text-gray-300">
           <li className="flex items-start gap-2">
             <span className="text-gray-400">1.</span>
-            <span><strong>Proof of Work consensus</strong> - Permissionless participation</span>
+            <span><strong>Proof of Work consensus</strong> – Permissionless participation</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">2.</span>
-            <span><strong>No premine or insider allocation</strong> - Open distribution</span>
+            <span><strong>No premine or insider allocation</strong> – Open distribution</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">3.</span>
-            <span><strong>No centralized halt capability</strong> - No admin controls</span>
+            <span><strong>No centralized halt capability</strong> – No admin controls</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">4.</span>
-            <span><strong>Multiple independent implementations</strong> - Client diversity</span>
+            <span><strong>Multiple independent implementations</strong> – Client diversity</span>
           </li>
         </ul>
       </div>

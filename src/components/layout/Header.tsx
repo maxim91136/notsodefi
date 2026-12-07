@@ -19,9 +19,9 @@ const PRIMARY: NavItem[] = [
 
 const MORE: NavItem[] = [
   { href: '/methodology', label: 'Methodology' },
-  { href: '/problems', label: 'Observations' },
+  { href: '/problems', label: 'Known Problems' },
   { href: '/risk-indicators', label: 'Risk Indicators' },
-  { href: '/spof', label: 'SPOF' },
+  { href: '/spof', label: 'Single Points of Failure' },
   { href: '/roadmap-tracking', label: 'Roadmaps' },
   { href: 'https://github.com/maxim91136/notsodefi', label: 'GitHub', external: true },
 ];

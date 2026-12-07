@@ -16,7 +16,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">1. Acceptance of Terms</h2>
           <p>
-            By accessing NotSoDeFi.com (&quot;the Website&quot;), you agree to these Terms of Service. If you do not
+            By accessing NotSoDeFi.com (&ldquo;the Website&rdquo;), you agree to these Terms of Service. If you do not
             agree, do not use this Website.
           </p>
         </section>
@@ -33,7 +33,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">3. No Warranties</h2>
           <p>
-            THE WEBSITE IS PROVIDED &quot;AS IS&quot; WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+            THE WEBSITE IS PROVIDED &ldquo;AS IS&rdquo; WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
             NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, OR
             NON-INFRINGEMENT.
           </p>

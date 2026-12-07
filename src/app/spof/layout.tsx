@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'SPOF Analysis - NotSoDeFi.com',
+  title: 'SPOF Analysis – NotSoDeFi.com',
   description: 'Single Point of Failure analysis. What could kill each crypto project?',
 };
 

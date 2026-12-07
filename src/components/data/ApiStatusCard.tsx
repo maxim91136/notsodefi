@@ -72,7 +72,7 @@ export function ApiStatusCard() {
                 : 'bg-yellow-500/20 text-yellow-400'
             }`}
           >
-            {allSuccess ? `All ${successCount} OK` : `${issues.length} Issues`}
+            {allSuccess ? `All ${successCount} OK` : `${issues.length} ${issues.length === 1 ? 'Issue' : 'Issues'}`}
           </span>
         </div>
       </CardHeader>

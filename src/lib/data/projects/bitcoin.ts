@@ -79,7 +79,7 @@ const rawValues: Record<string, number | null> = {
    * ~45% of reachable nodes run in cloud providers (AWS, Hetzner, OVH, etc.)
    * ~55% run on residential/business connections
    *
-   * Note: Only counts publicly reachable nodes (~15-20k).
+   * Note: Only counts publicly reachable nodes (about 15–20k).
    * Estimated 50-100k total nodes including Tor, NAT, non-listening.
    */
   A4: 45,
@@ -137,7 +137,7 @@ const rawValues: Record<string, number | null> = {
    * - Bitcoin Core runs on >95% of nodes (de facto monopoly)
    *
    * This is a 5-person oligarchy controlling code for a $1.7T network.
-   * Not a kill-switch (B5), but significant centralization risk.
+   * Not a kill switch (B5), but significant centralization risk.
    *
    * Score: 4 (severe concentration, opaque governance, few gatekeepers)
    */
@@ -258,7 +258,7 @@ export const bitcoin: Project = {
   ],
   notes: [
     'Bitcoin currently scores highest based on framework criteria.',
-    'Node count shows only publicly reachable nodes (~15-20k). Actual total estimated 50-100k (non-listening, Tor, NAT).',
+    'Node count shows only publicly reachable nodes (about 15–20k). Actual total estimated 50–100k (non-listening, Tor, NAT).',
     'Pool concentration ≠ miner concentration. Miners can switch pools instantly.',
   ],
 };

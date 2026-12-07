@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Risk Indicators - NotSoDeFi.com',
+  title: 'Risk Indicators – NotSoDeFi.com',
   description: 'Common marketing terms and observable patterns in blockchain projects.',
 };
 

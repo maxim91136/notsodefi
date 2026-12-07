@@ -62,7 +62,7 @@ const promisesData: PromiseEntry[] = [
     symbol: 'KAS',
     promise: 'Fair launch PoW',
     date: '2021',
-    currentState: 'Founder: "Kaspa is neither attempting nor pretending to be a fair launch coin." Early VC-backed development team mined ~3% at launch with capital advantage.',
+    currentState: 'Founder: “Kaspa is neither attempting nor pretending to be a fair launch coin.” Early VC-backed development team mined ~3% at launch with capital advantage.',
     verdict: 'honest',
   },
   {
@@ -141,7 +141,7 @@ export default function BrokenPromisesPage() {
                     <span className="font-medium">{entry.project}</span>
                     <span className="text-gray-500 ml-1">({entry.symbol})</span>
                   </td>
-                  <td className="py-3 px-2 text-gray-300 italic">&quot;{entry.promise}&quot;</td>
+                  <td className="py-3 px-2 text-gray-300 italic">&ldquo;{entry.promise}&rdquo;</td>
                   <td className="py-3 px-2 text-gray-500 font-mono text-xs">{entry.date}</td>
                   <td className="py-3 px-2 text-gray-300">{entry.currentState}</td>
                 </tr>
@@ -168,7 +168,7 @@ export default function BrokenPromisesPage() {
 
       <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4 mb-8">
         <p className="text-gray-300 text-sm">
-          <strong>Context:</strong> &quot;Progressive Decentralization&quot; (coined January 2020) describes a 3-stage model
+          <strong>Context:</strong> &ldquo;Progressive Decentralization&rdquo; (coined January 2020) describes a 3-stage model
           where projects launch centralized, then transition to community control over time.
           This page tracks stated timelines against current status.
         </p>
@@ -177,7 +177,7 @@ export default function BrokenPromisesPage() {
       <div className="bg-yellow-900/20 border border-yellow-700/50 rounded-lg p-4 mb-8">
         <p className="text-yellow-200 text-sm">
           <strong>Disclaimer:</strong> This page documents publicly stated roadmaps and their current status based on
-          observable data. &quot;Broken&quot; indicates a stated timeline has passed without delivery - not accusations of intent.
+          observable data. &ldquo;Broken&rdquo; indicates a stated timeline has passed without delivery – not accusations of intent.
           Project structures evolve. This is educational analysis, not financial advice.{' '}
           <a href="https://github.com/maxim91136/notsodefi" target="_blank" rel="noopener noreferrer" className="underline">
             Submit corrections with evidence
@@ -243,19 +243,19 @@ export default function BrokenPromisesPage() {
         <ul className="space-y-3 text-gray-300">
           <li className="flex items-start gap-2">
             <span className="text-gray-400">1.</span>
-            <span><strong>Record stated commitments</strong> - From official sources</span>
+            <span><strong>Record stated commitments</strong> – From official sources</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">2.</span>
-            <span><strong>Note target dates</strong> - When provided</span>
+            <span><strong>Note target dates</strong> – When provided</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">3.</span>
-            <span><strong>Compare to current state</strong> - Observable metrics</span>
+            <span><strong>Compare to current state</strong> – Observable metrics</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">4.</span>
-            <span><strong>Categorize status</strong> - Delivered, In Progress, or Timeline Passed</span>
+            <span><strong>Categorize status</strong> – Delivered, In Progress, or Timeline Passed</span>
           </li>
         </ul>
       </div>
@@ -263,11 +263,11 @@ export default function BrokenPromisesPage() {
       <div className="mt-8 p-6 bg-yellow-900/20 border border-yellow-700/50 rounded-lg">
         <h2 className="text-xl font-bold mb-4 text-yellow-400">Common Patterns</h2>
         <ul className="space-y-2 text-gray-300 text-sm">
-          <li>&bull; &quot;We&apos;ll decentralize once we scale&quot; - Check timeline</li>
-          <li>&bull; &quot;Security requires temporary centralization&quot; - Check duration</li>
-          <li>&bull; &quot;Decentralization roadmap coming soon&quot; - Check dates</li>
-          <li>&bull; &quot;Community governance&quot; + VC majority stake - Check voting power</li>
-          <li>&bull; &quot;Progressive decentralization&quot; - Check concrete milestones</li>
+          <li>&bull; &ldquo;We will decentralize once we scale&rdquo; – Check timeline</li>
+          <li>&bull; &ldquo;Security requires temporary centralization&rdquo; – Check duration</li>
+          <li>&bull; &ldquo;Decentralization roadmap coming soon&rdquo; – Check dates</li>
+          <li>&bull; &ldquo;Community governance&rdquo; + VC majority stake – Check voting power</li>
+          <li>&bull; &ldquo;Progressive decentralization&rdquo; – Check concrete milestones</li>
         </ul>
       </div>
 

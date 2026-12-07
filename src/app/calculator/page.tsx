@@ -100,7 +100,7 @@ export default function CalculatorPage() {
                     </div>
                     <div className="pt-4 border-t border-white/10">
                       <p className="text-xs text-white/40 text-center">
-                        0.4 * Chain + 0.4 * Control + 0.2 * Fairness
+                        0.4 × Chain + 0.4 × Control + 0.2 × Fairness
                       </p>
                     </div>
                   </>

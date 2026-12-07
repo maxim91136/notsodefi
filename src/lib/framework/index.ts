@@ -8,7 +8,7 @@
  * - Control Score (0-10): Power and control structures
  * - Fairness Score (0-10): Launch/distribution/governance fairness
  *
- * Total Score = 0.4 * Chain + 0.4 * Control + 0.2 * Fairness
+ * Total Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness
  */
 
 // Types

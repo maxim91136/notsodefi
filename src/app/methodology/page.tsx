@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui';
 import { getAllCriteria } from '@/lib/framework';
 
 export const metadata = {
-  title: 'Methodology - NotSoDeFi.com',
+  title: 'Methodology – NotSoDeFi.com',
   description: 'Why we score decentralization the way we do.',
 };
 
@@ -33,8 +33,8 @@ export default function MethodologyPage() {
           <h3 className="text-lg font-semibold">Summary</h3>
         </CardHeader>
         <CardContent className="space-y-2 text-white/80">
-          <p><strong>Formula:</strong> TotalScore = 0.4 * Chain + 0.4 * Control + 0.2 * Fairness</p>
-          <p><strong>Kill-Switch Cap:</strong> B5=0 caps total score at 1.0</p>
+          <p><strong>Formula:</strong> TotalScore = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness</p>
+          <p><strong>Kill Switch Cap:</strong> B5=0 caps total score at 1.0</p>
           <p><strong>Current #1:</strong> Bitcoin scores highest in our framework</p>
         </CardContent>
       </Card>
@@ -44,49 +44,55 @@ export default function MethodologyPage() {
         <h2 className="text-2xl font-bold mb-4">Why 40/40/20?</h2>
         <div className="space-y-4 text-white/80">
           <p>
-            <strong>Chain Score (40%)</strong> measures technical decentralization - can the network
+            <strong>Chain Score (40%)</strong> measures technical decentralization – can the network
             survive attacks? This is fundamental: without a resilient network, nothing else matters.
           </p>
           <p>
-            <strong>Control Score (40%)</strong> measures governance decentralization - who actually
+            <strong>Control Score (40%)</strong> measures governance decentralization – who actually
             controls the protocol? A technically decentralized network means nothing if one entity
             can change the rules, halt the chain, or steal funds through upgrades.
           </p>
           <p>
             <strong>Fairness Score (20%)</strong> measures launch and distribution fairness. This
-            matters less for ongoing decentralization but reflects the project&apos;s values and
+            matters less for ongoing decentralization but reflects the project&rsquo;s values and
             long-term incentive alignment. A 70% VC premine creates different dynamics than a fair launch.
           </p>
           <p className="text-white/60 italic">
             Chain and Control are equally weighted because both are necessary conditions for
-            decentralization. Fairness is weighted lower because it&apos;s a one-time historical fact
-            that affects but doesn&apos;t determine ongoing decentralization.
+            decentralization. Fairness is weighted lower because it is a one-time historical fact
+            that affects but does not determine ongoing decentralization.
           </p>
         </div>
       </section>
 
-      {/* Kill-Switch Cap */}
+      {/* Kill Switch Cap */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Why Cap at 1.0 for Kill-Switches?</h2>
+        <h2 className="text-2xl font-bold mb-4">Why Cap at 1.0 for Kill Switches?</h2>
         <div className="space-y-4 text-white/80">
           <p>
-            If a project has an architectural kill-switch (B5=0), it is
+            If a project has an architectural kill switch (B5=0), it is
             <strong> fundamentally not decentralized</strong>, regardless of how well it scores
             on other criteria.
           </p>
-          <p>
-            <strong>B5=0 applies to:</strong> Smart contract pause functions (admin keys),
-            documented emergency stops (explicit &quot;safe mode&quot;), governance with halt-authority
-            (foundation/council can stop chain by design), and centralized sequencers
-            (L2s where one entity controls transaction inclusion).
-          </p>
-          <p>
-            <strong>B5=0 does NOT apply to:</strong> Bug-crashes (unintentional outages),
-            coordinated restarts after crashes, or low validator concentration
-            (assessed separately in B1/B3).
-          </p>
+          <div>
+            <p className="font-semibold">B5=0 applies to:</p>
+            <ul className="list-disc pl-6 mt-2 space-y-1">
+              <li>Smart contract pause functions (admin keys)</li>
+              <li>Documented emergency stops (explicit &ldquo;safe mode&rdquo;)</li>
+              <li>Governance with halt authority (a foundation or council can stop the chain by design)</li>
+              <li>Centralized sequencers (L2s where one entity controls transaction inclusion)</li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-semibold">B5=0 does not apply to:</p>
+            <ul className="list-disc pl-6 mt-2 space-y-1">
+              <li>Bug-crashes (unintentional outages)</li>
+              <li>Coordinated restarts after crashes</li>
+              <li>Low validator concentration (assessed separately in B1 and B3)</li>
+            </ul>
+          </div>
           <p className="text-white/60 italic">
-            Bug-crash = technical immaturity. Kill-switch = architectural centralization.
+            A bug-crash is technical immaturity. A kill switch is architectural centralization.
             Different problems, different scores. We display the uncapped score for transparency.
           </p>
         </div>
@@ -143,7 +149,7 @@ export default function MethodologyPage() {
         <div className="space-y-6 text-white/80">
           <p>
             Each criterion is scored 0-10. Within each category, all criteria are
-            <strong> equally weighted</strong>. Here&apos;s what the scores mean:
+            <strong> equally weighted</strong>. Here is what the scores mean:
           </p>
 
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
@@ -187,7 +193,7 @@ export default function MethodologyPage() {
               <li><strong>Fairness Score:</strong> C1-C3 equally weighted (each ~33.3% of Fairness Score)</li>
             </ul>
             <p className="text-white/60 italic">
-              N/A values (criteria that don&apos;t apply to a consensus type) are excluded from the average.
+              N/A values (criteria that do not apply to a consensus type) are excluded from the average.
             </p>
           </div>
 
@@ -223,17 +229,17 @@ export default function MethodologyPage() {
 
       {/* What We Don't Measure */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">What We Don&apos;t Measure</h2>
+        <h2 className="text-2xl font-bold mb-4">What We Do Not Measure</h2>
         <div className="space-y-4 text-white/80">
           <p>
             Decentralization is not the same as quality. We deliberately exclude:
           </p>
           <ul className="list-disc list-inside space-y-1 ml-2">
-            <li><strong>Price / Market Cap</strong> - Not a decentralization metric</li>
-            <li><strong>TVL</strong> - Measures adoption, not decentralization</li>
-            <li><strong>TPS / Performance</strong> - Often traded for centralization</li>
-            <li><strong>User Experience</strong> - Orthogonal to decentralization</li>
-            <li><strong>Team Reputation</strong> - Subjective and gameable</li>
+            <li><strong>Price / Market Cap</strong> – Not a decentralization metric</li>
+            <li><strong>TVL</strong> – Measures adoption, not decentralization</li>
+            <li><strong>TPS / Performance</strong> – Often traded for centralization</li>
+            <li><strong>User Experience</strong> – Orthogonal to decentralization</li>
+            <li><strong>Team Reputation</strong> – Subjective and gameable</li>
           </ul>
           <p className="text-white/60 italic">
             This framework focuses on decentralization metrics only.
@@ -247,7 +253,7 @@ export default function MethodologyPage() {
         <h2 className="text-2xl font-bold mb-4">Data Sources &amp; Objectivity</h2>
         <div className="space-y-4 text-white/80">
           <p>
-            We measure what&apos;s measurable and document transparently where judgment is required.
+            We measure what is measurable and document transparently where judgment is required.
             Each criterion falls into one of two categories:
           </p>
 
@@ -259,11 +265,11 @@ export default function MethodologyPage() {
                 Network metrics fetched daily via chain-specific APIs.
               </p>
               <ul className="list-disc list-inside space-y-1 text-sm">
-                <li><strong>A1</strong> - Nakamoto Coefficient</li>
-                <li><strong>A2</strong> - Validator/Miner Concentration</li>
-                <li><strong>A3</strong> - Client Independence</li>
-                <li><strong>A4</strong> - Node Geography &amp; Hosting</li>
-                <li><strong>A5</strong> - Full Node Decentralization</li>
+                <li><strong>A1</strong> – Nakamoto Coefficient</li>
+                <li><strong>A2</strong> – Validator/Miner Concentration</li>
+                <li><strong>A3</strong> – Client Independence</li>
+                <li><strong>A4</strong> – Node Geography &amp; Hosting</li>
+                <li><strong>A5</strong> – Full Node Decentralization</li>
               </ul>
             </div>
 
@@ -275,12 +281,12 @@ export default function MethodologyPage() {
                 Each assessment is documented with sources and reasoning.
               </p>
               <ul className="list-disc list-inside space-y-1 text-sm">
-                <li><strong>B1</strong> - Corporate/Foundation capture - Who controls roadmap, hiring, marketing?</li>
-                <li><strong>B2</strong> - Repo ownership - GitHub contributor analysis, merge rights distribution</li>
-                <li><strong>B3</strong> - Brand &amp; frontend control - Domain ownership, official apps, alternatives</li>
-                <li><strong>B4</strong> - Treasury/upgrade keys - Multisig composition, signer independence</li>
-                <li><strong>B5</strong> - Admin halt capability - Can anyone pause/freeze the chain?</li>
-                <li><strong>B6</strong> - Protocol change history - Fundamental rule changes since launch</li>
+                <li><strong>B1</strong> – Corporate/Foundation capture – Who controls roadmap, hiring, marketing?</li>
+                <li><strong>B2</strong> – Repo ownership – GitHub contributor analysis, merge rights distribution</li>
+                <li><strong>B3</strong> – Brand &amp; frontend control – Domain ownership, official apps, alternatives</li>
+                <li><strong>B4</strong> – Treasury/upgrade keys – Multisig composition, signer independence</li>
+                <li><strong>B5</strong> – Admin halt capability – Can anyone pause/freeze the chain?</li>
+                <li><strong>B6</strong> – Protocol change history – Fundamental rule changes since launch</li>
               </ul>
             </div>
 
@@ -291,9 +297,9 @@ export default function MethodologyPage() {
                 Historical and current distribution data. Verifiable from tokenomics sources.
               </p>
               <ul className="list-disc list-inside space-y-1 text-sm">
-                <li><strong>C1</strong> - Premine % - Historical, verifiable (Messari, docs, blockchain explorers)</li>
-                <li><strong>C2</strong> - Token concentration - Current insider holdings (on-chain data, Etherscan, etc.)</li>
-                <li><strong>C3</strong> - Governance control - Voting power distribution (Snapshot, governance dashboards)</li>
+                <li><strong>C1</strong> – Premine % – Historical, verifiable (Messari, docs, blockchain explorers)</li>
+                <li><strong>C2</strong> – Token concentration – Current insider holdings (on-chain data, Etherscan, etc.)</li>
+                <li><strong>C3</strong> – Governance control – Voting power distribution (Snapshot, governance dashboards)</li>
               </ul>
             </div>
 
@@ -303,7 +309,7 @@ export default function MethodologyPage() {
               <p className="text-sm text-white/60">
                 N/A values indicate genuine absence of a centralization vector (e.g., Bitcoin has no
                 treasury because there is no foundation). Projects cannot score poorly on metrics that
-                don&apos;t apply to them - this is intentional, as absence of control structures is
+                do not apply to them – this is intentional, as absence of control structures is
                 itself a form of decentralization.
               </p>
             </div>
@@ -330,7 +336,7 @@ export default function MethodologyPage() {
 
           <p className="text-white/60 italic mt-4">
             No API can tell you if a foundation can halt a chain or if a team controls the brand.
-            These require judgment - but that judgment is documented, sourced, and open to challenge.
+            These require judgment – but that judgment is documented, sourced, and open to challenge.
           </p>
         </div>
       </section>
@@ -344,9 +350,9 @@ export default function MethodologyPage() {
             Some caveats:
           </p>
           <ul className="list-disc list-inside space-y-1 ml-2">
-            <li>Data is updated periodically - snapshots, not real-time</li>
+            <li>Data is updated periodically – snapshots, not real-time</li>
             <li>Some criteria require manual assessment (brand ownership, governance dynamics)</li>
-            <li>New attack vectors may emerge that our criteria don&apos;t capture</li>
+            <li>New attack vectors may emerge that our criteria do not capture</li>
             <li>Scores reflect current state, not trajectory or potential</li>
           </ul>
           <p className="text-white/60 italic">

@@ -3,7 +3,7 @@
  * Ethereum Classic (ETC) - Decentralization Assessment
  *
  * The original Ethereum chain that continued after the 2016 DAO Fork.
- * Proof of Work (Etchash) with "Code is Law" philosophy.
+ * Proof of Work (Etchash) with “Code is Law” philosophy.
  * Maintained by ETC Cooperative and community.
  */
 
@@ -25,7 +25,7 @@ const rawValues: Record<string, number | null> = {
   B3: 8,    // No trademark monopoly, community-owned brand
   B4: 8,    // No protocol-level treasury, foundations are separate entities
   B5: 10,   // No admin controls - pure PoW chain like Bitcoin
-  B6: 9,   // THE immutable chain - refused DAO fork, "Code is Law" ethos
+  B6: 9,   // THE immutable chain - refused DAO fork, “Code is Law” ethos
 
   // Fairness Score (C1-C3)
   C1: 15,   // Same as ETH - 72M presale in 2014 (~15% of current supply)
@@ -41,7 +41,7 @@ export const etc: Project = {
   consensusType: 'pow',
   website: 'https://ethereumclassic.org',
   description:
-    'The original Ethereum chain that continued after the 2016 DAO Fork. Maintains "Code is Law" philosophy with immutable ledger and Proof-of-Work consensus.',
+    'The original Ethereum chain that continued after the 2016 DAO Fork. Maintains “Code is Law” philosophy with immutable ledger and Proof-of-Work consensus.',
   scores: calculateProjectScores(rawValues),
   lastUpdated: '2025-12-28',
   sources: [

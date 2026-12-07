@@ -44,7 +44,7 @@ export default function DisclaimerPage() {
           <h2 className="text-xl font-bold text-white mb-4">Opinion and Commentary</h2>
           <p className="mb-4">
             All scores, assessments, categorizations, and statements on this website constitute the opinions of the
-            contributors. Phrases such as &quot;centralized,&quot; &quot;high concentration,&quot; or similar
+            contributors. Phrases such as &ldquo;centralized,&rdquo; &ldquo;high concentration,&rdquo; or similar
             characterizations reflect our analytical conclusions based on observable data — not statements of absolute
             fact.
           </p>
@@ -58,7 +58,7 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">About These Scores</h2>
           <p className="mb-4">
-            Scores on NotSoDeFi reflect our methodology&apos;s assessment of decentralization factors. They do not
+            Scores on NotSoDeFi reflect our methodology&rsquo;s assessment of decentralization factors. They do not
             represent:
           </p>
           <ul className="space-y-2 list-disc list-inside mb-4">
@@ -67,8 +67,8 @@ export default function DisclaimerPage() {
             <li>Accusations of misconduct</li>
           </ul>
           <p>
-            A low score indicates centralization risks as defined by our methodology - not that a project is
-            &quot;bad&quot; or will fail. Projects may be centralized by design, by necessity (early stage), or by
+            A low score indicates centralization risks as defined by our methodology – not that a project is
+            &ldquo;bad&rdquo; or will fail. Projects may be centralized by design, by necessity (early stage), or by
             circumstance. Context matters.
           </p>
         </section>
@@ -116,7 +116,7 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">Satirical Content</h2>
           <p>
-            Certain pages (including &quot;Risk Indicators&quot;) contain satirical commentary intended to
+            Certain pages (including &ldquo;Risk Indicators&rdquo;) contain satirical commentary intended to
             encourage critical thinking. This content is clearly marked and should not be interpreted as factual
             assertions about specific projects.
           </p>

@@ -30,7 +30,7 @@ export default function LearnPage() {
       <section aria-labelledby="game-heading" className="mb-12">
         <h2 id="game-heading" className="text-2xl font-semibold mb-2">1. Try it: the Nakamoto coefficient</h2>
         <p className="text-white/60 mb-4">
-          The Nakamoto coefficient is the smallest number of parties that together control more than half of a network&apos;s power
+          The Nakamoto coefficient is the smallest number of parties that together control more than half of a network&rsquo;s power
           (for example mining pools or validators). Take over parties until you pass 50 %, then switch the scenario.
         </p>
         <NakamotoGame />
@@ -40,7 +40,7 @@ export default function LearnPage() {
       <section aria-labelledby="nodes-heading" className="mb-12">
         <h2 id="nodes-heading" className="text-2xl font-semibold mb-2">2. A thousand nodes can still be one point of failure</h2>
         <p className="text-white/60 mb-4">
-          A node is a computer that checks the network&apos;s rules. More nodes sound safer. But what counts is <strong className="text-white/80">who
+          A node is a computer that checks the network&rsquo;s rules. More nodes sound safer. But what counts is <strong className="text-white/80">who
           runs them and where</strong>. A thousand nodes rented from the same cloud company can disappear with one decision or one outage.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

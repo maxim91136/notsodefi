@@ -148,3 +148,17 @@ html {
 .bg-orange-500\/10 { background-color: rgb(238 108 43 / 0.12); }
 .border-emerald-500\/30 { border-color: rgb(59 176 170 / 0.38); }
 .border-lime-500\/30 { border-color: rgb(111 214 207 / 0.3); }
+
+/* Readability: comfortable line length and spacing, balanced headings, no tiny print */
+body { line-height: 1.65; font-size: 1rem; }
+h1, h2, h3, h4 { text-wrap: balance; line-height: 1.25; }
+p, li, dd { text-wrap: pretty; }
+main p, main li { max-width: 70ch; }
+main .text-center p, main p.text-center, main .mx-auto p.mx-auto, main p.mx-auto { margin-inline: auto; }
+main li + li { margin-top: 0.25rem; }
+main p + p { margin-top: 0.75rem; }
+.text-xs { font-size: 0.8125rem; line-height: 1.5; }
+.text-sm { font-size: 0.9375rem; line-height: 1.6; }
+table { font-variant-numeric: tabular-nums; }
+th { font-weight: 600; }
+strong { font-weight: 600; }

@@ -90,7 +90,7 @@ export default function HomePage() {
             <span className="text-5xl font-bold text-orange-400">{bitcoin.scores.totalScore}</span>
             <div className="text-left">
               <p className="text-2xl font-bold text-white">Bitcoin</p>
-              <p className="text-white/50 text-sm">15+ years, no premine, no foundation, no kill-switch</p>
+              <p className="text-white/50 text-sm">15+ years, no premine, no foundation, no kill switch</p>
             </div>
           </div>
           <p className="text-white/40 text-sm max-w-xl mx-auto">
@@ -108,7 +108,7 @@ export default function HomePage() {
         </p>
         <p className="text-white/60 text-sm mb-3">
           Two terms you will see: a <strong className="text-white/80">premine</strong> means coins were created for the founders
-          before the public could get any, and a <strong className="text-white/80">kill-switch</strong> means one party can stop or
+          before the public could get any, and a <strong className="text-white/80">kill switch</strong> means one party can stop or
           change the network on its own.
         </p>
         <p lang="de" className="text-white/60 text-sm">
@@ -123,13 +123,13 @@ export default function HomePage() {
       <section className="mb-20">
         <h2 className="text-3xl font-bold text-center mb-4">The Framework</h2>
         <p className="text-center text-white/60 mb-12 max-w-2xl mx-auto">
-          14 criteria across three categories. Projects with admin kill-switches are capped at 1.0.
+          14 criteria across three categories. Projects with admin kill switches are capped at 1.0.
         </p>
 
         {/* Formula */}
         <div className="text-center mb-12 p-6 rounded-xl bg-white/5 border border-white/10">
           <code className="text-lg font-mono text-white/80">
-            TotalScore = 0.4 * Chain + 0.4 * Control + 0.2 * Fairness
+            TotalScore = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness
           </code>
         </div>
 

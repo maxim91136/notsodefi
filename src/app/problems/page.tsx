@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui';
 
 export const metadata = {
-  title: 'Known Problems - NotSoDeFi.com',
+  title: 'Known Problems – NotSoDeFi.com',
   description: 'Known problems in blockchain systems and their trade-offs.',
 };
 
@@ -51,7 +51,7 @@ export default function ProblemsPage() {
         <CardContent className="space-y-3 text-white/80">
           <p>
             Decentralization is an ideal that will likely never be fully achieved. Every system has trade-offs.
-            The question is not &quot;Is it perfect?&quot; but &quot;Are the problems known and honestly communicated?&quot;
+            The question is not &ldquo;Is it perfect?&rdquo; but &ldquo;Are the problems known and honestly communicated?&rdquo;
           </p>
           <p className="text-white/60 italic">
             This page documents known problems in blockchain systems and discusses possible solutions.
@@ -98,13 +98,13 @@ export default function ProblemsPage() {
           <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
             <h4 className="font-semibold text-green-400 mb-2">Possible Approach</h4>
             <p className="text-sm">
-              Share-based mining in the protocol. Rewards proportional to all who prove work - not just block finders.
+              Share-based mining in the protocol. Rewards proportional to all who prove work – not just block finders.
               A decentralized pool directly in the protocol. Result: Small rewards regularly instead of large rewards rarely.
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Shifts the problem, doesn&apos;t solve it completely.
-            The question becomes &quot;Who controls hashrate?&quot; instead of &quot;Who controls pools?&quot;
+            <strong>Honest limitation:</strong> Shifts the problem, does not solve it completely.
+            The question becomes &ldquo;Who controls hashrate?&rdquo; instead of &ldquo;Who controls pools?&rdquo;
           </p>
         </div>
       </section>
@@ -128,8 +128,8 @@ export default function ProblemsPage() {
           </div>
           <p className="text-white/60 italic text-sm">
             <strong>Honest limitation:</strong> Every profitable activity attracts specialization.
-            The goal is not &quot;no ASICs&quot; but &quot;ASICs have no lasting advantage&quot;.
-            GPU mining remains possible. Specialization will come - it just becomes expensive and short-lived.
+            The goal is not &ldquo;no ASICs&rdquo; but &ldquo;ASICs have no lasting advantage&rdquo;.
+            GPU mining remains possible. Specialization will come – it just becomes expensive and short-lived.
           </p>
         </div>
       </section>
@@ -166,9 +166,9 @@ export default function ProblemsPage() {
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
             <p className="text-sm">
-              Shor&apos;s algorithm breaks elliptic curve cryptography (ECDSA, Schnorr).
-              Grover&apos;s algorithm weakens hash functions quadratically.
-              Signatures are the critical vulnerability - not hashes.
+              Shor&rsquo;s algorithm breaks elliptic curve cryptography (ECDSA, Schnorr).
+              Grover&rsquo;s algorithm weakens hash functions quadratically.
+              Signatures are the critical vulnerability – not hashes.
             </p>
           </div>
           <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
@@ -205,7 +205,7 @@ export default function ProblemsPage() {
           </div>
           <p className="text-white/60 italic text-sm">
             <strong>Honest limitation:</strong> 51% attacks still win. Math can only make them expensive, not prevent them.
-            Absolute finality means: Long network partitions split the chain permanently. That&apos;s a trade-off, not a bug.
+            Absolute finality means: Long network partitions split the chain permanently. That is a trade-off, not a bug.
           </p>
         </div>
       </section>
@@ -278,7 +278,7 @@ export default function ProblemsPage() {
           </div>
           <p className="text-white/60 italic text-sm">
             <strong>Honest limitation:</strong> MEV is inherent to ordering transactions.
-            Solutions redistribute or obscure it, but don&apos;t eliminate it.
+            Solutions redistribute or obscure it, but do not eliminate it.
           </p>
         </div>
       </section>
@@ -391,7 +391,7 @@ export default function ProblemsPage() {
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
             <p className="text-sm">
-              &quot;Decentralized&quot; protocols inherit centralization from their collateral.
+              &ldquo;Decentralized&rdquo; protocols inherit centralization from their collateral.
               Overcollateralized stablecoins are often partly backed by centralized stablecoins &mdash;
               an issuer freeze on that collateral can destabilize the whole system.
               Wrapped assets (WBTC, WETH) depend on custodians.
@@ -419,7 +419,7 @@ export default function ProblemsPage() {
         <CardContent className="text-white/80">
           <p>
             Perfect decentralization does not exist. Every solution creates new trade-offs.
-            The difference between good and bad systems is not perfection - but honesty about their own limitations.
+            The difference between good and bad systems is not perfection – but honesty about their own limitations.
           </p>
         </CardContent>
       </Card>

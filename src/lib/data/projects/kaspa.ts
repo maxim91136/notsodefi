@@ -46,7 +46,7 @@ const rawValues: Record<string, number | null> = {
   B2: 5,
   B3: 8,    // No company owns brand
   B4: 7,    // Multi-sig treasury with elected treasurers
-  B5: 10,   // PoW - no kill-switch possible
+  B5: 10,   // PoW - no kill switch possible
   B6: 2,   // Young chain (2021) but minimal changes to GHOSTDAG PoW consensus
 
   // Fairness Score (C1-C3)
@@ -63,7 +63,7 @@ export const kaspa: Project = {
   consensusType: 'pow',
   website: 'https://kaspa.org',
   description:
-    'PoW blockDAG with GHOSTDAG consensus. No technical premine, but ~3% mined by VC-funded DAGlabs ($8M Polychain) at launch. Founder Sompolinsky: "Kaspa is neither attempting nor pretending to be a fair launch coin" (https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b)',
+    'PoW blockDAG with GHOSTDAG consensus. No technical premine, but ~3% mined by VC-funded DAGlabs ($8M Polychain) at launch. Founder Sompolinsky: “Kaspa is neither attempting nor pretending to be a fair launch coin” (see sources).',
   scores: calculateProjectScores(rawValues),
   lastUpdated: '2026-01-06',
   sources: [

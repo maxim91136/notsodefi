@@ -38,7 +38,7 @@ Version 2.0 gives the site a measuring-instrument look in the Dreier Labs style:
 
 ## The Framework
 
-Three scores, fourteen criteria. Projects with admin kill-switches (B5=0) are capped at 1.0.
+Three scores, fourteen criteria. Projects with admin kill switches (B5=0) are capped at 1.0.
 
 **[Read the full methodology →](https://notsodefi.com/methodology)**
 
