@@ -112,6 +112,8 @@ npm test
 ./scripts/release.sh 2.0.0
 ```
 
+Releases are created by GitHub itself: raise `VERSION`, add the section to `CHANGELOG.md` and push to `main`. The workflow `.github/workflows/release.yml` then publishes the release (tag `v<VERSION>`) with the changelog text. `scripts/release.sh` remains for a full local release.
+
 Tests live in `tests/` and use the built-in Node test runner (no extra dependencies). They cover the scoring formula in `src/lib/framework` (weights 0.4 / 0.4 / 0.2, the B5 = 0 cap, Bitcoin as the benchmark) and run in CI on every push and pull request.
 
 ## Project Structure

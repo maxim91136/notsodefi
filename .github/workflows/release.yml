@@ -1,0 +1,28 @@
+name: Release
+
+# Legt das GitHub-Release an, sobald VERSION oder CHANGELOG.md auf main geändert werden.
+# Existiert das Release schon, passiert nichts. Fehlt der Changelog-Abschnitt, bricht der Lauf ab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - VERSION
+      - CHANGELOG.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/github-release.sh
