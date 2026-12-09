@@ -5,7 +5,7 @@ import { getAllCriteria } from '@/lib/framework';
 
 export const metadata = {
   title: 'Methodology – NotSoDeFi.com',
-  description: 'Why we score decentralization the way we do.',
+  description: 'Why decentralization is scored this way.',
 };
 
 export default function MethodologyPage() {
@@ -24,7 +24,7 @@ export default function MethodologyPage() {
 
       <h1 className="text-4xl font-bold mb-4">Methodology</h1>
       <p className="text-white/60 mb-8">
-        The reasoning behind our scoring framework.
+        The reasoning behind the scoring framework.
       </p>
 
       {/* Summary */}
@@ -35,7 +35,7 @@ export default function MethodologyPage() {
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formula:</strong> TotalScore = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness</p>
           <p><strong>Kill Switch Cap:</strong> B5=0 caps total score at 1.0</p>
-          <p><strong>Current #1:</strong> Bitcoin scores highest in our framework</p>
+          <p><strong>Current #1:</strong> Bitcoin scores highest in the framework</p>
         </CardContent>
       </Card>
 
@@ -93,7 +93,7 @@ export default function MethodologyPage() {
           </div>
           <p className="text-white/60 italic">
             A bug-crash is technical immaturity. A kill switch is architectural centralization.
-            Different problems, different scores. We display the uncapped score for transparency.
+            Different problems, different scores. The uncapped score is shown for transparency.
           </p>
         </div>
       </section>
@@ -103,7 +103,7 @@ export default function MethodologyPage() {
         <h2 className="text-2xl font-bold mb-4">Why These 14 Criteria?</h2>
         <div className="space-y-6 text-white/80">
           <p>
-            We selected criteria that are <strong>measurable</strong>, <strong>meaningful</strong>,
+            The criteria were selected because they are <strong>measurable</strong>, <strong>meaningful</strong>,
             and <strong>resistant to gaming</strong>. Each criterion captures a distinct aspect of
             decentralization that cannot be easily faked.
           </p>
@@ -227,12 +227,12 @@ export default function MethodologyPage() {
         </div>
       </section>
 
-      {/* What We Don't Measure */}
+      {/* What Is Not Measured */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">What We Do Not Measure</h2>
+        <h2 className="text-2xl font-bold mb-4">What Is Not Measured</h2>
         <div className="space-y-4 text-white/80">
           <p>
-            Decentralization is not the same as quality. We deliberately exclude:
+            Decentralization is not the same as quality. The following are deliberately excluded:
           </p>
           <ul className="list-disc list-inside space-y-1 ml-2">
             <li><strong>Price / Market Cap</strong> – Not a decentralization metric</li>
@@ -253,7 +253,7 @@ export default function MethodologyPage() {
         <h2 className="text-2xl font-bold mb-4">Data Sources &amp; Objectivity</h2>
         <div className="space-y-4 text-white/80">
           <p>
-            We measure what is measurable and document transparently where judgment is required.
+            Only what is measurable is measured, and where judgment is required, it is documented transparently.
             Each criterion falls into one of two categories:
           </p>
 
