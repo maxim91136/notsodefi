@@ -1,7 +1,7 @@
 // Läuft nach "next build" (siehe package.json). Next.js schreibt beim statischen Export Inline-Skripte in jede Seite.
 // Statt 'unsafe-inline' zu erlauben, erzeugt dieses Skript pro Seite eine Content-Security-Policy mit den SHA-256-Prüfsummen genau dieser Skripte
 // und hängt sie als Regeln an out/_headers (Cloudflare Pages). Ohne Lauf dieses Skripts gibt es keine CSP (die Seite bleibt funktionsfähig, nur ungehärtet).
-// Nur Standardbibliothek von Node. Maßstab: Web-Audit Dreier Labs (audit/REGELN.md), Gruppe CSP.
+// Nur Standardbibliothek von Node.
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, appendFileSync, existsSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -56,7 +56,7 @@ function main() {
   let regeln = 0, ausgabe = "\n# Erzeugt von scripts/csp.mjs, nicht von Hand ändern\n";
   for (const f of htmlDateien(OUT).sort()) {
     const rel = relative(OUT, f);
-    // Schutz: absolute Meta-URLs (og:image usw.) dürfen nie auf eine lokale Adresse zeigen (Brief #179).
+    // Schutz: absolute Meta-URLs (og:image usw.) dürfen nie auf eine lokale Adresse zeigen.
     if (/https?:\/\/localhost[:/]/.test(readFileSync(f, "utf8"))) throw new Error(rel + " enthält eine localhost-Adresse (metadataBase prüfen)");
     if (rel === "404.html" || rel === "_not-found.html") continue;
     const csp = richtlinie(inlineSkripte(readFileSync(f, "utf8")));

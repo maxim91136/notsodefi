@@ -1,9 +1,9 @@
 name: dl360
 # Holt einmal täglich das aktuelle Dreier-Labs-360-Siegel dieser Seite von dreierlabs.com und legt es als eigene Datei ab.
-# So baut der Besucher keine Verbindung zu einer fremden Adresse auf. Vorgabe: dreierlabs, audit/MARKE.md.
+# So baut der Besucher keine Verbindung zu einer fremden Adresse auf.
 on:
   schedule:
-    - cron: "37 7 * * *"   # nach den Audit-Läufen bei Dreier Labs
+    - cron: "37 7 * * *"   # täglich 07:37 UTC
   workflow_dispatch:
 permissions:
   contents: write
