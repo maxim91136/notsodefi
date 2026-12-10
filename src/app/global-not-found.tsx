@@ -14,6 +14,7 @@ export default function GlobalNotFound() {
           <p className="text-white/80 mb-2">This page could not be found.</p>
           <p lang="de" className="text-white/80 mb-6">Diese Seite gibt es nicht.</p>
           <p>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/" className="text-blue-400 hover:text-blue-300 underline">Back to the overview</a>
             {' · '}
             <a href="/de" lang="de" className="text-blue-400 hover:text-blue-300 underline">Zur Übersicht</a>

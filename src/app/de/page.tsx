@@ -120,6 +120,7 @@ export default function HomePageDe() {
         </p>
         <p className="text-white/60 text-sm">
           Bildungsanalyse, keine Anlageberatung.{' '}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- anderes Wurzel-Layout, normaler Link nötig */}
           <a href="/" hrefLang="en" lang="en" className="underline hover:text-white">Read in English</a>
         </p>
       </section>
