@@ -3,19 +3,24 @@
 import Link from 'next/link';
 import { Project } from '@/lib/framework';
 import { Card, CardContent, Badge, ScoreRing } from '@/components/ui';
+import { useLang } from '@/components/layout/LangProvider';
+import { localePath, fmt1 } from '@/lib/i18n';
+import { localizeProject } from '@/lib/i18n/de-projects';
 
 interface ProjectCardProps {
   project: Project;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project: base }: ProjectCardProps) {
+  const lang = useLang();
+  const project = localizeProject(base, lang);
   return (
-    <Link href={`/projects/${project.id}`}>
+    <Link href={localePath(lang, `/projects/${project.id}`)}>
       <Card className="hover:border-white/20 transition-all cursor-pointer">
         <CardContent>
           <div className="flex items-start gap-4">
             {/* Score Ring */}
-            <ScoreRing score={project.scores.totalScore} size="sm" showLabel={false} />
+            <ScoreRing score={project.scores.totalScore} size="sm" showLabel={false} lang={lang} />
 
             {/* Content */}
             <div className="flex-1 min-w-0">
@@ -25,7 +30,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   <Badge>{project.symbol}</Badge>
                 )}
                 {project.scores.killSwitchActive && (
-                  <span className="text-red-500" title="Kill Switch Active - Score capped at 1.0">⚠️</span>
+                  <span className="text-red-500" title={lang === 'de' ? 'Kill-Switch aktiv: Wertung auf 1,0 begrenzt' : 'Kill Switch Active - Score capped at 1.0'}>⚠️</span>
                 )}
               </div>
               <p className="mt-1 text-sm text-white/50 line-clamp-2">
@@ -34,9 +39,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
               {/* Score Pills */}
               <div className="mt-3 flex flex-wrap gap-2">
-                <ScorePill label="Chain" score={project.scores.chainScore} />
-                <ScorePill label="Control" score={project.scores.controlScore} />
-                <ScorePill label="Fairness" score={project.scores.fairnessScore} />
+                <ScorePill label="Chain" score={project.scores.chainScore} lang={lang} />
+                <ScorePill label="Control" score={project.scores.controlScore} lang={lang} />
+                <ScorePill label="Fairness" score={project.scores.fairnessScore} lang={lang} />
               </div>
             </div>
           </div>
@@ -46,11 +51,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
   );
 }
 
-function ScorePill({ label, score }: { label: string; score: number }) {
+function ScorePill({ label, score, lang }: { label: string; score: number; lang: 'en' | 'de' }) {
   return (
     <div className="flex items-center gap-1 text-xs">
       <span className="text-white/40">{label}:</span>
-      <span className="font-medium text-white/70">{score.toFixed(1)}</span>
+      <span className="font-medium text-white/70">{fmt1(lang, score)}</span>
     </div>
   );
 }

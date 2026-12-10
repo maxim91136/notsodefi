@@ -5,100 +5,39 @@ export const dynamic = 'force-static';
 
 const BASE_URL = 'https://notsodefi.com';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/projects`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/methodology`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/calculator`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/finder`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/history`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/learn`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/spof`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/roadmap-tracking`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/risk-indicators`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/problems`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/disclaimer`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/terms`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
+type Freq = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
+
+// Jede Seite gibt es auf Englisch (/) und Deutsch (/de); hreflang-Verweise stehen in beiden Einträgen.
+const STATIC: [string, Freq, number][] = [
+  ['/', 'weekly', 1.0],
+  ['/projects', 'weekly', 0.9],
+  ['/methodology', 'monthly', 0.8],
+  ['/calculator', 'monthly', 0.7],
+  ['/finder', 'monthly', 0.7],
+  ['/history', 'daily', 0.7],
+  ['/learn', 'monthly', 0.8],
+  ['/spof', 'weekly', 0.7],
+  ['/roadmap-tracking', 'monthly', 0.6],
+  ['/risk-indicators', 'monthly', 0.6],
+  ['/problems', 'monthly', 0.5],
+  ['/disclaimer', 'yearly', 0.3],
+  ['/terms', 'yearly', 0.3],
+  ['/privacy', 'yearly', 0.3],
+];
+
+function entry(path: string, changeFrequency: Freq, priority: number): MetadataRoute.Sitemap {
+  const en = path === '/' ? BASE_URL : `${BASE_URL}${path}`;
+  const de = path === '/' ? `${BASE_URL}/de` : `${BASE_URL}/de${path}`;
+  const alternates = { languages: { en, de } };
+  const lastModified = new Date();
+  return [
+    { url: en, lastModified, changeFrequency, priority, alternates },
+    { url: de, lastModified, changeFrequency, priority, alternates },
   ];
+}
 
-  const projectPages: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${BASE_URL}/projects/${project.id}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }));
-
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticPages = STATIC.flatMap(([path, freq, prio]) => entry(path, freq, prio));
+  const projectPages = projects.flatMap((project) => entry(`/projects/${project.id}`, 'weekly', 0.8));
   return [...staticPages, ...projectPages];
 }

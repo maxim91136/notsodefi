@@ -2,7 +2,7 @@
 
 ```
 src/
-├── app/                          # Next.js App Router
+├── app/                          # Next.js App Router; English pages in (en)/, German pages in de/ (own layout each)
 │   ├── page.tsx                  # Landing page
 │   ├── layout.tsx                # Root layout
 │   ├── globals.css               # Global styles
@@ -83,3 +83,7 @@ Tokens and palette overrides live in `src/app/globals.css`; fonts come from `@fo
 2. **Data separate from logic**: Project data in `lib/data/`, can be swapped for API
 3. **Component hierarchy**: ui (primitives) → scores (domain) → projects (features)
 4. **Colocation**: Related files stay together (criteria with scoring)
+
+## Languages
+
+English lives at `/`, German at `/de`. Both have their own root layout (`app/(en)/layout.tsx`, `app/de/layout.tsx`) around `components/layout/RootShell.tsx`. German texts of the model are in `src/lib/i18n/` (`de-framework.ts`, `de-projects.ts`, `de-labels.ts`); scores, thresholds and sources are not duplicated. Client components read the language with `useLang()`. New pages need a German twin under `app/de/`.

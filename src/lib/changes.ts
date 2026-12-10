@@ -88,10 +88,11 @@ export function diffSnapshots(
   return changes.sort((a, b) => weight(b) - weight(a));
 }
 
-export function formatDelta(c: Change): string {
+export function formatDelta(c: Change, lang: 'en' | 'de' = 'en'): string {
   if (c.kind === 'percent') {
     const pp = Math.round(c.delta * 10) / 10;
-    return `${pp > 0 ? '+' : ''}${pp} pp`;
+    const t = `${pp > 0 ? '+' : ''}${pp}`;
+    return `${lang === 'de' ? t.replace('.', ',') : t} ${lang === 'de' ? 'Pkt.' : 'pp'}`;
   }
   const pct = Math.round(c.delta * 100);
   return `${pct > 0 ? '+' : ''}${pct} %`;

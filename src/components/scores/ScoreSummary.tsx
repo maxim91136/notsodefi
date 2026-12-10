@@ -3,19 +3,21 @@
 import { ProjectScores } from '@/lib/framework';
 import { ScoreCard } from './ScoreCard';
 import { ScoreRing } from '@/components/ui';
+import { useLang } from '@/components/layout/LangProvider';
 
 interface ScoreSummaryProps {
   scores: ProjectScores;
 }
 
 export function ScoreSummary({ scores }: ScoreSummaryProps) {
+  const lang = useLang();
   return (
     <div className="space-y-8">
       {/* Total Score */}
       <div className="flex flex-col items-center">
-        <ScoreRing score={scores.totalScore} size="lg" label="Total Score" />
+        <ScoreRing score={scores.totalScore} size="lg" label={lang === 'de' ? 'Gesamtwertung' : 'Total Score'} lang={lang} />
         <p className="mt-2 text-sm text-white/50">
-          0.4 × Chain + 0.4 × Control + 0.2 × Fairness
+          {lang === 'de' ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'}
         </p>
       </div>
 

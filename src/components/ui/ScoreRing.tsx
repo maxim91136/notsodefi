@@ -1,10 +1,12 @@
 import { useId } from 'react';
+import { fmt1, type Lang } from '@/lib/i18n';
 
 interface ScoreRingProps {
   score: number;
   size?: 'sm' | 'md' | 'lg';
   showLabel?: boolean;
   label?: string;
+  lang?: Lang;
 }
 
 const sizes = {
@@ -25,7 +27,7 @@ const arc = (a0: number, a1: number, r: number, color: string) => (
  * Score as an analog gauge (0 to 10, 240 degree sweep) with a hammer-head pointer
  * and a segment-style readout. Zones: orange 0-4, yellow 4-7, teal 7-10.
  */
-export function ScoreRing({ score, size = 'md', showLabel = true, label }: ScoreRingProps) {
+export function ScoreRing({ score, size = 'md', showLabel = true, label, lang = 'en' }: ScoreRingProps) {
   const { width, fontSize } = sizes[size];
   const id = useId().replace(/:/g, '');
   const value = Math.max(0, Math.min(10, score));
@@ -39,7 +41,7 @@ export function ScoreRing({ score, size = 'md', showLabel = true, label }: Score
         height={width}
         viewBox="-42 -42 84 84"
         role="img"
-        aria-label={`Score ${score.toFixed(1)} out of 10`}
+        aria-label={lang === 'de' ? `Wertung ${fmt1(lang, score)} von 10` : `Score ${fmt1(lang, score)} out of 10`}
       >
         <defs>
           <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="1">
@@ -68,7 +70,7 @@ export function ScoreRing({ score, size = 'md', showLabel = true, label }: Score
         </g>
         <rect x="-13" y="12" width="26" height="10" rx="2" fill="#1A111E" />
         <text x="0" y="19.6" textAnchor="middle" fontFamily="var(--font-mono)" fontWeight="600" fontSize="8" fill="#F2B544">
-          {score.toFixed(1)}
+          {fmt1(lang, score)}
         </text>
         <g transform={`rotate(${angle})`}>
           <line x1="0" y1="8" x2="0" y2="-27" stroke="#1A111E" strokeWidth="2.2" strokeLinecap="round" />
@@ -77,7 +79,7 @@ export function ScoreRing({ score, size = 'md', showLabel = true, label }: Score
         <circle r="4.6" fill={`url(#${id}c)`} stroke="#1A111E" strokeWidth="1" />
         <circle r="1.5" fill="#1A111E" />
       </svg>
-      <span className="sr-only">{score.toFixed(1)} / 10</span>
+      <span className="sr-only">{fmt1(lang, score)} / 10</span>
       {showLabel && label && <span className={`mt-1.5 font-mono ${fontSize} text-white/70`}>{label}</span>}
     </div>
   );

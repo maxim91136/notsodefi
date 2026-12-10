@@ -15,15 +15,16 @@ export const DEFAULT_WEIGHTS: Weights = { chain: 0.4, control: 0.4, fairness: 0.
 export interface Preset {
   id: string;
   label: string;
+  de?: { label: string; description: string };
   description: string;
   weights: Weights;
 }
 
 export const PRESETS: Preset[] = [
-  { id: 'official', label: 'Official mix', description: 'The framework weights: 40 / 40 / 20.', weights: DEFAULT_WEIGHTS },
-  { id: 'technical', label: 'Technical purist', description: 'Cares most about nodes, miners and client diversity.', weights: { chain: 0.7, control: 0.2, fairness: 0.1 } },
-  { id: 'capture', label: 'Anti-capture', description: 'Cares most about who can control or change the network.', weights: { chain: 0.2, control: 0.7, fairness: 0.1 } },
-  { id: 'fair', label: 'Fair launch', description: 'Cares most about premine, token concentration and governance.', weights: { chain: 0.15, control: 0.25, fairness: 0.6 } },
+  { id: 'official', label: 'Official mix', description: 'The framework weights: 40 / 40 / 20.', de: { label: 'Offizielle Mischung', description: 'Die Gewichte des Modells: 40 / 40 / 20.' }, weights: DEFAULT_WEIGHTS },
+  { id: 'technical', label: 'Technical purist', description: 'Cares most about nodes, miners and client diversity.', de: { label: 'Technik-Purist', description: 'Legt den größten Wert auf Nodes, Miner und Client-Vielfalt.' }, weights: { chain: 0.7, control: 0.2, fairness: 0.1 } },
+  { id: 'capture', label: 'Anti-capture', description: 'Cares most about who can control or change the network.', de: { label: 'Gegen Vereinnahmung', description: 'Legt den größten Wert darauf, wer das Netz kontrollieren oder ändern kann.' }, weights: { chain: 0.2, control: 0.7, fairness: 0.1 } },
+  { id: 'fair', label: 'Fair launch', description: 'Cares most about premine, token concentration and governance.', de: { label: 'Fairer Start', description: 'Legt den größten Wert auf Premine, Token-Konzentration und Governance.' }, weights: { chain: 0.15, control: 0.25, fairness: 0.6 } },
 ];
 
 /** Scales weights to sum 1. Invalid or all-zero input falls back to the official weights. */

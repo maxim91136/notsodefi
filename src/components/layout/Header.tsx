@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { localePath, switchPath, type Lang } from '@/lib/i18n';
 
 interface NavItem {
   href: string;
@@ -9,26 +11,60 @@ interface NavItem {
   external?: boolean;
 }
 
-const PRIMARY: NavItem[] = [
-  { href: '/projects', label: 'Projects' },
-  { href: '/learn', label: 'Learn' },
-  { href: '/finder', label: 'Finder' },
-  { href: '/calculator', label: 'Calculator' },
-  { href: '/history', label: 'History' },
-];
-
-const MORE: NavItem[] = [
-  { href: '/methodology', label: 'Methodology' },
-  { href: '/problems', label: 'Known Problems' },
-  { href: '/risk-indicators', label: 'Risk Indicators' },
-  { href: '/spof', label: 'Single Points of Failure' },
-  { href: '/roadmap-tracking', label: 'Roadmaps' },
-  { href: 'https://github.com/maxim91136/notsodefi', label: 'GitHub', external: true },
-];
+const NAV: Record<Lang, { primary: NavItem[]; more: NavItem[]; moreLabel: string; closeMenu: string; toggleMenu: string; home: string; main: string; mainMobile: string; switchTo: string }> = {
+  en: {
+    primary: [
+      { href: '/projects', label: 'Projects' },
+      { href: '/learn', label: 'Learn' },
+      { href: '/finder', label: 'Finder' },
+      { href: '/calculator', label: 'Calculator' },
+      { href: '/history', label: 'History' },
+    ],
+    more: [
+      { href: '/methodology', label: 'Methodology' },
+      { href: '/problems', label: 'Known Problems' },
+      { href: '/risk-indicators', label: 'Risk Indicators' },
+      { href: '/spof', label: 'Single Points of Failure' },
+      { href: '/roadmap-tracking', label: 'Roadmaps' },
+      { href: 'https://github.com/maxim91136/notsodefi', label: 'GitHub', external: true },
+    ],
+    moreLabel: 'More',
+    closeMenu: 'Close menu',
+    toggleMenu: 'Toggle menu',
+    home: 'NotSoDeFi.com, home',
+    main: 'Main',
+    mainMobile: 'Main (mobile)',
+    switchTo: 'Deutsch',
+  },
+  de: {
+    primary: [
+      { href: '/projects', label: 'Projekte' },
+      { href: '/learn', label: 'Lernen' },
+      { href: '/finder', label: 'Finder' },
+      { href: '/calculator', label: 'Rechner' },
+      { href: '/history', label: 'Verlauf' },
+    ],
+    more: [
+      { href: '/methodology', label: 'Methodik' },
+      { href: '/problems', label: 'Bekannte Probleme' },
+      { href: '/risk-indicators', label: 'Risikoindikatoren' },
+      { href: '/spof', label: 'Einzelne Ausfallpunkte' },
+      { href: '/roadmap-tracking', label: 'Roadmaps' },
+      { href: 'https://github.com/maxim91136/notsodefi', label: 'GitHub', external: true },
+    ],
+    moreLabel: 'Mehr',
+    closeMenu: 'Menü schließen',
+    toggleMenu: 'Menü umschalten',
+    home: 'NotSoDeFi.com, Startseite',
+    main: 'Hauptmenü',
+    mainMobile: 'Hauptmenü (Handy)',
+    switchTo: 'English',
+  },
+};
 
 const linkClass = 'text-sm text-white/70 hover:text-white transition-colors';
 
-function NavLink({ item, onClick, className = linkClass }: { item: NavItem; onClick?: () => void; className?: string }) {
+function NavLink({ item, lang, onClick, className = linkClass }: { item: NavItem; lang: Lang; onClick?: () => void; className?: string }) {
   if (item.external) {
     return (
       <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
@@ -37,13 +73,32 @@ function NavLink({ item, onClick, className = linkClass }: { item: NavItem; onCl
     );
   }
   return (
-    <Link href={item.href} onClick={onClick} className={className}>
+    <Link href={localePath(lang, item.href)} onClick={onClick} className={className}>
       {item.label}
     </Link>
   );
 }
 
-export function Header() {
+function LangSwitch({ lang, className }: { lang: Lang; className?: string }) {
+  const pathname = usePathname() || '/';
+  const other: Lang = lang === 'de' ? 'en' : 'de';
+  return (
+    <a
+      href={switchPath(lang, pathname)}
+      hrefLang={other}
+      lang={other}
+      className={className ?? 'inline-flex items-center rounded border border-white/20 px-2.5 py-1 font-mono text-xs text-white/80 hover:bg-white/10 hover:text-white transition-colors'}
+      aria-label={other === 'de' ? 'Diese Seite auf Deutsch' : 'This page in English'}
+    >
+      {lang === 'de' ? 'EN' : 'DE'}
+    </a>
+  );
+}
+
+export function Header({ lang = 'en' }: { lang?: Lang }) {
+  const nav = NAV[lang];
+  const PRIMARY = nav.primary;
+  const MORE = nav.more;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -53,7 +108,7 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <Link href="/" className="flex items-center gap-2.5 font-mono text-xl font-semibold tracking-tight" aria-label="NotSoDeFi.com, home">
+            <Link href={localePath(lang, '/')} className="flex items-center gap-2.5 font-mono text-xl font-semibold tracking-tight" aria-label={nav.home}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo-mark.svg" width={36} height={36} alt="" className="h-9 w-9 flex-none" />
               <span>
@@ -65,9 +120,9 @@ export function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Main">
+          <nav className="hidden md:flex items-center gap-6" aria-label={nav.main}>
             {PRIMARY.map((item) => (
-              <NavLink key={item.href} item={item} />
+              <NavLink key={item.href} item={item} lang={lang} />
             ))}
             <div className="relative" onKeyDown={(e) => e.key === 'Escape' && setMoreOpen(false)}>
               <button
@@ -77,22 +132,23 @@ export function Header() {
                 onClick={() => setMoreOpen((v) => !v)}
                 className={`${linkClass} inline-flex items-center gap-1`}
               >
-                More <span aria-hidden="true">▾</span>
+                {nav.moreLabel} <span aria-hidden="true">▾</span>
               </button>
               {moreOpen && (
                 <>
                   <button
                     type="button"
-                    aria-label="Close menu"
+                    aria-label={nav.closeMenu}
                     tabIndex={-1}
                     className="fixed inset-0 z-40 cursor-default"
                     onClick={() => setMoreOpen(false)}
                   />
-                  <div className="absolute right-0 z-50 mt-3 w-48 rounded-xl border border-white/10 bg-black/95 p-2 shadow-xl">
+                  <div className="absolute right-0 z-50 mt-3 w-56 rounded-xl border border-white/10 bg-black/95 p-2 shadow-xl">
                     {MORE.map((item) => (
                       <NavLink
                         key={item.href}
                         item={item}
+                        lang={lang}
                         onClick={() => setMoreOpen(false)}
                         className="block rounded px-3 py-2 text-sm text-white/70 hover:bg-white/5 hover:text-white transition-colors"
                       />
@@ -101,13 +157,16 @@ export function Header() {
                 </>
               )}
             </div>
+            <LangSwitch lang={lang} />
           </nav>
 
-          {/* Mobile menu button */}
+          {/* Mobile: language switch + menu button */}
+          <div className="md:hidden flex items-center gap-2">
+          <LangSwitch lang={lang} />
           <button
             type="button"
-            className="md:hidden p-2 text-white/70 hover:text-white"
-            aria-label="Toggle menu"
+            className="p-2 text-white/70 hover:text-white"
+            aria-label={nav.toggleMenu}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((v) => !v)}
           >
@@ -119,16 +178,18 @@ export function Header() {
               )}
             </svg>
           </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-white/10" aria-label="Main (mobile)">
+          <nav className="md:hidden py-4 border-t border-white/10" aria-label={nav.mainMobile}>
             <div className="flex flex-col gap-1">
               {[...PRIMARY, ...MORE].map((item) => (
                 <NavLink
                   key={item.href}
                   item={item}
+                  lang={lang}
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-2 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded transition-colors"
                 />

@@ -1,0 +1,121 @@
+import Link from 'next/link';
+import { Card, CardContent } from '@/components/ui';
+import { Sparkline } from '@/components/data';
+import { PROJECTS } from '@/lib/config/projects';
+import { projects } from '@/lib/data/projects';
+import { WATCHED, formatDelta } from '@/lib/changes';
+import { tr } from '@/lib/i18n/de-labels';
+import { localePath, type Lang } from '@/lib/i18n';
+import { changesByDay, formatMetricValue, historyDates, metricsFor, seriesFor } from '@/lib/history';
+
+export function HistoryView({ lang }: { lang: Lang }) {
+  const de = lang === 'de';
+  const dates = historyDates();
+  const days = changesByDay().slice(0, 7);
+  const rows = PROJECTS.map((cfg) => ({
+    cfg,
+    name: projects.find((p) => p.id === cfg.id)?.name ?? cfg.id,
+    metrics: metricsFor(cfg.kvKey ?? ''),
+  })).filter((r) => r.metrics.length > 0);
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mb-8">
+        <Link href={localePath(lang, '/')} className="text-blue-400 hover:text-blue-300 text-sm">
+          &larr; {de ? 'Startseite' : 'Home'}
+        </Link>
+      </div>
+
+      <h1 className="text-4xl font-bold mb-4">{de ? 'Verlauf' : 'History'}</h1>
+      <p className="text-white/60 max-w-2xl mb-2">
+        {de
+          ? 'Die Wertungen beruhen auf öffentlichen Netzwerkzahlen. Einmal am Tag speichert diese Seite sie, damit du siehst, in welche Richtung sich ein Netz bewegt: mehr oder weniger Nodes, mehr oder weniger Mining-Macht in wenigen Pools, mehr oder weniger Cloud-Hosting.'
+          : 'The scores rest on public network numbers. Once a day this site saves them, so you can see which way a network is moving: more or fewer nodes, more or less mining power in a few pools, more or less cloud hosting.'}
+      </p>
+      <p className="text-sm text-white/40 mb-8">
+        {dates.length > 0
+          ? de
+            ? `Erfasst seit ${dates[0]}, bisher ${dates.length} ${dates.length === 1 ? 'Tag' : 'Tage'}.`
+            : `Tracked since ${dates[0]}, ${dates.length} ${dates.length === 1 ? 'day' : 'days'} so far.`
+          : de ? 'Noch keine Daten.' : 'No data yet.'}{' '}
+        <Link href="/feed.xml" className="underline hover:text-white/70">{de ? 'Atom-Feed' : 'Atom feed'}</Link>
+        {' · '}
+        <Link href="/scores.json" className="underline hover:text-white/70">scores.json</Link>
+      </p>
+
+      <section aria-labelledby="changes-heading" className="mb-10">
+        <h2 id="changes-heading" className="text-sm font-mono uppercase tracking-wider text-white/60 mb-3">{de ? 'Letzte nennenswerte Änderungen' : 'Latest notable changes'}</h2>
+        {days.length === 0 ? (
+          <Card>
+            <CardContent>
+              <p className="text-sm text-white/60">{de ? 'Noch nichts zum Vergleichen. Sobald Daten von zwei Tagen vorliegen, erscheinen hier die nennenswerten Änderungen.' : 'Nothing to compare yet. As soon as there are two days of data, the notable changes appear here.'}</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="space-y-4">
+            {days.map((day) => (
+              <Card key={day.date}>
+                <CardContent>
+                  <p className="font-mono text-sm text-white/50 mb-2">{day.date}</p>
+                  <ul className="divide-y divide-white/10">
+                    {day.changes.slice(0, 8).map((c) => {
+                      const cfg = PROJECTS.find((p) => p.kvKey === c.projectKey);
+                      return (
+                        <li key={`${c.projectKey}:${c.metric}`} className="py-1.5 flex justify-between gap-4 text-sm">
+                          <span className="text-white/80">
+                            {cfg && (
+                              <Link href={localePath(lang, `/projects/${cfg.id}`)} className="text-blue-400 hover:text-blue-300 font-mono mr-2">
+                                {cfg.symbol}
+                              </Link>
+                            )}
+                            {tr(lang, c.label)}
+                          </span>
+                          <span className={`font-mono ${c.delta > 0 ? 'text-emerald-400' : 'text-amber-400'}`}>{formatDelta(c, lang)}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section aria-labelledby="trends-heading">
+        <h2 id="trends-heading" className="text-sm font-mono uppercase tracking-wider text-white/60 mb-3">{de ? 'Verlauf je Projekt' : 'Trends per project'}</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {rows.map(({ cfg, name, metrics }) => (
+            <Card key={cfg.id}>
+              <CardContent>
+                <div className="flex items-baseline justify-between mb-2">
+                  <Link href={localePath(lang, `/projects/${cfg.id}`)} className="font-semibold text-white hover:text-blue-300">{name}</Link>
+                  <span className="font-mono text-xs text-white/40">{cfg.symbol}</span>
+                </div>
+                <ul className="space-y-2">
+                  {metrics.map((m) => {
+                    const series = seriesFor(cfg.kvKey ?? '', m);
+                    const last = series[series.length - 1];
+                    return (
+                      <li key={m} className="flex items-center justify-between gap-3 text-sm">
+                        <span className="text-white/60">{tr(lang, WATCHED[m].label)}</span>
+                        <span className="flex items-center gap-3">
+                          <span className="font-mono">{formatMetricValue(m, last.value, lang)}</span>
+                          {series.length >= 2 ? (
+                            <Sparkline points={series} width={90} height={24} label={de ? `${tr(lang, WATCHED[m].label)}, Verlauf` : `${WATCHED[m].label} trend`} />
+                          ) : (
+                            <span className="w-[90px] text-right text-xs text-white/30">{de ? 'neu' : 'new'}</span>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
