@@ -79,19 +79,35 @@ function NavLink({ item, lang, onClick, className = linkClass }: { item: NavItem
   );
 }
 
-function LangSwitch({ lang, className }: { lang: Lang; className?: string }) {
+function LangSwitch({ lang }: { lang: Lang }) {
   const pathname = usePathname() || '/';
-  const other: Lang = lang === 'de' ? 'en' : 'de';
+  const href = switchPath(lang, pathname);
+  const on = 'bg-white text-black font-semibold';
+  const off = 'text-white/80 hover:bg-white/15 hover:text-white';
+  const base = 'px-2.5 py-1.5 transition-colors';
   return (
-    <a
-      href={switchPath(lang, pathname)}
-      hrefLang={other}
-      lang={other}
-      className={className ?? 'inline-flex items-center rounded border border-white/20 px-2.5 py-1 font-mono text-xs text-white/80 hover:bg-white/10 hover:text-white transition-colors'}
-      aria-label={other === 'de' ? 'Diese Seite auf Deutsch' : 'This page in English'}
-    >
-      {lang === 'de' ? 'EN' : 'DE'}
-    </a>
+    <div className="inline-flex items-center overflow-hidden rounded border border-white/40 font-mono text-xs" role="group" aria-label={lang === 'de' ? 'Sprache' : 'Language'}>
+      <a
+        href={lang === 'en' ? undefined : href}
+        hrefLang="en"
+        lang="en"
+        aria-current={lang === 'en' ? 'true' : undefined}
+        aria-label={lang === 'en' ? 'English (current)' : 'This page in English'}
+        className={`${base} ${lang === 'en' ? on : off}`}
+      >
+        EN
+      </a>
+      <a
+        href={lang === 'de' ? undefined : href}
+        hrefLang="de"
+        lang="de"
+        aria-current={lang === 'de' ? 'true' : undefined}
+        aria-label={lang === 'de' ? 'Deutsch (aktuell)' : 'Diese Seite auf Deutsch'}
+        className={`${base} ${lang === 'de' ? on : off}`}
+      >
+        DE
+      </a>
+    </div>
   );
 }
 
