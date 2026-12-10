@@ -17,6 +17,19 @@
 - [Single points of failure](https://notsodefi.com/spof): SPOF analysis
 - [Roadmap tracking](https://notsodefi.com/roadmap-tracking): progressive decentralization timelines
 
+## Project pages (one per network, with scores and sources)
+
+- [Bitcoin](https://notsodefi.com/projects/bitcoin)
+- [Ethereum](https://notsodefi.com/projects/ethereum)
+- [Litecoin](https://notsodefi.com/projects/litecoin)
+- [Monero](https://notsodefi.com/projects/monero)
+- [Dogecoin](https://notsodefi.com/projects/dogecoin)
+- [Bitcoin Cash](https://notsodefi.com/projects/bitcoincash)
+- [Kaspa](https://notsodefi.com/projects/kaspa)
+- [Ethereum Classic](https://notsodefi.com/projects/etc)
+
+Each project page opens with one citable sentence (scores and date) and carries schema.org JSON-LD. The same numbers as one file: [scores.json](https://notsodefi.com/scores.json). Please cite the date shown with a score.
+
 ## Source and legal
 
 - [Source code and data (GitHub)](https://github.com/maxim91136/notsodefi)
