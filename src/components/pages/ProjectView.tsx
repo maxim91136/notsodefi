@@ -48,7 +48,12 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
             <p className="mt-4 text-white/60 max-w-2xl">{project.description}</p>
             <p className="mt-3 text-sm text-white/70 max-w-2xl">{answerSentence(project, lang)}</p>
             <p className="mt-4 text-sm text-white/40">
-              {de ? 'Zuletzt aktualisiert' : 'Last updated'}: {formatDate(project.lastUpdated, lang)}
+              {de ? 'Bewertung zuletzt geprüft' : 'Scores last reviewed'}: {formatDate(project.lastUpdated, lang)}
+            </p>
+            <p className="mt-1 text-xs text-white/40 max-w-2xl">
+              {de
+                ? 'Die 14 Kriterien werden von Hand anhand öffentlicher Quellen bewertet. Die Netzwerkzahlen weiter unten kommen täglich automatisch.'
+                : 'The 14 criteria are rated by hand from public sources. The network figures further down update automatically every day.'}
             </p>
             <p className="mt-2 text-xs text-white/30 italic">
               {de ? 'Beobachtung auf Datenbasis, keine Beschuldigung. Korrekturen sind über GitHub willkommen.' : 'Data-driven observation, not an accusation. Corrections welcome via GitHub.'}

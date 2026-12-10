@@ -49,7 +49,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 28, color: MUTED }}>
           <div style={{ display: 'flex' }}>NotSoDeFi.com · decentralization score</div>
-          <div style={{ display: 'flex' }}>{p ? `as of ${p.lastUpdated}` : ''}</div>
+          <div style={{ display: 'flex' }}>{p ? `scores reviewed ${p.lastUpdated}` : ''}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 72 }}>{p?.name ?? 'NotSoDeFi.com'}</div>

@@ -10,13 +10,13 @@ export function answerSentence(p: Pick<Project, 'name' | 'scores' | 'lastUpdated
     const capDe = s.killSwitchActive ? ' Ein aktiver Admin-Kill-Switch begrenzt die Gesamtwertung auf 1,0.' : '';
     return (
       `${p.name} erreicht auf NotSoDeFi.com ${fmt1(lang, s.totalScore)} von 10 Punkten bei der Dezentralisierung ` +
-      `(Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}; Stand ${p.lastUpdated}).${capDe}`
+      `(Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}; Bewertung geprüft am ${p.lastUpdated}).${capDe}`
     );
   }
   const cap = s.killSwitchActive ? ' An active admin kill switch caps the total at 1.0.' : '';
   return (
     `${p.name} scores ${s.totalScore.toFixed(1)} out of 10 for decentralization on NotSoDeFi.com ` +
-    `(Chain ${s.chainScore.toFixed(1)}, Control ${s.controlScore.toFixed(1)}, Fairness ${s.fairnessScore.toFixed(1)}; as of ${p.lastUpdated}).${cap}`
+    `(Chain ${s.chainScore.toFixed(1)}, Control ${s.controlScore.toFixed(1)}, Fairness ${s.fairnessScore.toFixed(1)}; scores reviewed ${p.lastUpdated}).${cap}`
   );
 }
 
