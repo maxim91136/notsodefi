@@ -21,6 +21,7 @@ export const WATCHED: Record<string, WatchedMetric> = {
   top5PoolConcentration: { label: 'Top 5 mining pools share', kind: 'percent', min: 2 },
   largestPoolPercentage: { label: 'Largest mining pool share', kind: 'percent', min: 2 },
   poolDiversity: { label: 'Mining pool diversity', kind: 'count', min: 0.1 },
+  nakamotoCoefficient: { label: 'Nakamoto coefficient (mining pools)', kind: 'count', min: 0.1 },
   hashrate: { label: 'Hashrate', kind: 'rate', min: 0.1 },
   hashrate24h: { label: 'Hashrate (24 h)', kind: 'rate', min: 0.1 },
   difficulty: { label: 'Mining difficulty', kind: 'rate', min: 0.1 },

@@ -247,6 +247,33 @@ export default function MethodologyPageDe() {
       </section>
 
       {/* Data Sources & Objectivity */}
+      {/* Modellversionen */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Modellversionen</h2>
+        <div className="space-y-4 text-white/80">
+          <p>
+            <strong>Version 0.2, 10. Dezember 2026.</strong> Zwei Kriterien kommen jetzt aus den täglichen Messungen statt aus einem
+            von Hand gepflegten Wert: A1 (Nakamoto-Koeffizient der Mining-Pools) und A2 (Anteil der fünf größten Pools). Beide werden
+            aus den Blockzahlen je Pool der letzten fünf Tage berechnet (Blockchain.info). A1 ist die kleinste Zahl von Pools, die
+            zusammen mehr als 50 % aller Blöcke haben. Blöcke ohne bekannten Pool zählen in der Gesamtzahl mit.
+          </p>
+          <p>
+            <strong>Warum.</strong> Pool-Anteile ändern sich von Woche zu Woche. Ein von Hand eingetragener Wert ist nach wenigen
+            Wochen veraltet, und die Seite zeigt dann eine alte Wertung neben frischen Netzwerkzahlen. Gemessene Werte halten beides
+            im Gleichschritt.
+          </p>
+          <p>
+            <strong>Geltungsbereich.</strong> Vorerst gilt das nur für Bitcoin, weil die Tagesdaten nur dort die vollständige
+            Pool-Aufteilung enthalten. Alle anderen Kriterien und alle anderen Projekte bleiben von Hand bewertet. Ein gemessener Wert
+            gilt höchstens 14 Tage; bricht die tägliche Messung ab, gilt wieder der von Hand gepflegte Wert. Die Zuordnung von Wert zu
+            Note (das Raster oben) ist unverändert.
+          </p>
+          <p>
+            <strong>Version 0.1.</strong> Alle 14 Kriterien von Hand anhand öffentlicher Quellen bewertet.
+          </p>
+        </div>
+      </section>
+
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-4">Datenquellen und Objektivität</h2>
         <div className="space-y-4 text-white/80">

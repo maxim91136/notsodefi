@@ -26,6 +26,7 @@ interface BitcoinData {
     top5PoolConcentration: number | null;
     largestPoolPercentage: number | null;
     poolDiversity: number | null;
+    nakamotoCoefficient: number | null;
     nodesStaleSince?: string | null;
   };
   fetchStatus: 'success' | 'partial' | 'failed';
@@ -46,6 +47,7 @@ async function main() {
       top5PoolConcentration: null,
       largestPoolPercentage: null,
       poolDiversity: null,
+      nakamotoCoefficient: null,
     },
     fetchStatus: 'failed',
   };
@@ -118,6 +120,12 @@ async function main() {
     if (diversity) {
       data.metrics.poolDiversity = diversity.value as number;
       console.log(`   Pool diversity: ${diversity.value} significant pools`);
+      successCount++;
+    }
+    const nakamoto = await blockchain.getNakamotoCoefficient();
+    if (nakamoto) {
+      data.metrics.nakamotoCoefficient = nakamoto.value as number;
+      console.log(`   Nakamoto coefficient (pools): ${nakamoto.value}`);
       successCount++;
     }
   } catch (e) {

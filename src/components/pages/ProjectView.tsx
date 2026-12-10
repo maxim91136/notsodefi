@@ -52,9 +52,16 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
             </p>
             <p className="mt-1 text-xs text-white/40 max-w-2xl">
               {de
-                ? 'Die 14 Kriterien werden von Hand anhand öffentlicher Quellen bewertet. Die Netzwerkzahlen weiter unten kommen täglich automatisch.'
-                : 'The 14 criteria are rated by hand from public sources. The network figures further down update automatically every day.'}
+                ? 'Die Kriterien werden von Hand anhand öffentlicher Quellen bewertet, Ausnahmen stehen darunter. Die Netzwerkzahlen weiter unten kommen täglich automatisch.'
+                : 'The criteria are rated by hand from public sources, exceptions are noted below. The network figures further down update automatically every day.'}
             </p>
+            {project.auto && (
+              <p className="mt-1 text-xs text-white/40 max-w-2xl">
+                {de
+                  ? `${project.auto.criteria.join(' und ')} stammen aus den täglichen Pool-Messungen (Stand ${formatDate(project.auto.date, lang)}).`
+                  : `${project.auto.criteria.join(' and ')} come from the daily pool measurements (as of ${formatDate(project.auto.date, lang)}).`}
+              </p>
+            )}
             <p className="mt-2 text-xs text-white/30 italic">
               {de ? 'Beobachtung auf Datenbasis, keine Beschuldigung. Korrekturen sind über GitHub willkommen.' : 'Data-driven observation, not an accusation. Corrections welcome via GitHub.'}
             </p>

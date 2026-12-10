@@ -31,6 +31,7 @@ const LABELS_DE: Record<string, string> = {
   'Nodes in cloud hosting': 'Nodes im Cloud-Hosting',
   'Top 5 mining pools share': 'Anteil der 5 größten Mining-Pools',
   'Largest mining pool share': 'Anteil des größten Mining-Pools',
+  'Nakamoto coefficient (mining pools)': 'Nakamoto-Koeffizient (Mining-Pools)',
   'Mining pool diversity': 'Vielfalt der Mining-Pools',
   'Mining difficulty': 'Mining-Schwierigkeit',
 };
