@@ -6,6 +6,7 @@ export interface NewsEntry {
   title: string;
   link: string; // path on this site, starting with /
   summary: string; // one sentence
+  de?: { title: string; summary: string }; // German version
 }
 
 export function sortNews(entries: NewsEntry[]): NewsEntry[] {

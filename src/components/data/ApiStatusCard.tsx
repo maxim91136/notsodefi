@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui';
 import { useAllMetrics } from '@/hooks/useMetrics';
 import { getSymbol } from '@/lib/config/projects';
 import { formatTimeAgo } from '@/lib/utils/formatting';
+import { useLang } from '@/components/layout/LangProvider';
 
 interface ApiStatus {
   chain: string;
@@ -20,13 +21,14 @@ interface ApiStatus {
 }
 
 function LoadingState() {
+  const de = useLang() === 'de';
   return (
     <Card className="border-white/10">
       <CardHeader>
         <div className="flex justify-between items-center">
-          <h3 className="font-semibold text-white">Data Pipeline Status</h3>
+          <h3 className="font-semibold text-white">{de ? 'Status der Datenabfrage' : 'Data Pipeline Status'}</h3>
           <span className="px-2 py-1 rounded text-xs font-medium bg-white/10 text-white/50">
-            Loading...
+            {de ? 'Lädt …' : 'Loading...'}
           </span>
         </div>
       </CardHeader>
@@ -43,6 +45,8 @@ function LoadingState() {
 
 export function ApiStatusCard() {
   const { data, loading, error } = useAllMetrics();
+  const lang = useLang();
+  const de = lang === 'de';
 
   if (loading) return <LoadingState />;
   if (error) return null;
@@ -64,7 +68,7 @@ export function ApiStatusCard() {
     <Card className={allSuccess ? 'border-green-500/30' : 'border-yellow-500/30'}>
       <CardHeader>
         <div className="flex justify-between items-center">
-          <h3 className="font-semibold text-white">Data Pipeline Status</h3>
+          <h3 className="font-semibold text-white">{de ? 'Status der Datenabfrage' : 'Data Pipeline Status'}</h3>
           <span
             className={`px-2 py-1 rounded text-xs font-medium ${
               allSuccess
@@ -72,7 +76,7 @@ export function ApiStatusCard() {
                 : 'bg-yellow-500/20 text-yellow-400'
             }`}
           >
-            {allSuccess ? `All ${successCount} OK` : `${issues.length} ${issues.length === 1 ? 'Issue' : 'Issues'}`}
+            {allSuccess ? (de ? `Alle ${successCount} OK` : `All ${successCount} OK`) : de ? `${issues.length} ${issues.length === 1 ? 'Problem' : 'Probleme'}` : `${issues.length} ${issues.length === 1 ? 'Issue' : 'Issues'}`}
           </span>
         </div>
       </CardHeader>
@@ -91,7 +95,7 @@ export function ApiStatusCard() {
                   <span className="text-xs text-white/40">{api.source}</span>
                 </div>
                 <span className="text-xs text-red-400">
-                  {formatTimeAgo(api.lastUpdated)}
+                  {formatTimeAgo(api.lastUpdated, lang)}
                 </span>
               </div>
             ))}
@@ -104,7 +108,7 @@ export function ApiStatusCard() {
             <div
               key={api.chain}
               className="flex items-center gap-1.5 px-2 py-1 rounded bg-white/5 text-xs"
-              title={`${api.source} - ${formatTimeAgo(api.lastUpdated)}`}
+              title={`${api.source} - ${formatTimeAgo(api.lastUpdated, lang)}`}
             >
               <StatusDot status={api.status} />
               <span className="text-white/70">{api.chain}</span>
@@ -116,8 +120,8 @@ export function ApiStatusCard() {
         <details className="group">
           <summary className="cursor-pointer text-sm text-white/50 hover:text-white/70 transition-colors list-none flex items-center gap-2">
             <span className="text-xs group-open:rotate-90 transition-transform">▶</span>
-            <span className="group-open:hidden">Show details</span>
-            <span className="hidden group-open:inline">Hide details</span>
+            <span className="group-open:hidden">{de ? 'Details zeigen' : 'Show details'}</span>
+            <span className="hidden group-open:inline">{de ? 'Details verbergen' : 'Hide details'}</span>
           </summary>
           <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2">
             {statuses.map((api) => (
@@ -131,7 +135,7 @@ export function ApiStatusCard() {
                   <span className="text-xs text-white/40 truncate">{api.source}</span>
                 </div>
                 <span className="text-xs text-white/40">
-                  {formatTimeAgo(api.lastUpdated)}
+                  {formatTimeAgo(api.lastUpdated, lang)}
                 </span>
               </div>
             ))}
@@ -143,6 +147,7 @@ export function ApiStatusCard() {
 }
 
 function StatusDot({ status }: { status: 'success' | 'partial' | 'failed' }) {
+  const de = useLang() === 'de';
   const colors = {
     success: 'bg-green-500',
     partial: 'bg-yellow-500',
@@ -151,8 +156,8 @@ function StatusDot({ status }: { status: 'success' | 'partial' | 'failed' }) {
 
   const labels = {
     success: 'OK',
-    partial: 'Partial',
-    failed: 'Error',
+    partial: de ? 'Teilweise' : 'Partial',
+    failed: de ? 'Fehler' : 'Error',
   };
 
   return (

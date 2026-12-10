@@ -2,6 +2,11 @@
 
 All notable changes to the NotSoDeFi.com Framework.
 
+## [Unreleased]
+
+### Added
+- German version of the whole site under `/de` (same scores, same sources), with a language switch in the header, hreflang links and German entries in the sitemap and llms.txt.
+
 ## [2.0.0] - 2026-12-06
 
 ### Added

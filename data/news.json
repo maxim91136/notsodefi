@@ -1,10 +1,10 @@
 {
   "version": 1,
   "entries": [
-    { "date": "2026-12-10", "title": "Every project page now opens with one citable sentence", "link": "/projects", "summary": "Scores and date in one sentence, plus a project list for AI assistants in llms.txt." },
-    { "date": "2026-12-06", "title": "Learn: play the Nakamoto coefficient game", "link": "/learn", "summary": "A beginner guide with an interactive game that shows why a few big players decide a network." },
-    { "date": "2026-12-06", "title": "Finder: rank the projects with your own weights", "link": "/finder", "summary": "Choose how much network, control and fair launch matter to you; the official score stays unchanged." },
-    { "date": "2026-12-06", "title": "Embeddable score badges and scores.json", "link": "/scores.json", "summary": "Every project has a badge for your own page, and all scores are available as one open file." },
-    { "date": "2026-12-06", "title": "History: daily network numbers with trend charts", "link": "/history", "summary": "Nodes, mining pool shares and hosting are saved once a day and shown as trends." }
+    {"date": "2026-12-10", "title": "Every project page now opens with one citable sentence", "link": "/projects", "summary": "Scores and date in one sentence, plus a project list for AI assistants in llms.txt.", "de": {"title": "Jede Projektseite beginnt jetzt mit einem zitierfähigen Satz", "summary": "Die Werte und das Datum stehen in einem Satz, dazu gibt es eine Projektliste für KI-Assistenten in llms.txt."}},
+    {"date": "2026-12-06", "title": "Learn: play the Nakamoto coefficient game", "link": "/learn", "summary": "A beginner guide with an interactive game that shows why a few big players decide a network.", "de": {"title": "Lernen: das Spiel zum Nakamoto-Koeffizienten", "summary": "Ein Einstieg für Anfänger mit einem Spiel, das zeigt, warum wenige große Beteiligte ein Netz bestimmen."}},
+    {"date": "2026-12-06", "title": "Finder: rank the projects with your own weights", "link": "/finder", "summary": "Choose how much network, control and fair launch matter to you; the official score stays unchanged.", "de": {"title": "Finder: Projekte nach eigenen Gewichten ordnen", "summary": "Lege fest, wie wichtig dir Netz, Kontrolle und fairer Start sind. Die offizielle Wertung bleibt unverändert."}},
+    {"date": "2026-12-06", "title": "Embeddable score badges and scores.json", "link": "/scores.json", "summary": "Every project has a badge for your own page, and all scores are available as one open file.", "de": {"title": "Einbettbare Wertungs-Badges und scores.json", "summary": "Jedes Projekt hat ein Badge für die eigene Seite, und alle Werte liegen als eine offene Datei vor."}},
+    {"date": "2026-12-06", "title": "History: daily network numbers with trend charts", "link": "/history", "summary": "Nodes, mining pool shares and hosting are saved once a day and shown as trends.", "de": {"title": "Verlauf: tägliche Netzwerkzahlen mit Trenddiagrammen", "summary": "Nodes, Mining-Pool-Anteile und Hosting werden einmal am Tag gespeichert und als Verlauf gezeigt."}}
   ]
 }

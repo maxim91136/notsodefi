@@ -53,9 +53,10 @@ export function changesByDay(h: HistoryFile = history): DayChanges[] {
   return out.reverse();
 }
 
-export function formatMetricValue(metric: string, value: number): string {
+export function formatMetricValue(metric: string, value: number, lang: 'en' | 'de' = 'en'): string {
   const kind = WATCHED[metric]?.kind;
-  if (kind === 'percent') return `${Math.round(value * 10) / 10} %`;
+  const dec = (t: string) => (lang === 'de' ? t.replace('.', ',') : t);
+  if (kind === 'percent') return dec(`${Math.round(value * 10) / 10}`) + ' %';
   if (kind === 'rate') {
     const units = [
       [1e18, 'E'],
@@ -65,8 +66,8 @@ export function formatMetricValue(metric: string, value: number): string {
       [1e6, 'M'],
       [1e3, 'k'],
     ] as const;
-    for (const [size, sym] of units) if (Math.abs(value) >= size) return `${(value / size).toFixed(2)} ${sym}`;
-    return value.toFixed(2);
+    for (const [size, sym] of units) if (Math.abs(value) >= size) return `${dec((value / size).toFixed(2))} ${sym}`;
+    return dec(value.toFixed(2));
   }
-  return Math.round(value).toLocaleString('en-US');
+  return Math.round(value).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US');
 }

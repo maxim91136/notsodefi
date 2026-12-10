@@ -1,0 +1,365 @@
+// Methodology content: All Rights Reserved, see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
+import Link from 'next/link';
+import { Card, CardContent, CardHeader } from '@/components/ui';
+import { getAllCriteria } from '@/lib/framework';
+import { localizeCriterion } from '@/lib/i18n/de-framework';
+import { deMeta } from '@/lib/i18n/meta';
+
+export const metadata = deMeta('Methodik', 'Warum Dezentralisierung auf diese Weise bewertet wird.', '/methodology');
+
+export default function MethodologyPageDe() {
+  const criteria = getAllCriteria().map((c) => localizeCriterion(c, 'de'));
+  const chainCriteria = criteria.filter((c) => c.category === 'chain');
+  const controlCriteria = criteria.filter((c) => c.category === 'control');
+  const fairnessCriteria = criteria.filter((c) => c.category === 'fairness');
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mb-8">
+        <Link href="/de" className="text-blue-400 hover:text-blue-300 text-sm">
+          &larr; Startseite
+        </Link>
+      </div>
+
+      <h1 className="text-4xl font-bold mb-4">Methodik</h1>
+      <p className="text-white/60 mb-8">
+        Die Überlegungen hinter dem Bewertungsmodell.
+      </p>
+
+      {/* Summary */}
+      <Card className="mb-8">
+        <CardHeader>
+          <h3 className="text-lg font-semibold">Kurzfassung</h3>
+        </CardHeader>
+        <CardContent className="space-y-2 text-white/80">
+          <p><strong>Formel:</strong> Gesamtwertung = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness</p>
+          <p><strong>Kill-Switch-Deckel:</strong> B5 = 0 begrenzt die Gesamtwertung auf 1,0</p>
+          <p><strong>Derzeit Platz 1:</strong> Bitcoin erreicht im Modell die höchste Wertung</p>
+        </CardContent>
+      </Card>
+
+      {/* Why 40/40/20 */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Warum 40/40/20?</h2>
+        <div className="space-y-4 text-white/80">
+          <p>
+            <strong>Chain Score (40 %)</strong> misst die technische Dezentralisierung: Übersteht das Netz
+            Angriffe? Das ist die Grundlage. Ohne ein widerstandsfähiges Netz zählt alles andere nicht.
+          </p>
+          <p>
+            <strong>Control Score (40 %)</strong> misst die Dezentralisierung der Kontrolle: Wer steuert das
+            Protokoll tatsächlich? Ein technisch dezentrales Netz bedeutet wenig, wenn eine einzelne Stelle
+            die Regeln ändern, die Chain anhalten oder über Upgrades Gelder abziehen kann.
+          </p>
+          <p>
+            <strong>Fairness Score (20 %)</strong> misst die Fairness von Start und Verteilung. Das wiegt für die
+            laufende Dezentralisierung weniger, zeigt aber die Werte des Projekts und die langfristigen Anreize.
+            Ein Premine von 70 % für Risikokapital schafft andere Verhältnisse als ein fairer Start.
+          </p>
+          <p className="text-white/60 italic">
+            Chain und Control zählen gleich viel, weil beide notwendige Bedingungen für Dezentralisierung sind.
+            Fairness zählt weniger, weil sie eine einmalige Tatsache der Vergangenheit ist, die die laufende
+            Dezentralisierung beeinflusst, aber nicht bestimmt.
+          </p>
+        </div>
+      </section>
+
+      {/* Kill Switch Cap */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Warum der Deckel bei 1,0 für Kill-Switches?</h2>
+        <div className="space-y-4 text-white/80">
+          <p>
+            Hat ein Projekt einen Kill-Switch in der Architektur (B5 = 0), ist es
+            <strong> grundsätzlich nicht dezentral</strong>, egal wie gut es bei den anderen Kriterien abschneidet.
+          </p>
+          <div>
+            <p className="font-semibold">B5 = 0 gilt für:</p>
+            <ul className="list-disc pl-6 mt-2 space-y-1">
+              <li>Pausenfunktionen in Smart Contracts (Admin-Schlüssel)</li>
+              <li>Dokumentierte Notstopps (ausdrücklicher „Safe Mode“)</li>
+              <li>Governance mit Recht zum Anhalten (eine Stiftung oder ein Rat kann die Chain nach Konzept stoppen)</li>
+              <li>Zentrale Sequencer (L2s, bei denen eine Stelle bestimmt, welche Transaktionen aufgenommen werden)</li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-semibold">B5 = 0 gilt nicht für:</p>
+            <ul className="list-disc pl-6 mt-2 space-y-1">
+              <li>Abstürze durch Fehler (ungewollte Ausfälle)</li>
+              <li>Abgestimmte Neustarts nach Abstürzen</li>
+              <li>Geringe Vielfalt bei den Validatoren (wird getrennt in B1 und B3 bewertet)</li>
+            </ul>
+          </div>
+          <p className="text-white/60 italic">
+            Ein Absturz durch einen Fehler ist technische Unreife. Ein Kill-Switch ist zentralisierte Architektur.
+            Andere Probleme, andere Wertung. Die Wertung ohne Deckel wird zur Transparenz mit angezeigt.
+          </p>
+        </div>
+      </section>
+
+      {/* Why These 14 Criteria */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Warum diese 14 Kriterien?</h2>
+        <div className="space-y-6 text-white/80">
+          <p>
+            Die Kriterien wurden ausgewählt, weil sie <strong>messbar</strong>, <strong>aussagekräftig</strong>
+            und <strong>schwer zu manipulieren</strong> sind. Jedes Kriterium erfasst einen eigenen Aspekt von
+            Dezentralisierung, der sich nicht leicht vortäuschen lässt.
+          </p>
+
+          <div>
+            <h3 className="text-lg font-semibold text-blue-400 mb-2">Chain Score (A1–A5)</h3>
+            <ul className="list-disc list-inside space-y-1 ml-2">
+              {chainCriteria.map((c) => (
+                <li key={c.id}>
+                  <strong>{c.id}:</strong> {c.name} – {c.description.split('.')[0]}.
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-purple-400 mb-2">Control Score (B1–B6)</h3>
+            <ul className="list-disc list-inside space-y-1 ml-2">
+              {controlCriteria.map((c) => (
+                <li key={c.id}>
+                  <strong>{c.id}:</strong> {c.name} – {c.description.split('.')[0]}.
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-green-400 mb-2">Fairness Score (C1–C3)</h3>
+            <ul className="list-disc list-inside space-y-1 ml-2">
+              {fairnessCriteria.map((c) => (
+                <li key={c.id}>
+                  <strong>{c.id}:</strong> {c.name} – {c.description.split('.')[0]}.
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Scoring Rubric */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Bewertungsraster</h2>
+        <div className="space-y-6 text-white/80">
+          <p>
+            Jedes Kriterium wird von 0 bis 10 bewertet. Innerhalb einer Kategorie zählen alle Kriterien
+            <strong> gleich viel</strong>. Das bedeuten die Werte:
+          </p>
+
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tabelle, seitlich scrollbar">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/20">
+                  <th className="text-left py-2 pr-4">Wert</th>
+                  <th className="text-left py-2">Bedeutung</th>
+                </tr>
+              </thead>
+              <tbody className="text-white/70">
+                <tr className="border-b border-white/10">
+                  <td className="py-2 pr-4 font-mono text-red-400">0</td>
+                  <td>Vollständig zentralisiert / einzelner Ausfallpunkt</td>
+                </tr>
+                <tr className="border-b border-white/10">
+                  <td className="py-2 pr-4 font-mono text-orange-400">1–3</td>
+                  <td>Stark zentralisiert / wenige Beteiligte dominieren</td>
+                </tr>
+                <tr className="border-b border-white/10">
+                  <td className="py-2 pr-4 font-mono text-yellow-400">4–6</td>
+                  <td>Mäßig dezentral / gewisse Konzentration</td>
+                </tr>
+                <tr className="border-b border-white/10">
+                  <td className="py-2 pr-4 font-mono text-green-400">7–9</td>
+                  <td>Stark dezentral / gut verteilt</td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-4 font-mono text-emerald-400">10</td>
+                  <td>Maximale Dezentralisierung / keine einzelne Kontrollstelle</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-6 space-y-4">
+            <h3 className="text-lg font-semibold">Gewichte der Kategorien</h3>
+            <ul className="list-disc list-inside space-y-1 ml-2">
+              <li><strong>Chain Score:</strong> A1–A5 gleich gewichtet (je 20 % des Chain Score)</li>
+              <li><strong>Control Score:</strong> B1–B6 gleich gewichtet (je rund 16,7 % des Control Score)</li>
+              <li><strong>Fairness Score:</strong> C1–C3 gleich gewichtet (je rund 33,3 % des Fairness Score)</li>
+            </ul>
+            <p className="text-white/60 italic">
+              Werte mit „k. A.“ (Kriterien, die für ein Konsensverfahren nicht gelten) fließen nicht in den Durchschnitt ein.
+            </p>
+          </div>
+
+          <div className="mt-6 p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
+            <h4 className="font-semibold text-blue-400 mb-2">Rechenbeispiel</h4>
+            <p className="text-sm">
+              Projekt mit Chain = 7,5, Control = 6,0, Fairness = 8,0:<br />
+              <code className="text-white/90">Gesamtwertung = 0,4 × 7,5 + 0,4 × 6,0 + 0,2 × 8,0 = 3,0 + 2,4 + 1,6 = 7,0</code>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Highest Scoring Project */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Das Projekt mit der höchsten Wertung</h2>
+        <div className="space-y-4 text-white/80">
+          <p>
+            Bitcoin erreicht in diesem Modell derzeit die höchste Wertung. Das ist ein Ergebnis der Kriterien,
+            keine vorab getroffene Entscheidung. Diese Eigenschaften tragen zur Wertung bei:
+          </p>
+          <ul className="list-disc list-inside space-y-1 ml-2">
+            <li>Kein Premine, keine Zuteilung an Risikokapital, keine Stiftungskasse (C1, C2)</li>
+            <li>Keine dokumentierte Möglichkeit zum Anhalten oder Zensieren (B5)</li>
+            <li>Wenige Änderungen am Protokoll seit dem Start (B6)</li>
+            <li>Das Projekt lief nach dem Ausscheiden des Gründers weiter</li>
+          </ul>
+          <p className="text-white/60 italic">
+            Andere Projekte können höher bewertet werden, wenn sie sich weiterentwickeln oder die Kriterien des Modells verfeinert werden.
+          </p>
+        </div>
+      </section>
+
+      {/* What Is Not Measured */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Was nicht gemessen wird</h2>
+        <div className="space-y-4 text-white/80">
+          <p>
+            Dezentralisierung ist nicht dasselbe wie Qualität. Bewusst nicht gemessen werden:
+          </p>
+          <ul className="list-disc list-inside space-y-1 ml-2">
+            <li><strong>Kurs / Marktkapitalisierung</strong> – keine Kennzahl für Dezentralisierung</li>
+            <li><strong>TVL</strong> – misst Nutzung, nicht Dezentralisierung</li>
+            <li><strong>TPS / Leistung</strong> – wird oft gegen Zentralisierung getauscht</li>
+            <li><strong>Bedienbarkeit</strong> – unabhängig von Dezentralisierung</li>
+            <li><strong>Ruf des Teams</strong> – subjektiv und manipulierbar</li>
+          </ul>
+          <p className="text-white/60 italic">
+            Das Modell konzentriert sich ausschließlich auf Kennzahlen der Dezentralisierung.
+            Für andere Zwecke können andere Faktoren wichtig sein.
+          </p>
+        </div>
+      </section>
+
+      {/* Data Sources & Objectivity */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Datenquellen und Objektivität</h2>
+        <div className="space-y-4 text-white/80">
+          <p>
+            Gemessen wird nur, was sich messen lässt. Wo ein Urteil nötig ist, wird es offen dokumentiert.
+            Jedes Kriterium gehört zu einer von zwei Gruppen:
+          </p>
+
+          <div className="space-y-6 mt-6">
+            {/* Chain Score */}
+            <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
+              <h3 className="text-lg font-semibold text-blue-400 mb-3">Chain Score (A1–A5)</h3>
+              <p className="text-sm text-white/60 mb-3">
+                Netzwerkzahlen, die täglich über Schnittstellen der jeweiligen Chain abgerufen werden.
+              </p>
+              <ul className="list-disc list-inside space-y-1 text-sm">
+                <li><strong>A1</strong> – Nakamoto-Koeffizient</li>
+                <li><strong>A2</strong> – Konzentration bei Validatoren/Minern</li>
+                <li><strong>A3</strong> – Unabhängigkeit der Clients</li>
+                <li><strong>A4</strong> – Standorte und Hosting der Nodes</li>
+                <li><strong>A5</strong> – Verteilung der Full Nodes</li>
+              </ul>
+            </div>
+
+            {/* Control Score - Expert Assessment */}
+            <div className="p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
+              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1–B6) – Einschätzung durch Fachleute</h3>
+              <p className="text-sm text-white/60 mb-3">
+                Dafür braucht es menschliches Urteil. Keine Schnittstelle kann sagen, ob eine Stiftung eine Chain anhalten kann.
+                Jede Einschätzung ist mit Quellen und Begründung dokumentiert.
+              </p>
+              <ul className="list-disc list-inside space-y-1 text-sm">
+                <li><strong>B1</strong> – Zugriff durch Unternehmen oder Stiftung – Wer steuert Roadmap, Einstellungen, Marketing?</li>
+                <li><strong>B2</strong> – Eigentum am Repository – Analyse der GitHub-Beitragenden, Verteilung der Merge-Rechte</li>
+                <li><strong>B3</strong> – Kontrolle über Marke und Frontend – Domain-Eigentum, offizielle Apps, Alternativen</li>
+                <li><strong>B4</strong> – Treasury- und Upgrade-Schlüssel – Zusammensetzung der Multisig, Unabhängigkeit der Unterzeichner</li>
+                <li><strong>B5</strong> – Möglichkeit, das Netz anzuhalten – Kann jemand die Chain pausieren oder einfrieren?</li>
+                <li><strong>B6</strong> – Änderungen am Protokoll – Grundlegende Regeländerungen seit dem Start</li>
+              </ul>
+            </div>
+
+            {/* Fairness Score */}
+            <div className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
+              <h3 className="text-lg font-semibold text-purple-400 mb-3">Fairness Score (C1–C3) – gemischt</h3>
+              <p className="text-sm text-white/60 mb-3">
+                Historische und aktuelle Verteilungsdaten. Überprüfbar anhand von Tokenomics-Quellen.
+              </p>
+              <ul className="list-disc list-inside space-y-1 text-sm">
+                <li><strong>C1</strong> – Premine in % – historisch, überprüfbar (Messari, Dokumentation, Blockchain-Explorer)</li>
+                <li><strong>C2</strong> – Token-Konzentration – aktuelle Bestände der Insider (On-Chain-Daten, Etherscan usw.)</li>
+                <li><strong>C3</strong> – Kontrolle über die Governance – Verteilung der Stimmrechte (Snapshot, Governance-Dashboards)</li>
+              </ul>
+            </div>
+
+            {/* N/A Values */}
+            <div className="p-4 rounded-lg bg-white/5 border border-white/10">
+              <h3 className="text-lg font-semibold text-white/80 mb-3">Werte mit „k. A.“</h3>
+              <p className="text-sm text-white/60">
+                „k. A.“ steht dafür, dass es einen Zentralisierungshebel gar nicht gibt (Bitcoin hat zum Beispiel
+                keine Kasse, weil es keine Stiftung gibt). Ein Projekt kann bei Kriterien, die für es nicht gelten,
+                nicht schlecht abschneiden. Das ist Absicht, denn fehlende Kontrollstrukturen sind
+                selbst eine Form von Dezentralisierung.
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-6">
+            Bei Einschätzungen durch Fachleute gehören zu jedem Wert:
+          </p>
+          <ul className="list-disc list-inside space-y-1 ml-2">
+            <li>Quellenlinks mit Datum</li>
+            <li>Die Begründung für die jeweilige Wertung</li>
+            <li>Bekannte Grenzen und Vorbehalte</li>
+            <li>Die vollständige Dokumentation in den{' '}
+              <a
+                href="https://github.com/maxim91136/notsodefi/tree/main/src/lib/data/projects"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-400 hover:text-blue-300 underline"
+              >
+                Quelldateien der Projekte
+              </a>
+              {' '}(auf Englisch)
+            </li>
+          </ul>
+
+          <p className="text-white/60 italic mt-4">
+            Keine Schnittstelle sagt dir, ob eine Stiftung eine Chain anhalten kann oder ob ein Team die Marke kontrolliert.
+            Das braucht ein Urteil. Dieses Urteil ist aber dokumentiert, mit Quellen belegt und kann angefochten werden.
+          </p>
+        </div>
+      </section>
+
+      {/* Limitations */}
+      <section>
+        <h2 className="text-2xl font-bold mb-4">Grenzen</h2>
+        <div className="space-y-4 text-white/80">
+          <p>
+            Das Modell ist eine Annäherung. Dezentralisierung ist ein Spektrum, kein Entweder-oder.
+            Einige Vorbehalte:
+          </p>
+          <ul className="list-disc list-inside space-y-1 ml-2">
+            <li>Die Daten werden regelmäßig aktualisiert – Momentaufnahmen, keine Echtzeit</li>
+            <li>Manche Kriterien brauchen eine manuelle Einschätzung (Eigentum an der Marke, Dynamik der Governance)</li>
+            <li>Es können neue Angriffswege entstehen, die die Kriterien nicht erfassen</li>
+            <li>Die Wertungen zeigen den heutigen Stand, nicht die Entwicklung oder das Potenzial</li>
+          </ul>
+          <p className="text-white/60 italic">
+            Nutze das als eine Informationsquelle unter vielen, wenn du Projekte bewertest.
+            Keine Anlageberatung.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

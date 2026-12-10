@@ -4,6 +4,8 @@ import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Project, ConsensusType, ProjectCategory } from '@/lib/framework';
 import { getScoreTextColor } from '@/lib/utils';
+import { useLang } from '@/components/layout/LangProvider';
+import { fmt1, localePath } from '@/lib/i18n';
 
 interface ProjectTableProps {
   projects: Project[];
@@ -54,6 +56,8 @@ function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: 
 
 export function ProjectTable({ projects }: ProjectTableProps) {
   const router = useRouter();
+  const lang = useLang();
+  const de = lang === 'de';
   const [searchQuery, setSearchQuery] = useState('');
   const [sortField, setSortField] = useState<SortField>('rank');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
@@ -175,12 +179,12 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-white/10">
         <div className="flex items-center gap-3">
-          <h2 className="font-semibold text-white">All Projects</h2>
+          <h2 className="font-semibold text-white">{de ? 'Alle Projekte' : 'All Projects'}</h2>
         </div>
         <span className="text-sm text-white/50">
           {filteredAndSortedProjects.length === projects.length
-            ? `${projects.length} projects`
-            : `${filteredAndSortedProjects.length} of ${projects.length} projects`}
+            ? `${projects.length} ${de ? 'Projekte' : 'projects'}`
+            : de ? `${filteredAndSortedProjects.length} von ${projects.length} Projekten` : `${filteredAndSortedProjects.length} of ${projects.length} projects`}
         </span>
       </div>
 
@@ -191,7 +195,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
           <div className="flex items-center justify-between sm:justify-start gap-2">
             <input
               type="text"
-              placeholder="Search..."
+              placeholder={de ? 'Suchen …' : 'Search...'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="flex-1 sm:flex-none w-full sm:w-40 px-3 py-2 sm:py-1 text-sm bg-white/5 border border-white/10 rounded text-white placeholder-white/30 focus:outline-none focus:border-white/30"
@@ -205,7 +209,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                   onClick={clearFilters}
                   className="px-2 py-1 rounded text-xs font-medium bg-red-500/20 text-red-400"
                 >
-                  Clear
+                  {de ? 'Zurücksetzen' : 'Clear'}
                 </button>
               )}
             </div>
@@ -213,7 +217,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 
           {/* Category Filters */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-white/40 uppercase tracking-wider hidden sm:inline">Category:</span>
+            <span className="text-xs text-white/40 uppercase tracking-wider hidden sm:inline">{de ? 'Kategorie' : 'Category'}:</span>
             <div className="flex flex-wrap gap-1">
               {availableCategories.map((cat) => {
                 const { label, color } = CATEGORY_LABELS[cat];
@@ -237,7 +241,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 
           {/* Consensus Filters */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-white/40 uppercase tracking-wider hidden sm:inline">Consensus:</span>
+            <span className="text-xs text-white/40 uppercase tracking-wider hidden sm:inline">{de ? 'Konsens' : 'Consensus'}:</span>
             <div className="flex flex-wrap gap-1">
               {availableConsensus.map((cons) => {
                 const { label, color } = CONSENSUS_LABELS[cons];
@@ -269,7 +273,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                 onClick={clearFilters}
                 className="px-2 py-1 rounded text-xs font-medium bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors"
               >
-                Clear
+                {de ? 'Zurücksetzen' : 'Clear'}
               </button>
             )}
           </div>
@@ -287,7 +291,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
           return (
             <div
               key={project.id}
-              onClick={() => router.push(`/projects/${project.id}`)}
+              onClick={() => router.push(localePath(lang, `/projects/${project.id}`))}
               className={`p-3 rounded-lg border cursor-pointer transition-colors ${
                 isFirst
                   ? 'bg-yellow-500/5 border-yellow-500/30'
@@ -304,7 +308,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                     onChange={() => toggleCompare(project.id)}
                     disabled={!isComparing && compareIds.size >= 3}
                     onClick={(e) => e.stopPropagation()}
-                    aria-label={`Compare ${project.name}`}
+                    aria-label={de ? `${project.name} vergleichen` : `Compare ${project.name}`}
                     className="w-4 h-4 rounded border-white/30 bg-white/5 text-blue-500 focus:ring-0 cursor-pointer disabled:opacity-30"
                   />
                   <span
@@ -327,7 +331,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                 <span
                   className={`text-lg font-bold ${getScoreTextColor(project.scores.totalScore)}`}
                 >
-                  {project.scores.totalScore.toFixed(1)}
+                  {fmt1(lang, project.scores.totalScore)}
                 </span>
               </div>
               <div className="flex items-center gap-2 mt-2">
@@ -340,9 +344,9 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </div>
               <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-xs text-white/50">
                 <div className="flex gap-3">
-                  <span>Chain: <span className="text-blue-400">{project.scores.chainScore.toFixed(1)}</span></span>
-                  <span>Control: <span className="text-purple-400">{project.scores.controlScore.toFixed(1)}</span></span>
-                  <span>Fair: <span className="text-green-400">{project.scores.fairnessScore.toFixed(1)}</span></span>
+                  <span>Chain: <span className="text-blue-400">{fmt1(lang, project.scores.chainScore)}</span></span>
+                  <span>Control: <span className="text-purple-400">{fmt1(lang, project.scores.controlScore)}</span></span>
+                  <span>{de ? 'Fair' : 'Fair'}: <span className="text-green-400">{fmt1(lang, project.scores.fairnessScore)}</span></span>
                 </div>
                 <span className="text-white/30">→</span>
               </div>
@@ -356,12 +360,12 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       <table className="w-full">
         <thead className="sticky top-0 bg-black z-10">
           <tr className="border-b border-white/10">
-            <th className="w-8 py-3 px-2" aria-label="Compare column - select up to 3 projects">
+            <th className="w-8 py-3 px-2" aria-label={de ? 'Spalte zum Vergleichen: bis zu 3 Projekte auswählen' : 'Compare column - select up to 3 projects'}>
               <span
                 className="text-white/30 text-xs"
-                title="Compare up to 3 projects"
+                title={de ? 'Bis zu 3 Projekte vergleichen' : 'Compare up to 3 projects'}
               >
-                ⚖<span className="sr-only"> Compare</span>
+                ⚖<span className="sr-only"> {de ? 'Vergleichen' : 'Compare'}</span>
               </span>
             </th>
             <th
@@ -374,39 +378,39 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               className="text-left py-3 px-2 sm:px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
               onClick={() => toggleSort('name')}
             >
-              Project<SortIcon field="name" sortField={sortField} sortDir={sortDir} />
+              {de ? 'Projekt' : 'Project'}<SortIcon field="name" sortField={sortField} sortDir={sortDir} />
             </th>
             <th className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50">
-              Category
+              {de ? 'Kategorie' : 'Category'}
             </th>
             <th className="hidden md:table-cell text-center py-3 px-4 text-sm font-medium text-white/50">
-              Consensus
+              {de ? 'Konsens' : 'Consensus'}
             </th>
             <th
               className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
               onClick={() => toggleSort('total')}
-              title="Weighted Score: Chain 40% + Control 40% + Fairness 20%"
+              title={de ? 'Gewichtete Wertung: Chain 40 % + Control 40 % + Fairness 20 %' : 'Weighted Score: Chain 40% + Control 40% + Fairness 20%'}
             >
-              Total<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
+              {de ? 'Gesamt' : 'Total'}<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
               className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-blue-400 cursor-pointer hover:text-blue-300"
               onClick={() => toggleSort('chain')}
-              title="Technical Decentralization (40%): Nakamoto Coefficient, Stake Concentration, Client Diversity, Infrastructure"
+              title={de ? 'Technische Dezentralisierung (40 %): Nakamoto-Koeffizient, Stake-Konzentration, Client-Vielfalt, Infrastruktur' : 'Technical Decentralization (40%): Nakamoto Coefficient, Stake Concentration, Client Diversity, Infrastructure'}
             >
               Chain<SortIcon field="chain" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
               className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-purple-400 cursor-pointer hover:text-purple-300"
               onClick={() => toggleSort('control')}
-              title="Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill Switch"
+              title={de ? 'Dezentralisierung der Kontrolle (40 %): Einfluss von Organisationen, Codekontrolle, Marke, Treasury, Kill-Switch' : 'Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill Switch'}
             >
               Control<SortIcon field="control" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
               className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-green-400 cursor-pointer hover:text-green-300"
               onClick={() => toggleSort('fairness')}
-              title="Token Distribution Fairness (20%): Insider Allocation, Governance Accessibility"
+              title={de ? 'Fairness der Token-Verteilung (20 %): Insider-Anteile, Zugang zur Governance' : 'Token Distribution Fairness (20%): Insider Allocation, Governance Accessibility'}
             >
               Fairness<SortIcon field="fairness" sortField={sortField} sortDir={sortDir} />
             </th>
@@ -422,7 +426,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
             return (
             <tr
               key={project.id}
-              onClick={() => router.push(`/projects/${project.id}`)}
+              onClick={() => router.push(localePath(lang, `/projects/${project.id}`))}
               className={`border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer group ${
                 isFirst ? 'bg-yellow-500/5 shadow-[inset_0_0_20px_rgba(234,179,8,0.1)]' : ''
               } ${compareIds.has(project.id) ? 'bg-blue-500/10' : ''}`}
@@ -433,7 +437,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                   checked={compareIds.has(project.id)}
                   onChange={() => toggleCompare(project.id)}
                   disabled={!compareIds.has(project.id) && compareIds.size >= 3}
-                  aria-label={`Compare ${project.name}`}
+                  aria-label={de ? `${project.name} vergleichen` : `Compare ${project.name}`}
                   className="w-4 h-4 rounded border-white/30 bg-white/5 text-blue-500 focus:ring-blue-500 focus:ring-offset-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                 />
               </td>
@@ -449,7 +453,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                     <span className="text-xs sm:text-sm text-white/40 hidden sm:inline">{project.symbol}</span>
                   )}
                   {project.scores.killSwitchActive && (
-                    <span className="text-red-500 text-xs" title="Kill Switch Active - Score capped at 1.0">⚠️</span>
+                    <span className="text-red-500 text-xs" title={de ? 'Kill-Switch aktiv: Wertung auf 1,0 begrenzt' : 'Kill Switch Active - Score capped at 1.0'}>⚠️</span>
                   )}
                 </div>
               </td>
@@ -466,33 +470,33 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               <td className="py-3 sm:py-4 px-2 sm:px-4 text-center">
                 <span
                   className={`font-bold cursor-help text-sm sm:text-base ${getScoreTextColor(project.scores.totalScore)}`}
-                  title={`${project.scores.chainScore.toFixed(1)}×40% + ${project.scores.controlScore.toFixed(1)}×40% + ${project.scores.fairnessScore.toFixed(1)}×20%${project.scores.killSwitchActive ? ' (capped at 1.0)' : ''}`}
+                  title={`${fmt1(lang, project.scores.chainScore)}×40% + ${fmt1(lang, project.scores.controlScore)}×40% + ${fmt1(lang, project.scores.fairnessScore)}×20%${project.scores.killSwitchActive ? (de ? ' (auf 1,0 begrenzt)' : ' (capped at 1.0)') : ''}`}
                 >
-                  {project.scores.totalScore.toFixed(1)}
+                  {fmt1(lang, project.scores.totalScore)}
                 </span>
               </td>
               <td className="hidden lg:table-cell py-4 px-4 text-center">
                 <span
                   className="text-white/70 cursor-help"
-                  title="Validators, Stake Distribution, Client Diversity, Infrastructure"
+                  title={de ? 'Validatoren, Stake-Verteilung, Client-Vielfalt, Infrastruktur' : 'Validators, Stake Distribution, Client Diversity, Infrastructure'}
                 >
-                  {project.scores.chainScore.toFixed(1)}
+                  {fmt1(lang, project.scores.chainScore)}
                 </span>
               </td>
               <td className="hidden lg:table-cell py-4 px-4 text-center">
                 <span
                   className="text-white/70 cursor-help"
-                  title="Org Influence, Code Control, Brand, Treasury, Kill Switch"
+                  title={de ? 'Einfluss von Organisationen, Codekontrolle, Marke, Treasury, Kill-Switch' : 'Org Influence, Code Control, Brand, Treasury, Kill Switch'}
                 >
-                  {project.scores.controlScore.toFixed(1)}
+                  {fmt1(lang, project.scores.controlScore)}
                 </span>
               </td>
               <td className="hidden lg:table-cell py-4 px-4 text-center">
                 <span
                   className="text-white/70 cursor-help"
-                  title="Insider Allocation, Governance Access"
+                  title={de ? 'Insider-Anteile, Zugang zur Governance' : 'Insider Allocation, Governance Access'}
                 >
-                  {project.scores.fairnessScore.toFixed(1)}
+                  {fmt1(lang, project.scores.fairnessScore)}
                 </span>
               </td>
               <td className="py-3 sm:py-4 px-1 sm:px-2 text-center">
@@ -512,12 +516,12 @@ export function ProjectTable({ projects }: ProjectTableProps) {
         <div className="fixed bottom-0 left-0 right-0 bg-black border-t border-white/10 p-4 z-50">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm text-white/50">Compare ({compareProjects.length}/3)</span>
+              <span className="text-sm text-white/50">{de ? 'Vergleich' : 'Compare'} ({compareProjects.length}/3)</span>
               <button
                 onClick={() => setCompareIds(new Set())}
                 className="text-xs text-red-400 hover:text-red-300"
               >
-                Clear all
+                {de ? 'Alle entfernen' : 'Clear all'}
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -526,20 +530,20 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-medium text-white">{p.name}</span>
                     <span className={`font-bold ${getScoreTextColor(p.scores.totalScore)}`}>
-                      {p.scores.totalScore.toFixed(1)}
+                      {fmt1(lang, p.scores.totalScore)}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div className="text-center">
-                      <div className="text-blue-400">{p.scores.chainScore.toFixed(1)}</div>
+                      <div className="text-blue-400">{fmt1(lang, p.scores.chainScore)}</div>
                       <div className="text-white/30">Chain</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-purple-400">{p.scores.controlScore.toFixed(1)}</div>
+                      <div className="text-purple-400">{fmt1(lang, p.scores.controlScore)}</div>
                       <div className="text-white/30">Control</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-green-400">{p.scores.fairnessScore.toFixed(1)}</div>
+                      <div className="text-green-400">{fmt1(lang, p.scores.fairnessScore)}</div>
                       <div className="text-white/30">Fairness</div>
                     </div>
                   </div>

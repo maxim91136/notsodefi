@@ -37,3 +37,17 @@ Each project page opens with one citable sentence (scores and date) and carries 
 - [Terms](https://notsodefi.com/terms)
 - [Privacy](https://notsodefi.com/privacy)
 - [Legal notice](https://dreierlabs.com/impressum.html)
+
+## Deutsch
+
+Alle Seiten gibt es auch auf Deutsch unter /de (gleiche Zahlen, gleiche Quellen). Die Quelldateien der Projekte sind englisch.
+
+- [Startseite](https://notsodefi.com/de): Überblick und Rangliste
+- [Projekte](https://notsodefi.com/de/projects): alle bewerteten Netze mit Wertungen
+- [Lernen](https://notsodefi.com/de/learn): Einstieg mit Spiel zum Nakamoto-Koeffizienten
+- [Finder](https://notsodefi.com/de/finder): Projekte nach eigenen Gewichten ordnen
+- [Verlauf](https://notsodefi.com/de/history): tägliche Netzwerkzahlen mit Trenddiagrammen
+- [Methodik](https://notsodefi.com/de/methodology): Modell, Kriterien und Gewichte
+- [Rechner](https://notsodefi.com/de/calculator): Wertung mit eigenen Eingaben berechnen
+- [Bekannte Probleme](https://notsodefi.com/de/problems), [Risikoindikatoren](https://notsodefi.com/de/risk-indicators), [Einzelne Ausfallpunkte](https://notsodefi.com/de/spof), [Roadmaps](https://notsodefi.com/de/roadmap-tracking)
+- Rechtliches: [Haftungsausschluss](https://notsodefi.com/de/disclaimer), [Nutzungsbedingungen](https://notsodefi.com/de/terms), [Datenschutz](https://notsodefi.com/de/privacy)

@@ -11,6 +11,9 @@ import { Card, CardContent, CardHeader } from '@/components/ui';
 import { useMetrics } from '@/hooks/useMetrics';
 import { getKvKey, getProjectColors } from '@/lib/config/projects';
 import { formatTimeAgo } from '@/lib/utils/formatting';
+import { useLang } from '@/components/layout/LangProvider';
+import { tr } from '@/lib/i18n/de-labels';
+import { LOCALE_TAG } from '@/lib/i18n';
 
 // Format large hashrates to human-readable format
 function formatHashrate(hashrate: number): string {
@@ -30,12 +33,13 @@ interface MetricRowProps {
 }
 
 function MetricRow({ label, value }: MetricRowProps) {
+  const lang = useLang();
   return (
     <div className="flex justify-between items-center py-2 border-b border-white/5 last:border-0">
-      <span className="text-sm text-white/60">{label}</span>
+      <span className="text-sm text-white/60">{tr(lang, label)}</span>
       <span className="font-mono text-white">
         {value !== null && value !== undefined ? (
-          typeof value === 'number' ? value.toLocaleString() : value
+          typeof value === 'number' ? value.toLocaleString(LOCALE_TAG[lang]) : value
         ) : (
           <span className="text-white/30">N/A</span>
         )}
@@ -66,6 +70,8 @@ function LoadingState() {
 }
 
 export function NetworkData({ projectId }: NetworkDataProps) {
+  const lang = useLang();
+  const de = lang === 'de';
   const kvKey = getKvKey(projectId);
   const colors = getProjectColors(projectId);
 
@@ -85,25 +91,25 @@ export function NetworkData({ projectId }: NetworkDataProps) {
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>
-            <h3 className={`font-semibold ${colors.text}`}>Network Data</h3>
+            <h3 className={`font-semibold ${colors.text}`}>{tr(lang, 'Network Data')}</h3>
             <p className="text-xs text-white/40 mt-1">
-              Source: {data.source || 'API'}
+              {de ? 'Quelle' : 'Source'}: {data.source || 'API'}
             </p>
           </div>
-          <StatusBadge status={data.fetchStatus} />
+          <StatusBadge status={data.fetchStatus} lang={lang} />
         </div>
       </CardHeader>
       <CardContent>
-        <MetricsDisplay projectId={projectId} metrics={m} />
+        <MetricsDisplay projectId={projectId} metrics={m} lang={lang} />
         <div className="mt-4 pt-3 border-t border-white/10 text-xs text-white/40">
-          Updated {formatTimeAgo(data.lastUpdated)}
+          {de ? 'Aktualisiert' : 'Updated'} {formatTimeAgo(data.lastUpdated, lang)}
         </div>
       </CardContent>
     </Card>
   );
 }
 
-function MetricsDisplay({ projectId, metrics }: { projectId: string; metrics: Record<string, unknown> }) {
+function MetricsDisplay({ projectId, metrics, lang }: { projectId: string; metrics: Record<string, unknown>; lang: 'en' | 'de' }) {
   const m = metrics;
   const num = (v: unknown) => (typeof v === 'number' ? v : null);
 
@@ -111,10 +117,10 @@ function MetricsDisplay({ projectId, metrics }: { projectId: string; metrics: Re
     case 'bitcoin':
       return (
         <>
-          <MetricRow label={typeof m.nodesStaleSince === 'string' ? `Total Nodes (as of ${m.nodesStaleSince})` : 'Total Nodes'} value={num(m.totalNodes)} />
+          <MetricRow label={typeof m.nodesStaleSince === 'string' ? (lang === 'de' ? `Nodes gesamt (Stand ${m.nodesStaleSince})` : `Total Nodes (as of ${m.nodesStaleSince})`) : 'Total Nodes'} value={num(m.totalNodes)} />
           <MetricRow label="Top 5 Pool Concentration" value={num(m.top5PoolConcentration) ? `${m.top5PoolConcentration}%` : null} />
           <MetricRow label="Largest Pool" value={num(m.largestPoolPercentage) ? `${m.largestPoolPercentage}%` : null} />
-          <MetricRow label="Pool Diversity" value={num(m.poolDiversity) ? `${m.poolDiversity} pools` : null} />
+          <MetricRow label="Pool Diversity" value={num(m.poolDiversity) ? `${m.poolDiversity} ${lang === 'de' ? 'Pools' : 'pools'}` : null} />
         </>
       );
 
@@ -180,7 +186,7 @@ function MetricsDisplay({ projectId, metrics }: { projectId: string; metrics: Re
       return (
         <>
           <MetricRow label="Block Count" value={num(m.blockCount)} />
-          <MetricRow label="Hashrate" value={num(m.hashrate) ? `${(m.hashrate as number).toLocaleString()} PH/s` : null} />
+          <MetricRow label="Hashrate" value={num(m.hashrate) ? `${(m.hashrate as number).toLocaleString(LOCALE_TAG[lang])} PH/s` : null} />
           <MetricRow label="Circulating Supply" value={num(m.circulatingSupply) ? `${(m.circulatingSupply as number / 1e9).toFixed(2)}B KAS` : null} />
           <MetricRow label="Block Reward" value={num(m.blockReward) ? `${(m.blockReward as number).toFixed(2)} KAS` : null} />
         </>
@@ -199,7 +205,7 @@ function MetricsDisplay({ projectId, metrics }: { projectId: string; metrics: Re
   }
 }
 
-function StatusBadge({ status }: { status: 'success' | 'partial' | 'failed' }) {
+function StatusBadge({ status, lang }: { status: 'success' | 'partial' | 'failed'; lang: 'en' | 'de' }) {
   const colors = {
     success: 'bg-green-500/20 text-green-400',
     partial: 'bg-yellow-500/20 text-yellow-400',
@@ -208,8 +214,8 @@ function StatusBadge({ status }: { status: 'success' | 'partial' | 'failed' }) {
 
   const labels = {
     success: 'OK',
-    partial: 'Partial',
-    failed: 'Error',
+    partial: lang === 'de' ? 'Teilweise' : 'Partial',
+    failed: lang === 'de' ? 'Fehler' : 'Error',
   };
 
   return (

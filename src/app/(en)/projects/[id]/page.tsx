@@ -1,0 +1,46 @@
+import { notFound } from 'next/navigation';
+import { ProjectView } from '@/components/pages/ProjectView';
+import { getProjectById, projects } from '@/lib/data';
+import { answerSentence } from '@/lib/answer';
+import { alternates } from '@/lib/i18n/meta';
+
+interface ProjectPageProps {
+  params: Promise<{ id: string }>;
+}
+
+export async function generateStaticParams() {
+  return projects.map((project) => ({
+    id: project.id,
+  }));
+}
+
+export async function generateMetadata({ params }: ProjectPageProps) {
+  const { id } = await params;
+  const project = getProjectById(id);
+  if (!project) return { title: 'Project Not Found' };
+
+  return {
+    title: `${project.name} – NotSoDeFi.com`,
+    description: `Decentralization analysis for ${project.name}. Total Score: ${project.scores.totalScore}/10`,
+    alternates: alternates(`/projects/${project.id}`, 'en'),
+    openGraph: {
+      title: `${project.name} – NotSoDeFi.com`,
+      description: answerSentence(project),
+      url: `https://notsodefi.com/projects/${project.id}`,
+      siteName: 'NotSoDeFi.com',
+      type: 'website',
+    },
+    twitter: { card: 'summary_large_image' },
+  };
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { id } = await params;
+  const project = getProjectById(id);
+
+  if (!project) {
+    notFound();
+  }
+
+  return <ProjectView project={project} lang="en" />;
+}
