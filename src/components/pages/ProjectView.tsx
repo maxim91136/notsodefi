@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, Badge } from '@/components/ui';
-import { ScoreSummary, CriterionRow } from '@/components/scores';
+import { CriterionRow } from '@/components/scores';
 import { NetworkData, TrendCard } from '@/components/data';
 import { PROJECT_ID_TO_KV_KEY } from '@/lib/config/projects';
 import { getCriteriaByCategory } from '@/lib/framework';
 import type { Project } from '@/lib/framework';
 import { formatDate } from '@/lib/utils';
 import { answerSentence, projectJsonLd } from '@/lib/answer';
-import { localePath, type Lang } from '@/lib/i18n';
+import { localePath, fmt1, type Lang } from '@/lib/i18n';
 import { localizeProject } from '@/lib/i18n/de-projects';
 
 export function ProjectView({ project: base, lang }: { project: Project; lang: Lang }) {
@@ -28,38 +28,56 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project, lang)) }}
       />
-      {/* Header */}
+      {/* Header: Name links, Wertung rechts */}
       <div className="mb-12">
         <Link
           href={localePath(lang, '/projects')}
-          className="text-sm text-white/50 hover:text-white mb-4 inline-block"
+          className="text-sm text-white/50 hover:text-white mb-6 inline-block"
         >
           &larr; {de ? 'Zurück zu den Projekten' : 'Back to Projects'}
         </Link>
-        <div className="flex items-start gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_26rem] gap-10 lg:gap-16 items-start">
           <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-teal-300/80 mb-3">
+              {de ? 'Projekt-Wertung' : 'Project score'}
+            </p>
             <div className="flex items-center gap-3">
-              <h1 className="text-4xl font-bold">{project.name}</h1>
+              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">{project.name}</h1>
               {project.symbol && <Badge>{project.symbol}</Badge>}
             </div>
-            <p className="mt-2 text-white/60 max-w-2xl">{project.description}</p>
+            <p className="mt-4 text-white/60 max-w-2xl">{project.description}</p>
             <p className="mt-3 text-sm text-white/70 max-w-2xl">{answerSentence(project, lang)}</p>
-            <p className="mt-2 text-sm text-white/40">
+            <p className="mt-4 text-sm text-white/40">
               {de ? 'Zuletzt aktualisiert' : 'Last updated'}: {formatDate(project.lastUpdated, lang)}
             </p>
             <p className="mt-2 text-xs text-white/30 italic">
               {de ? 'Beobachtung auf Datenbasis, keine Beschuldigung. Korrekturen sind über GitHub willkommen.' : 'Data-driven observation, not an accusation. Corrections welcome via GitHub.'}
             </p>
           </div>
+          <div className="border-t border-white/15 pt-5">
+            <p className="font-mono text-xs uppercase tracking-widest text-white/50">{de ? 'Gesamtwertung' : 'Total score'}</p>
+            <p className="mt-1 font-mono text-7xl font-semibold text-orange-400 leading-none">
+              {fmt1(lang, project.scores.totalScore)}
+              <span className="text-2xl text-white/40"> / 10</span>
+            </p>
+            <p className="mt-3 font-mono text-xs text-white/50">
+              {de ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'}
+            </p>
+            <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-white/10 pt-4">
+              {([
+                ['Chain', project.scores.chainScore, 'text-teal-300'],
+                ['Control', project.scores.controlScore, 'text-purple-300'],
+                ['Fairness', project.scores.fairnessScore, 'text-yellow-400'],
+              ] as const).map(([label, value, color]) => (
+                <div key={label}>
+                  <dt className="text-xs text-white/50">{label}</dt>
+                  <dd className={`font-mono text-2xl font-semibold ${color}`}>{fmt1(lang, value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
-
-      {/* Score Summary */}
-      <Card className="mb-8">
-        <CardContent className="py-8">
-          <ScoreSummary scores={project.scores} />
-        </CardContent>
-      </Card>
 
       {/* Network Data */}
       <div className="mb-4">
@@ -91,9 +109,9 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       {/* Detailed Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Chain Score */}
-        <Card className="border-blue-500/30">
+        <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-teal-400/70">
           <CardHeader>
-            <h2 className="font-semibold text-blue-400">Chain Score</h2>
+            <h2 className="font-semibold text-teal-300">Chain Score</h2>
             <p className="text-sm text-white/50">
               {de ? 'Technische/wirtschaftliche Dezentralisierung' : 'Technical/economic decentralization'}
             </p>
@@ -110,7 +128,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         </Card>
 
         {/* Control Score */}
-        <Card className="border-purple-500/30">
+        <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-purple-400/70">
           <CardHeader>
             <h2 className="font-semibold text-purple-400">Control Score</h2>
             <p className="text-sm text-white/50">{de ? 'Macht- und Kontrollstrukturen' : 'Power and control structures'}</p>
@@ -127,7 +145,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         </Card>
 
         {/* Fairness Score */}
-        <Card className="border-yellow-500/30">
+        <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-yellow-400/70">
           <CardHeader>
             <h2 className="font-semibold text-yellow-400">Fairness Score</h2>
             <p className="text-sm text-white/50">
