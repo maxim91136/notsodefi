@@ -49,6 +49,10 @@ export function HomeView({ lang }: { lang: Lang }) {
               'Viele Krypto-Projekte nennen sich „dezentral“ (keine einzelne Person und keine einzelne Firma hat das Sagen). Diese Seite prüft das, damit du siehst, wer wirklich die Macht hat, bevor du einem Projekt vertraust.',
             )}
           </p>
+          <p className="font-mono text-sm text-white/80 mb-7">
+            {t('Benchmark: Bitcoin scores', 'Maßstab: Bitcoin erreicht')} {fmt1(lang, bitcoin.scores.totalScore)} {t('out of 10', 'von 10')}
+            {' '}({t('scores reviewed', 'Wertung geprüft am')} {bitcoin.lastUpdated}).
+          </p>
           <div className="flex flex-wrap gap-3">
             <Link href={href('/projects')} className="px-6 py-3 bg-white text-black font-medium rounded-md font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors">
               {t('View projects', 'Projekte ansehen')}
