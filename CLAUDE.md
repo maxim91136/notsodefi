@@ -5,7 +5,7 @@ Dieses Repo ist öffentlich. Keine Schlüssel, nichts Privates, keine internen I
 ## Zu Sitzungsbeginn
 
 - `git fetch` und auf den neuesten Stand von `main` gehen. Nur `main` zählt; alte Branches nicht als aktuellen Stand lesen.
-- Die internen Arbeitsregeln dieses Projekts stehen im privaten Repo `maxim91136/dreierlabs` unter `post/projekte/notsodefi.md`. Vor jeder Änderung lesen; sie gelten zusätzlich.
+- Weitere Arbeitsregeln liegen nicht in diesem Repo; sie kommen mit den Projektanweisungen der Sitzung und gelten zusätzlich.
 
 ## Projekt
 

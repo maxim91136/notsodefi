@@ -43,7 +43,7 @@ export function Footer() {
               Impressum
             </a>
           </div>
-          {/* Dreier-Labs-360-Siegel: Bild liegt als /dl360.svg auf dieser Seite, täglicher Abgleich per .github/workflows/dl360.yml (Vorgabe Dreier Labs) */}
+          {/* Dreier-Labs-360-Siegel: Bild liegt als /dl360.svg auf dieser Seite, täglicher Abgleich per .github/workflows/dl360.yml */}
           <a
             id="dl360-marke"
             href="https://dreierlabs.com/en/audit/#dl360-notsodefi.com"
