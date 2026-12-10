@@ -1,42 +1,41 @@
 import Link from 'next/link';
 import { getProjectsByScore } from '@/lib/data';
 import { getScoreTextColor } from '@/lib/utils';
-import { localePath, type Lang } from '@/lib/i18n';
+import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
 /** Home page ranking: every project with its total score, best first. */
 export function Leaderboard({ lang = 'en' }: { lang?: Lang }) {
   const de = lang === 'de';
   const ranked = getProjectsByScore('totalScore', 'desc');
   return (
-    <section aria-labelledby="ranking-heading" className="mb-12 max-w-3xl mx-auto">
+    <section aria-labelledby="ranking-heading" className="mb-8">
       <div className="flex items-baseline justify-between mb-3">
-        <h2 id="ranking-heading" className="text-sm font-mono uppercase tracking-wider text-white/60">{de ? 'Die Rangliste' : 'The ranking'}</h2>
+        <h2 id="ranking-heading" className="text-sm font-mono uppercase tracking-[0.18em] text-white/70">{de ? 'Die Rangliste' : 'The ranking'}</h2>
         <Link href={localePath(lang, '/projects')} className="text-sm text-blue-400 hover:text-blue-300">{de ? 'Ganze Tabelle' : 'Full table'} &rarr;</Link>
       </div>
-      <ol className="space-y-2">
+      <ol className="border-t border-white/15 [&_li]:max-w-none">
         {ranked.map((p, i) => (
-          <li key={p.id}>
+          <li key={p.id} className="border-b border-white/10">
             <Link
               href={localePath(lang, `/projects/${p.id}`)}
-              className="block rounded-xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10 transition-colors"
+              className="group grid grid-cols-[1.75rem_1fr_auto] items-center gap-x-4 gap-y-1.5 py-3.5 px-1 hover:bg-white/[0.04] transition-colors"
             >
-              <div className="flex items-center gap-3">
-                <span className="w-5 text-right font-mono text-white/40">{i + 1}</span>
-                <span className="flex-1 font-medium">
-                  {p.name} <span className="font-mono text-sm text-white/40">{p.symbol}</span>
-                  {p.scores.killSwitchActive && <span className="ml-2 text-xs text-amber-400/80">{de ? 'Kill-Switch' : 'kill switch'}</span>}
-                </span>
-                <span className={`font-mono text-lg ${getScoreTextColor(p.scores.totalScore)}`}>{p.scores.totalScore.toFixed(1)}</span>
-              </div>
-              <div className="mt-2 h-1.5 rounded bg-white/10" aria-hidden="true">
-                <div
-                  className="h-1.5 rounded"
+              <span className="font-mono text-sm text-white/55">{i + 1}</span>
+              <span className="font-medium">
+                {p.name} <span className="font-mono text-sm text-white/55">{p.symbol}</span>
+                {p.scores.killSwitchActive && <span className="ml-2 text-xs text-amber-400/90">{de ? 'Kill-Switch' : 'kill switch'}</span>}
+              </span>
+              <span className={`font-mono text-2xl font-semibold tabular-nums ${getScoreTextColor(p.scores.totalScore)}`}>{fmt1(lang, p.scores.totalScore)}</span>
+              <span aria-hidden="true" />
+              <span className="col-span-2 h-1 rounded-full bg-white/10" aria-hidden="true">
+                <span
+                  className="block h-1 rounded-full"
                   style={{
                     width: `${Math.min(100, p.scores.totalScore * 10)}%`,
                     backgroundColor: p.scores.totalScore >= 7 ? '#3BB0AA' : p.scores.totalScore >= 4 ? '#F2B544' : '#EE6C2B',
                   }}
                 />
-              </div>
+              </span>
             </Link>
           </li>
         ))}

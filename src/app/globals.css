@@ -99,11 +99,10 @@ html {
 .bg-white\/10 { background-color: rgb(243 234 211 / 0.1); }
 .hover\:bg-white\/10:hover, .hover\:bg-white\/20:hover { background-color: rgb(243 234 211 / 0.16); }
 
-/* Panels: instrument-panel surface with a fine top highlight */
+/* Panels: flat instrument surface, hairline top highlight, no heavy shadow */
 .bg-white\/5 {
-  background-image: linear-gradient(180deg, rgb(255 244 222 / 0.075), rgb(255 244 222 / 0.03));
-  background-color: rgb(43 28 48 / 0.35);
-  box-shadow: inset 0 1px 0 rgb(255 244 222 / 0.09), 0 14px 32px -16px rgb(0 0 0 / 0.7);
+  background-color: rgb(43 28 48 / 0.42);
+  box-shadow: inset 0 1px 0 rgb(255 244 222 / 0.07);
 }
 .hover\:bg-white\/5:hover { background-color: rgb(243 234 211 / 0.08); }
 
@@ -162,3 +161,7 @@ main p + p { margin-top: 0.75rem; }
 table { font-variant-numeric: tabular-nums; }
 th { font-weight: 600; }
 strong { font-weight: 600; }
+
+/* Calmer rhythm: smaller radii on panels, tighter caption style */
+.rounded-xl { border-radius: 0.625rem; }
+.rounded-2xl { border-radius: 0.75rem; }

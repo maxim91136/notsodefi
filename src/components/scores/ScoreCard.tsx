@@ -19,7 +19,7 @@ export function ScoreCard({ category, score }: ScoreCardProps) {
   const colorClasses = {
     blue: 'border-blue-500/30',
     purple: 'border-purple-500/30',
-    green: 'border-green-500/30',
+    green: 'border-yellow-500/30',
   };
 
   return (
