@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui';
 import { getAllCriteria, CATEGORIES } from '@/lib/framework';
 import { bitcoin } from '@/lib/data/projects/bitcoin';
-import { VisitDigest } from '@/components/data';
+import { VisitDigest, WhatsNew } from '@/components/data';
 import { Leaderboard } from '@/components/projects';
 
 export default function HomePage() {
@@ -73,6 +73,9 @@ export default function HomePage() {
 
       {/* Returning visitors: what changed since the last visit (browser-local) */}
       <VisitDigest />
+
+      {/* What's new: latest hand-written entries, also in /feed.xml */}
+      <WhatsNew />
 
 
       {/* Bitcoin Benchmark */}

@@ -7,6 +7,7 @@ import { PROJECT_ID_TO_KV_KEY } from '@/lib/config/projects';
 import { getProjectById, projects } from '@/lib/data';
 import { getCriteriaByCategory } from '@/lib/framework';
 import { formatDate } from '@/lib/utils';
+import { answerSentence, projectJsonLd } from '@/lib/answer';
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
@@ -26,6 +27,14 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   return {
     title: `${project.name} – NotSoDeFi.com`,
     description: `Decentralization analysis for ${project.name}. Total Score: ${project.scores.totalScore}/10`,
+    openGraph: {
+      title: `${project.name} – NotSoDeFi.com`,
+      description: answerSentence(project),
+      url: `https://notsodefi.com/projects/${project.id}`,
+      siteName: 'NotSoDeFi.com',
+      type: 'website',
+    },
+    twitter: { card: 'summary_large_image' },
   };
 }
 
@@ -47,6 +56,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }}
+      />
       {/* Header */}
       <div className="mb-12">
         <Link
@@ -62,6 +75,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.symbol && <Badge>{project.symbol}</Badge>}
             </div>
             <p className="mt-2 text-white/60 max-w-2xl">{project.description}</p>
+            <p className="mt-3 text-sm text-white/70 max-w-2xl">{answerSentence(project)}</p>
             <p className="mt-2 text-sm text-white/40">
               Last updated: {formatDate(project.lastUpdated)}
             </p>

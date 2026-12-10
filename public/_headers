@@ -17,3 +17,7 @@
 
 /badge/*
   Cache-Control: public, max-age=3600
+
+/projects/*/opengraph-image
+  Content-Type: image/png
+  Cache-Control: public, max-age=3600
