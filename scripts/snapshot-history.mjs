@@ -2,13 +2,32 @@
 // Input: the JSON of /api/all-metrics. Only a small list of meaningful metrics is kept (no block heights).
 // Plain Node, no dependencies. Usage: node scripts/snapshot-history.mjs <all-metrics.json> [history.json] [YYYY-MM-DD]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 // Keep in step with WATCHED in src/lib/changes.ts (a test checks this).
 export const KEYS = [
   'totalNodes', 'nodes', 'connectedPeers', 'cloudPercentage', 'top5PoolConcentration',
-  'largestPoolPercentage', 'poolDiversity', 'hashrate', 'hashrate24h', 'difficulty',
+  'largestPoolPercentage', 'poolDiversity', 'nakamotoCoefficient', 'hashrate', 'hashrate24h', 'difficulty',
 ];
 export const MAX_DAYS = 800;
+
+// Measured values that feed the score (model v0.2). Criterion id -> metric key, per project.
+export const AUTO_CRITERIA = { bitcoin: { A1: 'nakamotoCoefficient', A2: 'top5PoolConcentration' } };
+
+/** The small file the score reads at build time: latest measured values for the auto criteria. */
+export function autoValues(date, apiJson) {
+  const today = pick(apiJson);
+  const values = {};
+  for (const [project, map] of Object.entries(AUTO_CRITERIA)) {
+    const got = {};
+    for (const [criterion, key] of Object.entries(map)) {
+      const v = today[project]?.[key];
+      if (typeof v === 'number') got[criterion] = v;
+    }
+    if (Object.keys(got).length > 0) values[project] = got;
+  }
+  return { version: 1, date, values };
+}
 
 export function pick(apiJson) {
   const out = {};
@@ -53,6 +72,9 @@ function main() {
     process.exit(1);
   }
   writeFileSync(historyFile, JSON.stringify(next, null, 1) + '\n');
+  const auto = autoValues(date, api);
+  const autoFile = join(dirname(historyFile), 'auto-values.json');
+  if (Object.keys(auto.values).length > 0) writeFileSync(autoFile, JSON.stringify(auto, null, 1) + '\n');
   console.log(`snapshot ${date}: ${Object.keys(next.days[date]).length} projects, ${Object.keys(next.days).length} days total`);
 }
 

@@ -1,0 +1,56 @@
+// Tests for model v0.2: measured pool values feed the Bitcoin score (src/lib/data/pools.ts, auto-pick.ts, snapshot-history.mjs)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+const { nakamotoCoefficient, top5Share } = await import('../src/lib/data/pools.ts');
+const { pickAuto, MAX_AGE_DAYS } = await import('../src/lib/data/auto-pick.ts');
+const { autoValues, AUTO_CRITERIA, KEYS } = await import('../scripts/snapshot-history.mjs');
+const { calculateProjectScores } = await import('../src/lib/framework/index.ts');
+
+const pools = { A: 30, B: 20, C: 15, D: 10, E: 8, F: 7, Unknown: 10 }; // total 100
+
+test('Nakamoto coefficient: fewest pools above 50 % of all blocks', () => {
+  assert.equal(nakamotoCoefficient(pools), 3); // 30+20=50 is not above 50, +15 = 65
+  assert.equal(nakamotoCoefficient({ A: 51, B: 49 }), 1);
+  assert.equal(nakamotoCoefficient({ A: 50, B: 50 }), 2);
+});
+
+test('Unknown blocks stay in the total but are no pool', () => {
+  assert.equal(nakamotoCoefficient({ A: 10, B: 10, Unknown: 80 }), null);
+});
+
+test('empty or broken input gives null, not a guess', () => {
+  assert.equal(nakamotoCoefficient({}), null);
+  assert.equal(top5Share({}), null);
+  assert.equal(nakamotoCoefficient({ A: NaN }), null);
+});
+
+test('top 5 share matches the fetcher basis (whole percent of all blocks)', () => {
+  assert.equal(top5Share(pools), 83);
+});
+
+const file = { version: 1, date: '2026-12-10', values: { bitcoin: { A2: 49 } } };
+
+test('fresh measured value is used, old one is not', () => {
+  const fresh = pickAuto(file, 'bitcoin', new Date('2026-12-12T00:00:00Z'));
+  assert.deepEqual(fresh?.values, { A2: 49 });
+  assert.equal(pickAuto(file, 'bitcoin', new Date(`2026-12-${10 + MAX_AGE_DAYS + 1}T00:00:00Z`)), null);
+  assert.equal(pickAuto(file, 'monero', new Date('2026-12-12T00:00:00Z')), null);
+});
+
+test('daily snapshot writes the auto values for Bitcoin only, and only what was measured', () => {
+  const api = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49, nakamotoCoefficient: 4, totalNodes: 1 } }, monero: { metrics: { hashrate24h: 1 } } } };
+  assert.deepEqual(autoValues('2026-12-10', api).values, { bitcoin: { A1: 4, A2: 49 } });
+  const partial = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49 } } } };
+  assert.deepEqual(autoValues('2026-12-10', partial).values, { bitcoin: { A2: 49 } });
+  assert.deepEqual(autoValues('2026-12-10', { metrics: {} }).values, {});
+  assert.ok(KEYS.includes('nakamotoCoefficient'));
+  assert.deepEqual(Object.keys(AUTO_CRITERIA), ['bitcoin']);
+});
+
+test('the rubric is unchanged: 49 % top-5 share scores 5.1, 55 % scores 4.5', () => {
+  const base = { A1: 5, A3: 2, A4: 45, A5: 0, B1: 0, B2: 0, B3: 0, B4: null, B5: 0, B6: 0, C1: 0, C2: 0, C3: 0 };
+  const a2 = (v) => calculateProjectScores({ ...base, A2: v }).criterionScores.find((c) => c.criterionId === 'A2').score;
+  assert.equal(a2(49), 5.1);
+  assert.equal(a2(55), 4.5);
+});

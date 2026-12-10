@@ -10,6 +10,7 @@
 
 import type { Project } from '@/lib/framework';
 import { calculateProjectScores } from '@/lib/framework';
+import { autoValues } from '@/lib/data/auto-values';
 
 /**
  * Raw assessment values with detailed sourcing.
@@ -41,7 +42,7 @@ const rawValues: Record<string, number | null> = {
   A1: 5,
 
   /**
-   * A2: Validator/Miner Concentration = 55%
+   * A2: Validator/Miner Concentration (model v0.2: measured daily, 55% is only the fallback)
    *
    * Share of hashrate controlled by top 5 pools.
    * Source: https://miningpoolstats.stream/bitcoin (Dec 2025)
@@ -239,6 +240,9 @@ const rawValues: Record<string, number | null> = {
   C3: 0,
 };
 
+// Model v0.2: A1 and A2 come from the daily pool measurements while they are fresh; the values above are the fallback.
+const auto = autoValues('bitcoin');
+
 export const bitcoin: Project = {
   id: 'bitcoin',
   name: 'Bitcoin',
@@ -248,8 +252,9 @@ export const bitcoin: Project = {
   website: 'https://bitcoin.org',
   description:
     'The first decentralized cryptocurrency. Proof-of-Work consensus with no central authority.',
-  scores: calculateProjectScores(rawValues),
+  scores: calculateProjectScores({ ...rawValues, ...(auto?.values ?? {}) }),
   lastUpdated: '2026-01-09',
+  auto: auto ? { criteria: Object.keys(auto.values).sort(), date: auto.date } : undefined,
   sources: [
     'https://nakaflow.io',
     'https://miningpoolstats.stream/bitcoin',

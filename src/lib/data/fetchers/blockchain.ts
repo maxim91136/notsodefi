@@ -9,6 +9,7 @@
 
 import { BaseFetcher, type FetcherConfig } from './base';
 import type { RawDataPoint } from '../sources';
+import { nakamotoCoefficient } from '../pools';
 
 /** Pool distribution response: { "Foundry USA": 250, "AntPool": 150, ... } */
 type PoolDistribution = Record<string, number>;
@@ -51,6 +52,16 @@ export class BlockchainFetcher extends BaseFetcher {
     const concentration = Math.round((top5Blocks / totalBlocks) * 100);
 
     return this.createDataPoint(concentration, 1.0);
+  }
+
+  /**
+   * Nakamoto coefficient of mining pools: fewest pools with more than 50 % of blocks (5-day window).
+   */
+  async getNakamotoCoefficient(): Promise<RawDataPoint | null> {
+    const pools = await this.fetchPoolDistribution('5days');
+    if (!pools) return null;
+    const n = nakamotoCoefficient(pools);
+    return n === null ? null : this.createDataPoint(n, 1.0);
   }
 
   /**

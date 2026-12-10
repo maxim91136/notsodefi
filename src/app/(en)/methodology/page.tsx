@@ -250,6 +250,32 @@ export default function MethodologyPage() {
         </div>
       </section>
 
+      {/* Model versions */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-4">Model versions</h2>
+        <div className="space-y-4 text-white/80">
+          <p>
+            <strong>Version 0.2, 10 December 2026.</strong> Two criteria are now taken from the daily measurements instead of a
+            hand-kept value: A1 (Nakamoto coefficient of mining pools) and A2 (share of the top 5 pools). Both are computed from the
+            block counts per pool of the last five days (Blockchain.info). A1 is the smallest number of pools whose combined share
+            of all blocks is above 50 %. Blocks without a known pool count in the total.
+          </p>
+          <p>
+            <strong>Why.</strong> Pool shares change from week to week. A value that is entered by hand is out of date within
+            weeks, and the page then shows an old score next to fresh network figures. Measured values keep both in step.
+          </p>
+          <p>
+            <strong>Scope.</strong> For now this applies to Bitcoin only, because the daily data contains a full pool breakdown
+            only for Bitcoin. All other criteria and all other projects stay hand-rated. A measured value counts for at most 14
+            days; if the daily data stops, the hand-kept value is used again. The mapping from value to score (the rubric above)
+            is unchanged.
+          </p>
+          <p>
+            <strong>Version 0.1.</strong> All 14 criteria rated by hand from public sources.
+          </p>
+        </div>
+      </section>
+
       {/* Data Sources & Objectivity */}
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-4">Data Sources &amp; Objectivity</h2>

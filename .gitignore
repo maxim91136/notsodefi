@@ -44,3 +44,4 @@ next-env.d.ts
 /data/*.json
 !/data/history.json
 !/data/news.json
+!/data/auto-values.json
