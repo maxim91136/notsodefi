@@ -381,10 +381,10 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               {de ? 'Projekt' : 'Project'}<SortIcon field="name" sortField={sortField} sortDir={sortDir} />
             </th>
             <th className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50">
-              Category
+              {de ? 'Kategorie' : 'Category'}
             </th>
             <th className="hidden md:table-cell text-center py-3 px-4 text-sm font-medium text-white/50">
-              Consensus
+              {de ? 'Konsens' : 'Consensus'}
             </th>
             <th
               className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
