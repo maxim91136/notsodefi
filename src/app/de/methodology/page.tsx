@@ -129,7 +129,7 @@ export default function MethodologyPageDe() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold text-green-400 mb-2">Fairness Score (C1–C3)</h3>
+            <h3 className="text-lg font-semibold text-yellow-400 mb-2">Fairness Score (C1–C3)</h3>
             <ul className="list-disc list-inside space-y-1 ml-2">
               {fairnessCriteria.map((c) => (
                 <li key={c.id}>

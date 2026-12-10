@@ -152,12 +152,12 @@ function CriteriaForm({
   const borderColors = {
     blue: 'border-blue-500/30',
     purple: 'border-purple-500/30',
-    green: 'border-green-500/30',
+    green: 'border-yellow-500/30',
   };
   const textColors = {
     blue: 'text-blue-400',
     purple: 'text-purple-400',
-    green: 'text-green-400',
+    green: 'text-yellow-400',
   };
 
   return (
@@ -232,7 +232,7 @@ function ScoreRow({
   const textColors = {
     blue: 'text-blue-400',
     purple: 'text-purple-400',
-    green: 'text-green-400',
+    green: 'text-yellow-400',
   };
 
   return (

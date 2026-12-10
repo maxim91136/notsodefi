@@ -346,7 +346,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                 <div className="flex gap-3">
                   <span>Chain: <span className="text-blue-400">{fmt1(lang, project.scores.chainScore)}</span></span>
                   <span>Control: <span className="text-purple-400">{fmt1(lang, project.scores.controlScore)}</span></span>
-                  <span>{de ? 'Fair' : 'Fair'}: <span className="text-green-400">{fmt1(lang, project.scores.fairnessScore)}</span></span>
+                  <span>{de ? 'Fair' : 'Fair'}: <span className="text-yellow-400">{fmt1(lang, project.scores.fairnessScore)}</span></span>
                 </div>
                 <span className="text-white/30">→</span>
               </div>
@@ -408,7 +408,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               Control<SortIcon field="control" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-green-400 cursor-pointer hover:text-green-300"
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-yellow-400 cursor-pointer hover:text-yellow-300"
               onClick={() => toggleSort('fairness')}
               title={de ? 'Fairness der Token-Verteilung (20 %): Insider-Anteile, Zugang zur Governance' : 'Token Distribution Fairness (20%): Insider Allocation, Governance Accessibility'}
             >
@@ -543,7 +543,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                       <div className="text-white/30">Control</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-green-400">{fmt1(lang, p.scores.fairnessScore)}</div>
+                      <div className="text-yellow-400">{fmt1(lang, p.scores.fairnessScore)}</div>
                       <div className="text-white/30">Fairness</div>
                     </div>
                   </div>

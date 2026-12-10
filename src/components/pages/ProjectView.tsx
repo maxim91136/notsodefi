@@ -127,9 +127,9 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         </Card>
 
         {/* Fairness Score */}
-        <Card className="border-green-500/30">
+        <Card className="border-yellow-500/30">
           <CardHeader>
-            <h2 className="font-semibold text-green-400">Fairness Score</h2>
+            <h2 className="font-semibold text-yellow-400">Fairness Score</h2>
             <p className="text-sm text-white/50">
               {de ? 'Fairness bei Start und Verteilung' : 'Launch and distribution fairness'}
             </p>
