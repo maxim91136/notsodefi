@@ -27,6 +27,14 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   return {
     title: `${project.name} – NotSoDeFi.com`,
     description: `Decentralization analysis for ${project.name}. Total Score: ${project.scores.totalScore}/10`,
+    openGraph: {
+      title: `${project.name} – NotSoDeFi.com`,
+      description: answerSentence(project),
+      url: `https://notsodefi.com/projects/${project.id}`,
+      siteName: 'NotSoDeFi.com',
+      type: 'website',
+    },
+    twitter: { card: 'summary_large_image' },
   };
 }
 

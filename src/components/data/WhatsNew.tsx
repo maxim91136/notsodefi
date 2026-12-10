@@ -1,0 +1,37 @@
+import Link from 'next/link';
+import { Card, CardContent, CardHeader } from '@/components/ui';
+import { latestNews } from '@/lib/news';
+
+/** The five latest entries of data/news.json, with a link to the Atom feed. Static, no tracking. */
+export function WhatsNew() {
+  const items = latestNews(5);
+  return (
+    <section className="mb-12" aria-labelledby="whats-new">
+      <Card>
+        <CardHeader>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="whats-new" className="font-semibold">What&apos;s new</h2>
+            <a href="/feed.xml" className="text-sm text-white/60 underline hover:text-white">
+              Atom feed
+            </a>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <ul className="space-y-3">
+            {items.map((e) => (
+              <li key={e.date + e.title} className="text-sm">
+                <time dateTime={e.date} className="font-mono text-white/50 mr-2">
+                  {e.date}
+                </time>
+                <Link href={e.link} className="text-white underline hover:text-white/80">
+                  {e.title}
+                </Link>
+                <p className="text-white/60 mt-1">{e.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
