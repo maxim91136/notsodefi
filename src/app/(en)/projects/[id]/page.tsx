@@ -30,7 +30,6 @@ export async function generateMetadata({ params }: ProjectPageProps) {
       siteName: 'NotSoDeFi.com',
       type: 'website',
     },
-    twitter: { card: 'summary_large_image' },
   };
 }
 

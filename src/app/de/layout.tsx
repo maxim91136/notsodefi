@@ -20,12 +20,7 @@ export const metadata: Metadata = {
     siteName: 'NotSoDeFi.com',
     locale: 'de_DE',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'NotSoDeFi.com – Wie dezentral ist ein Krypto-Projekt wirklich?',
-    description:
-      'Ein offenes Bewertungsmodell für die Dezentralisierung von Blockchains und Protokollen.',
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'NotSoDeFi.com' }],
   },
   alternates: alternates('/', 'de'),
   robots: {
