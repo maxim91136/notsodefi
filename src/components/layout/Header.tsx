@@ -97,6 +97,7 @@ function LangSwitch({ lang }: { lang: Lang }) {
       >
         EN
       </a>
+      <span aria-hidden="true" className="select-none self-stretch w-px bg-white/40" />
       <a
         href={lang === 'de' ? undefined : href}
         hrefLang="de"
