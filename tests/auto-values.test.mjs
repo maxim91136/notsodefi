@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-const { nakamotoCoefficient, top5Share } = await import('../src/lib/data/pools.ts');
+const { nakamotoCoefficient, top5Share, unknownShare } = await import('../src/lib/data/pools.ts');
 const { pickAuto, MAX_AGE_DAYS } = await import('../src/lib/data/auto-pick.ts');
-const { autoValues, AUTO_CRITERIA, KEYS } = await import('../scripts/snapshot-history.mjs');
+const { autoValues, AUTO_CRITERIA, KEYS, MAX_UNKNOWN_SHARE } = await import('../scripts/snapshot-history.mjs');
 const { calculateProjectScores } = await import('../src/lib/framework/index.ts');
 
 const pools = { A: 30, B: 20, C: 15, D: 10, E: 8, F: 7, Unknown: 10 }; // total 100
@@ -39,13 +39,25 @@ test('fresh measured value is used, old one is not', () => {
 });
 
 test('daily snapshot writes the auto values for Bitcoin only, and only what was measured', () => {
-  const api = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49, nakamotoCoefficient: 4, totalNodes: 1 } }, monero: { metrics: { hashrate24h: 1 } } } };
+  const api = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49, nakamotoCoefficient: 4, totalNodes: 1, poolUnknownShare: 3 } }, monero: { metrics: { hashrate24h: 1 } } } };
   assert.deepEqual(autoValues('2026-12-10', api).values, { bitcoin: { A1: 4, A2: 49 } });
-  const partial = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49 } } } };
+  const partial = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49, poolUnknownShare: 3 } } } };
   assert.deepEqual(autoValues('2026-12-10', partial).values, { bitcoin: { A2: 49 } });
   assert.deepEqual(autoValues('2026-12-10', { metrics: {} }).values, {});
   assert.ok(KEYS.includes('nakamotoCoefficient'));
   assert.deepEqual(Object.keys(AUTO_CRITERIA), ['bitcoin']);
+});
+
+test('unknown share counts blocks without a known pool', () => {
+  assert.equal(unknownShare(pools), 10);
+  assert.equal(unknownShare({ A: 10, Unknown: 0 }), 0);
+});
+
+test('no auto values when too many blocks have no known pool, or when the share is missing', () => {
+  const m = (u) => ({ metrics: { bitcoin: { metrics: { top5PoolConcentration: 48, nakamotoCoefficient: 3, ...(u === undefined ? {} : { poolUnknownShare: u }) } } } });
+  assert.deepEqual(autoValues('2026-12-11', m(MAX_UNKNOWN_SHARE + 1)).values, {});
+  assert.deepEqual(autoValues('2026-12-11', m(undefined)).values, {});
+  assert.deepEqual(autoValues('2026-12-11', m(MAX_UNKNOWN_SHARE)).values, { bitcoin: { A1: 3, A2: 48 } });
 });
 
 test('the rubric is unchanged: 49 % top-5 share scores 5.1, 55 % scores 4.5', () => {
