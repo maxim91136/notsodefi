@@ -46,7 +46,7 @@ export function projectJsonLd(p: Pick<Project, 'id' | 'name' | 'scores' | 'lastU
         description: de ? 'Chain-, Control- und Fairness-Wertung (0 bis 10) und die gewichtete Gesamtwertung. Bildungsdaten, keine Anlageberatung.' : 'Chain, Control and Fairness score (0 to 10) and the weighted total. Educational data, not financial advice.',
         url,
         dateModified: p.lastUpdated,
-        creator: { '@id': 'https://dreierlabs.com/#steve' },
+        creator: { '@type': 'Person', '@id': 'https://dreierlabs.com/#steve', name: 'Steve Dreier', url: 'https://dreierlabs.com/' },
         isAccessibleForFree: true,
         variableMeasured: [
           { '@type': 'PropertyValue', name: de ? 'Gesamtwertung' : 'Total score', value: s.totalScore, minValue: 0, maxValue: 10 },
