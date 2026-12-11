@@ -18,6 +18,15 @@ test('JSON-LD is valid JSON with page and dataset', () => {
   assert.deepEqual(ld['@graph'].map((n) => n['@type']), ['WebPage', 'Dataset']);
 });
 
+test('Dataset has an inline Person as creator and no isPartOf (Search Console)', () => {
+  for (const lang of ['en', 'de']) {
+    const ds = projectJsonLd(projects[0], lang)['@graph'].find((n) => n['@type'] === 'Dataset');
+    assert.equal(ds.creator['@type'], 'Person');
+    assert.ok(ds.creator.name);
+    assert.equal(ds.isPartOf, undefined);
+  }
+});
+
 test('llms.txt lists every project page', () => {
   const txt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
   for (const p of projects) assert.ok(txt.includes(`https://notsodefi.com/projects/${p.id}`), p.id);
