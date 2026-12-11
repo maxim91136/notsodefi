@@ -254,7 +254,7 @@ export default function MethodologyPageDe() {
           <p>
             <strong>Version 0.2, 10. Dezember 2026.</strong> Zwei Kriterien kommen jetzt aus den täglichen Messungen statt aus einem
             von Hand gepflegten Wert: A1 (Nakamoto-Koeffizient der Mining-Pools) und A2 (Anteil der fünf größten Pools). Beide werden
-            aus den Blockzahlen je Pool der letzten fünf Tage berechnet (Blockchain.info). A1 ist die kleinste Zahl von Pools, die
+            aus den Blockzahlen je Pool der letzten sieben Tage berechnet (mempool.space; bis 11. Dezember 2026 Blockchain.info, das zu viele Blöcke keinem Pool zuordnete). A1 ist die kleinste Zahl von Pools, die
             zusammen mehr als 50 % aller Blöcke haben. Blöcke ohne bekannten Pool zählen in der Gesamtzahl mit.
           </p>
           <p>

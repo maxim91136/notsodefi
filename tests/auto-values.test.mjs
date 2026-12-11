@@ -66,3 +66,12 @@ test('the rubric is unchanged: 49 % top-5 share scores 5.1, 55 % scores 4.5', ()
   assert.equal(a2(49), 5.1);
   assert.equal(a2(55), 4.5);
 });
+
+test('mempool.space answer becomes block counts per pool, unlisted blocks count as Unknown', async () => {
+  const { toDistribution } = await import('../src/lib/data/fetchers/mempool.ts');
+  const d = toDistribution({ blockCount: 100, pools: [{ name: 'A', blockCount: 40 }, { name: 'B', blockCount: 30 }, { name: 'Unknown', blockCount: 5 }] });
+  assert.deepEqual(d, { A: 40, B: 30, Unknown: 30 });
+  assert.equal(nakamotoCoefficient(d), 2);
+  assert.equal(unknownShare(d), 30);
+  assert.equal(toDistribution({ blockCount: 0, pools: [] }), null);
+});

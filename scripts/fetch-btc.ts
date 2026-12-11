@@ -2,7 +2,7 @@
 /**
  * Fetch Bitcoin Network Data
  *
- * Uses Bitnodes + Blockchain.info APIs to fetch decentralization metrics.
+ * Uses Bitnodes + mempool.space APIs to fetch decentralization metrics.
  * Saves results to data/bitcoin.json
  *
  * Usage: npx tsx scripts/fetch-btc.ts [--full]
@@ -12,7 +12,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import { getBitnodesFetcher } from '../src/lib/data/fetchers/bitnodes';
-import { getBlockchainFetcher } from '../src/lib/data/fetchers/blockchain';
+import { getMempoolPoolsFetcher } from '../src/lib/data/fetchers/mempool';
 import { bitcoin } from '../src/lib/data/projects/bitcoin';
 
 interface BitcoinData {
@@ -37,7 +37,7 @@ async function main() {
   console.log('Fetching Bitcoin network data...\n');
 
   const bitnodes = getBitnodesFetcher();
-  const blockchain = getBlockchainFetcher();
+  const blockchain = getMempoolPoolsFetcher(); // pool figures from mempool.space (7 days)
 
   const data: BitcoinData = {
     lastUpdated: new Date().toISOString(),
@@ -93,8 +93,8 @@ async function main() {
     }
   }
 
-  // 2. Fetch mining pool data (Blockchain.info - no rate limit)
-  console.log('\n2. Fetching mining pool data (Blockchain.info)...');
+  // 2. Fetch mining pool data (mempool.space, 7 days, one request)
+  console.log('\n2. Fetching mining pool data (mempool.space)...');
   try {
     const top5 = await blockchain.getTop5PoolConcentration();
     if (top5) {
