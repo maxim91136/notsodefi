@@ -5,6 +5,7 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Changed
+- Cloudflare Web Analytics switched off (no beacon script is loaded); the site still sets no cookies and uses no tracking.
 - Model v0.2 (2026-12-10): Bitcoin criteria A1 (Nakamoto coefficient of mining pools) and A2 (top-5 pool share) are taken from the daily measurements (`data/auto-values.json`, written by the history workflow) instead of hand-kept values; a value counts for at most 14 days, then the hand-kept value is used again. Rubric unchanged. Effect today: Bitcoin A2 4.5 → 5.1, Chain 6.2 → 6.4, total 7.8 → 7.9. All other projects unchanged.
 
 ### Added
