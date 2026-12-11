@@ -51,7 +51,7 @@ export function HomeView({ lang }: { lang: Lang }) {
           </p>
           <p className="font-mono text-sm text-white/80 mb-7">
             {t('Benchmark: Bitcoin scores', 'Maßstab: Bitcoin erreicht')} {fmt1(lang, bitcoin.scores.totalScore)} {t('out of 10', 'von 10')}
-            {' '}({t('scores reviewed', 'Wertung geprüft am')} {bitcoin.lastUpdated}).
+            {' '}({t('score reviewed on', 'Wertung geprüft am')} {bitcoin.lastUpdated}; {t('network figures update daily', 'Netzzahlen werden täglich aktualisiert')}).
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href={href('/projects')} className="px-6 py-3 bg-white text-black font-medium rounded-md font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors">
@@ -80,8 +80,8 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       <p className="mb-14 max-w-3xl text-sm text-white/60">
         {t(
-          'The framework currently covers protocols without a controlling legal entity. Coverage may expand as the methodology is refined. Decentralization ≠ price.',
-          'Das Modell deckt derzeit Protokolle ohne kontrollierende Rechtsperson ab. Der Umfang kann wachsen, wenn die Methodik weiterentwickelt wird. Dezentralisierung ≠ Kurs.',
+          'The framework currently covers open, permissionless protocols. Some have a foundation (Ethereum, for example); the score weighs how much control it actually has. Coverage may expand as the methodology is refined. Decentralization ≠ price.',
+          'Das Modell deckt derzeit offene, erlaubnisfreie Protokolle ab. Manche haben eine Stiftung (etwa Ethereum); die Wertung misst, wie viel Kontrolle sie tatsächlich hat. Der Umfang kann wachsen, wenn die Methodik weiterentwickelt wird. Dezentralisierung ≠ Kurs.',
         )}{' '}
         {de && (
           <>
