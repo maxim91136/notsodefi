@@ -20,12 +20,7 @@ export const metadata: Metadata = {
     siteName: 'NotSoDeFi.com',
     locale: 'en_US',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'NotSoDeFi.com – Measuring Real Decentralization',
-    description:
-      'A framework for objectively measuring blockchain and protocol decentralization.',
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'NotSoDeFi.com' }],
   },
   alternates: alternates('/', 'en'),
   robots: {

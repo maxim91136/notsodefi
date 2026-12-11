@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/csp.mjs && node scripts/slashes.mjs",
+    "build": "next build && node scripts/ohne-x.mjs && node scripts/csp.mjs && node scripts/slashes.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "node --import ./tests/ts-hooks.mjs --test 'tests/*.test.mjs'"

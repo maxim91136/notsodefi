@@ -31,7 +31,6 @@ export async function generateMetadata({ params }: ProjectPageProps) {
       locale: 'de_DE',
       type: 'website',
     },
-    twitter: { card: 'summary_large_image' },
   };
 }
 
