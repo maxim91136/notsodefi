@@ -5,6 +5,7 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Fixed
+- Bitcoin pool figures (top-5 share, largest pool, diversity, Nakamoto coefficient, unknown share) now come from mempool.space (7-day window) instead of Blockchain.info. Checked 2026-12-11 in a browser: 932 blocks, 1 % unknown, top-5 share 78 %, Nakamoto coefficient 3.
 - Model v0.2 quality gate (2026-12-11): pool figures from Blockchain.info only feed the score if at most 10 % of blocks have no known pool. On 2026-12-11 the source showed only 4 pools above 1 % and a top-5 share of 48 %, far below other public counts, so the share was depressed by unattributed blocks. Bitcoin A1/A2 fall back to the hand-kept values until the source is reliable again.
 
 ### Changed

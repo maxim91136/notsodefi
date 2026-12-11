@@ -257,7 +257,7 @@ export default function MethodologyPage() {
           <p>
             <strong>Version 0.2, 10 December 2026.</strong> Two criteria are now taken from the daily measurements instead of a
             hand-kept value: A1 (Nakamoto coefficient of mining pools) and A2 (share of the top 5 pools). Both are computed from the
-            block counts per pool of the last five days (Blockchain.info). A1 is the smallest number of pools whose combined share
+            block counts per pool of the last seven days (mempool.space; until 11 December 2026 Blockchain.info, which left too many blocks without a pool). A1 is the smallest number of pools whose combined share
             of all blocks is above 50 %. Blocks without a known pool count in the total.
           </p>
           <p>
