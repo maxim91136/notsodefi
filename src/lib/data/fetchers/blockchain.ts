@@ -9,7 +9,7 @@
 
 import { BaseFetcher, type FetcherConfig } from './base';
 import type { RawDataPoint } from '../sources';
-import { nakamotoCoefficient } from '../pools';
+import { nakamotoCoefficient, unknownShare } from '../pools';
 
 /** Pool distribution response: { "Foundry USA": 250, "AntPool": 150, ... } */
 type PoolDistribution = Record<string, number>;
@@ -62,6 +62,16 @@ export class BlockchainFetcher extends BaseFetcher {
     if (!pools) return null;
     const n = nakamotoCoefficient(pools);
     return n === null ? null : this.createDataPoint(n, 1.0);
+  }
+
+  /**
+   * Share of blocks without a known pool (5-day window), whole percent.
+   */
+  async getUnknownShare(): Promise<RawDataPoint | null> {
+    const pools = await this.fetchPoolDistribution('5days');
+    if (!pools) return null;
+    const u = unknownShare(pools);
+    return u === null ? null : this.createDataPoint(u, 1.0);
   }
 
   /**

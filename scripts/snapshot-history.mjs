@@ -14,11 +14,16 @@ export const MAX_DAYS = 800;
 // Measured values that feed the score (model v0.2). Criterion id -> metric key, per project.
 export const AUTO_CRITERIA = { bitcoin: { A1: 'nakamotoCoefficient', A2: 'top5PoolConcentration' } };
 
+// Pool figures only count if at most this share of blocks has no known pool (otherwise shares are too low).
+export const MAX_UNKNOWN_SHARE = 10;
+
 /** The small file the score reads at build time: latest measured values for the auto criteria. */
 export function autoValues(date, apiJson) {
   const today = pick(apiJson);
   const values = {};
   for (const [project, map] of Object.entries(AUTO_CRITERIA)) {
+    const unknown = apiJson?.metrics?.[project]?.metrics?.poolUnknownShare;
+    if (typeof unknown !== 'number' || !Number.isFinite(unknown) || unknown > MAX_UNKNOWN_SHARE) continue;
     const got = {};
     for (const [criterion, key] of Object.entries(map)) {
       const v = today[project]?.[key];
@@ -74,7 +79,7 @@ function main() {
   writeFileSync(historyFile, JSON.stringify(next, null, 1) + '\n');
   const auto = autoValues(date, api);
   const autoFile = join(dirname(historyFile), 'auto-values.json');
-  if (Object.keys(auto.values).length > 0) writeFileSync(autoFile, JSON.stringify(auto, null, 1) + '\n');
+  writeFileSync(autoFile, JSON.stringify(auto, null, 1) + '\n'); // also when empty: an unreliable day must not keep an old value alive
   console.log(`snapshot ${date}: ${Object.keys(next.days[date]).length} projects, ${Object.keys(next.days).length} days total`);
 }
 

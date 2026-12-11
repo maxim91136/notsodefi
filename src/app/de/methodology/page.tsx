@@ -264,8 +264,8 @@ export default function MethodologyPageDe() {
           </p>
           <p>
             <strong>Geltungsbereich.</strong> Vorerst gilt das nur für Bitcoin, weil die Tagesdaten nur dort die vollständige
-            Pool-Aufteilung enthalten. Alle anderen Kriterien und alle anderen Projekte bleiben von Hand bewertet. Ein gemessener Wert
-            gilt höchstens 14 Tage; bricht die tägliche Messung ab, gilt wieder der von Hand gepflegte Wert. Die Zuordnung von Wert zu
+            Pool-Aufteilung enthalten. Alle anderen Kriterien und alle anderen Projekte bleiben von Hand bewertet. Ein Messtag zählt nur, wenn höchstens 10 % der Blöcke keinem bekannten Pool zugeordnet sind (sonst fallen die Anteile zu
+            niedrig aus), und ein gemessener Wert gilt höchstens 14 Tage; bricht die tägliche Messung ab, gilt wieder der von Hand gepflegte Wert. Die Zuordnung von Wert zu
             Note (das Raster oben) ist unverändert.
           </p>
           <p>

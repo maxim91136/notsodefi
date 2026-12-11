@@ -266,8 +266,8 @@ export default function MethodologyPage() {
           </p>
           <p>
             <strong>Scope.</strong> For now this applies to Bitcoin only, because the daily data contains a full pool breakdown
-            only for Bitcoin. All other criteria and all other projects stay hand-rated. A measured value counts for at most 14
-            days; if the daily data stops, the hand-kept value is used again. The mapping from value to score (the rubric above)
+            only for Bitcoin. All other criteria and all other projects stay hand-rated. A measured day counts only if at most 10 % of the blocks have no known pool (otherwise the shares come out too low),
+            and a measured value counts for at most 14 days; if the daily data stops, the hand-kept value is used again. The mapping from value to score (the rubric above)
             is unchanged.
           </p>
           <p>

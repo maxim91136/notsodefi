@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Model v0.2 quality gate (2026-12-11): pool figures from Blockchain.info only feed the score if at most 10 % of blocks have no known pool. On 2026-12-11 the source showed only 4 pools above 1 % and a top-5 share of 48 %, far below other public counts, so the share was depressed by unattributed blocks. Bitcoin A1/A2 fall back to the hand-kept values until the source is reliable again.
+
 ### Changed
 - Cloudflare Web Analytics switched off (no beacon script is loaded); the site still sets no cookies and uses no tracking.
 - Model v0.2 (2026-12-10): Bitcoin criteria A1 (Nakamoto coefficient of mining pools) and A2 (top-5 pool share) are taken from the daily measurements (`data/auto-values.json`, written by the history workflow) instead of hand-kept values; a value counts for at most 14 days, then the hand-kept value is used again. Rubric unchanged. Effect today: Bitcoin A2 4.5 → 5.1, Chain 6.2 → 6.4, total 7.8 → 7.9. All other projects unchanged.

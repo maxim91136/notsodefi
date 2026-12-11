@@ -27,6 +27,7 @@ interface BitcoinData {
     largestPoolPercentage: number | null;
     poolDiversity: number | null;
     nakamotoCoefficient: number | null;
+    poolUnknownShare: number | null;
     nodesStaleSince?: string | null;
   };
   fetchStatus: 'success' | 'partial' | 'failed';
@@ -48,6 +49,7 @@ async function main() {
       largestPoolPercentage: null,
       poolDiversity: null,
       nakamotoCoefficient: null,
+      poolUnknownShare: null,
     },
     fetchStatus: 'failed',
   };
@@ -127,6 +129,13 @@ async function main() {
       data.metrics.nakamotoCoefficient = nakamoto.value as number;
       console.log(`   Nakamoto coefficient (pools): ${nakamoto.value}`);
       successCount++;
+    } else {
+      console.log('   Nakamoto coefficient (pools): not reachable with known pools');
+    }
+    const unknown = await blockchain.getUnknownShare();
+    if (unknown) {
+      data.metrics.poolUnknownShare = unknown.value as number;
+      console.log(`   Blocks without known pool: ${unknown.value}%`);
     }
   } catch (e) {
     console.log('   Error:', e);
