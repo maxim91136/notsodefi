@@ -1,0 +1,120 @@
+/* Lightning section. */
+.nsp .lt-method {
+  font-size: 14px !important;
+  color: var(--faint) !important;
+}
+.nsp .lt-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s5);
+  margin-bottom: var(--s6);
+}
+.nsp .lt-big {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--net, var(--shared));
+}
+.nsp .lt-figures p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: var(--s2) 0 0;
+}
+.nsp .lt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.nsp .lt-table th,
+.nsp .lt-table td {
+  text-align: left;
+  padding: var(--s3) var(--s3) var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.nsp .lt-table thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.nsp .lt-table tbody th {
+  font-weight: 500;
+  color: var(--text);
+}
+.nsp .lt-table .r {
+  text-align: right;
+}
+.nsp .lt-table td {
+  color: var(--text);
+}
+.nsp .lt-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.nsp .lt-bar-col {
+  width: 26%;
+}
+.nsp .lt-bar {
+  display: block;
+  height: 6px;
+  background: var(--ink-3);
+  border-radius: 3px;
+}
+.nsp .lt-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--net, var(--shared));
+  opacity: 0.85;
+}
+.nsp .lt-also {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.nsp .lt-also > span + span {
+  margin-left: var(--s3);
+}
+.nsp .lt-also .dot {
+  width: 6px;
+  height: 6px;
+  vertical-align: 1px;
+}
+.nsp .muted-txt {
+  color: var(--faint);
+}
+.nsp .lt-note {
+  font-size: 13px;
+  color: var(--faint);
+  margin: var(--s3) 0 0;
+}
+.nsp .lt-note .dot {
+  vertical-align: 1px;
+}
+@media (max-width: 700px) {
+  .nsp .lt-figures {
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+  }
+  .nsp .lt-figures > div {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: var(--s3);
+  }
+  .nsp .lt-big {
+    font-size: 40px;
+  }
+  .nsp .lt-figures p {
+    margin: 0;
+  }
+  .nsp .lt-bar-col {
+    display: none;
+  }
+}
+.nsp .lt-hollow {
+  color: var(--text-2) !important;
+  font-size: 14px !important;
+}

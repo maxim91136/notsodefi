@@ -1,0 +1,468 @@
+/* Top bar, hero and scene frame. */
+.nsp .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #0b0c0e;
+  border-bottom: 1px solid var(--line);
+}
+.nsp .topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.nsp .topbar-home {
+  text-decoration: none;
+  color: var(--text);
+}
+.nsp .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.nsp .topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.nsp .explainer-short {
+  display: none;
+}
+
+.nsp .hero {
+  padding: var(--s8) 0 var(--s9);
+}
+.nsp .hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s6);
+  align-items: center;
+}
+.nsp .hero-copy {
+  grid-column: span 5;
+}
+.nsp .hero-visual {
+  grid-column: span 7;
+  min-width: 0;
+}
+.nsp .hero-status {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 var(--s5);
+}
+.nsp .live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 0 3px rgba(99, 181, 140, 0.18);
+}
+.nsp .hero h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 var(--s5);
+  text-wrap: balance;
+}
+.nsp .hero-ask {
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 var(--s3);
+  max-width: 46ch;
+}
+.nsp .hero-why {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0 0 var(--s3);
+  max-width: 46ch;
+}
+.nsp .hero-text {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 0 0 var(--s3);
+  max-width: 46ch;
+}
+.nsp .hero-links {
+  margin: 0 0 var(--s7);
+  font-size: 16px;
+}
+.nsp .hero-facts {
+  margin: 0;
+  display: grid;
+  gap: var(--s5);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s5);
+}
+.nsp .hero-facts div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: baseline;
+  gap: var(--s4);
+}
+.nsp .hero-facts dt {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1;
+}
+.nsp .hero-facts dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-2);
+}
+.nsp .noscript-note {
+  margin-top: var(--s5);
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.nsp .scene-frame {
+  position: relative;
+  height: min(72vh, 660px);
+  min-height: 420px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.nsp .scene-legend {
+  display: flex;
+  gap: var(--s3);
+  align-items: baseline;
+  margin: var(--s3) 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.nsp .scene-legend .legend-line {
+  flex-shrink: 0;
+  transform: translateY(-3px);
+}
+.nsp .scene-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.nsp .legend-line {
+  width: 16px;
+  height: 2px;
+  background: var(--shared);
+}
+
+/* Explainer overlay */
+.nsp .explainer-overlay {
+  position: fixed;
+  inset: 0;
+  /* Above the scene's HTML labels, which use very high z-indexes. */
+  z-index: 2147483647;
+  background: rgba(5, 6, 7, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s7) var(--s4) var(--s4);
+}
+.nsp .explainer-frame {
+  position: relative;
+  height: min(86vh, calc((100vw - 2rem) * 16 / 9));
+  aspect-ratio: 9 / 16;
+}
+.nsp .explainer-frame video {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--ink);
+}
+.nsp .explainer-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+}
+
+@media (max-width: 1100px) {
+  .nsp .hero h1 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 900px) {
+  .nsp .hero {
+    padding: var(--s6) 0 var(--s8);
+  }
+  /* Phone order: headline and intro, then the map, then the two key numbers. */
+  .nsp .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .nsp .hero-copy {
+    display: contents;
+  }
+  .nsp .hero-status { order: 1; }
+  .nsp .hero h1 { order: 2; }
+  .nsp .hero-ask { order: 3; }
+  .nsp .hero-text { order: 4; }
+  .nsp .hero-why { order: 5; }
+  .nsp .hero-links { order: 6; }
+  .nsp .hero-visual { order: 7; }
+  .nsp .hero-facts { order: 8; margin-top: var(--s6) !important; }
+  .nsp .hero-levels { order: 9; }
+  .nsp .hero-copy noscript { order: 10; }
+  .nsp .hero h1 {
+    font-size: 28px;
+  }
+  .nsp .hero-text {
+    font-size: 16px;
+  }
+  .nsp .hero-links {
+    margin-bottom: var(--s5);
+  }
+  .nsp .hero-facts dt {
+    font-size: 44px;
+  }
+  .nsp .hero-facts div {
+    grid-template-columns: 68px 1fr;
+  }
+  .nsp .hero-visual {
+    margin-top: var(--s2);
+  }
+  .nsp .scene-frame {
+    height: 52vh;
+    min-height: 340px;
+    margin: 0 calc(-1 * var(--gutter));
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+@media (max-width: 560px) {
+  .nsp .topbar-guide {
+    display: none;
+  }
+  .nsp .explainer-long {
+    display: none;
+  }
+  .nsp .explainer-short {
+    display: inline;
+  }
+  .nsp .wordmark {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .nsp .topbar-nav {
+    gap: 4px;
+  }
+  .nsp .topbar-nav .btn {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .nsp .wordmark svg {
+    width: 22px;
+    height: 22px;
+  }
+  .nsp .lang-switch a {
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+}
+
+/* Scene overlays (rendered inside the frame). */
+.nsp .cluster-label {
+  text-align: center;
+  font-family: var(--sans);
+  white-space: nowrap;
+  text-shadow: 0 0 6px var(--ink), 0 0 2px var(--ink);
+}
+.nsp .cluster-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.nsp .cluster-count {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.nsp .scene-btn {
+  position: absolute;
+  z-index: 3;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: rgba(17, 19, 23, 0.9);
+  color: var(--text-2);
+  font: 500 13px/1 var(--sans);
+  cursor: pointer;
+}
+.nsp .scene-btn:hover {
+  color: var(--text);
+}
+.nsp .scene-btn[aria-pressed="true"].scene-explore {
+  background: var(--text);
+  color: var(--ink);
+}
+.nsp .scene-effects {
+  right: 12px;
+  bottom: 12px;
+}
+.nsp .scene-explore {
+  left: 12px;
+  bottom: 12px;
+}
+
+/* Phones: keep the first screen tight. */
+@media (max-width: 560px) {
+  .nsp .hero {
+    padding-top: var(--s5);
+  }
+  .nsp .hero-status {
+    margin-bottom: var(--s3);
+    font-size: 13px;
+  }
+  .nsp .hero h1 {
+    font-size: 26px;
+    margin-bottom: var(--s3);
+  }
+  .nsp .hero-text {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .nsp .scene-frame {
+    height: 46vh;
+    min-height: 300px;
+  }
+  .nsp .scene-legend {
+    gap: 2px var(--s4);
+    font-size: 12px;
+  }
+  .nsp .hero-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+  }
+  .nsp .hero-facts div {
+    grid-template-columns: 1fr;
+    align-items: start;
+    align-content: start;
+    gap: var(--s1);
+  }
+  .nsp .hero-facts dt {
+    font-size: 40px;
+  }
+  .nsp .hero-facts dd {
+    font-size: 13px;
+  }
+}
+.nsp .scene-toggles {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 120px);
+}
+.nsp .scene-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 15px;
+  background: rgba(17, 19, 23, 0.9);
+  color: var(--text);
+  font: 500 12px/1 var(--sans);
+  cursor: pointer;
+}
+.nsp .scene-toggle[aria-pressed="false"] {
+  color: var(--faint);
+  border-color: var(--line);
+}
+.nsp .scene-toggle[aria-pressed="false"] .dot {
+  opacity: 0.3;
+}
+@media (max-width: 900px) {
+  .nsp .scene-explore {
+    left: auto;
+    right: 12px;
+    top: 12px;
+    bottom: auto;
+  }
+}
+@media (max-width: 900px) {
+  .nsp .scene-toggles {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-width: none;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .nsp .scene-toggle {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  .nsp .scene-effects {
+    right: auto;
+    left: 8px;
+    top: 8px;
+    bottom: auto;
+    height: 28px;
+    font-size: 12px;
+  }
+  .nsp .scene-explore {
+    right: 8px;
+    top: 8px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
+
+/* Language switch: two visible links, EN | DE. The address decides the language. */
+.nsp .lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.nsp .lang-switch a {
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.nsp .lang-switch a.on {
+  background: var(--text);
+  color: var(--ink);
+}
+.nsp .lang-switch a:hover:not(.on) {
+  color: var(--text);
+}
+
+/* Language switch: a visible divider so "EN | DE" never reads as one word. */
+.nsp .lang-switch { align-items: stretch; }
+.nsp .lang-switch .lang-sep { display: inline-flex; align-items: center; color: var(--text-2); opacity: 0.6; font-size: 13px; }
+.nsp .lang-switch a { padding-left: 10px; padding-right: 10px; }
+
+/* Why the two levels differ, right under the headline numbers. */
+.nsp .hero-levels { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-2); max-width: 60ch; }

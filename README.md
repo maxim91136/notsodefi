@@ -4,7 +4,10 @@
 
 ## Overview
 
-NotSoDeFi.com provides quantitative decentralization metrics for blockchain networks and DeFi protocols.
+How decentralized is DeFi, really? In the projects and in the networks underneath. NotSoDeFi.com has two sections:
+
+- **Projects**: quantitative decentralization metrics for blockchain networks and DeFi protocols.
+- **[Networks](https://notsodefi.com/networks)** (formerly NoSinglePoint.com): daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr.
 
 Tracks validator concentration, token distribution, governance power, corporate control, and protocol immutability.
 
@@ -31,6 +34,16 @@ Live: **[notsodefi.com](https://notsodefi.com)**
 - **[Risk Indicators](https://notsodefi.com/risk-indicators)** - Marketing claims vs. observable patterns
 - **[SPOF Analysis](https://notsodefi.com/spof)** - Single Point of Failure analysis
 - **[Roadmap Tracking](https://notsodefi.com/roadmap-tracking)** - Progressive decentralization timelines
+
+## Networks section
+
+How few hosting providers would have to fail before half of a network is gone? Measured once a day.
+
+- **Pipeline** (`networks/pipeline/`, TypeScript, Node built-ins only): fetches Bitcoin nodes (bitnodes.io), mining pools and Lightning providers (mempool.space), Tor relays (Onionoo) and Nostr relays (NIP-66 monitors), resolves IPs to ASNs (Team Cymru) and writes a daily snapshot to `data/networks/snapshots/`. Runs daily via `.github/workflows/networks.yml` (`npm run networks:pipeline` locally).
+- **Build step** (`scripts/networks/prepare-data.mjs`, runs as `prebuild`): turns the snapshots into `public/networks/data/{network,reports,hosts}.json`, the Atom feed `/networks/feed.xml` and the badges `/networks/badge/<network>.svg`. Rules for events, reports, host profiles, countries and badges live in small tested modules next to it.
+- **Pages** (`src/networks/`, routes under `src/app/(en)/networks` and `src/app/de/networks`): live data with a 3D map, outage simulator and trends, a beginner guide, monthly reports, 40 provider pages, embeds and share cards, all in English and German.
+- **Data licence**: the daily snapshots and derived figures in `data/networks/` and `/networks/data/` are CC BY 4.0, as they were on NoSinglePoint.com.
+- **CSP**: the many provider and report pages carry their hash-based policy as `<meta http-equiv>` (see `scripts/csp.mjs`), so the site stays within the Cloudflare Pages rule limit without allowing inline scripts.
 
 ## Design
 
@@ -165,5 +178,7 @@ This is a community project. Contributions welcome:
 ## License
 
 The application code is MIT-licensed – free to use, modify, and distribute.
+
+The data of the Networks section (`data/networks/`, `/networks/data/`) is licensed CC BY 4.0.
 
 The scoring methodology, framework criteria, and per-project analyses are **not** covered by the MIT license and remain All Rights Reserved – see [LICENSE-METHODOLOGY](./LICENSE-METHODOLOGY).

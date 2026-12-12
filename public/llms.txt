@@ -1,6 +1,6 @@
 # NotSoDeFi.com
 
-> Open decentralization metrics for blockchain networks and protocols. Three scores (Chain, Control, Fairness) from fourteen criteria, combining verifiable data with documented editorial assessment. A project of Dreier Labs (Steve Dreier). Not investment advice.
+> How decentralized is DeFi, really? In the projects and in the networks underneath. Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combining verifiable data with documented editorial assessment. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
 
 ## Core pages
 
@@ -16,6 +16,17 @@
 - [Risk indicators](https://notsodefi.com/risk-indicators): marketing claims versus observable patterns
 - [Single points of failure](https://notsodefi.com/spof): SPOF analysis
 - [Roadmap tracking](https://notsodefi.com/roadmap-tracking): progressive decentralization timelines
+
+## Networks (hosting and country concentration, measured daily)
+
+Formerly NoSinglePoint.com. Numbers come from daily snapshots and carry their date. Bitcoin node data from bitnodes.io, mining pools and Lightning providers from mempool.space, Tor relays from the Tor network status (Onionoo), Nostr relays from public NIP-66 monitors, IP-to-ASN from Team Cymru. A Nakamoto coefficient is a count, not a verdict: a lower number means fewer parties would have to fail or be controlled. Data: CC BY 4.0.
+
+- [Networks](https://notsodefi.com/networks): today's hosting Nakamoto coefficients and HHI for Bitcoin, Tor, Lightning and Nostr, countries, what changed, outage simulator, trends, 3D map
+- [Guide](https://notsodefi.com/networks/guide): what a node, a relay, an ASN, Nakamoto and HHI are
+- [Monthly reports](https://notsodefi.com/networks/reports): "State of the networks", one per finished month
+- [Providers](https://notsodefi.com/networks/hosts): a page per major host with its share in Bitcoin and Tor over time
+- [Embeds and badges](https://notsodefi.com/networks/embed): daily-updated SVG badges
+- Open data: [network.json](https://notsodefi.com/networks/data/network.json), [reports.json](https://notsodefi.com/networks/data/reports.json), [hosts.json](https://notsodefi.com/networks/data/hosts.json), [Atom feed](https://notsodefi.com/networks/feed.xml)
 
 ## Project pages (one per network, with scores and sources)
 
@@ -44,6 +55,7 @@ Alle Seiten gibt es auch auf Deutsch unter /de (gleiche Zahlen, gleiche Quellen)
 
 - [Startseite](https://notsodefi.com/de): Überblick und Rangliste
 - [Projekte](https://notsodefi.com/de/projects): alle bewerteten Netze mit Wertungen
+- [Netze](https://notsodefi.com/de/networks): tägliche Hosting- und Länderbündelung von Bitcoin, Tor, Lightning und Nostr, mit [Einführung](https://notsodefi.com/de/networks/guide), [Monatsberichten](https://notsodefi.com/de/networks/reports) und [Hostern](https://notsodefi.com/de/networks/hosts)
 - [Lernen](https://notsodefi.com/de/learn): Einstieg mit Spiel zum Nakamoto-Koeffizienten
 - [Finder](https://notsodefi.com/de/finder): Projekte nach eigenen Gewichten ordnen
 - [Verlauf](https://notsodefi.com/de/history): tägliche Netzwerkzahlen mit Trenddiagrammen

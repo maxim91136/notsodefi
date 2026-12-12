@@ -8,6 +8,7 @@ import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
 import { CATEGORIES } from '@/lib/framework';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils';
+import { loadHero } from '@/networks/heroData';
 
 const CAT_COLOR = {
   chain: { text: 'text-[#6fd6cf]', rule: 'border-[#6fd6cf]/50' },
@@ -27,6 +28,8 @@ export function HomeView({ lang }: { lang: Lang }) {
     criteria: criteria.filter((c) => c.category === k),
   }));
 
+  const hero = loadHero();
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
       {/* Hero */}
@@ -36,7 +39,10 @@ export function HomeView({ lang }: { lang: Lang }) {
             {t('Open decentralization metrics', 'Offene Dezentralisierungs-Kennzahlen')}
           </p>
           <h1 className="text-4xl sm:text-5xl font-semibold leading-[1.1] mb-5">
-            {t('How decentralized is it, really?', 'Wie dezentral ist es wirklich?')}
+            {t(
+              'How decentralized is DeFi, really? In the projects and in the networks underneath.',
+              'Wie dezentral ist DeFi wirklich, bei den Projekten und bei den Netzen darunter?',
+            )}
           </h1>
           <p className="text-lg text-white/70 mb-4 max-w-xl">
             {t(
@@ -61,6 +67,9 @@ export function HomeView({ lang }: { lang: Lang }) {
             <Link href={href('/projects')} className="px-6 py-3 bg-white text-black font-medium rounded-md font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors">
               {t('View projects', 'Projekte ansehen')}
             </Link>
+            <Link href={href('/networks')} className="px-6 py-3 border border-white/20 text-white font-medium rounded-md hover:bg-white/10 transition-colors">
+              {t('View networks', 'Netze ansehen')}
+            </Link>
             <Link href={href('/learn')} className="px-6 py-3 border border-white/20 text-white font-medium rounded-md hover:bg-white/10 transition-colors">
               {t('New here? Learn', 'Neu hier? Lernen')}
             </Link>
@@ -77,6 +86,33 @@ export function HomeView({ lang }: { lang: Lang }) {
           alt={t('Instrument panel with three gauges: Chain, Control, Fairness', 'Instrumententafel mit drei Anzeigen: Chain, Control, Fairness')}
           className="w-full max-w-md lg:max-w-none h-auto mx-auto drop-shadow-[0_18px_30px_rgba(0,0,0,0.55)]"
         />
+      </section>
+
+      {/* Zwei Bereiche: Projekte (Wertungen) und Netze (tägliche Hosting-Messung) */}
+      <section className="mb-14 grid gap-4 md:grid-cols-2" aria-label={t('Two sections', 'Zwei Bereiche')}>
+        <Link href={href('/projects')} className="block rounded-md border border-white/15 p-5 hover:border-white/40 transition-colors">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#6fd6cf] mb-2">{t('Projects', 'Projekte')}</p>
+          <p className="text-white/80">
+            {t(
+              'Who controls consensus, governance and the money? Eight protocols scored from 0 to 10 on fourteen criteria.',
+              'Wer kontrolliert Konsens, Governance und Geld? Acht Protokolle, bewertet von 0 bis 10 nach vierzehn Kriterien.',
+            )}
+          </p>
+        </Link>
+        <Link href={href('/networks')} className="block rounded-md border border-white/15 p-5 hover:border-white/40 transition-colors">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#f2b544] mb-2">{t('Networks', 'Netze')}</p>
+          <p className="text-white/80">
+            {t(
+              'Where do the computers run? How few hosting providers carry half of Bitcoin, Tor, Lightning and Nostr, measured daily.',
+              'Wo laufen die Rechner? Wie wenige Hoster die Hälfte von Bitcoin, Tor, Lightning und Nostr tragen, täglich gemessen.',
+            )}
+          </p>
+          {hero && (
+            <p className="font-mono text-sm text-white/70 mt-3">
+              {t('Bitcoin', 'Bitcoin')}: {hero.btcInfra} · Tor: {hero.torInfra} {t('hosting providers hold half', 'Hoster halten die Hälfte')} ({formatDate(hero.snapshot_date, lang)})
+            </p>
+          )}
+        </Link>
       </section>
 
       {/* Ranking: the centrepiece */}

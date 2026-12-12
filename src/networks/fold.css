@@ -1,0 +1,56 @@
+/* Collapsible sections (phones). */
+.nsp .fold-summary {
+  display: none;
+}
+@media (max-width: 900px) {
+  .nsp .section.fold {
+    padding: 0;
+  }
+  .nsp .fold-summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    padding: var(--s4) 0;
+  }
+  .nsp .fold-summary::-webkit-details-marker {
+    display: none;
+  }
+  .nsp .fold-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+  .nsp .fold-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .nsp .fold-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 21px;
+    color: var(--text);
+  }
+  .nsp .fold-sub {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .nsp .fold-chev {
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform 0.15s ease;
+  }
+  .nsp .fold details[open] .fold-chev {
+    transform: rotate(180deg);
+  }
+  .nsp .fold details[open] > .section-grid,
+  .nsp .fold details[open] > .wrap {
+    padding-bottom: var(--s7);
+  }
+  /* The header row already names the section. */
+  .nsp .fold .rail h2 {
+    display: none;
+  }
+}

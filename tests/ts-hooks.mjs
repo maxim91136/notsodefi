@@ -45,6 +45,10 @@ registerHooks({
         }
       }
     }
+    // Netze-Pipeline (networks/pipeline): Node-ESM-Stil mit „./x.js“, die Datei ist aber x.ts.
+    if (base && base.endsWith('.js') && !existsSync(base) && existsSync(base.slice(0, -3) + '.ts')) {
+      return nextResolve(pathToFileURL(base.slice(0, -3) + '.ts').href, context);
+    }
     return nextResolve(specifier, context);
   },
   load(url, context, nextLoad) {

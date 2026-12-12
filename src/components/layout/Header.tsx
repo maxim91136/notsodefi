@@ -15,6 +15,7 @@ const NAV: Record<Lang, { primary: NavItem[]; more: NavItem[]; moreLabel: string
   en: {
     primary: [
       { href: '/projects', label: 'Projects' },
+      { href: '/networks', label: 'Networks' },
       { href: '/learn', label: 'Learn' },
       { href: '/finder', label: 'Finder' },
       { href: '/calculator', label: 'Calculator' },
@@ -39,6 +40,7 @@ const NAV: Record<Lang, { primary: NavItem[]; more: NavItem[]; moreLabel: string
   de: {
     primary: [
       { href: '/projects', label: 'Projekte' },
+      { href: '/networks', label: 'Netze' },
       { href: '/learn', label: 'Lernen' },
       { href: '/finder', label: 'Finder' },
       { href: '/calculator', label: 'Rechner' },

@@ -64,6 +64,8 @@ src/
     └── useMetrics.ts
 ```
 
+Networks section (formerly NoSinglePoint): `src/networks/` (components, styles scoped under `.nsp`, page bodies), routes in `app/(en)/networks/` and `app/de/networks/`, pipeline in `networks/pipeline/`, build step in `scripts/networks/`, data in `data/networks/`, tests in `tests/networks/`.
+
 Also: `public/` (logo mark, panel image, `_headers`), `data/history.json`, `tests/`, `scripts/`, `functions/api/`.
 
 ## Design
