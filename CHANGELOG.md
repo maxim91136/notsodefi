@@ -4,6 +4,15 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [2.1.3] - 2026-12-12
+
+### Added
+- Tests for the whole site: every page rendered on the server in both languages, the Networks sections with real data, the data fetchers and daily scripts against stand-in APIs, the networks pipeline end to end in a temporary folder, the CSP step, sitemap, feed and scores.json. Line coverage 19 % → 84 %.
+
+### Changed
+- `NETWORKS_PUB` / `NETWORKS_DATA` let the build step and the pipeline write to another folder (used by the tests); `scripts/csp.mjs` exports `main(out)`.
+- Type-only imports marked as such (sitemap, Ethereum beacon fetcher).
+
 ## [2.1.2] - 2026-12-12
 
 ### Changed

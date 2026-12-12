@@ -4,8 +4,10 @@ import path from "node:path";
 import type { Snapshot } from "./snapshot.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SNAPSHOTS_DIR = path.join(__dirname, "..", "..", "data", "networks", "snapshots");
-const SCORES_DIR = path.join(__dirname, "..", "..", "data", "networks", "scores");
+// NETWORKS_DATA: other data folder (tests run the pipeline in a temporary one).
+const DATA_ROOT = process.env.NETWORKS_DATA ? path.resolve(process.env.NETWORKS_DATA) : path.join(__dirname, "..", "..", "data", "networks");
+const SNAPSHOTS_DIR = path.join(DATA_ROOT, "snapshots");
+const SCORES_DIR = path.join(DATA_ROOT, "scores");
 
 const WINDOW_DAYS = 7;
 

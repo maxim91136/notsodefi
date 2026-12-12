@@ -8,10 +8,10 @@ const sample = {
   torCapacity: 80,
   unknownCapacity: 20,
   ispRanking: [
-    ["24940,212317", "Hetzner Online", 300, 10, 60] as [string, string, number, number, number],
-    ["14618,16509", "Amazon.com", 500, 10, 30] as [string, string, number, number, number],
-    ["16276", "OVH SAS", 100, 5, 10] as [string, string, number, number, number],
-    ["", "broken row", 1, 1, 99] as [string, string, number, number, number],
+    ["24940,212317", "Hetzner Online", 300, 10, 60],
+    ["14618,16509", "Amazon.com", 500, 10, 30],
+    ["16276", "OVH SAS", 100, 5, 10],
+    ["", "broken row", 1, 1, 99],
   ],
 };
 

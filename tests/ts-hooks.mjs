@@ -43,7 +43,7 @@ registerHooks({
       return { url: pathToFileURL(path.join(STUB_DIR, STUBS[specifier])).href, shortCircuit: true };
     }
     // `next` ships CommonJS entry files without an exports map: Node's ESM loader needs the `.js`.
-    if (/^next\/[a-z/]+$/.test(specifier)) {
+    if (/^next\/[a-z/]+$/.test(specifier) && !context.parentURL?.includes('/node_modules/')) {
       return nextResolve(specifier + '.js', context);
     }
     let base = null;

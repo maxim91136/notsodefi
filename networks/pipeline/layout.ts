@@ -7,9 +7,11 @@ import type { Snapshot } from "./snapshot.js";
 import type { AsnInfo } from "./asnLookup.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SNAPSHOTS_DIR = path.join(__dirname, "..", "..", "data", "networks", "snapshots");
-const LAYOUT_DIR = path.join(__dirname, "..", "..", "data", "networks", "layout");
-const ASN_CACHE_PATH = path.join(__dirname, "..", "..", "data", "networks", "asn-cache.json");
+// NETWORKS_DATA: other data folder (tests run the pipeline in a temporary one).
+const DATA_ROOT = process.env.NETWORKS_DATA ? path.resolve(process.env.NETWORKS_DATA) : path.join(__dirname, "..", "..", "data", "networks");
+const SNAPSHOTS_DIR = path.join(DATA_ROOT, "snapshots");
+const LAYOUT_DIR = path.join(DATA_ROOT, "layout");
+const ASN_CACHE_PATH = path.join(DATA_ROOT, "asn-cache.json");
 
 // Different seeds for the two hash draws so they are statistically
 // independent instead of just being the same value.
