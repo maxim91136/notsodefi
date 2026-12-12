@@ -222,18 +222,18 @@
     "difficulty": 79130102.80488786
    },
    "monero": {
-    "hashrate24h": 5783559550,
-    "difficulty": 694027146092
+    "hashrate24h": 5859543445,
+    "difficulty": 703145213409
    },
    "dogecoin": {
     "nodes": 428,
-    "hashrate24h": 1609280205352894,
-    "difficulty": 23605454.30374855
+    "hashrate24h": 2214912043932005,
+    "difficulty": 32489062.42420661
    },
    "bitcoincash": {
-    "nodes": 598,
-    "hashrate24h": 3584030159356870700,
-    "difficulty": 567440993237.7853
+    "nodes": 603,
+    "hashrate24h": 3718141933393438000,
+    "difficulty": 554046322911.8462
    },
    "kaspa": {
     "hashrate": 225,
