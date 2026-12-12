@@ -94,7 +94,7 @@ function LangSwitch({ lang }: { lang: Lang }) {
         hrefLang="en"
         lang="en"
         aria-current={lang === 'en' ? 'true' : undefined}
-        aria-label={lang === 'en' ? 'English (current)' : 'This page in English'}
+        aria-label={lang === 'en' ? 'EN, English (current)' : 'EN, this page in English'}
         className={`${base} ${lang === 'en' ? on : off}`}
       >
         EN
@@ -105,7 +105,7 @@ function LangSwitch({ lang }: { lang: Lang }) {
         hrefLang="de"
         lang="de"
         aria-current={lang === 'de' ? 'true' : undefined}
-        aria-label={lang === 'de' ? 'Deutsch (aktuell)' : 'Diese Seite auf Deutsch'}
+        aria-label={lang === 'de' ? 'DE, Deutsch (aktuell)' : 'DE, diese Seite auf Deutsch'}
         className={`${base} ${lang === 'de' ? on : off}`}
       >
         DE
