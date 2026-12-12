@@ -8,7 +8,7 @@
  * Docs: https://ethereum.github.io/beacon-APIs/
  */
 
-import { BaseFetcher, FetcherConfig, FetchResult } from './base';
+import { BaseFetcher, type FetcherConfig, type FetchResult } from './base';
 import type { RawDataPoint } from '../sources';
 
 interface FinalityCheckpoints {

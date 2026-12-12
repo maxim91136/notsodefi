@@ -6,7 +6,9 @@ import type { AsnInfo } from "./asnLookup.js";
 import type { LightningSnapshot } from "./sources/lightning.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SNAPSHOTS_DIR = path.join(__dirname, "..", "..", "data", "networks", "snapshots");
+// NETWORKS_DATA: other data folder (tests run the pipeline in a temporary one).
+const DATA_ROOT = process.env.NETWORKS_DATA ? path.resolve(process.env.NETWORKS_DATA) : path.join(__dirname, "..", "..", "data", "networks");
+const SNAPSHOTS_DIR = path.join(DATA_ROOT, "snapshots");
 
 interface NetworkSnapshot {
   network_name: string;

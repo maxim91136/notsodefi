@@ -68,12 +68,13 @@ export function route(rel) {
   return r === "/index" ? "/" : r;
 }
 
-function main() {
-  const datei = join(OUT, "_headers");
+/** out: Ordner des statischen Exports (Standard out/; Tests nehmen einen temporären). */
+export function main(out = OUT) {
+  const datei = join(out, "_headers");
   if (!existsSync(datei)) throw new Error("out/_headers fehlt (public/_headers wurde nicht kopiert)");
   let regeln = 0, meta = 0, ausgabe = "\n# Erzeugt von scripts/csp.mjs, nicht von Hand ändern\n";
-  for (const f of htmlDateien(OUT).sort()) {
-    const rel = relative(OUT, f);
+  for (const f of htmlDateien(out).sort()) {
+    const rel = relative(out, f);
     // Schutz: absolute Meta-URLs (og:image usw.) dürfen nie auf eine lokale Adresse zeigen.
     if (/https?:\/\/localhost[:/]/.test(readFileSync(f, "utf8"))) throw new Error(rel + " enthält eine localhost-Adresse (metadataBase prüfen)");
     if (rel === "404.html" || rel === "_not-found.html") continue;

@@ -1,4 +1,4 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { projects } from '@/lib/data/projects';
 import { loadHosts } from '@/networks/hosts/data';
 import { loadReports } from '@/networks/reports/data';

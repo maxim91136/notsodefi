@@ -30,13 +30,30 @@ function transpile(file, code) {
 }
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
 
+const STUBS = {
+  'next/navigation': 'next-navigation.mjs',
+  'next/image': 'next-image.mjs',
+  'next/dynamic': 'next-dynamic.mjs',
+};
+const STUB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'stubs');
+
 registerHooks({
   resolve(specifier, context, nextResolve) {
+    if (STUBS[specifier]) {
+      return { url: pathToFileURL(path.join(STUB_DIR, STUBS[specifier])).href, shortCircuit: true };
+    }
+    // `next` ships CommonJS entry files without an exports map: Node's ESM loader needs the `.js`.
+    if (/^next\/[a-z/]+$/.test(specifier) && !context.parentURL?.includes('/node_modules/')) {
+      return nextResolve(specifier + '.js', context);
+    }
     let base = null;
     if (specifier.startsWith('@/')) {
       base = path.join(SRC, specifier.slice(2));
     } else if ((specifier.startsWith('./') || specifier.startsWith('../')) && context.parentURL?.startsWith('file:')) {
       base = path.resolve(path.dirname(fileURLToPath(context.parentURL)), specifier);
+    }
+    if (base && specifier.startsWith('@/') && path.extname(base) && existsSync(base)) {
+      return nextResolve(pathToFileURL(base).href, context);
     }
     if (base && !path.extname(base)) {
       for (const candidate of [`${base}.ts`, `${base}.tsx`, path.join(base, 'index.ts')]) {
@@ -52,6 +69,10 @@ registerHooks({
     return nextResolve(specifier, context);
   },
   load(url, context, nextLoad) {
+    // Stylesheets imported by components: nothing to evaluate in Node.
+    if (url.startsWith('file:') && url.endsWith('.css')) {
+      return { format: 'module', source: 'export default {};', shortCircuit: true };
+    }
     // `import x from '...json'` in the sources (Next.js allows it without an import attribute).
     if (url.startsWith('file:') && url.endsWith('.json') && !context.importAttributes?.type) {
       const json = readFileSync(fileURLToPath(url), 'utf8');

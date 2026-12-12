@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { relayHosts } from "../../networks/pipeline/sources/nostr.js";
 import { buildNostrSnapshot } from "../../networks/pipeline/snapshot.js";
 
-const ev = (d: string, n?: string, kind = 30166) => ({ kind, tags: [["d", d], ...(n ? [["n", n]] : [])] });
+const ev = (d, n, kind = 30166) => ({ kind, tags: [["d", d], ...(n ? [["n", n]] : [])] });
 
 test("nostr: clearnet wss hosts, deduplicated and lowercased", () => {
   const hosts = relayHosts([

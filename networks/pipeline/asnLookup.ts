@@ -4,7 +4,9 @@ import path from "node:path";
 import net from "node:net";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const CACHE_PATH = path.join(__dirname, "..", "..", "data", "networks", "asn-cache.json");
+// NETWORKS_DATA: other data folder (tests run the pipeline in a temporary one).
+const DATA_ROOT = process.env.NETWORKS_DATA ? path.resolve(process.env.NETWORKS_DATA) : path.join(__dirname, "..", "..", "data", "networks");
+const CACHE_PATH = path.join(DATA_ROOT, "asn-cache.json");
 
 const CYMRU_HOST = "whois.cymru.com";
 const CYMRU_PORT = 43;

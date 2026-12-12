@@ -12,7 +12,8 @@ import { badgeSvg, cardSvg } from "./badges.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const DATA = path.join(ROOT, "data", "networks");
-const PUB = path.join(ROOT, "public", "networks");
+// NETWORKS_PUB: other output folder (tests write to a temporary one).
+const PUB = process.env.NETWORKS_PUB ? path.resolve(process.env.NETWORKS_PUB) : path.join(ROOT, "public", "networks");
 const SNAPSHOTS_DIR = path.join(DATA, "snapshots");
 const LAYOUT_PATH = path.join(DATA, "layout", "asn-positions.json");
 const SCORES_PATH = path.join(DATA, "scores", "latest.json");
