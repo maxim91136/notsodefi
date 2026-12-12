@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- Badge, embed code, preview image and structured data now name the **Dreier DeFi Score** instead of "NotSoDeFi score" / "decentralization score".
+
 ## [2.2.0] - 2026-12-12
 
 ### Added

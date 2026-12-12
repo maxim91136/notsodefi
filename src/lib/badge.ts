@@ -20,7 +20,7 @@ export function badgeSvg(name: string, score: number): string {
   const lw = Math.round(label.length * CHAR_WIDTH + PAD * 2);
   const vw = Math.round(value.length * CHAR_WIDTH + PAD * 2);
   const w = lw + vw;
-  const title = esc(`${label}: ${value} decentralization score`);
+  const title = esc(`${label}: ${value} Dreier DeFi Score`);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="20" role="img" aria-label="${title}">` +
     `<title>${title}</title>` +

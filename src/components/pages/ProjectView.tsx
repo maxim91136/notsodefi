@@ -183,12 +183,12 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         </CardHeader>
         <CardContent className="space-y-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/badge/${project.id}.svg`} alt={de ? `NotSoDeFi-Wertungs-Badge für ${project.name}` : `NotSoDeFi score badge for ${project.name}`} height={20} />
+          <img src={`/badge/${project.id}.svg`} alt={de ? `Dreier-DeFi-Score-Badge für ${project.name}` : `Dreier DeFi Score badge for ${project.name}`} height={20} />
           <p className="text-sm text-white/60">{de ? 'Zeige die aktuelle Wertung auf deiner eigenen Seite oder in deiner README. Das Badge wird mit jeder Version dieser Seite aktualisiert.' : 'Show the current score on your own site or README. The badge updates with each release of this site.'}</p>
           <p className="text-xs text-white/40 mb-1">Markdown</p>
-          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`[![NotSoDeFi score](https://notsodefi.com/badge/${project.id}.svg)](https://notsodefi.com/projects/${project.id})`}</pre>
+          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`[![Dreier DeFi Score](https://notsodefi.com/badge/${project.id}.svg)](https://notsodefi.com/projects/${project.id})`}</pre>
           <p className="text-xs text-white/40 mb-1">HTML</p>
-          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`<a href="https://notsodefi.com/projects/${project.id}"><img src="https://notsodefi.com/badge/${project.id}.svg" alt="NotSoDeFi score" height="20"></a>`}</pre>
+          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`<a href="https://notsodefi.com/projects/${project.id}"><img src="https://notsodefi.com/badge/${project.id}.svg" alt="Dreier DeFi Score" height="20"></a>`}</pre>
         </CardContent>
       </Card>
 
