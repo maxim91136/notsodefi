@@ -45,3 +45,8 @@ next-env.d.ts
 !/data/history.json
 !/data/news.json
 !/data/auto-values.json
+
+# Netze: vom Build erzeugt (scripts/networks/prepare-data.mjs)
+/public/networks/data/
+/public/networks/badge/
+/public/networks/feed.xml

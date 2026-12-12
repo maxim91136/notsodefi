@@ -1,0 +1,104 @@
+/* "What changed" ticker. */
+.nsp .events-newcount {
+  color: var(--text) !important;
+  font-weight: 600;
+}
+.nsp .events-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nsp .events-item {
+  position: relative;
+  padding: var(--s4) 0 var(--s4) var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+.nsp .events-item:first-child {
+  padding-top: 0;
+}
+.nsp .events-dot {
+  position: absolute;
+  left: 0;
+  top: calc(var(--s4) + 6px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.nsp .events-item:first-child .events-dot {
+  top: 6px;
+}
+.nsp .events-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  font-size: 13px;
+  color: var(--muted);
+}
+.nsp .events-net {
+  color: var(--text-2);
+  font-weight: 600;
+}
+.nsp .events-tone {
+  white-space: nowrap;
+}
+.nsp .events-better .events-tone {
+  color: var(--good);
+}
+.nsp .events-worse .events-tone {
+  color: var(--bad);
+}
+.nsp .events-new {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--text);
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+.nsp .events-title {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-top: var(--s1);
+  max-width: 62ch;
+}
+.nsp .events-more {
+  margin-top: var(--s5);
+}
+
+/* Site news: the last five hand-written entries from data/neu.json. */
+.nsp .news {
+  margin-top: var(--s6);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+.nsp .news h3 {
+  margin: 0 0 var(--s3);
+  font-size: 18px;
+}
+.nsp .news-list {
+  list-style: none;
+  margin: 0 0 var(--s3);
+  padding: 0;
+}
+.nsp .news-list li {
+  display: grid;
+  gap: 2px;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.nsp .news-list time {
+  color: var(--muted);
+  font-size: 13px;
+}
+.nsp .news-list a {
+  font-weight: 600;
+}
+.nsp .news-list span {
+  color: var(--text-2);
+}
+.nsp .news-feed {
+  font-size: 14px;
+}

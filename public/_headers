@@ -24,3 +24,18 @@
 /projects/*/opengraph-image
   Content-Type: image/png
   Cache-Control: public, max-age=3600
+
+/networks/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+/networks/data/*
+  Access-Control-Allow-Origin: *
+
+/networks/badge/*
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+
+/networks/og/*
+  Content-Type: image/png
+  Cache-Control: public, max-age=3600

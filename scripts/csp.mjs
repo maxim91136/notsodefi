@@ -3,7 +3,7 @@
 // und hängt sie als Regeln an out/_headers (Cloudflare Pages). Ohne Lauf dieses Skripts gibt es keine CSP (die Seite bleibt funktionsfähig, nur ungehärtet).
 // Nur Standardbibliothek von Node.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, appendFileSync, existsSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, appendFileSync, existsSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const OUT = new URL("../out", import.meta.url).pathname;
@@ -45,6 +45,24 @@ export function richtlinie(skripte) {
   ].join("; ");
 }
 
+// Viele gleichartige Seiten (Bereich „Netze“: je ein Hoster, je ein Monatsbericht, auf Englisch und Deutsch) würden die
+// Regelgrenze von Cloudflare sprengen. Sie bekommen dieselbe Richtlinie als <meta http-equiv> direkt hinter <meta charset>
+// (vor jedem Skript) und eine gemeinsame Kopfzeilen-Regel je Ordner für das, was nur als Kopfzeile wirkt.
+export const META_SEITEN = /^\/(de\/)?networks\/(hosts|reports)\/[^/]+$/;
+export const META_ORDNER = ["/networks/hosts/*", "/networks/reports/*", "/de/networks/hosts/*", "/de/networks/reports/*"];
+export const NUR_KOPF = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'none'";
+
+/** Richtlinie als Meta-Tag in die Seite schreiben (frame-ancestors wirkt dort nicht und bleibt in der Kopfzeile). */
+export function mitMeta(html, csp) {
+  const ohneRahmen = csp.split("; ").filter((d) => !d.startsWith("frame-ancestors")).join("; ");
+  const tag = `<meta http-equiv="Content-Security-Policy" content="${ohneRahmen}"/>`;
+  const m = html.match(/<meta charSet="utf-8"\/?>/i);
+  if (!m) throw new Error("<meta charset> fehlt, Meta-CSP kann nicht vor die Skripte");
+  const i = m.index + m[0].length;
+  if (/<script/i.test(html.slice(0, i))) throw new Error("Skript vor <meta charset>");
+  return html.slice(0, i) + tag + html.slice(i);
+}
+
 export function route(rel) {
   const r = "/" + rel.replace(/\\/g, "/").replace(/\.html$/, "");
   return r === "/index" ? "/" : r;
@@ -53,21 +71,31 @@ export function route(rel) {
 function main() {
   const datei = join(OUT, "_headers");
   if (!existsSync(datei)) throw new Error("out/_headers fehlt (public/_headers wurde nicht kopiert)");
-  let regeln = 0, ausgabe = "\n# Erzeugt von scripts/csp.mjs, nicht von Hand ändern\n";
+  let regeln = 0, meta = 0, ausgabe = "\n# Erzeugt von scripts/csp.mjs, nicht von Hand ändern\n";
   for (const f of htmlDateien(OUT).sort()) {
     const rel = relative(OUT, f);
     // Schutz: absolute Meta-URLs (og:image usw.) dürfen nie auf eine lokale Adresse zeigen.
     if (/https?:\/\/localhost[:/]/.test(readFileSync(f, "utf8"))) throw new Error(rel + " enthält eine localhost-Adresse (metadataBase prüfen)");
     if (rel === "404.html" || rel === "_not-found.html") continue;
-    const csp = richtlinie(inlineSkripte(readFileSync(f, "utf8")));
+    const html = readFileSync(f, "utf8");
+    const csp = richtlinie(inlineSkripte(html));
+    if (META_SEITEN.test(route(rel))) {
+      writeFileSync(f, mitMeta(html, csp));
+      meta++;
+      continue;
+    }
     const zeile = "  Content-Security-Policy: " + csp;
     if (zeile.length > MAX_ZEILE) throw new Error("CSP für " + rel + " ist " + zeile.length + " Zeichen lang (Grenze " + MAX_ZEILE + ")");
     ausgabe += route(rel) + "\n" + zeile + "\n";
     regeln++;
   }
+  for (const o of META_ORDNER) {
+    ausgabe += o + "\n  Content-Security-Policy: " + NUR_KOPF + "\n";
+    regeln++;
+  }
   if (regeln > 90) throw new Error("zu viele Regeln für Cloudflare Pages: " + regeln);
   appendFileSync(datei, ausgabe);
-  console.log("CSP: " + regeln + " Seitenregeln in out/_headers");
+  console.log("CSP: " + regeln + " Seitenregeln in out/_headers, " + meta + " Seiten mit Meta-CSP");
 }
 
 if (process.argv[1] && process.argv[1].endsWith("csp.mjs")) main();

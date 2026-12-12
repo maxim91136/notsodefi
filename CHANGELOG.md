@@ -4,6 +4,17 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-12
+
+### Added
+- New section **Networks** (`/networks`, German `/de/networks`), formerly NoSinglePoint.com: daily hosting and country concentration of Bitcoin, Tor, Lightning and Nostr (Nakamoto coefficient, HHI), 3D map, outage simulator, trends, what changed, monthly reports, 40 provider pages, embeddable badges and share cards. Same data and methods as before, moved over unchanged; no new ratings.
+- German versions of the monthly reports and provider pages (they were English only before).
+- Daily data workflow `networks.yml`, open data under `/networks/data/`, Atom feed `/networks/feed.xml`, sitemap and llms.txt entries, Dataset JSON-LD on the Networks page.
+- Home page: the shared question for both sections and two entry cards (Projects, Networks); "Networks" in the main menu.
+
+### Changed
+- `scripts/csp.mjs`: provider and report pages carry their hash-based CSP as a meta tag (the header rule budget of Cloudflare Pages would not fit 88 more pages); no `'unsafe-inline'` anywhere.
+
 ### Fixed
 - Bitcoin pool figures (top-5 share, largest pool, diversity, Nakamoto coefficient, unknown share) now come from mempool.space (7-day window) instead of Blockchain.info. Checked 2026-12-11 in a browser: 932 blocks, 1 % unknown, top-5 share 78 %, Nakamoto coefficient 3.
 - Model v0.2 quality gate (2026-12-11): pool figures from Blockchain.info only feed the score if at most 10 % of blocks have no known pool. On 2026-12-11 the source showed only 4 pools above 1 % and a top-5 share of 48 %, far below other public counts, so the share was depressed by unattributed blocks. Bitcoin A1/A2 fall back to the hand-kept values until the source is reliable again.

@@ -1,0 +1,131 @@
+/* Beginner guide page. */
+.nsp:has(.guide) {
+  background: var(--ink);
+}
+.nsp .guide {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+  font-family: var(--sans);
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.nsp .guide-nav {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+.nsp .guide a {
+  color: var(--text);
+}
+.nsp .guide-nav a {
+  color: var(--muted);
+}
+.nsp .guide header {
+  margin: 2.5rem 0 1rem;
+}
+.nsp .guide-kicker {
+  font-size: 0.85rem;
+  color: var(--btc);
+  margin: 0;
+}
+.nsp .guide h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2rem;
+  color: var(--text);
+  margin: 0.2rem 0 0.4rem;
+  line-height: 1.2;
+}
+.nsp .guide-lead {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 0;
+}
+.nsp .guide section {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+.nsp .guide h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin: 0 0 0.6rem;
+}
+.nsp .guide-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  font-size: 0.75rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.nsp .guide p,
+.nsp .guide li {
+  font-size: 0.92rem;
+}
+.nsp .guide ul {
+  padding-left: 1.2rem;
+  margin: 0.5rem 0 0;
+}
+.nsp .guide li {
+  margin-bottom: 0.4rem;
+}
+.nsp .guide-figure {
+  margin: 1.2rem 0 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--ink-2);
+}
+.nsp .guide-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+.nsp .guide-figure figcaption {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.6rem;
+  line-height: 1.45;
+}
+.nsp .guide-cta {
+  margin-top: 2.5rem;
+  font-size: 1rem;
+}
+@media (max-width: 640px) {
+  .nsp .guide {
+    padding: 1.2rem 1rem 3rem;
+  }
+  .nsp .guide h1 {
+    font-size: 1.6rem;
+  }
+}
+.nsp .guide-nav {
+  align-items: center;
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.nsp .guide-home {
+  text-decoration: none;
+}
+.nsp .guide-home .wordmark {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.nsp .guide-cta .btn {
+  color: var(--text);
+}

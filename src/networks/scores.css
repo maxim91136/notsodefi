@@ -1,0 +1,164 @@
+/* Today's scores: head-to-head rows. */
+.nsp .score-group {
+  font: 600 13px/1.4 var(--sans);
+  color: var(--muted);
+  margin: var(--s7) 0 0;
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+.nsp .score-group:first-child {
+  margin-top: 0;
+}
+.nsp .score-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s5);
+  padding: var(--s5) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.nsp .score-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+.nsp .score-what {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: var(--s1);
+}
+.nsp .score-direction {
+  font-size: 13px;
+  color: var(--faint);
+  margin-top: var(--s2);
+}
+.nsp .score-value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+.nsp .score-net {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 13px;
+  color: var(--muted);
+}
+.nsp .score-big {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 1;
+}
+.nsp .score-btc .score-big {
+  color: var(--btc);
+}
+.nsp .score-tor .score-big {
+  color: var(--tor);
+}
+.nsp .score-avg {
+  font-size: 13px;
+  color: var(--muted);
+}
+.nsp .score-stale {
+  color: var(--text-2) !important;
+  border-left: 2px solid var(--btc);
+  padding-left: var(--s3);
+}
+
+.nsp .score-facts {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--s7);
+  font-size: 15px;
+}
+.nsp .score-facts th,
+.nsp .score-facts td {
+  text-align: left;
+  padding: var(--s3) var(--s3) var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.nsp .score-facts thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.nsp .score-facts thead .dot {
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.nsp .score-facts tbody th {
+  font-weight: 400;
+  color: var(--muted);
+  width: 34%;
+}
+.nsp .score-facts td {
+  color: var(--text);
+  width: 33%;
+}
+.nsp .fact-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.nsp .score-shared {
+  display: flex;
+  gap: var(--s3);
+  align-items: baseline;
+  margin: var(--s6) 0 0;
+  font-size: 15px;
+  color: var(--text-2);
+}
+.nsp .score-shared .legend-line {
+  flex-shrink: 0;
+  transform: translateY(-4px);
+}
+.nsp .score-shared strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.nsp .score-sources {
+  margin: var(--s5) 0 0;
+  font-size: 13px;
+  color: var(--faint);
+}
+.nsp .score-sources a {
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .nsp .score-row {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4) var(--s5);
+  }
+  .nsp .score-label {
+    grid-column: 1 / -1;
+  }
+  .nsp .score-big {
+    font-size: 40px;
+  }
+  .nsp .score-facts {
+    font-size: 14px;
+  }
+  .nsp .score-facts tbody th {
+    width: 30%;
+  }
+}
+.nsp .score-more {
+  margin-top: var(--s6);
+}
+.nsp .score-more > summary {
+  list-style: none;
+  width: fit-content;
+}
+.nsp .score-more > summary::-webkit-details-marker {
+  display: none;
+}
+.nsp .score-more[open] > summary {
+  margin-bottom: var(--s2);
+}
+.nsp .score-more .score-facts {
+  margin-top: var(--s3);
+}

@@ -1,0 +1,220 @@
+/* Bereich „Netze“ (früher NoSinglePoint): eigene Tokens, eingehegt unter .nsp,
+   Farben an NotSoDeFi angeglichen (Aubergine, Creme), Schriften IBM Plex wie die übrige Seite. */
+.nsp {
+  --ink: #150d19;
+  --ink-2: #1d1322;
+  --ink-3: #2b1c30;
+  --line: rgb(243 234 211 / 0.14);
+  --line-2: rgb(243 234 211 / 0.26);
+  --text: #f7f0dc;
+  --text-2: #e2d8c3;
+  --muted: #b4a9a0;
+  --faint: #8a7f86;
+  --btc: #d9862f;
+  --tor: #5b8ce6;
+  --ln: #d8729f;
+  --nostr: #2a9a7c;
+  --shared: #ece9e1;
+  --good: #63b58c;
+  --bad: #e06a5c;
+
+  --serif: "IBM Plex Mono", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+
+  --wrap: 1200px;
+  --gutter: 32px;
+  --radius: 6px;
+}
+
+.nsp {
+  margin: 0;
+  color: var(--text-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
+}
+.nsp a {
+  color: var(--text);
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+.nsp a:hover {
+  text-decoration-color: var(--text);
+}
+.nsp :focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.nsp .num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.nsp .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Layout: a 12-column wrap; sections use a left rail (title, explanation)
+   and a right stage (the interactive part). */
+.nsp .wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.nsp .section {
+  border-top: 1px solid var(--line);
+  padding: var(--s9) 0;
+}
+.nsp .section-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s6);
+}
+.nsp .rail {
+  grid-column: span 4;
+}
+.nsp .stage {
+  grid-column: span 8;
+  min-width: 0;
+}
+.nsp .rail-sticky {
+  position: sticky;
+  top: 88px;
+}
+.nsp .section h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 var(--s3);
+}
+.nsp .rail p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 var(--s3);
+  max-width: 34ch;
+}
+
+/* Buttons */
+.nsp .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 36px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: 500 14px/1 var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nsp .btn:hover {
+  background: var(--ink-3);
+}
+.nsp .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.nsp .btn-quiet {
+  border-color: transparent;
+  color: var(--muted);
+}
+.nsp .btn-quiet:hover {
+  color: var(--text);
+  background: transparent;
+}
+.nsp .seg {
+  display: inline-flex;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.nsp .seg button {
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--line-2);
+  color: var(--muted);
+  font: 500 13px/1 var(--sans);
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.nsp .seg button:first-child {
+  border-left: 0;
+}
+.nsp .seg button[aria-pressed="true"] {
+  background: var(--ink-3);
+  color: var(--text);
+}
+
+/* Small data marks */
+.nsp .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.nsp .dot-btc {
+  background: var(--btc);
+}
+.nsp .dot-tor {
+  background: var(--tor);
+}
+.nsp .dot-ln {
+  background: var(--ln);
+}
+.nsp .dot-nostr {
+  background: var(--nostr);
+}
+
+@media (max-width: 900px) {
+  .nsp {
+    --gutter: 20px;
+  }
+  .nsp .section {
+    padding: var(--s8) 0;
+  }
+  .nsp .section-grid {
+    display: block;
+  }
+  .nsp .rail-sticky {
+    position: static;
+  }
+  .nsp .rail {
+    margin-bottom: var(--s5);
+  }
+  .nsp .rail p {
+    max-width: none;
+  }
+  .nsp .section h2 {
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nsp *,
+  .nsp *::before,
+  .nsp *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

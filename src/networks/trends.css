@@ -1,0 +1,148 @@
+/* "Over time" section. */
+.nsp .trends-network + .trends-network {
+  margin-top: var(--s7);
+}
+.nsp .trends h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font: 600 15px/1.4 var(--sans);
+  color: var(--text);
+  margin: 0 0 var(--s3);
+}
+.nsp .trends-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.nsp .trends-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.nsp .trend-card {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: var(--s4) var(--s5) var(--s4);
+  min-width: 0;
+}
+.nsp .trend-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.nsp .trend-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s3);
+  margin: var(--s1) 0 var(--s3);
+}
+.nsp .trend-value {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+}
+.nsp .trend-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s1) var(--s3);
+}
+.nsp .trend-delta {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nsp .trend-delta-up {
+  color: var(--good);
+}
+.nsp .trend-delta-down {
+  color: var(--bad);
+}
+.nsp .trend-delta-days {
+  color: var(--faint);
+}
+.nsp .trend-chart {
+  position: relative;
+  height: 64px;
+}
+.nsp .trend-chart svg {
+  display: block;
+  width: 100%;
+  height: 64px;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.nsp .trend-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ink);
+  pointer-events: none;
+}
+.nsp .trend-tip {
+  position: absolute;
+  top: -30px;
+  transform: translateX(-50%);
+  background: var(--ink-3);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+.nsp .trend-tip strong {
+  color: var(--text);
+}
+.nsp .trend-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--faint);
+  margin-top: var(--s2);
+  font-variant-numeric: tabular-nums;
+}
+.nsp .trend-hint {
+  font-size: 13px;
+  color: var(--faint);
+  margin-top: var(--s2);
+}
+.nsp .trend-empty {
+  font-size: 13px;
+  color: var(--faint);
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .nsp .trends-grid {
+    grid-template-columns: 1fr;
+  }
+  .nsp .trend-card {
+    padding: var(--s4);
+  }
+  .nsp .trend-axis span:nth-child(2) {
+    display: none;
+  }
+}
+.nsp .trend-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.nsp .trends-net {
+  display: flex;
+  width: fit-content;
+  margin-bottom: var(--s3);
+}
+.nsp .trends .rail .seg + .seg {
+  margin-top: 0;
+}

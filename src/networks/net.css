@@ -1,0 +1,70 @@
+/* Bereichsleiste und Fuß im Bereich „Netze“. */
+.nsp .netbar {
+  border-bottom: 1px solid var(--line);
+  background: rgb(21 13 25 / 0.6);
+}
+.nsp .netbar-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  min-height: 48px;
+  flex-wrap: wrap;
+}
+.nsp .netbar-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+}
+.nsp .netbar-nav {
+  display: flex;
+  gap: var(--s4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nsp .netbar-nav a {
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+}
+.nsp .netbar-nav a:hover {
+  color: var(--text);
+}
+.nsp .netbar-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: #f2b544;
+}
+.nsp .netfoot {
+  border-top: 1px solid var(--line);
+  padding: var(--s6) 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.nsp .netfoot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+}
+.nsp .netfoot-inner span {
+  flex-basis: 100%;
+}
+@media (max-width: 560px) {
+  .nsp .netbar-inner {
+    gap: var(--s3);
+    padding-top: 6px;
+  }
+  .nsp .netbar-nav {
+    gap: 14px;
+    width: 100%;
+  }
+  .nsp .netbar-nav a {
+    padding: 8px 0 10px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,41 @@
+name: networks
+# Bereich „Netze“ (früher NoSinglePoint): misst einmal täglich, bei welchen Hostern (ASNs) und in welchen Ländern
+# Bitcoin-Knoten, Tor-Relays, Lightning- und Nostr-Server laufen, und legt den Tagesstand in data/networks/ ab.
+# Der Push löst den Neubau der Seite aus; scripts/networks/prepare-data.mjs macht daraus die Seiten, den Feed und die Abzeichen.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: networks
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # tests/ts-hooks.mjs (lädt die TypeScript-Dateien ohne Übersetzer) braucht Node >= 22.15.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Tests der Netze
+        run: node --import ./tests/ts-hooks.mjs --test 'tests/networks/*.test.*'
+      - name: Tagesstand messen
+        run: node --import ./tests/ts-hooks.mjs networks/pipeline/run.ts
+      - name: Speichern, falls geändert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/networks/
+          if git diff --cached --quiet; then echo "unverändert"; exit 0; fi
+          git commit -m "Netze: Tagesstand $(date -u +%F)"
+          git pull --rebase origin "$BRANCH"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:${BRANCH}"
