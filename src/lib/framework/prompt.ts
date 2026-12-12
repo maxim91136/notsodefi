@@ -1,0 +1,80 @@
+// Copyable AI prompt for a coin that is not on the list ("Your coin is missing?").
+// Built from the same criteria, bands and weights the site uses, so it never drifts from the method.
+import { getAllCriteria } from './scoring';
+import { SCORE_WEIGHTS } from './types';
+import type { Criterion, ScoreMapping } from './types';
+import { localizeCriterion } from '@/lib/i18n/de-framework';
+import type { Lang } from '@/lib/i18n';
+
+const LETTER: Record<Criterion['category'], string> = { chain: 'Chain', control: 'Control', fairness: 'Fairness' };
+
+function band(m: ScoreMapping, lang: Lang): string {
+  const s = Array.isArray(m.score) ? `${Math.max(...m.score)}–${Math.min(...m.score)}` : String(m.score);
+  return `${m.label} = ${s}`;
+}
+
+function weight(n: number, lang: Lang): string {
+  return lang === 'de' ? String(n).replace('.', ',') : String(n);
+}
+
+/** The full prompt text in one language. The coin's name is left as a placeholder for the reader. */
+export function scorePrompt(lang: Lang): string {
+  const de = lang === 'de';
+  const crit = getAllCriteria().map((c) => localizeCriterion(c, lang));
+  const lines: string[] = [];
+  const w = SCORE_WEIGHTS;
+  if (de) {
+    lines.push(
+      'Schätze die Dezentralisierung eines Krypto-Projekts mit dem Dreier-DeFi-Score, der Methode von NotSoDeFi.com (Steve Dreier, Dreier Labs, notsodefi.com/de/methodology, CC BY 4.0).',
+      '',
+      'Projekt: [NAME DES COINS]',
+      '',
+      'Regeln:',
+      '- Recherchiere ehrlich und aktuell, mit überprüfbaren Quellen (zu jedem Wert ein Link). Keine Werbeaussagen übernehmen, nichts schönreden.',
+      '- Fehlen Daten oder bist du unsicher, schreib „N/A“ statt zu raten. Eine Lücke ist besser als eine Schätzung.',
+      '- Bewerte jedes der 14 Kriterien von 0 bis 10 nach den Stufen unten.',
+      '',
+      'Kriterien:',
+    );
+  } else {
+    lines.push(
+      'Estimate the decentralization of one crypto project with the Dreier DeFi Score, the method of NotSoDeFi.com (Steve Dreier, Dreier Labs, notsodefi.com/methodology, CC BY 4.0).',
+      '',
+      'Project: [NAME OF THE COIN]',
+      '',
+      'Rules:',
+      '- Research honestly and with current, verifiable sources (one link per value). Do not repeat marketing claims, do not talk anything up.',
+      '- If data is missing or you are unsure, write "N/A" instead of guessing. A gap is better than an estimate.',
+      '- Score each of the 14 criteria from 0 to 10 using the bands below.',
+      '',
+      'Criteria:',
+    );
+  }
+  for (const c of crit) {
+    lines.push(`${c.id} (${LETTER[c.category]}) ${c.name}: ${c.description}`);
+    lines.push(`   ${de ? 'Stufen' : 'Bands'}: ${c.mappings.map((m) => band(m, lang)).join('; ')}`);
+  }
+  lines.push('');
+  if (de) {
+    lines.push(
+      'Rechnung:',
+      '- Chain = Mittelwert der Chain-Kriterien, Control = Mittelwert der Control-Kriterien, Fairness = Mittelwert der Fairness-Kriterien (N/A zählt nicht mit).',
+      `- Gesamt = ${weight(w.chain, lang)} × Chain + ${weight(w.control, lang)} × Control + ${weight(w.fairness, lang)} × Fairness, auf eine Nachkommastelle.`,
+      '- Kill-Switch: Hat B5 den Wert 0 (eine Stelle kann die Chain anhalten), ist die Gesamtwertung höchstens 1,0.',
+      '',
+      'Ausgabe: eine Tabelle (Kriterium, Rohwert, Wert, Quelle), die drei Kategoriewerte, die Gesamtwertung und die drei schwächsten Punkte.',
+      'Schreib dazu: „KI-Schätzung mit dem Dreier-DeFi-Score von Steve Dreier (Dreier Labs), keine Bewertung von NotSoDeFi.“',
+    );
+  } else {
+    lines.push(
+      'Calculation:',
+      '- Chain = average of the Chain criteria, Control = average of the Control criteria, Fairness = average of the Fairness criteria (N/A is left out).',
+      `- Total = ${w.chain} × Chain + ${w.control} × Control + ${w.fairness} × Fairness, to one decimal.`,
+      '- Kill switch: if B5 scores 0 (one party can halt the chain), the total is capped at 1.0.',
+      '',
+      'Output: a table (criterion, raw value, score, source), the three category scores, the total and the three weakest points.',
+      'Add: "AI estimate using the Dreier DeFi Score by Steve Dreier (Dreier Labs), not a NotSoDeFi rating."',
+    );
+  }
+  return lines.join('\n');
+}

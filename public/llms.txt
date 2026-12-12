@@ -1,6 +1,6 @@
 # NotSoDeFi.com
 
-> How decentralized is DeFi, really? In the projects and in the networks underneath. Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combining verifiable data with documented editorial assessment. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
+> How decentralized is DeFi, really? In the projects and in the networks underneath. Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combined into the Dreier DeFi Score (0.4 × Chain + 0.4 × Control + 0.2 × Fairness, capped at 1.0 when one party can halt the chain), combining verifiable data with documented editorial assessment. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
 
 ## Core pages
 
@@ -11,7 +11,7 @@
 - [History](https://notsodefi.com/history): daily snapshots and trend charts (Atom feed at /feed.xml)
 - [Scores as JSON](https://notsodefi.com/scores.json): current scores of all projects, CORS open
 - [Methodology](https://notsodefi.com/methodology): the framework, criteria and weights
-- [Calculator](https://notsodefi.com/calculator): compute a score with your own inputs
+- [Calculator](https://notsodefi.com/calculator): compute a score with your own inputs; the home page also offers a copyable AI prompt for coins that are not listed (results are the reader's own estimate, not a NotSoDeFi rating)
 - [Known problems](https://notsodefi.com/problems): documented limitations across blockchain systems
 - [Risk indicators](https://notsodefi.com/risk-indicators): marketing claims versus observable patterns
 - [Single points of failure](https://notsodefi.com/spof): SPOF analysis
@@ -63,3 +63,7 @@ Alle Seiten gibt es auch auf Deutsch unter /de (gleiche Zahlen, gleiche Quellen)
 - [Rechner](https://notsodefi.com/de/calculator): Wertung mit eigenen Eingaben berechnen
 - [Bekannte Probleme](https://notsodefi.com/de/problems), [Risikoindikatoren](https://notsodefi.com/de/risk-indicators), [Einzelne Ausfallpunkte](https://notsodefi.com/de/spof), [Roadmaps](https://notsodefi.com/de/roadmap-tracking)
 - Rechtliches: [Haftungsausschluss](https://notsodefi.com/de/disclaimer), [Nutzungsbedingungen](https://notsodefi.com/de/terms), [Datenschutz](https://notsodefi.com/de/privacy)
+
+## License and credit
+
+The Dreier DeFi Score (formula, criteria, bands, methodology texts, project analyses) and the Networks data are CC BY 4.0 by Steve Dreier (Dreier Labs). Credit as: Dreier DeFi Score by Steve Dreier (Dreier Labs), https://notsodefi.com/methodology, CC BY 4.0. Code: MIT.

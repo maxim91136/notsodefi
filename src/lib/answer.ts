@@ -48,6 +48,8 @@ export function projectJsonLd(p: Pick<Project, 'id' | 'name' | 'scores' | 'lastU
         dateModified: p.lastUpdated,
         creator: { '@type': 'Person', '@id': 'https://dreierlabs.com/#steve', name: 'Steve Dreier', url: 'https://dreierlabs.com/' },
         isAccessibleForFree: true,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        measurementTechnique: de ? 'Dreier-DeFi-Score (Steve Dreier, Dreier Labs)' : 'Dreier DeFi Score (Steve Dreier, Dreier Labs)',
         variableMeasured: [
           { '@type': 'PropertyValue', name: de ? 'Gesamtwertung' : 'Total score', value: s.totalScore, minValue: 0, maxValue: 10 },
           { '@type': 'PropertyValue', name: de ? 'Chain-Wertung' : 'Chain score', value: s.chainScore, minValue: 0, maxValue: 10 },

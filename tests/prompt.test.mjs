@@ -1,0 +1,29 @@
+// The copyable AI prompt ("Your coin is missing?") must carry the whole method and the honesty rules,
+// and must not name or rate any coin.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { scorePrompt } from '../src/lib/framework/prompt.ts';
+import { getAllCriteria } from '../src/lib/framework/scoring.ts';
+import { projects } from '../src/lib/data/projects/index.ts';
+
+for (const lang of ['en', 'de']) {
+  test(`prompt carries all criteria, weights and the kill switch (${lang})`, () => {
+    const p = scorePrompt(lang);
+    for (const c of getAllCriteria()) assert.match(p, new RegExp(`^${c.id} \\(`, 'm'), c.id);
+    assert.ok(p.includes(lang === 'de' ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'));
+    assert.match(p, lang === 'de' ? /höchstens 1,0/ : /capped at 1\.0/);
+    assert.match(p, /N\/A/);
+    assert.match(p, lang === 'de' ? /\[NAME DES COINS\]/ : /\[NAME OF THE COIN\]/);
+    assert.match(p, lang === 'de' ? /keine Bewertung von NotSoDeFi/ : /not a NotSoDeFi rating/);
+    assert.match(p, /Steve Dreier, Dreier Labs/);
+  });
+}
+
+test('prompt names no listed coin except the Bitcoin benchmark in the bands', () => {
+  for (const lang of ['en', 'de']) {
+    const p = scorePrompt(lang);
+    for (const pr of projects.filter((x) => x.id !== 'bitcoin')) {
+      assert.ok(!new RegExp(`\\b${pr.name}\\b`).test(p), `${lang}: ${pr.name}`);
+    }
+  }
+});

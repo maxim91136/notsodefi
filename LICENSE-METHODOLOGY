@@ -1,30 +1,29 @@
-NotSoDeFi Methodology & Analysis — All Rights Reserved
+Dreier-DeFi-Score (NotSoDeFi.com methodology): Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Copyright (c) 2026 maxim91136
+Copyright (c) 2025-2026 Steve Dreier (Dreier Labs)
 
-This license applies specifically to the NotSoDeFi decentralization-scoring
-methodology and its written application, including but not limited to:
+Covered by this license (not by the MIT license of the code, see LICENSE):
 
-  - The 14 scoring criteria and their definitions, weighting, and scoring
-    bands (src/lib/framework/criteria/*, src/lib/framework/scoring.ts,
-    src/lib/framework/types.ts)
-  - The methodology write-up and its explanations (src/app/methodology/*)
-  - Per-project analyses, descriptions, notes, and raw assessment values
+  - The Dreier-DeFi-Score: its formula (Total = 0.4 x Chain + 0.4 x Control
+    + 0.2 x Fairness, kill-switch cap at 1.0), the 14 scoring criteria, their
+    definitions, weighting and scoring bands (src/lib/framework/*)
+  - The methodology write-up and its explanations (src/app/(en)/methodology/*,
+    src/app/de/methodology/*) and the AI prompt built from it
+    (src/lib/framework/prompt.ts)
+  - Per-project analyses, descriptions, notes and assessment values
     (src/lib/data/projects/*)
+  - The Networks measurement (Dreier-DeFi-Score Networks) and its data
+    (data/networks/, /networks/data/)
 
-This content is NOT covered by the MIT license that applies to the rest of
-this repository (see LICENSE). All rights to this content are reserved by
-the copyright holder.
+You may share and adapt this material for any purpose, including commercially,
+under the terms of CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
-No permission is granted to copy, reproduce, redistribute, adapt, or create
-derivative works from this content — in whole or in part, with or without
-attribution, for commercial or non-commercial purposes — without the prior
-express written permission of the copyright holder.
+Attribution is required. Name the author and the source, link the license and
+say whether you changed anything, for example:
 
-Reading, linking to, and citing brief excerpts of this content for
-commentary, criticism, or educational purposes consistent with fair use /
-fair dealing principles remains permitted, as it would be regardless of
-this notice.
+  Dreier-DeFi-Score by Steve Dreier (Dreier Labs), https://notsodefi.com/methodology,
+  CC BY 4.0
 
-For permission requests, open an issue at:
-https://github.com/maxim91136/notsodefi/issues
+As CC BY 4.0 itself states, the license does not suggest that the author
+endorses you or your use. Scores you calculate yourself with this method (also
+with an AI) are your own estimates, not ratings by NotSoDeFi.com.

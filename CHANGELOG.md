@@ -4,6 +4,16 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-12
+
+### Added
+- The score has a name: **Dreier DeFi Score** (German: Dreier-DeFi-Score), by Steve Dreier (Dreier Labs). Shown on the home page, methodology and calculator.
+- "Your coin is missing? Score it yourself." below the ranking and the project table: link to the calculator and a copyable AI prompt with the full method (honest research, sources, N/A instead of guesses). Clearly marked as an AI estimate, not a NotSoDeFi rating. No coins named.
+- Citation line with copy button (methodology, AI prompt box).
+
+### Changed
+- Methodology, criteria, bands, project analyses and Networks data: **CC BY 4.0** with attribution to Steve Dreier (Dreier Labs) instead of All Rights Reserved (LICENSE-METHODOLOGY, README, llms.txt, JSON-LD `license`). Code stays MIT.
+
 ## [2.1.3] - 2026-12-12
 
 ### Added
