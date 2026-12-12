@@ -4,6 +4,12 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-12
+
+### Fixed
+- Language switch: screen-reader labels now start with the visible text (EN, DE).
+- Pages are no longer rewritten on the way out (`no-transform`), so no extra script is added to them; `Access-Control-Allow-Origin: *` only on open data, badges and `scores.json`, not on every page. Build files under `/_next/static/` stay cached for a year.
+
 ## [2.1.0] - 2026-12-12
 
 ### Added
