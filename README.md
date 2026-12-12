@@ -181,4 +181,6 @@ The application code is MIT-licensed – free to use, modify, and distribute.
 
 The data of the Networks section (`data/networks/`, `/networks/data/`) is licensed CC BY 4.0.
 
-The scoring methodology, framework criteria, and per-project analyses are **not** covered by the MIT license and remain All Rights Reserved – see [LICENSE-METHODOLOGY](./LICENSE-METHODOLOGY).
+The **Dreier-DeFi-Score** (formula, 14 criteria, scoring bands, methodology texts, per-project analyses) and the Networks measurement are licensed **CC BY 4.0** by Steve Dreier (Dreier Labs) – see [LICENSE-METHODOLOGY](./LICENSE-METHODOLOGY). Attribution is required, e.g.:
+
+> Dreier-DeFi-Score by Steve Dreier (Dreier Labs), https://notsodefi.com/methodology, CC BY 4.0

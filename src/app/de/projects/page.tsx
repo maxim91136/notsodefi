@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui';
 import { ProjectTable } from '@/components/projects';
+import { MissingCoin } from '@/components/missing';
 import { ApiStatusCard } from '@/components/data';
 import { getProjectsByScore } from '@/lib/data';
 import { deMeta } from '@/lib/i18n/meta';
@@ -35,6 +36,10 @@ export default function ProjectsPageDe() {
           <ProjectTable projects={projects} />
         </CardContent>
       </Card>
+
+      <div className="mt-8">
+        <MissingCoin lang="de" />
+      </div>
 
       <div className="mt-8">
         <ApiStatusCard />

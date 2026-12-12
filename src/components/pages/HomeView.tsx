@@ -4,6 +4,7 @@ import { getAllCriteria } from '@/lib/framework';
 import { bitcoin } from '@/lib/data/projects/bitcoin';
 import { VisitDigest, WhatsNew } from '@/components/data';
 import { Leaderboard } from '@/components/projects';
+import { MissingCoin } from '@/components/missing';
 import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
 import { CATEGORIES } from '@/lib/framework';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
@@ -117,6 +118,9 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       {/* Ranking: the centrepiece */}
       <Leaderboard lang={lang} />
+      <div className="mb-14">
+        <MissingCoin lang={lang} />
+      </div>
 
       <p className="mb-14 max-w-3xl text-sm text-white/60">
         {t(
@@ -154,13 +158,13 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       {/* Framework */}
       <section className="mb-14">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/60 mb-2">{t('The framework', 'Das Modell')}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/60 mb-2">{t('The framework: Dreier DeFi Score', 'Das Modell: Dreier-DeFi-Score')}</p>
         <h2 className="text-2xl sm:text-3xl font-semibold mb-3">{t('14 criteria in three categories', '14 Kriterien in drei Kategorien')}</h2>
         <p className="text-white/70 mb-6 max-w-2xl">
           {t('Projects with an admin kill switch are capped at 1.0.', 'Projekte mit einem Admin-Kill-Switch werden auf 1,0 begrenzt.')}
         </p>
         <p className="mb-8 inline-block rounded-md border border-white/15 px-4 py-2 font-mono text-sm sm:text-base text-white/85 overflow-x-auto max-w-full">
-          {t('TotalScore = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness', 'Gesamtwertung = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness')}
+          {t('Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness', 'Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness')}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {cats.map((c) => (

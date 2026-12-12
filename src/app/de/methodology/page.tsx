@@ -1,5 +1,6 @@
-// Methodology content: All Rights Reserved, see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
+// Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import Link from 'next/link';
+import { Cite } from '@/components/missing';
 import { Card, CardContent, CardHeader } from '@/components/ui';
 import { getAllCriteria } from '@/lib/framework';
 import { localizeCriterion } from '@/lib/i18n/de-framework';
@@ -23,7 +24,7 @@ export default function MethodologyPageDe() {
 
       <h1 className="text-4xl font-bold mb-4">Methodik</h1>
       <p className="text-white/60 mb-8">
-        Die Überlegungen hinter dem Bewertungsmodell.
+        Die Überlegungen hinter dem <strong className="text-white/85">Dreier-DeFi-Score</strong>, dem Bewertungsmodell von NotSoDeFi.com, entwickelt von Steve Dreier (Dreier Labs).
       </p>
 
       {/* Summary */}
@@ -32,11 +33,15 @@ export default function MethodologyPageDe() {
           <h3 className="text-lg font-semibold">Kurzfassung</h3>
         </CardHeader>
         <CardContent className="space-y-2 text-white/80">
-          <p><strong>Formel:</strong> Gesamtwertung = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness</p>
+          <p><strong>Formel:</strong> Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness</p>
           <p><strong>Kill-Switch-Deckel:</strong> B5 = 0 begrenzt die Gesamtwertung auf 1,0</p>
           <p><strong>Derzeit Platz 1:</strong> Bitcoin erreicht im Modell die höchste Wertung</p>
         </CardContent>
       </Card>
+
+      <div className="mb-12">
+        <Cite lang="de" />
+      </div>
 
       {/* Why 40/40/20 */}
       <section className="mb-12">

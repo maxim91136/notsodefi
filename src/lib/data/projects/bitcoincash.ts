@@ -1,4 +1,4 @@
-// Methodology content: All Rights Reserved, see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
+// Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 /**
  * Bitcoin Cash (BCH) - Decentralization Assessment
  *

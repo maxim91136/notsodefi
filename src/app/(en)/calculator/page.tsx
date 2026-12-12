@@ -42,8 +42,8 @@ export default function CalculatorPage() {
       <h1 className="text-4xl font-bold mb-4">{de ? 'Wertungsrechner' : 'Score Calculator'}</h1>
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Gib für jedes Kriterium den Rohwert ein, um die Dezentralisierungswertung zu berechnen. Die Werte aktualisieren sich sofort.'
-          : 'Enter raw values for each criterion to calculate decentralization scores. Scores update in real-time.'}
+          ? 'Gib für jedes Kriterium den Rohwert ein und berechne den Dreier-DeFi-Score. Die Werte aktualisieren sich sofort.'
+          : 'Enter raw values for each criterion to calculate the Dreier DeFi Score. Scores update in real time.'}
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
