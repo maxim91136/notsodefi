@@ -4,6 +4,23 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-13
+
+### Added
+- Back bar with breadcrumb under the header on every subpage: "Back" returns to the previous spot (also as a home-screen web app without a browser back button), otherwise one level up.
+- Calculator on phones: the result stays visible in a bar at the bottom; each criterion lists its bands with points.
+
+### Changed
+- The name **Dreier DeFi Score** (German: Dreier-DeFi-Score) now replaces "score"/"Wertung" across the site, page descriptions, JSON-LD, the citable sentence, badges and llms.txt; the Networks values are the "Dreier DeFi Score Networks".
+- Phones: project list without an inner scroll box, filters labelled; single points of failure as cards.
+- German dates everywhere in German format; "Read in English" links removed (the switch in the header does that).
+
+### Fixed
+- Bitcoin Cash: broken links from the history page and missing trend card on its project page; broken Bitcoin Cash and Ethereum Classic links on the single-points-of-failure page.
+- Finder with the official mix now shows exactly the published values and order.
+- Kaspa hashrate shown with its unit (PH/s); hashrates carry H/s.
+- Truncated sentence in the German disclaimer; outdated node range on the Bitcoin page; trilemma overflow on phones.
+
 ## [2.2.0] - 2026-12-12
 
 ### Added
