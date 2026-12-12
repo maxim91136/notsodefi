@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { needsReact } from './react-env.mjs';
+import { needsReact, ensureNetworksData } from './react-env.mjs';
 
 // Without installed packages (fresh clone, no npm ci) there is no React to render with: skip, not fail.
 const env = await needsReact();
@@ -14,6 +14,8 @@ const { createElement } = env.react ?? {};
 const { renderToStaticMarkup } = env.server ?? {};
 const { LangProvider } = env.react ? await import('@/components/layout/LangProvider') : {};
 const t = env.react ? test : test.skip;
+// Networks pages read the files the build step writes (public/networks/data); a fresh clone has none yet.
+await ensureNetworksData();
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'src', 'app');
@@ -40,8 +42,8 @@ function routeOf(file, params = {}) {
 /** Visible text only (no tags, no JSON-LD), to look for leaked placeholders. */
 function text(html) {
   return html
-    .replace(/<script[\s\S]*?<\/script>/g, ' ')
-    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ');
 }
 

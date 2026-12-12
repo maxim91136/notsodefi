@@ -25,7 +25,7 @@ test('helpers: inline scripts without JSON-LD, routes, policy', () => {
   assert.deepEqual(inlineSkripte(page('a()')), ['a()']);
   assert.equal(route('index.html'), '/');
   assert.equal(route('de/networks.html'), '/de/networks');
-  assert.match(richtlinie(['a()']), new RegExp(sha('a()').replace(/[+/]/g, '\\$&')));
+  assert.ok(richtlinie(['a()']).includes(sha('a()')), 'hash of the inline script');
   assert.doesNotMatch(richtlinie(['a()']).match(/script-src[^;]*/)[0], /unsafe-inline/, 'no inline scripts allowed');
   assert.ok(META_SEITEN.test('/de/networks/hosts/as24940') && !META_SEITEN.test('/networks'));
   assert.throws(() => mitMeta('<html><script>x</script><meta charSet="utf-8"/>', 'x'), /Skript vor/);

@@ -2,9 +2,10 @@
 // the project pages, and the ticker redirect.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { needsReact } from './react-env.mjs';
+import { needsReact, ensureNetworksData } from './react-env.mjs';
 
 const env = await needsReact();
+await ensureNetworksData();
 const t = env.react ? test : test.skip;
 
 test('sitemap lists both languages and the networks pages', async () => {
