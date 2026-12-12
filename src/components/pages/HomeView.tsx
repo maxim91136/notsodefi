@@ -7,6 +7,7 @@ import { Leaderboard } from '@/components/projects';
 import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
 import { CATEGORIES } from '@/lib/framework';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
+import { formatDate } from '@/lib/utils';
 
 const CAT_COLOR = {
   chain: { text: 'text-[#6fd6cf]', rule: 'border-[#6fd6cf]/50' },
@@ -51,7 +52,10 @@ export function HomeView({ lang }: { lang: Lang }) {
           </p>
           <p className="font-mono text-sm text-white/80 mb-7">
             {t('Benchmark: Bitcoin scores', 'Maßstab: Bitcoin erreicht')} {fmt1(lang, bitcoin.scores.totalScore)} {t('out of 10', 'von 10')}
-            {' '}({t('score reviewed on', 'Wertung geprüft am')} {bitcoin.lastUpdated}; {t('network figures update daily', 'Netzzahlen werden täglich aktualisiert')}).
+            {' '}({t('score reviewed on', 'Wertung geprüft am')} {formatDate(bitcoin.lastUpdated, lang)}
+            {bitcoin.auto
+              ? `; ${t('pool values measured on', 'Pool-Werte gemessen am')} ${formatDate(bitcoin.auto.date, lang)}`
+              : `; ${t('network figures update daily', 'Netzzahlen werden täglich aktualisiert')}`}).
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href={href('/projects')} className="px-6 py-3 bg-white text-black font-medium rounded-md font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors">
