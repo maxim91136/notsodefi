@@ -27,11 +27,6 @@ const marketingPatterns = [
 export default function RiskIndicatorsPageDe() {
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <div className="mb-8">
-        <Link href="/de" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Startseite
-        </Link>
-      </div>
 
       <h1 className="text-3xl font-bold mb-2">Risikoindikatoren</h1>
       <p className="text-gray-400 mb-8">

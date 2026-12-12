@@ -4,11 +4,6 @@ export default function DisclaimerPage() {
   const year = new Date().getFullYear();
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <div className="mb-8">
-        <Link href="/" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Back to Home
-        </Link>
-      </div>
 
       <h1 className="text-3xl font-bold mb-8">Disclaimer</h1>
 
@@ -56,9 +51,9 @@ export default function DisclaimerPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-white mb-4">About These Scores</h2>
+          <h2 className="text-xl font-bold text-white mb-4">About the Dreier DeFi Score</h2>
           <p className="mb-4">
-            Scores on NotSoDeFi reflect our methodology&rsquo;s assessment of decentralization factors. They do not
+            The Dreier DeFi Score on NotSoDeFi reflects the methodology&rsquo;s assessment of decentralization factors. They do not
             represent:
           </p>
           <ul className="space-y-2 list-disc list-inside mb-4">
@@ -67,7 +62,7 @@ export default function DisclaimerPage() {
             <li>Accusations of misconduct</li>
           </ul>
           <p>
-            A low score indicates centralization risks as defined by our methodology – not that a project is
+            A low Dreier DeFi Score indicates centralization risks as defined by our methodology – not that a project is
             &ldquo;bad&rdquo; or will fail. Projects may be centralized by design, by necessity (early stage), or by
             circumstance. Context matters.
           </p>
@@ -105,11 +100,11 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">Methodology</h2>
           <p>
-            All scores are calculated using our transparent methodology, which is publicly documented on our{' '}
+            The Dreier DeFi Score is calculated using a transparent methodology, which is publicly documented on our{' '}
             <Link href="/methodology" className="text-blue-400 hover:text-blue-300 underline">
               Methodology page
             </Link>
-            . Scores reflect measurable decentralization factors based on our interpretation of public data.
+            . It reflects measurable decentralization factors based on our interpretation of public data.
           </p>
         </section>
 

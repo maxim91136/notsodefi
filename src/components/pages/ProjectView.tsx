@@ -30,16 +30,10 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       />
       {/* Header: Name links, Wertung rechts */}
       <div className="mb-12">
-        <Link
-          href={localePath(lang, '/projects')}
-          className="text-sm text-white/50 hover:text-white mb-6 inline-block"
-        >
-          &larr; {de ? 'Zurück zu den Projekten' : 'Back to Projects'}
-        </Link>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_26rem] gap-10 lg:gap-16 items-start">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-teal-300/80 mb-3">
-              {de ? 'Projekt-Wertung' : 'Project score'}
+              {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}
             </p>
             <div className="flex items-center gap-3">
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">{project.name}</h1>
@@ -48,7 +42,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
             <p className="mt-4 text-white/60 max-w-2xl">{project.description}</p>
             <p className="mt-3 text-sm text-white/70 max-w-2xl">{answerSentence(project, lang)}</p>
             <p className="mt-4 text-sm text-white/40">
-              {de ? 'Bewertung zuletzt geprüft' : 'Scores last reviewed'}: {formatDate(project.lastUpdated, lang)}
+              {de ? 'Kriterien zuletzt geprüft' : 'Criteria last reviewed'}: {formatDate(project.lastUpdated, lang)}
             </p>
             <p className="mt-1 text-xs text-white/40 max-w-2xl">
               {de
@@ -67,7 +61,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
             </p>
           </div>
           <div className="border-t border-white/15 pt-5">
-            <p className="font-mono text-xs uppercase tracking-widest text-white/50">{de ? 'Gesamtwertung' : 'Total score'}</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-white/50">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</p>
             <p className="mt-1 font-mono text-7xl font-semibold text-orange-400 leading-none">
               {fmt1(lang, project.scores.totalScore)}
               <span className="text-2xl text-white/40"> / 10</span>
@@ -179,16 +173,16 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       {/* Embeddable badge */}
       <Card className="mt-12">
         <CardHeader>
-          <h2 className="font-semibold text-white">{de ? 'Diese Wertung einbetten' : 'Embed this score'}</h2>
+          <h2 className="font-semibold text-white">{de ? 'Diesen Dreier-DeFi-Score einbetten' : 'Embed this Dreier DeFi Score'}</h2>
         </CardHeader>
         <CardContent className="space-y-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/badge/${project.id}.svg`} alt={de ? `NotSoDeFi-Wertungs-Badge für ${project.name}` : `NotSoDeFi score badge for ${project.name}`} height={20} />
-          <p className="text-sm text-white/60">{de ? 'Zeige die aktuelle Wertung auf deiner eigenen Seite oder in deiner README. Das Badge wird mit jeder Version dieser Seite aktualisiert.' : 'Show the current score on your own site or README. The badge updates with each release of this site.'}</p>
+          <img src={`/badge/${project.id}.svg`} alt={de ? `Badge mit dem Dreier-DeFi-Score von ${project.name}` : `Dreier DeFi Score badge for ${project.name}`} height={20} />
+          <p className="text-sm text-white/60">{de ? 'Zeige den aktuellen Dreier-DeFi-Score auf deiner eigenen Seite oder in deiner README. Das Badge wird mit jeder Version dieser Seite aktualisiert.' : 'Show the current Dreier DeFi Score on your own site or README. The badge updates with each release of this site.'}</p>
           <p className="text-xs text-white/40 mb-1">Markdown</p>
-          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`[![NotSoDeFi score](https://notsodefi.com/badge/${project.id}.svg)](https://notsodefi.com/projects/${project.id})`}</pre>
+          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`[![Dreier DeFi Score](https://notsodefi.com/badge/${project.id}.svg)](https://notsodefi.com/projects/${project.id})`}</pre>
           <p className="text-xs text-white/40 mb-1">HTML</p>
-          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`<a href="https://notsodefi.com/projects/${project.id}"><img src="https://notsodefi.com/badge/${project.id}.svg" alt="NotSoDeFi score" height="20"></a>`}</pre>
+          <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`<a href="https://notsodefi.com/projects/${project.id}"><img src="https://notsodefi.com/badge/${project.id}.svg" alt="Dreier DeFi Score" height="20"></a>`}</pre>
         </CardContent>
       </Card>
 

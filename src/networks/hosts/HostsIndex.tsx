@@ -83,7 +83,7 @@ export default function HostsIndex({ lang }: { lang: Lang }) {
           </table>
         </div>
         <p className="report-note">
-          {t.note(asOf)}
+          {t.note(new Date(asOf + "T00:00:00Z").toLocaleDateString(lang === "de" ? "de-DE" : "en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}
           <a href={data("hosts.json")}>hosts.json</a>.
         </p>
       </div>

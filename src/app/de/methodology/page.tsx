@@ -16,11 +16,6 @@ export default function MethodologyPageDe() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href="/de" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Startseite
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Methodik</h1>
       <p className="text-white/60 mb-8">
@@ -34,8 +29,8 @@ export default function MethodologyPageDe() {
         </CardHeader>
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formel:</strong> Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness</p>
-          <p><strong>Kill-Switch-Deckel:</strong> B5 = 0 begrenzt die Gesamtwertung auf 1,0</p>
-          <p><strong>Derzeit Platz 1:</strong> Bitcoin erreicht im Modell die höchste Wertung</p>
+          <p><strong>Kill-Switch-Deckel:</strong> B5 = 0 begrenzt den Dreier-DeFi-Score auf 1,0</p>
+          <p><strong>Derzeit Platz 1:</strong> Bitcoin hat den höchsten Dreier-DeFi-Score</p>
         </CardContent>
       </Card>
 
@@ -96,7 +91,7 @@ export default function MethodologyPageDe() {
           </div>
           <p className="text-white/60 italic">
             Ein Absturz durch einen Fehler ist technische Unreife. Ein Kill-Switch ist zentralisierte Architektur.
-            Andere Probleme, andere Wertung. Die Wertung ohne Deckel wird zur Transparenz mit angezeigt.
+            Andere Probleme, andere Einordnung. Der Wert ohne Deckel wird zur Transparenz mit angezeigt.
           </p>
         </div>
       </section>
@@ -204,7 +199,7 @@ export default function MethodologyPageDe() {
             <h4 className="font-semibold text-blue-400 mb-2">Rechenbeispiel</h4>
             <p className="text-sm">
               Projekt mit Chain = 7,5, Control = 6,0, Fairness = 8,0:<br />
-              <code className="text-white/90">Gesamtwertung = 0,4 × 7,5 + 0,4 × 6,0 + 0,2 × 8,0 = 3,0 + 2,4 + 1,6 = 7,0</code>
+              <code className="text-white/90">Dreier-DeFi-Score = 0,4 × 7,5 + 0,4 × 6,0 + 0,2 × 8,0 = 3,0 + 2,4 + 1,6 = 7,0</code>
             </p>
           </div>
         </div>
@@ -212,11 +207,11 @@ export default function MethodologyPageDe() {
 
       {/* Highest Scoring Project */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Das Projekt mit der höchsten Wertung</h2>
+        <h2 className="text-2xl font-bold mb-4">Das Projekt mit dem höchsten Dreier-DeFi-Score</h2>
         <div className="space-y-4 text-white/80">
           <p>
-            Bitcoin erreicht in diesem Modell derzeit die höchste Wertung. Das ist ein Ergebnis der Kriterien,
-            keine vorab getroffene Entscheidung. Diese Eigenschaften tragen zur Wertung bei:
+            Bitcoin hat derzeit den höchsten Dreier-DeFi-Score. Das ist ein Ergebnis der Kriterien,
+            keine vorab getroffene Entscheidung. Diese Eigenschaften tragen dazu bei:
           </p>
           <ul className="list-disc list-inside space-y-1 ml-2">
             <li>Kein Premine, keine Zuteilung an Risikokapital, keine Stiftungskasse (C1, C2)</li>
@@ -384,7 +379,7 @@ export default function MethodologyPageDe() {
             <li>Die Daten werden regelmäßig aktualisiert – Momentaufnahmen, keine Echtzeit</li>
             <li>Manche Kriterien brauchen eine manuelle Einschätzung (Eigentum an der Marke, Dynamik der Governance)</li>
             <li>Es können neue Angriffswege entstehen, die die Kriterien nicht erfassen</li>
-            <li>Die Wertungen zeigen den heutigen Stand, nicht die Entwicklung oder das Potenzial</li>
+            <li>Der Dreier-DeFi-Score zeigt den heutigen Stand, nicht die Entwicklung oder das Potenzial</li>
           </ul>
           <p className="text-white/60 italic">
             Nutze das als eine Informationsquelle unter vielen, wenn du Projekte bewertest.

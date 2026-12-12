@@ -15,7 +15,7 @@ export function ScoreSummary({ scores }: ScoreSummaryProps) {
     <div className="space-y-8">
       {/* Total Score */}
       <div className="flex flex-col items-center">
-        <ScoreRing score={scores.totalScore} size="lg" label={lang === 'de' ? 'Gesamtwertung' : 'Total Score'} lang={lang} />
+        <ScoreRing score={scores.totalScore} size="lg" label={lang === 'de' ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'} lang={lang} />
         <p className="mt-2 text-sm text-white/50">
           {lang === 'de' ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'}
         </p>

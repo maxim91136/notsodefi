@@ -33,13 +33,8 @@ export default function CalculatorPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href={localePath(lang, '/')} className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; {de ? 'Startseite' : 'Home'}
-        </Link>
-      </div>
 
-      <h1 className="text-4xl font-bold mb-4">{de ? 'Wertungsrechner' : 'Score Calculator'}</h1>
+      <h1 className="text-4xl font-bold mb-4">{de ? 'Rechner für den Dreier-DeFi-Score' : 'Dreier DeFi Score Calculator'}</h1>
       <p className="text-white/60 max-w-2xl mb-8">
         {de
           ? 'Gib für jedes Kriterium den Rohwert ein und berechne den Dreier-DeFi-Score. Die Werte aktualisieren sich sofort.'
@@ -78,8 +73,21 @@ export default function CalculatorPage() {
           />
         </div>
 
+        {/* Handy: Ergebnis als feste Leiste unten, damit es beim Ausfüllen sichtbar bleibt */}
+        {hasAnyValue && (
+          <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-black/90 backdrop-blur px-4 py-3" aria-live="polite">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="font-mono text-white/70">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</span>
+              <span className="text-white/50 text-xs">
+                Chain {fmt1(lang, scores.chainScore)} · Control {fmt1(lang, scores.controlScore)} · Fairness {fmt1(lang, scores.fairnessScore)}
+              </span>
+              <span className={`font-mono text-xl font-semibold ${getScoreTextColor(scores.totalScore)}`}>{fmt1(lang, scores.totalScore)}</span>
+            </div>
+          </div>
+        )}
+
         {/* Results Sidebar */}
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 pb-16 lg:pb-0">
           <div className="sticky top-24">
             <Card>
               <CardHeader>
@@ -92,7 +100,7 @@ export default function CalculatorPage() {
                       <ScoreRing
                         score={scores.totalScore}
                         size="lg"
-                        label={de ? 'Gesamtwertung' : 'Total Score'}
+                        label={de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}
                         lang={lang}
                       />
                     </div>
@@ -119,7 +127,7 @@ export default function CalculatorPage() {
                   </>
                 ) : (
                   <p className="text-sm text-white/40 text-center py-8">
-                    {de ? 'Gib Werte ein, um die Wertung zu sehen' : 'Enter values to see scores'}
+                    {de ? 'Gib Werte ein, um den Dreier-DeFi-Score zu sehen' : 'Enter values to see the Dreier DeFi Score'}
                   </p>
                 )}
               </CardContent>
@@ -175,12 +183,14 @@ function CriteriaForm({
               <span className="text-xs font-mono text-white/50 bg-white/5 px-2 py-0.5 rounded">
                 {criterion.id}
               </span>
-              <label className="font-medium text-white">{criterion.name}</label>
+              <label htmlFor={`calc-${criterion.id}`} className="font-medium text-white">{criterion.name}</label>
             </div>
             <p className="text-sm text-white/50">{criterion.description}</p>
-            <div className="flex items-center gap-4">
-              <div className="relative">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+              <div className="relative flex-none">
                 <input
+                  id={`calc-${criterion.id}`}
+                  inputMode="decimal"
                   type="number"
                   min="0"
                   max={criterion.mappings[criterion.mappings.length - 1]?.max ?? 100}
@@ -202,13 +212,21 @@ function CriteriaForm({
                   placeholder={de ? 'Wert' : 'Value'}
                 />
               </div>
-              <div className="flex-1 text-xs text-white/40">
-                {criterion.mappings.map((m, i) => (
-                  <span key={i} className="mr-4">
-                    {m.label}
-                  </span>
-                ))}
-              </div>
+              <ul className="flex-1 grid gap-1 text-xs text-white/45" aria-label={de ? 'Stufen' : 'Bands'}>
+                {criterion.mappings.map((m, i) => {
+                  const v = values[criterion.id];
+                  const hit = v !== undefined && v >= m.min && v < m.max;
+                  const sc = Array.isArray(m.score)
+                    ? `${fmt1(lang, Math.min(...m.score))}–${fmt1(lang, Math.max(...m.score))}`
+                    : fmt1(lang, m.score);
+                  return (
+                    <li key={i} className={`flex justify-between gap-3 rounded px-2 py-0.5 ${hit ? 'bg-white/10 text-white' : ''}`}>
+                      <span>{m.label}</span>
+                      <span className="font-mono tabular-nums flex-none">{sc}</span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
           );

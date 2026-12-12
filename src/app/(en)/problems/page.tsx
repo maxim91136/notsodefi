@@ -11,11 +11,6 @@ export const metadata = {
 export default function ProblemsPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href="/" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Home
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Known Problems</h1>
       <p className="text-white/60 mb-8">
@@ -30,7 +25,7 @@ export default function ProblemsPage() {
         <CardContent className="space-y-4 text-white/80">
           <div className="flex justify-center">
             <div className="text-center">
-              <div className="flex justify-center gap-8 mb-4">
+              <div className="flex flex-wrap justify-center gap-3 sm:gap-8 mb-4">
                 <span className="px-3 py-1 rounded bg-blue-500/20 text-blue-400 font-mono text-sm">Scalability</span>
                 <span className="px-3 py-1 rounded bg-green-500/20 text-green-400 font-mono text-sm">Security</span>
                 <span className="px-3 py-1 rounded bg-purple-500/20 text-purple-400 font-mono text-sm">Decentralization</span>

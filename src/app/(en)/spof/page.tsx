@@ -26,6 +26,7 @@ interface SPOFData {
 }
 
 interface SPOFEntry extends SPOFData {
+  id: string;
   project: string;
   score: number;
 }
@@ -55,6 +56,7 @@ const spofData: SPOFEntry[] = spofDataRaw
     if (!project) return null;
     return {
       ...data,
+      id: project.id,
       project: project.name,
       score: project.scores.totalScore,
     };
@@ -103,12 +105,32 @@ export default function SPOFPage() {
       <h2 className={`text-xl font-bold mb-4 ${tierInfo.color}`}>
         {tierInfo.icon} {tierInfo.label} ({entries.length})
       </h2>
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={de ? 'Tabelle, seitlich scrollbar' : 'Table, scrolls sideways'}>
+      <ul className="sm:hidden space-y-3">
+        {entries.map((entry) => (
+          <li key={entry.symbol} className="rounded-md border border-white/10 bg-black/20 p-3">
+            <div className="flex items-baseline justify-between gap-3">
+              <Link href={localePath(lang, `/projects/${entry.id}`)} className="font-medium hover:text-blue-400">
+                {entry.project} <span className="text-gray-500">({entry.symbol})</span>
+              </Link>
+              <span className="font-mono">{fmt1(lang, entry.score)}</span>
+            </div>
+            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+              <dt className="text-gray-500">{de ? 'Ausfallpunkt' : 'SPOF type'}</dt>
+              <dd>{getSpofTypeLabel(entry.spofType, lang)}</dd>
+              <dt className="text-gray-500">{de ? 'Abhängigkeit' : 'Dependency'}</dt>
+              <dd className="text-gray-300">{tx(entry.element)}</dd>
+              <dt className="text-gray-500">{de ? 'Szenario' : 'Scenario'}</dt>
+              <dd className="text-gray-400">{tx(entry.deathScenario)}</dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden sm:block overflow-x-auto" tabIndex={0} role="region" aria-label={de ? 'Tabelle, seitlich scrollbar' : 'Table, scrolls sideways'}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-700">
               <th className="text-left py-2 px-2 text-gray-400">{de ? 'Projekt' : 'Project'}</th>
-              <th className="text-left py-2 px-2 text-gray-400">{de ? 'Wertung' : 'Score'}</th>
+              <th className="text-left py-2 px-2 text-gray-400">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</th>
               <th className="text-left py-2 px-2 text-gray-400">{de ? 'Art des Ausfallpunkts' : 'SPOF Type'}</th>
               <th className="text-left py-2 px-2 text-gray-400">{de ? 'Wichtigste Abhängigkeit' : 'Primary Dependency'}</th>
               <th className="text-left py-2 px-2 text-gray-400">{de ? 'Szenario bei Ausfall' : 'Dependency Scenario'}</th>
@@ -118,7 +140,7 @@ export default function SPOFPage() {
             {entries.map((entry) => (
               <tr key={entry.symbol} className="border-b border-gray-800/50 hover:bg-white/5">
                 <td className="py-2 px-2">
-                  <Link href={localePath(lang, `/projects/${entry.project.toLowerCase().replace(/\s+/g, '-')}`)} className="hover:text-blue-400">
+                  <Link href={localePath(lang, `/projects/${entry.id}`)} className="hover:text-blue-400">
                     <span className="font-medium">{entry.project}</span>
                     <span className="text-gray-500 ml-1">({entry.symbol})</span>
                   </Link>
@@ -144,11 +166,6 @@ export default function SPOFPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <div className="mb-8">
-        <Link href={localePath(lang, '/')} className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; {de ? 'Startseite' : 'Home'}
-        </Link>
-      </div>
 
       <h1 className="text-3xl font-bold mb-2">{de ? 'Analyse einzelner Ausfallpunkte' : 'Single Point of Failure Analysis'}</h1>
       <p className="text-gray-400 mb-4">
@@ -168,7 +185,7 @@ export default function SPOFPage() {
             <>
               <strong>Disclaimer:</strong> This analysis is based on publicly available data and documentation.
               It is provided for educational purposes only and does not constitute financial advice.
-              All assessments represent our methodology&rsquo;s output based on observable data, not accusations.
+              All assessments are the output of the methodology based on observable data, not accusations.
               Project structures may change. <a href="https://github.com/maxim91136/notsodefi" target="_blank" rel="noopener noreferrer" className="underline">Submit corrections with evidence</a>.
             </>
           )}

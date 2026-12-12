@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 
   return {
     title: `${project.name} – NotSoDeFi.com`,
-    description: `Analyse der Dezentralisierung von ${project.name}. Gesamtwertung: ${String(project.scores.totalScore).replace('.', ',')}/10`,
+    description: `Analyse der Dezentralisierung von ${project.name}. Dreier-DeFi-Score: ${String(project.scores.totalScore).replace('.', ',')}/10`,
     alternates: alternates(`/projects/${project.id}`, 'de'),
     openGraph: {
       title: `${project.name} – NotSoDeFi.com`,

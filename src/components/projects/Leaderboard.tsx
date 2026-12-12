@@ -10,7 +10,7 @@ export function Leaderboard({ lang = 'en' }: { lang?: Lang }) {
   return (
     <section aria-labelledby="ranking-heading" className="mb-8">
       <div className="flex items-baseline justify-between mb-3">
-        <h2 id="ranking-heading" className="text-sm font-mono uppercase tracking-[0.18em] text-white/70">{de ? 'Die Rangliste' : 'The ranking'}</h2>
+        <h2 id="ranking-heading" className="text-sm font-mono uppercase tracking-[0.18em] text-white/70">{de ? 'Rangliste nach Dreier-DeFi-Score' : 'Ranking by Dreier DeFi Score'}</h2>
         <Link href={localePath(lang, '/projects')} className="text-sm text-blue-400 hover:text-blue-300">{de ? 'Ganze Tabelle' : 'Full table'} &rarr;</Link>
       </div>
       <ol className="border-t border-white/15 [&_li]:max-w-none">
@@ -40,7 +40,7 @@ export function Leaderboard({ lang = 'en' }: { lang?: Lang }) {
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-xs text-white/40">{de ? 'Die Werte reichen von 0 bis 10. Bildungsanalyse, keine Anlageberatung.' : 'Scores run from 0 to 10. Educational analysis, not financial advice.'}</p>
+      <p className="mt-3 text-xs text-white/40">{de ? 'Dreier-DeFi-Score von 0 bis 10. Bildungsanalyse, keine Anlageberatung.' : 'Dreier DeFi Score from 0 to 10. Educational analysis, not financial advice.'}</p>
     </section>
   );
 }

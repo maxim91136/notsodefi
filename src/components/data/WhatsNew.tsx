@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { formatDate } from '@/lib/utils/formatting';
 import { Card, CardContent, CardHeader } from '@/components/ui';
 import { latestNews } from '@/lib/news';
 import { localePath, type Lang } from '@/lib/i18n';
@@ -23,7 +24,7 @@ export function WhatsNew({ lang = 'en' }: { lang?: Lang }) {
             {items.map((e) => (
               <li key={e.date + e.title} className="text-sm">
                 <time dateTime={e.date} className="font-mono text-white/50 mr-2">
-                  {e.date}
+                  {formatDate(e.date, lang)}
                 </time>
                 <Link href={localePath(lang, e.link)} className="text-white underline hover:text-white/80">
                   {de && e.de ? e.de.title : e.title}

@@ -14,19 +14,11 @@ const LEVELS = [
 export default function LearnPageDe() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href="/de" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Startseite
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Dezentralisierung in fünf Minuten</h1>
-      <p className="text-white/70 mb-2">
+      <p className="text-white/70 mb-10">
         &bdquo;Dezentral&ldquo; klingt nach einem Ja-oder-Nein-Etikett. Das stimmt nicht. Es ist eine Frage: <em>Wie viele Beteiligte müssten zusammenarbeiten,
         um dieses Netzwerk zu stoppen, zu ändern oder zu übernehmen?</em> Je größer diese Zahl, desto schwerer lässt sich das Netz herumschubsen.
-      </p>
-      <p className="text-sm text-white/50 mb-10">
-        <a href="/learn" hrefLang="en" lang="en" className="underline hover:text-white">Read in English</a>
       </p>
 
       <section aria-labelledby="game-heading" className="mb-12">
@@ -82,7 +74,7 @@ export default function LearnPageDe() {
         <div className="flex flex-wrap gap-3">
           <Link href="/de/projects" className="px-5 py-2.5 bg-white text-black font-medium rounded-lg hover:bg-white/90">Zur Rangliste</Link>
           <Link href="/de/finder" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">Ordnen nach dem, was dir wichtig ist</Link>
-          <Link href="/de/methodology" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">So entsteht die Wertung</Link>
+          <Link href="/de/methodology" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">So entsteht der Dreier-DeFi-Score</Link>
         </div>
         <p className="mt-6 text-xs text-white/40">Bildungsinhalt, keine Anlageberatung.</p>
       </section>

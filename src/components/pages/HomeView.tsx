@@ -47,8 +47,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           </h1>
           <p className="text-lg text-white/70 mb-4 max-w-xl">
             {t(
-              'Three dimensions, fourteen criteria, public data: consensus control, governance power and fund distribution. Each project gets a score from 0 to 10.',
-              'Drei Dimensionen, vierzehn Kriterien, öffentliche Daten: Kontrolle über den Konsens, Macht in der Governance und Verteilung der Mittel. Jedes Projekt bekommt eine Wertung von 0 bis 10.',
+              'Three dimensions, fourteen criteria, public data: consensus control, governance power and fund distribution. Together they make the Dreier DeFi Score, from 0 to 10 for every project.',
+              'Drei Dimensionen, vierzehn Kriterien, öffentliche Daten: Kontrolle über den Konsens, Macht in der Governance und Verteilung der Mittel. Daraus entsteht für jedes Projekt der Dreier-DeFi-Score von 0 bis 10.',
             )}
           </p>
           <p className="text-sm text-white/60 mb-7 max-w-xl">
@@ -58,8 +58,8 @@ export function HomeView({ lang }: { lang: Lang }) {
             )}
           </p>
           <p className="font-mono text-sm text-white/80 mb-7">
-            {t('Benchmark: Bitcoin scores', 'Maßstab: Bitcoin erreicht')} {fmt1(lang, bitcoin.scores.totalScore)} {t('out of 10', 'von 10')}
-            {' '}({t('score reviewed on', 'Wertung geprüft am')} {formatDate(bitcoin.lastUpdated, lang)}
+            {t('Benchmark: Bitcoin reaches a Dreier DeFi Score of', 'Maßstab: Bitcoin erreicht einen Dreier-DeFi-Score von')} {fmt1(lang, bitcoin.scores.totalScore)} {t('out of 10', 'von 10')}
+            {' '}({t('reviewed on', 'geprüft am')} {formatDate(bitcoin.lastUpdated, lang)}
             {bitcoin.auto
               ? `; ${t('pool values measured on', 'Pool-Werte gemessen am')} ${formatDate(bitcoin.auto.date, lang)}`
               : `; ${t('network figures update daily', 'Netzzahlen werden täglich aktualisiert')}`}).
@@ -75,7 +75,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               {t('New here? Learn', 'Neu hier? Lernen')}
             </Link>
             <Link href={href('/calculator')} className="px-6 py-3 text-white/80 font-medium rounded-md hover:text-white underline underline-offset-4 decoration-white/30">
-              {t('Score calculator', 'Wertungsrechner')}
+              {t('Calculator', 'Rechner')}
             </Link>
           </div>
         </div>
@@ -95,8 +95,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#6fd6cf] mb-2">{t('Projects', 'Projekte')}</p>
           <p className="text-white/80">
             {t(
-              'Who controls consensus, governance and the money? Eight protocols scored from 0 to 10 on fourteen criteria.',
-              'Wer kontrolliert Konsens, Governance und Geld? Acht Protokolle, bewertet von 0 bis 10 nach vierzehn Kriterien.',
+              'Who controls consensus, governance and the money? Eight protocols, each with a Dreier DeFi Score from 0 to 10 on fourteen criteria.',
+              'Wer kontrolliert Konsens, Governance und Geld? Acht Protokolle, jedes mit einem Dreier-DeFi-Score von 0 bis 10 nach vierzehn Kriterien.',
             )}
           </p>
         </Link>
@@ -124,14 +124,8 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       <p className="mb-14 max-w-3xl text-sm text-white/60">
         {t(
-          'The framework currently covers open, permissionless protocols. Some have a foundation (Ethereum, for example); the score weighs how much control it actually has. Coverage may expand as the methodology is refined. Decentralization ≠ price.',
-          'Das Modell deckt derzeit offene, erlaubnisfreie Protokolle ab. Manche haben eine Stiftung (etwa Ethereum); die Wertung misst, wie viel Kontrolle sie tatsächlich hat. Der Umfang kann wachsen, wenn die Methodik weiterentwickelt wird. Dezentralisierung ≠ Kurs.',
-        )}{' '}
-        {de && (
-          <>
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- anderes Wurzel-Layout, normaler Link nötig */}
-            <a href="/" hrefLang="en" lang="en" className="underline hover:text-white">Read in English</a>
-          </>
+          'The framework currently covers open, permissionless protocols. Some have a foundation (Ethereum, for example); the Dreier DeFi Score weighs how much control it actually has. Coverage may expand as the methodology is refined. Decentralization ≠ price.',
+          'Das Modell deckt derzeit offene, erlaubnisfreie Protokolle ab. Manche haben eine Stiftung (etwa Ethereum); der Dreier-DeFi-Score misst, wie viel Kontrolle sie tatsächlich hat. Der Umfang kann wachsen, wenn die Methodik weiterentwickelt wird. Dezentralisierung ≠ Kurs.',
         )}
       </p>
 
@@ -148,8 +142,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-orange-400/90 mb-1">{t('The benchmark', 'Der Maßstab')}</p>
           <p className="text-white/80">
             {t(
-              'Launched in 2009 without premine, venture capital or foundation. Currently the highest-scoring project in this framework.',
-              '2009 ohne Premine, ohne Risikokapital und ohne Stiftung gestartet. Derzeit das Projekt mit der höchsten Wertung in diesem Modell.',
+              'Launched in 2009 without premine, venture capital or foundation. Currently the project with the highest Dreier DeFi Score.',
+              '2009 ohne Premine, ohne Risikokapital und ohne Stiftung gestartet. Derzeit das Projekt mit dem höchsten Dreier-DeFi-Score.',
             )}
           </p>
         </div>
@@ -184,7 +178,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
         <p className="mt-6 text-sm">
           <Link href={href('/methodology')} className="text-blue-400 hover:text-blue-300 underline underline-offset-4">
-            {t('How the score works', 'So entsteht die Wertung')} →
+            {t('How the Dreier DeFi Score works', 'So entsteht der Dreier-DeFi-Score')} →
           </Link>
         </p>
       </section>
@@ -207,7 +201,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       <section className="mb-14 rounded-md border border-yellow-500/40 px-5 py-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <p className="font-mono text-sm font-semibold text-yellow-400">{t('Work in progress', 'In Arbeit')}</p>
         <p className="text-sm text-white/75 flex-1 min-w-[16rem]">
-          {t('Scores may contain errors. If you spot inaccuracies, please ', 'Die Wertungen können Fehler enthalten. Wenn dir etwas Ungenaues auffällt, bitte ')}
+          {t('The scores may contain errors. If you spot inaccuracies, please ', 'Die Werte können Fehler enthalten. Wenn dir etwas Ungenaues auffällt, bitte ')}
           <a href="https://github.com/maxim91136/notsodefi/issues" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:text-yellow-300 underline font-medium">
             {t('open an issue', 'ein Issue öffnen')}
           </a>

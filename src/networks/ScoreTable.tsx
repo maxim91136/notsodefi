@@ -125,11 +125,12 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
   const shared = data.connections[0] ? data.nodes.find((n) => n.asn === data.connections[0]!.asn) : undefined;
 
   return (
-    <Fold id="scores" title={de ? "Die Werte von heute" : "Today’s scores"} summary={de ? `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: Hoster für die Hälfte` : `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: providers that hold half`}>
+    <Fold id="scores" title={de ? "Die Werte von heute: Dreier-DeFi-Score Netze" : "Today’s values: Dreier DeFi Score Networks"} summary={de ? `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: Hoster für die Hälfte` : `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: providers that hold half`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
-            <h2 id="scores-title">{de ? "Die Werte von heute" : "Today’s scores"}</h2>
+            <h2 id="scores-title">{de ? "Die Werte von heute" : "Today’s values"}</h2>
+            <p className="rail-kicker">{de ? "Dreier-DeFi-Score Netze" : "Dreier DeFi Score Networks"}</p>
             <p>
               {de
                 ? `Stand vom ${longDate(data.snapshot_date)}. Zwei Ebenen: wer das Protokoll kontrolliert und bei welchen Firmen die Rechner laufen.`

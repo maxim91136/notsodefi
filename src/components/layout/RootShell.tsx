@@ -8,18 +8,20 @@ import '@/app/globals.css';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { LangProvider } from './LangProvider';
+import { BackBar } from './BackBar';
+import { projects } from '@/lib/data/projects';
 import type { Lang } from '@/lib/i18n';
 
 const SITE = {
   en: {
     description:
-      'Open decentralization metrics for blockchain networks and protocols: Chain Score, Control Score, Fairness Score.',
+      'The Dreier DeFi Score: open decentralization metrics for blockchain networks and protocols from Chain Score, Control Score and Fairness Score.',
     noscript:
       'NotSoDeFi scores how decentralized crypto projects really are. Live data and the calculator load only with JavaScript; without it you see the static pages.',
   },
   de: {
     description:
-      'Offene Dezentralisierungs-Kennzahlen für Blockchain-Netze und Protokolle: Chain Score, Control Score, Fairness Score.',
+      'Der Dreier-DeFi-Score: offene Dezentralisierungs-Kennzahlen für Blockchain-Netze und Protokolle aus Chain Score, Control Score und Fairness Score.',
     noscript:
       'NotSoDeFi bewertet, wie dezentral Krypto-Projekte wirklich sind. Live-Daten und der Rechner laden erst mit JavaScript; ohne siehst du nur die festen Seiten.',
   },
@@ -56,6 +58,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
         </noscript>
         <LangProvider lang={lang}>
           <Header lang={lang} />
+          <BackBar lang={lang} names={Object.fromEntries(projects.map((p) => [p.id, p.name]))} />
           <main className="flex-1">{children}</main>
           <Footer lang={lang} />
         </LangProvider>

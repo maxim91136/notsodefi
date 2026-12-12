@@ -54,3 +54,12 @@
     display: none;
   }
 }
+
+.nsp .fold .rail .rail-kicker {
+  font-family: var(--serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--btc);
+  margin: 0.25rem 0 0.75rem;
+}

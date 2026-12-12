@@ -38,11 +38,17 @@ export function normalizeWeights(w: Weights): Weights {
   return { chain: chain / sum, control: control / sum, fairness: fairness / sum };
 }
 
-type ScoresLike = Pick<Project['scores'], 'chainScore' | 'controlScore' | 'fairnessScore' | 'killSwitchActive'>;
+type ScoresLike = Pick<Project['scores'], 'chainScore' | 'controlScore' | 'fairnessScore' | 'killSwitchActive'> &
+  Partial<Pick<Project['scores'], 'totalScore'>>;
+
+const isOfficial = (w: Weights) =>
+  (Object.keys(DEFAULT_WEIGHTS) as (keyof Weights)[]).every((k) => Math.abs(w[k] - DEFAULT_WEIGHTS[k]) < 1e-9);
 
 /** Personal score (0-10, one decimal). A project with an active kill switch stays capped at 1.0, as in the official score. */
 export function personalScore(scores: ScoresLike, weights: Weights): number {
   const w = normalizeWeights(weights);
+  // Offizielle Mischung: genau der veröffentlichte Wert (sonst weicht er durch doppeltes Runden ab).
+  if (isOfficial(w) && typeof scores.totalScore === 'number') return scores.totalScore;
   const raw = w.chain * scores.chainScore + w.control * scores.controlScore + w.fairness * scores.fairnessScore;
   const capped = scores.killSwitchActive ? Math.min(raw, 1) : raw;
   return Math.round(capped * 10) / 10;
@@ -56,13 +62,15 @@ export interface Ranked {
 }
 
 export function rankProjects(projects: Project[], weights: Weights): Ranked[] {
-  const byOfficial = [...projects].sort((a, b) => b.scores.totalScore - a.scores.totalScore);
+  const byOfficial = [...projects].sort(
+    (a, b) => b.scores.totalScore - a.scores.totalScore || b.scores.uncappedScore - a.scores.uncappedScore,
+  );
   const officialRank = new Map(byOfficial.map((p, i) => [p.id, i + 1]));
   const scored = projects.map((project) => ({ project, score: personalScore(project.scores, weights) }));
   scored.sort(
     (a, b) =>
       b.score - a.score ||
-      b.project.scores.totalScore - a.project.scores.totalScore ||
+      (officialRank.get(a.project.id) ?? 0) - (officialRank.get(b.project.id) ?? 0) ||
       a.project.name.localeCompare(b.project.name),
   );
   return scored.map((s, i) => ({ ...s, rank: i + 1, officialRank: officialRank.get(s.project.id) ?? i + 1 }));

@@ -7,11 +7,6 @@ export default function DisclaimerPageDe() {
   const year = new Date().getFullYear();
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <div className="mb-8">
-        <Link href="/de" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Zurück zur Startseite
-        </Link>
-      </div>
 
       <h1 className="text-3xl font-bold mb-8">Haftungsausschluss</h1>
 
@@ -59,9 +54,9 @@ export default function DisclaimerPageDe() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-white mb-4">Zu diesen Wertungen</h2>
+          <h2 className="text-xl font-bold text-white mb-4">Zum Dreier-DeFi-Score</h2>
           <p className="mb-4">
-            Die Wertungen auf NotSoDeFi geben die Einschätzung der Methodik zu Faktoren der Dezentralisierung wieder. Sie stehen
+            Der Dreier-DeFi-Score auf NotSoDeFi gibt die Einschätzung der Methodik zu Faktoren der Dezentralisierung wieder. Er steht
             nicht für:
           </p>
           <ul className="space-y-2 list-disc list-inside mb-4">
@@ -70,7 +65,7 @@ export default function DisclaimerPageDe() {
             <li>Vorwürfe von Fehlverhalten</li>
           </ul>
           <p>
-            Eine niedrige Wertung weist auf Risiken durch Zentralisierung im Sinne der Methodik hin, nicht darauf, dass ein Projekt
+            Ein niedriger Dreier-DeFi-Score weist auf Risiken durch Zentralisierung im Sinne der Methodik hin, nicht darauf, dass ein Projekt
             „schlecht“ ist oder scheitern wird. Projekte können zentralisiert sein, weil es so gewollt ist, weil es nötig ist (frühe Phase) oder aus
             Umständen. Der Zusammenhang zählt.
           </p>
@@ -108,11 +103,11 @@ export default function DisclaimerPageDe() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">Methodik</h2>
           <p>
-            Alle Wertungen werden nach einer nachvollziehbaren Methodik berechnet, die öffentlich auf der Seite{' '}
+            Der Dreier-DeFi-Score wird nach einer nachvollziehbaren Methodik berechnet, die öffentlich auf der Seite{' '}
             <Link href="/de/methodology" className="text-blue-400 hover:text-blue-300 underline">
               Methodik
             </Link>
-            {' '}dokumentiert ist. Die Wertungen zeigen messbare Faktoren der Dezentralisierung auf Grundlage der Auslegung öffentlicher Daten.
+            {' '}dokumentiert ist. Er zeigt messbare Faktoren der Dezentralisierung auf Grundlage der Auslegung öffentlicher Daten.
           </p>
         </section>
 
@@ -120,7 +115,7 @@ export default function DisclaimerPageDe() {
           <h2 className="text-xl font-bold text-white mb-4">Satirische Inhalte</h2>
           <p>
             Einzelne Seiten (darunter „Risikoindikatoren“) enthalten satirische Kommentare, die zum kritischen Denken
-            anregen sollen. Diese Inhalte sind klar gekennzeichnet und sind nicht als Tatsachenbehauptungen
+            anregen sollen. Diese Inhalte sind klar gekennzeichnet und sind nicht als Tatsachenbehauptungen über einzelne Projekte zu verstehen.
             über bestimmte Projekte zu verstehen.
           </p>
         </section>
