@@ -100,12 +100,13 @@
   }
   .nsp .lt-figures > div {
     display: grid;
-    grid-template-columns: 72px 1fr;
+    grid-template-columns: minmax(72px, max-content) 1fr;
     align-items: center;
     gap: var(--s3);
   }
   .nsp .lt-big {
-    font-size: 40px;
+    font-size: 34px;
+    white-space: nowrap;
   }
   .nsp .lt-figures p {
     margin: 0;

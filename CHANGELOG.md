@@ -4,6 +4,12 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-12
+
+### Changed
+- Networks: big figures in the Lightning and Nostr sections no longer overlap their labels on phones.
+- Networks, Nostr: one sentence on why it is included (not DeFi, but tied to Bitcoin through Lightning zaps and Nostr Wallet Connect).
+
 ## [2.1.1] - 2026-12-12
 
 ### Fixed
