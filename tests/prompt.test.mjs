@@ -27,3 +27,13 @@ test('prompt names no listed coin except the Bitcoin benchmark in the bands', ()
     }
   }
 });
+
+test('prompt ends with the CC BY 4.0 credit line', async () => {
+  const { scorePrompt } = await import('../src/lib/framework/prompt.ts');
+  const { citation } = await import('../src/lib/framework/citation.ts');
+  for (const lang of ['de', 'en']) {
+    const p = scorePrompt(lang);
+    assert.ok(p.trimEnd().endsWith(`${citation(lang)}“`) || p.trimEnd().endsWith(`${citation(lang)}"`), lang);
+    assert.ok(p.includes('CC BY 4.0'));
+  }
+});
