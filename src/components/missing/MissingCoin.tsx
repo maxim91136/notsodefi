@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { localePath, type Lang } from '@/lib/i18n';
 import { scorePrompt } from '@/lib/framework/prompt';
 import { CopyButton } from './CopyButton';
-import { Cite } from './Cite';
+import { LICENSE_URL } from '@/lib/framework/citation';
 
 /** "Your coin is missing?": points to the calculator and offers a copyable AI prompt. No coin names, no rating. */
 export function MissingCoin({ lang = 'en' }: { lang?: Lang }) {
@@ -34,12 +34,18 @@ export function MissingCoin({ lang = 'en' }: { lang?: Lang }) {
               'Kopier diesen Prompt in eine KI deiner Wahl und setz den Coin ein. Er verlangt ehrliche Recherche mit Quellen und „N/A“ statt Raten. Prüf danach jeden Wert im Rechner und korrigier ihn, wo nötig. Das Ergebnis ist eine KI-Schätzung, keine Bewertung von NotSoDeFi.',
             )}
           </p>
-          <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">{t('AI prompt', 'KI-Prompt')}</span>
-            <CopyButton text={prompt} label={t('Copy prompt', 'Prompt kopieren')} done={t('Copied', 'Kopiert')} />
+          <p className="text-xs text-white/55 max-w-2xl">
+            {t('Formula and criteria are licensed ', 'Formel und Kriterien stehen unter ')}
+            <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer license" className="underline hover:text-white">CC BY 4.0</a>
+            {t('. The prompt asks the AI to put the credit line under its result.', '. Der Prompt lässt die KI die Quellenangabe unter ihr Ergebnis setzen.')}
+          </p>
+          <div className="rounded-md border border-white/15 bg-black/40">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">{t('AI prompt', 'KI-Prompt')}</span>
+              <CopyButton text={prompt} label={t('Copy prompt', 'Prompt kopieren')} done={t('Copied', 'Kopiert')} />
+            </div>
+            <pre className="max-h-80 overflow-auto p-3 text-xs leading-relaxed text-white/80 whitespace-pre-wrap">{prompt}</pre>
           </div>
-          <Cite lang={lang} />
-          <pre className="max-h-80 overflow-auto rounded-md border border-white/15 bg-black/40 p-3 text-xs leading-relaxed text-white/80 whitespace-pre-wrap">{prompt}</pre>
         </div>
       </details>
     </section>

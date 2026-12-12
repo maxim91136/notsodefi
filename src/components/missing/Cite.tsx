@@ -15,7 +15,7 @@ export function Cite({ lang = 'en' }: { lang?: Lang }) {
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <code className="flex-1 min-w-[14rem] font-mono text-xs text-white/85 break-words">{line}</code>
-        <CopyButton text={line} label={de ? 'Kopieren' : 'Copy'} done={de ? 'Kopiert' : 'Copied'} />
+        <CopyButton text={line} label={de ? 'Quellenangabe kopieren' : 'Copy citation'} done={de ? 'Kopiert' : 'Copied'} />
       </div>
     </div>
   );

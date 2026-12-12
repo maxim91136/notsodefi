@@ -5,6 +5,7 @@ import { SCORE_WEIGHTS } from './types';
 import type { Criterion, ScoreMapping } from './types';
 import { localizeCriterion } from '@/lib/i18n/de-framework';
 import type { Lang } from '@/lib/i18n';
+import { citation } from './citation';
 
 const LETTER: Record<Criterion['category'], string> = { chain: 'Chain', control: 'Control', fairness: 'Fairness' };
 
@@ -59,21 +60,23 @@ export function scorePrompt(lang: Lang): string {
     lines.push(
       'Rechnung:',
       '- Chain = Mittelwert der Chain-Kriterien, Control = Mittelwert der Control-Kriterien, Fairness = Mittelwert der Fairness-Kriterien (N/A zählt nicht mit).',
-      `- Gesamt = ${weight(w.chain, lang)} × Chain + ${weight(w.control, lang)} × Control + ${weight(w.fairness, lang)} × Fairness, auf eine Nachkommastelle.`,
-      '- Kill-Switch: Hat B5 den Wert 0 (eine Stelle kann die Chain anhalten), ist die Gesamtwertung höchstens 1,0.',
+      `- Dreier-DeFi-Score = ${weight(w.chain, lang)} × Chain + ${weight(w.control, lang)} × Control + ${weight(w.fairness, lang)} × Fairness, auf eine Nachkommastelle.`,
+      '- Kill-Switch: Hat B5 den Wert 0 (eine Stelle kann die Chain anhalten), ist der Dreier-DeFi-Score höchstens 1,0.',
       '',
-      'Ausgabe: eine Tabelle (Kriterium, Rohwert, Wert, Quelle), die drei Kategoriewerte, die Gesamtwertung und die drei schwächsten Punkte.',
+      'Ausgabe: eine Tabelle (Kriterium, Rohwert, Wert, Quelle), die drei Kategoriewerte, den Dreier-DeFi-Score und die drei schwächsten Punkte.',
       'Schreib dazu: „KI-Schätzung mit dem Dreier-DeFi-Score von Steve Dreier (Dreier Labs), keine Bewertung von NotSoDeFi.“',
+      `Setz ganz unten diese Quellenangabe (Formel und Kriterien stehen unter CC BY 4.0, die Namensnennung ist Pflicht): „${citation('de')}“`,
     );
   } else {
     lines.push(
       'Calculation:',
       '- Chain = average of the Chain criteria, Control = average of the Control criteria, Fairness = average of the Fairness criteria (N/A is left out).',
-      `- Total = ${w.chain} × Chain + ${w.control} × Control + ${w.fairness} × Fairness, to one decimal.`,
-      '- Kill switch: if B5 scores 0 (one party can halt the chain), the total is capped at 1.0.',
+      `- Dreier DeFi Score = ${w.chain} × Chain + ${w.control} × Control + ${w.fairness} × Fairness, to one decimal.`,
+      '- Kill switch: if B5 scores 0 (one party can halt the chain), the Dreier DeFi Score is capped at 1.0.',
       '',
-      'Output: a table (criterion, raw value, score, source), the three category scores, the total and the three weakest points.',
+      'Output: a table (criterion, raw value, score, source), the three category scores, the Dreier DeFi Score and the three weakest points.',
       'Add: "AI estimate using the Dreier DeFi Score by Steve Dreier (Dreier Labs), not a NotSoDeFi rating."',
+      `At the very end, add this credit line (formula and criteria are licensed CC BY 4.0, attribution is required): "${citation('en')}"`,
     );
   }
   return lines.join('\n');
