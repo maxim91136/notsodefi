@@ -216,9 +216,8 @@ export function HomeView({ lang }: { lang: Lang }) {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55 mb-4">
           {t('Part of a series on network decentralization', 'Teil einer Reihe zur Dezentralisierung von Netzwerken')}
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
-            ['https://nosinglepoint.com', 'NoSinglePoint', t('Network centralization analyzer', 'Analyse der Zentralisierung von Netzwerken')],
             ['https://satoshisgrid.com', 'SatoshisGrid', t('Bitcoin network visualization', 'Das Bitcoin-Netzwerk sichtbar gemacht')],
             ['https://bittensor-labs.com', 'Bittensor-Labs', t('Bittensor network & subnet dashboard', 'Dashboard für das Bittensor-Netzwerk und seine Subnets')],
           ].map(([u, n, d]) => (
