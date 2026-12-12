@@ -1,6 +1,6 @@
 # NotSoDeFi.com
 
-> How decentralized is crypto really, for the projects and for the networks underneath? Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combining verifiable data with documented editorial assessment. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
+> How decentralized is DeFi, really? In the projects and in the networks underneath. Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combining verifiable data with documented editorial assessment. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
 
 ## Core pages
 
