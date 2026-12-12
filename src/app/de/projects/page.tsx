@@ -6,27 +6,22 @@ import { ApiStatusCard } from '@/components/data';
 import { getProjectsByScore } from '@/lib/data';
 import { deMeta } from '@/lib/i18n/meta';
 
-export const metadata = deMeta('Projekte', 'Dezentralisierungswertungen von Blockchain-Projekten im Vergleich.', '/projects');
+export const metadata = deMeta('Projekte', 'Der Dreier-DeFi-Score von Blockchain-Projekten im Vergleich: Dezentralisierung von 0 bis 10.', '/projects');
 
 export default function ProjectsPageDe() {
   const projects = getProjectsByScore('totalScore', 'desc');
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href="/de" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Startseite
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Projekte</h1>
       <div className="mb-8 max-w-2xl space-y-3 text-white/60">
         <p>
-          Dezentralisierungswertungen für wichtige Blockchain-Projekte. Jede Wertung fasst 14 Kriterien in drei Kategorien zusammen:
+          Der Dreier-DeFi-Score für wichtige Blockchain-Projekte. Er fasst 14 Kriterien in drei Kategorien zusammen:
           Chain (technisch), Control (Governance) und Fairness (Premine, Token-Konzentration, Kontrolle über die Governance).
         </p>
         <p>
-          Projekte mit einem Admin-Kill-Switch werden auf 1,0 begrenzt. Ein Klick auf ein Projekt zeigt die Einzelwertung.
+          Projekte mit einem Admin-Kill-Switch werden auf 1,0 begrenzt. Ein Klick auf ein Projekt zeigt alle 14 Kriterien.
           Das ist ein Bildungswerkzeug, keine Anlageberatung.
         </p>
       </div>

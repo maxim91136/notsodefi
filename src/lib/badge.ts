@@ -1,4 +1,4 @@
-/** Small SVG badge ("NotSoDeFi | Bitcoin 9.1/10") that other sites can embed. */
+/** Small SVG badge ("Dreier DeFi Score | Bitcoin 7.5/10") that other sites can embed. */
 
 const CHAR_WIDTH = 6.6; // average width of the 11 px sans-serif text, good enough for a badge
 const PAD = 10;
@@ -15,12 +15,12 @@ function esc(text: string): string {
 }
 
 export function badgeSvg(name: string, score: number): string {
-  const label = 'NotSoDeFi';
+  const label = 'Dreier DeFi Score';
   const value = `${name} ${score.toFixed(1)}/10`;
   const lw = Math.round(label.length * CHAR_WIDTH + PAD * 2);
   const vw = Math.round(value.length * CHAR_WIDTH + PAD * 2);
   const w = lw + vw;
-  const title = esc(`${label}: ${value} decentralization score`);
+  const title = esc(`${label} (NotSoDeFi.com): ${value}`);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="20" role="img" aria-label="${title}">` +
     `<title>${title}</title>` +

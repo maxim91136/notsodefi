@@ -53,11 +53,16 @@ export function changesByDay(h: HistoryFile = history): DayChanges[] {
   return out.reverse();
 }
 
-export function formatMetricValue(metric: string, value: number, lang: 'en' | 'de' = 'en'): string {
+/** Quellen, die eine Rate schon in einer größeren Einheit liefern (Kaspa: PH/s, siehe fetchers/kaspa.ts). */
+const RATE_SCALE: Record<string, number> = { 'kaspa:hashrate': 1e15 };
+
+export function formatMetricValue(metric: string, value: number, lang: 'en' | 'de' = 'en', projectKey = ''): string {
   const kind = WATCHED[metric]?.kind;
+  value *= RATE_SCALE[`${projectKey}:${metric}`] ?? 1;
   const dec = (t: string) => (lang === 'de' ? t.replace('.', ',') : t);
   if (kind === 'percent') return dec(`${Math.round(value * 10) / 10}`) + ' %';
   if (kind === 'rate') {
+    const hs = metric.startsWith('hashrate') ? 'H/s' : '';
     const units = [
       [1e18, 'E'],
       [1e15, 'P'],
@@ -66,8 +71,8 @@ export function formatMetricValue(metric: string, value: number, lang: 'en' | 'd
       [1e6, 'M'],
       [1e3, 'k'],
     ] as const;
-    for (const [size, sym] of units) if (Math.abs(value) >= size) return `${dec((value / size).toFixed(2))} ${sym}`;
-    return dec(value.toFixed(2));
+    for (const [size, sym] of units) if (Math.abs(value) >= size) return `${dec((value / size).toFixed(2))} ${sym}${hs}`;
+    return `${dec(value.toFixed(2))}${hs ? ` ${hs}` : ''}`;
   }
   return Math.round(value).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US');
 }

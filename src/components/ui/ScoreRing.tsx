@@ -41,7 +41,7 @@ export function ScoreRing({ score, size = 'md', showLabel = true, label, lang = 
         height={width}
         viewBox="-42 -42 84 84"
         role="img"
-        aria-label={lang === 'de' ? `Wertung ${fmt1(lang, score)} von 10` : `Score ${fmt1(lang, score)} out of 10`}
+        aria-label={`${label ? `${label}: ` : ''}${fmt1(lang, score)} ${lang === 'de' ? 'von' : 'out of'} 10`}
       >
         <defs>
           <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="1">

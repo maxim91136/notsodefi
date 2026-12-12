@@ -200,7 +200,7 @@ const T = {
       {
         h: "How to read this site",
         list: [
-          "Scores: today’s values and the 7-day average.",
+          "Today’s values: the Dreier DeFi Score Networks, today and as a 7-day average.",
           "Which countries: how few countries host half of each network.",
           "Lightning and Nostr: the same question for two more networks.",
           "What changed: notable shifts found in the daily data, also as a feed.",
@@ -281,11 +281,11 @@ const T = {
       {
         h: "So liest man die Seite",
         list: [
-          "Scores: die heutigen Werte und der 7-Tage-Schnitt.",
-          "Which countries: wie wenige Länder die Hälfte jedes Netzes beherbergen.",
+          "Die Werte von heute: der Dreier-DeFi-Score Netze, heute und im 7-Tage-Schnitt.",
+          "Welche Länder: wie wenige Länder die Hälfte jedes Netzes beherbergen.",
           "Lightning und Nostr: dieselbe Frage für zwei weitere Netze.",
-          "What changed: auffällige Änderungen aus den Tagesdaten, auch als Feed.",
-          "What if: Hoster abschalten und sehen, was Bitcoin und Tor verlieren.",
+          "Was sich geändert hat: auffällige Änderungen aus den Tagesdaten, auch als Feed.",
+          "Was, wenn ein Hoster ausfällt: Hoster abschalten und sehen, was Bitcoin und Tor verlieren.",
           "Verlauf: jeder Tageswert seit August 2026.",
           "Berichte und Hoster-Seiten: eine Zusammenfassung pro Monat und eine Seite je großem Hoster.",
         ],

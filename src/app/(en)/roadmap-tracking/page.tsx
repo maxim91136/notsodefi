@@ -175,11 +175,6 @@ export default function BrokenPromisesPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <div className="mb-8">
-        <Link href={localePath(lang, '/')} className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; {de ? 'Startseite' : 'Home'}
-        </Link>
-      </div>
 
       <h1 className="text-3xl font-bold mb-2">{de ? 'Roadmap-Verfolgung' : 'Roadmap Tracking'}</h1>
       <p className="text-gray-400 mb-4">

@@ -217,7 +217,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 
           {/* Category Filters */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-white/40 uppercase tracking-wider hidden sm:inline">{de ? 'Kategorie' : 'Category'}:</span>
+            <span className="text-xs text-white/40 uppercase tracking-wider w-20 sm:w-auto">{de ? 'Kategorie' : 'Category'}:</span>
             <div className="flex flex-wrap gap-1">
               {availableCategories.map((cat) => {
                 const { label, color } = CATEGORY_LABELS[cat];
@@ -241,7 +241,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 
           {/* Consensus Filters */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-white/40 uppercase tracking-wider hidden sm:inline">{de ? 'Konsens' : 'Consensus'}:</span>
+            <span className="text-xs text-white/40 uppercase tracking-wider w-20 sm:w-auto">{de ? 'Konsens' : 'Consensus'}:</span>
             <div className="flex flex-wrap gap-1">
               {availableConsensus.map((cons) => {
                 const { label, color } = CONSENSUS_LABELS[cons];
@@ -281,7 +281,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       </div>
 
       {/* Mobile Card View */}
-      <div className={`sm:hidden px-4 pb-4 space-y-2 max-h-[65vh] overflow-auto ${compareIds.size > 0 ? 'pb-32' : ''}`}>
+      <div className={`sm:hidden px-4 pb-4 space-y-2 ${compareIds.size > 0 ? 'pb-32' : ''}`}>
         {filteredAndSortedProjects.map((project) => {
           const consensus = CONSENSUS_LABELS[project.consensusType];
           const category = CATEGORY_LABELS[project.category];
@@ -346,7 +346,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                 <div className="flex gap-3">
                   <span>Chain: <span className="text-blue-400">{fmt1(lang, project.scores.chainScore)}</span></span>
                   <span>Control: <span className="text-purple-400">{fmt1(lang, project.scores.controlScore)}</span></span>
-                  <span>{de ? 'Fair' : 'Fair'}: <span className="text-yellow-400">{fmt1(lang, project.scores.fairnessScore)}</span></span>
+                  <span>Fairness: <span className="text-yellow-400">{fmt1(lang, project.scores.fairnessScore)}</span></span>
                 </div>
                 <span className="text-white/30">→</span>
               </div>
@@ -356,7 +356,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       </div>
 
       {/* Desktop Table View */}
-      <div className={`hidden sm:block overflow-auto max-h-[65vh] relative z-0 ${compareIds.size > 0 ? 'pb-32' : ''}`}>
+      <div className={`hidden sm:block overflow-x-auto relative z-0 ${compareIds.size > 0 ? 'pb-32' : ''}`}>
       <table className="w-full">
         <thead className="sticky top-0 bg-black z-10">
           <tr className="border-b border-white/10">
@@ -389,9 +389,9 @@ export function ProjectTable({ projects }: ProjectTableProps) {
             <th
               className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
               onClick={() => toggleSort('total')}
-              title={de ? 'Gewichtete Wertung: Chain 40 % + Control 40 % + Fairness 20 %' : 'Weighted Score: Chain 40% + Control 40% + Fairness 20%'}
+              title={de ? 'Dreier-DeFi-Score: Chain 40 % + Control 40 % + Fairness 20 %' : 'Dreier DeFi Score: Chain 40% + Control 40% + Fairness 20%'}
             >
-              {de ? 'Gesamt' : 'Total'}<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
+              {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
               className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-blue-400 cursor-pointer hover:text-blue-300"
@@ -453,7 +453,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                     <span className="text-xs sm:text-sm text-white/40 hidden sm:inline">{project.symbol}</span>
                   )}
                   {project.scores.killSwitchActive && (
-                    <span className="text-red-500 text-xs" title={de ? 'Kill-Switch aktiv: Wertung auf 1,0 begrenzt' : 'Kill Switch Active - Score capped at 1.0'}>⚠️</span>
+                    <span className="text-red-500 text-xs" title={de ? 'Kill-Switch aktiv: Dreier-DeFi-Score auf 1,0 begrenzt' : 'Kill switch active: Dreier DeFi Score capped at 1.0'}>⚠️</span>
                   )}
                 </div>
               </td>

@@ -11,19 +11,11 @@ const LEVELS = [
 export default function LearnPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href="/" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Home
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Decentralization in five minutes</h1>
-      <p className="text-white/70 mb-2">
+      <p className="text-white/70 mb-10">
         &ldquo;Decentralized&rdquo; sounds like a yes-or-no label. It is not. It is a question: <em>how many parties would have to cooperate
         to stop, change or take over this network?</em> The bigger that number, the harder it is to push the network around.
-      </p>
-      <p className="text-sm text-white/50 mb-10">
-        <a href="/de/learn" hrefLang="de" lang="de" className="underline hover:text-white">Auf Deutsch lesen</a>
       </p>
 
       <section aria-labelledby="game-heading" className="mb-12">
@@ -79,7 +71,7 @@ export default function LearnPage() {
         <div className="flex flex-wrap gap-3">
           <Link href="/projects" className="px-5 py-2.5 bg-white text-black font-medium rounded-lg hover:bg-white/90">See the ranking</Link>
           <Link href="/finder" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">Rank by what you care about</Link>
-          <Link href="/methodology" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">How the score works</Link>
+          <Link href="/methodology" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">How the Dreier DeFi Score works</Link>
         </div>
         <p className="mt-6 text-xs text-white/40">Educational content, not financial advice.</p>
       </section>

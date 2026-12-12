@@ -8,7 +8,7 @@ import { alternates } from '@/lib/i18n/meta';
 
 export const metadata = {
   title: 'Projects – NotSoDeFi.com',
-  description: 'Compare decentralization scores across blockchain projects.',
+  description: 'Compare the Dreier DeFi Score of blockchain projects: decentralization from 0 to 10.',
   alternates: alternates('/projects', 'en'),
 };
 
@@ -17,20 +17,15 @@ export default function ProjectsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href="/" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Home
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Projects</h1>
       <div className="mb-8 max-w-2xl space-y-3 text-white/60">
         <p>
-          Decentralization scores for major blockchain projects. Each score combines 14 criteria in three categories:
+          The Dreier DeFi Score for major blockchain projects. Each score combines 14 criteria in three categories:
           Chain (technical), Control (governance) and Fairness (premine, token concentration, governance control).
         </p>
         <p>
-          Projects with an admin kill switch are capped at 1.0. Click any project for the detailed breakdown.
+          Projects with an admin kill switch are capped at 1.0. Click any project to see all 14 criteria.
           This is an educational tool, not financial advice.
         </p>
       </div>

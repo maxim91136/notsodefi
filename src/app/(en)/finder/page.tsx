@@ -23,17 +23,12 @@ export default function FinderPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href={localePath(lang, '/')} className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; {de ? 'Startseite' : 'Home'}
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Finder</h1>
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Welches Projekt passt zu dem, was dir wichtig ist? Bewege die Regler, und die Rangliste ändert sich. Das ist deine persönliche Sicht auf dieselben Kriterien. Die offizielle Wertung und ihre Gewichte bleiben auf den Projektseiten unverändert. Keine Anlageberatung.'
-          : 'Which project fits what you care about? Move the sliders and the ranking changes. This is your personal view of the same criteria. The official score and its weights stay as they are on the project pages. Not financial advice.'}
+          ? 'Welches Projekt passt zu dem, was dir wichtig ist? Bewege die Regler, und die Rangliste ändert sich. Das ist deine persönliche Sicht auf dieselben Kriterien. Der offizielle Dreier-DeFi-Score und seine Gewichte bleiben auf den Projektseiten unverändert. Keine Anlageberatung.'
+          : 'Which project fits what you care about? Move the sliders and the ranking changes. This is your personal view of the same criteria. The official Dreier DeFi Score and its weights stay as they are on the project pages. Not financial advice.'}
       </p>
 
       <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label={de ? 'Voreinstellungen' : 'Presets'}>

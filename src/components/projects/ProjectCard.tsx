@@ -30,7 +30,7 @@ export function ProjectCard({ project: base }: ProjectCardProps) {
                   <Badge>{project.symbol}</Badge>
                 )}
                 {project.scores.killSwitchActive && (
-                  <span className="text-red-500" title={lang === 'de' ? 'Kill-Switch aktiv: Wertung auf 1,0 begrenzt' : 'Kill Switch Active - Score capped at 1.0'}>⚠️</span>
+                  <span className="text-red-500" title={lang === 'de' ? 'Kill-Switch aktiv: Dreier-DeFi-Score auf 1,0 begrenzt' : 'Kill switch active: Dreier DeFi Score capped at 1.0'}>⚠️</span>
                 )}
               </div>
               <p className="mt-1 text-sm text-white/50 line-clamp-2">

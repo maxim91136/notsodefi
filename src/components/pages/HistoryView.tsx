@@ -7,6 +7,7 @@ import { WATCHED, formatDelta } from '@/lib/changes';
 import { tr } from '@/lib/i18n/de-labels';
 import { localePath, type Lang } from '@/lib/i18n';
 import { changesByDay, formatMetricValue, historyDates, metricsFor, seriesFor } from '@/lib/history';
+import { formatDate } from '@/lib/utils/formatting';
 
 export function HistoryView({ lang }: { lang: Lang }) {
   const de = lang === 'de';
@@ -20,23 +21,18 @@ export function HistoryView({ lang }: { lang: Lang }) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href={localePath(lang, '/')} className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; {de ? 'Startseite' : 'Home'}
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">{de ? 'Verlauf' : 'History'}</h1>
       <p className="text-white/60 max-w-2xl mb-2">
         {de
-          ? 'Die Wertungen beruhen auf öffentlichen Netzwerkzahlen. Einmal am Tag speichert diese Seite sie, damit du siehst, in welche Richtung sich ein Netz bewegt: mehr oder weniger Nodes, mehr oder weniger Mining-Macht in wenigen Pools, mehr oder weniger Cloud-Hosting.'
-          : 'The scores rest on public network numbers. Once a day this site saves them, so you can see which way a network is moving: more or fewer nodes, more or less mining power in a few pools, more or less cloud hosting.'}
+          ? 'Neben den von Hand geprüften Kriterien des Dreier-DeFi-Scores misst diese Seite öffentliche Netzwerkzahlen. Einmal am Tag speichert sie die Werte, damit du siehst, in welche Richtung sich ein Netz bewegt: mehr oder weniger Nodes, mehr oder weniger Mining-Macht in wenigen Pools, mehr oder weniger Cloud-Hosting.'
+          : 'Next to the hand-reviewed criteria of the Dreier DeFi Score, this site measures public network numbers. Once a day it saves them, so you can see which way a network is moving: more or fewer nodes, more or less mining power in a few pools, more or less cloud hosting.'}
       </p>
       <p className="text-sm text-white/40 mb-8">
         {dates.length > 0
           ? de
-            ? `Erfasst seit ${dates[0]}, bisher ${dates.length} ${dates.length === 1 ? 'Tag' : 'Tage'}.`
-            : `Tracked since ${dates[0]}, ${dates.length} ${dates.length === 1 ? 'day' : 'days'} so far.`
+            ? `Erfasst seit ${formatDate(dates[0], 'de')}, bisher ${dates.length} ${dates.length === 1 ? 'Tag' : 'Tage'}.`
+            : `Tracked since ${formatDate(dates[0], 'en')}, ${dates.length} ${dates.length === 1 ? 'day' : 'days'} so far.`
           : de ? 'Noch keine Daten.' : 'No data yet.'}{' '}
         <Link href="/feed.xml" className="underline hover:text-white/70">{de ? 'Atom-Feed' : 'Atom feed'}</Link>
         {' · '}
@@ -56,7 +52,7 @@ export function HistoryView({ lang }: { lang: Lang }) {
             {days.map((day) => (
               <Card key={day.date}>
                 <CardContent>
-                  <p className="font-mono text-sm text-white/50 mb-2">{day.date}</p>
+                  <p className="font-mono text-sm text-white/50 mb-2">{formatDate(day.date, lang)}</p>
                   <ul className="divide-y divide-white/10">
                     {day.changes.slice(0, 8).map((c) => {
                       const cfg = PROJECTS.find((p) => p.kvKey === c.projectKey);
@@ -100,7 +96,7 @@ export function HistoryView({ lang }: { lang: Lang }) {
                       <li key={m} className="flex items-center justify-between gap-3 text-sm">
                         <span className="text-white/60">{tr(lang, WATCHED[m].label)}</span>
                         <span className="flex items-center gap-3">
-                          <span className="font-mono">{formatMetricValue(m, last.value, lang)}</span>
+                          <span className="font-mono">{formatMetricValue(m, last.value, lang, cfg.kvKey ?? '')}</span>
                           {series.length >= 2 ? (
                             <Sparkline points={series} width={90} height={24} label={de ? `${tr(lang, WATCHED[m].label)}, Verlauf` : `${WATCHED[m].label} trend`} />
                           ) : (

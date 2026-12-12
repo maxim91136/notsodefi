@@ -19,11 +19,6 @@ export default function MethodologyPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href="/" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Home
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Methodology</h1>
       <p className="text-white/60 mb-8">
@@ -37,8 +32,8 @@ export default function MethodologyPage() {
         </CardHeader>
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formula:</strong> Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness</p>
-          <p><strong>Kill Switch Cap:</strong> B5=0 caps total score at 1.0</p>
-          <p><strong>Current #1:</strong> Bitcoin scores highest in the framework</p>
+          <p><strong>Kill Switch Cap:</strong> B5 = 0 caps the Dreier DeFi Score at 1.0</p>
+          <p><strong>Current #1:</strong> Bitcoin has the highest Dreier DeFi Score</p>
         </CardContent>
       </Card>
 
@@ -208,7 +203,7 @@ export default function MethodologyPage() {
             <h4 className="font-semibold text-blue-400 mb-2">Example Calculation</h4>
             <p className="text-sm">
               Project with Chain=7.5, Control=6.0, Fairness=8.0:<br />
-              <code className="text-white/90">TotalScore = 0.4 × 7.5 + 0.4 × 6.0 + 0.2 × 8.0 = 3.0 + 2.4 + 1.6 = 7.0</code>
+              <code className="text-white/90">Dreier DeFi Score = 0.4 × 7.5 + 0.4 × 6.0 + 0.2 × 8.0 = 3.0 + 2.4 + 1.6 = 7.0</code>
             </p>
           </div>
         </div>
@@ -216,11 +211,11 @@ export default function MethodologyPage() {
 
       {/* Highest Scoring Project */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Highest Scoring Project</h2>
+        <h2 className="text-2xl font-bold mb-4">The Project with the Highest Dreier DeFi Score</h2>
         <div className="space-y-4 text-white/80">
           <p>
-            Bitcoin currently scores highest in this framework. This is an outcome of the criteria,
-            not a predetermined choice. Key characteristics that contribute to its score:
+            Bitcoin currently has the highest Dreier DeFi Score. This is an outcome of the criteria,
+            not a predetermined choice. Key characteristics that contribute to its Dreier DeFi Score:
           </p>
           <ul className="list-disc list-inside space-y-1 ml-2">
             <li>No premine, no VC allocation, no foundation treasury (C1, C2)</li>
@@ -386,7 +381,7 @@ export default function MethodologyPage() {
             <li>Data is updated periodically – snapshots, not real-time</li>
             <li>Some criteria require manual assessment (brand ownership, governance dynamics)</li>
             <li>New attack vectors may emerge that our criteria do not capture</li>
-            <li>Scores reflect current state, not trajectory or potential</li>
+            <li>The Dreier DeFi Score reflects the current state, not trajectory or potential</li>
           </ul>
           <p className="text-white/60 italic">
             Use this as one input among many when evaluating projects.

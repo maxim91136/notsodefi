@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader } from '@/components/ui';
+import { formatDate } from '@/lib/utils/formatting';
 import { WATCHED } from '@/lib/changes';
 import { formatMetricValue, historyDates, metricsFor, seriesFor } from '@/lib/history';
 import { Sparkline } from './Sparkline';
@@ -18,7 +19,7 @@ export function TrendCard({ projectKey, lang = 'en' }: { projectKey: string; lan
       <CardHeader>
         <h2 className="font-semibold text-white">{de ? 'Verlauf' : 'Trend'}</h2>
         <p className="text-sm text-white/50">
-          {de ? 'Ein Wert pro Tag' : 'One value per day'}{first ? (de ? `, erfasst seit ${first}` : `, tracked since ${first}`) : ''}. {dates.length < 2 && (de ? 'Diagramme erscheinen, sobald Daten von zwei Tagen vorliegen. Schau morgen wieder vorbei.' : 'Charts appear once there are two days of data. Check back tomorrow.')}
+          {de ? 'Ein Wert pro Tag' : 'One value per day'}{first ? (de ? `, erfasst seit ${formatDate(first, lang)}` : `, tracked since ${formatDate(first, lang)}`) : ''}. {dates.length < 2 && (de ? 'Diagramme erscheinen, sobald Daten von zwei Tagen vorliegen. Schau morgen wieder vorbei.' : 'Charts appear once there are two days of data. Check back tomorrow.')}
         </p>
       </CardHeader>
       <CardContent>
@@ -31,17 +32,17 @@ export function TrendCard({ projectKey, lang = 'en' }: { projectKey: string; lan
               <li key={m} className="py-3 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-sm text-white/80">{tr(lang, WATCHED[m].label)}</p>
-                  <p className="font-mono text-lg">{formatMetricValue(m, last.value, lang)}</p>
+                  <p className="font-mono text-lg">{formatMetricValue(m, last.value, lang, projectKey)}</p>
                 </div>
                 {series.length >= 2 ? (
                   <div className="text-right">
                     <Sparkline points={series} label={`${tr(lang, WATCHED[m].label)}, ${firstPoint.date} ${de ? 'bis' : 'to'} ${last.date}`} />
                     <p className="text-xs text-white/40">
-                      {formatMetricValue(m, firstPoint.value, lang)} → {formatMetricValue(m, last.value, lang)}
+                      {formatMetricValue(m, firstPoint.value, lang, projectKey)} → {formatMetricValue(m, last.value, lang, projectKey)}
                     </p>
                   </div>
                 ) : (
-                  <p className="text-xs text-white/40">{de ? 'Erfassung seit' : 'tracking started'} {firstPoint.date}</p>
+                  <p className="text-xs text-white/40">{de ? 'Erfassung seit' : 'tracking started'} {formatDate(firstPoint.date, lang)}</p>
                 )}
               </li>
             );

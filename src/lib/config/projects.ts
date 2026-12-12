@@ -5,7 +5,7 @@
  */
 
 export interface ProjectConfig {
-  id: string;        // URL slug (e.g., 'bitcoin', 'bitcoin-cash')
+  id: string;        // URL slug (e.g., 'bitcoin', 'bitcoincash')
   kvKey: string | null;  // KV storage key (null = static, no API)
   symbol: string;    // Trading symbol (e.g., 'BTC', 'BCH')
 }
@@ -18,7 +18,7 @@ export const PROJECTS: ProjectConfig[] = [
   { id: 'ethereum', kvKey: 'ethereum', symbol: 'ETH' },
   { id: 'dogecoin', kvKey: 'dogecoin', symbol: 'DOGE' },
   { id: 'litecoin', kvKey: 'litecoin', symbol: 'LTC' },
-  { id: 'bitcoin-cash', kvKey: 'bitcoincash', symbol: 'BCH' },
+  { id: 'bitcoincash', kvKey: 'bitcoincash', symbol: 'BCH' },
   { id: 'monero', kvKey: 'monero', symbol: 'XMR' },
   { id: 'kaspa', kvKey: 'kaspa', symbol: 'KAS' },
   { id: 'etc', kvKey: 'etc', symbol: 'ETC' },

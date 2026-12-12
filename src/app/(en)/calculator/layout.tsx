@@ -3,7 +3,7 @@ import { alternates } from '@/lib/i18n/meta';
 
 export const metadata: Metadata = {
   title: 'Calculator – NotSoDeFi.com',
-  description: 'Calculate decentralization scores using the NotSoDeFi framework. Input metrics and get Chain, Control, and Fairness scores.',
+  description: 'Calculate the Dreier DeFi Score yourself: enter the 14 criteria and get Chain, Control and Fairness Score.',
   alternates: alternates('/calculator', 'en'),
 };
 

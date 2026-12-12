@@ -263,7 +263,7 @@ export const bitcoin: Project = {
   ],
   notes: [
     'Bitcoin currently scores highest based on framework criteria.',
-    'Node count shows only publicly reachable nodes (about 15–20k). Actual total estimated 50–100k (non-listening, Tor, NAT).',
+    'Node count shows only publicly reachable nodes (current daily value in the history above). Actual total estimated 50–100k (non-listening, Tor, NAT).',
     'Pool concentration ≠ miner concentration. Miners can switch pools instantly.',
   ],
 };

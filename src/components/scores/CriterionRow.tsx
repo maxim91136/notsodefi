@@ -40,7 +40,7 @@ export function CriterionRow({ criterion: base, score }: CriterionRowProps) {
           {criterion.description}
         </p>
         {!expanded && (
-          <span className="text-xs text-white/30 mt-1 inline-block">{de ? 'antippen zum Ausklappen' : 'tap to expand'}</span>
+          <span className="text-xs text-white/30 mt-1 inline-block">{de ? 'Mehr anzeigen' : 'Show more'}</span>
         )}
       </div>
 

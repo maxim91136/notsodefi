@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://notsodefi.com'),
   title: 'NotSoDeFi.com – Wie dezentral ist ein Krypto-Projekt wirklich?',
   description:
-    'Ein offenes Bewertungsmodell für die Dezentralisierung von Blockchains und Protokollen: Chain Score, Control Score, Fairness Score.',
+    'Der Dreier-DeFi-Score: ein offenes Modell für die Dezentralisierung von Blockchains und Protokollen aus Chain Score, Control Score und Fairness Score.',
   keywords: ['Dezentralisierung', 'Blockchain', 'Krypto', 'DeFi', 'Analyse'],
   openGraph: {
     title: 'NotSoDeFi.com – Wie dezentral ist ein Krypto-Projekt wirklich?',
     description:
-      'Ein offenes Bewertungsmodell für die Dezentralisierung von Blockchains und Protokollen.',
+      'Der Dreier-DeFi-Score: ein offenes Modell für die Dezentralisierung von Blockchains und Protokollen.',
     url: 'https://notsodefi.com/de',
     siteName: 'NotSoDeFi.com',
     locale: 'de_DE',

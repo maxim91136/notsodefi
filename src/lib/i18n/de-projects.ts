@@ -24,7 +24,7 @@ const DESCRIPTION_DE: Record<string, string> = {
 const NOTES_DE: Record<string, string[]> = {
   bitcoin: [
     'Bitcoin erreicht nach den Kriterien des Modells derzeit die höchste Punktzahl.',
-    'Die Zahl der Nodes zeigt nur öffentlich erreichbare Nodes (rund 15.000–20.000). Die tatsächliche Gesamtzahl wird auf 50.000–100.000 geschätzt (nicht lauschende Nodes, Tor, NAT).',
+    'Die Zahl der Nodes zeigt nur öffentlich erreichbare Nodes (aktueller Tageswert im Verlauf oben). Die tatsächliche Gesamtzahl wird auf 50.000–100.000 geschätzt (nicht lauschende Nodes, Tor, NAT).',
     'Pool-Konzentration ≠ Miner-Konzentration. Miner können den Pool sofort wechseln.',
   ],
 };

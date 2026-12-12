@@ -6,11 +6,6 @@ export const metadata = deMeta('Datenschutz', 'Datenschutzerklärung für NotSoD
 export default function PrivacyPageDe() {
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <div className="mb-8">
-        <Link href="/de" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Zurück zur Startseite
-        </Link>
-      </div>
 
       <h1 className="text-3xl font-bold mb-8">Datenschutzerklärung</h1>
 

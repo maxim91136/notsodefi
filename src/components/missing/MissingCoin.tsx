@@ -10,21 +10,21 @@ export function MissingCoin({ lang = 'en' }: { lang?: Lang }) {
   const t = (en: string, d: string) => (de ? d : en);
   const prompt = scorePrompt(lang);
   return (
-    <section aria-labelledby="missing-coin" className="rounded-md border border-blue-400/40 bg-blue-400/[0.04] px-5 py-5">
+    <section aria-labelledby="missing-coin" className="rounded-md border border-white/15 bg-white/[0.03] px-5 py-5">
       <h2 id="missing-coin" className="text-xl sm:text-2xl font-semibold mb-2">{t('Your coin is missing? Score it yourself.', 'Dein Coin fehlt? Rechne ihn selbst.')}</h2>
       <p className="text-white/75 max-w-2xl mb-4">
         {t(
-          'The list stays short on purpose. With the calculator you enter the 14 criteria and get the score with the same formula as here.',
-          'Die Liste bleibt mit Absicht kurz. Im Rechner gibst du die 14 Kriterien ein und bekommst die Wertung mit derselben Formel wie hier.',
+          'The list stays short on purpose. With the calculator you enter the 14 criteria and get the Dreier DeFi Score with the same formula as here.',
+          'Die Liste bleibt mit Absicht kurz. Im Rechner gibst du die 14 Kriterien ein und bekommst den Dreier-DeFi-Score mit derselben Formel wie hier.',
         )}
       </p>
       <p className="mb-5">
-        <Link href={localePath(lang, '/calculator')} className="inline-block px-5 py-2.5 rounded-md bg-blue-500 text-white font-medium hover:bg-blue-400">
+        <Link href={localePath(lang, '/calculator')} className="inline-block px-5 py-2.5 rounded-md bg-white text-black font-medium font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors">
           {t('Open the calculator', 'Zum Rechner')} →
         </Link>
       </p>
       <details className="group">
-        <summary className="cursor-pointer text-blue-300 hover:text-blue-200 font-medium">
+        <summary className="cursor-pointer text-[#6fd6cf] hover:text-white font-medium">
           {t('No time to research? Let an AI draft it', 'Keine Zeit zum Recherchieren? Lass eine KI vorarbeiten')}
         </summary>
         <div className="mt-3 space-y-3">

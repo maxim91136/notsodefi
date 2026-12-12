@@ -148,11 +148,6 @@ const PROBLEMS: Problem[] = [
 export default function ProblemsPageDe() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <Link href="/de" className="text-blue-400 hover:text-blue-300 text-sm">
-          &larr; Startseite
-        </Link>
-      </div>
 
       <h1 className="text-4xl font-bold mb-4">Bekannte Probleme</h1>
       <p className="text-white/60 mb-8">
