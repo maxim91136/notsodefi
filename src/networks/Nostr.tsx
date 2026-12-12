@@ -26,8 +26,8 @@ export default function Nostr({ n }: { n: NostrSummary }) {
             <h2 id="nostr-title">{de ? "Ein viertes Netz: Nostr" : "A fourth network: Nostr"}</h2>
             <p>
               {de
-                ? `Nostr ist ein offenes Protokoll für soziale Medien ohne zentrale Plattform. Beiträge liegen auf Relays, die jeder betreiben kann. ${inBoth > 0 ? `${inBoth} der ${n.top.length} größten Relay-Hoster ${inBoth === 1 ? "betreibt" : "betreiben"} auch Bitcoin-Knoten und Tor-Relays.` : ""}`
-                : `Nostr is an open protocol for social media without a central platform. Posts live on relays that anyone can run. ${inBoth > 0 ? `${inBoth} of its ${n.top.length} largest relay hosts also run Bitcoin nodes and Tor relays.` : ""}`}
+                ? `Nostr ist ein offenes Protokoll für soziale Medien ohne zentrale Plattform. Beiträge liegen auf Relays, die jeder betreiben kann. Kein DeFi, aber eng mit Bitcoin verbunden: Trinkgelder (Zaps) laufen über Lightning, und Wallets nehmen Zahlungsbefehle über Nostr-Relays entgegen (Nostr Wallet Connect). ${inBoth > 0 ? `${inBoth} der ${n.top.length} größten Relay-Hoster ${inBoth === 1 ? "betreibt" : "betreiben"} auch Bitcoin-Knoten und Tor-Relays.` : ""}`
+                : `Nostr is an open protocol for social media without a central platform. Posts live on relays that anyone can run. Not DeFi, but closely tied to Bitcoin: tips (zaps) run over Lightning, and wallets receive payment commands through Nostr relays (Nostr Wallet Connect). ${inBoth > 0 ? `${inBoth} of its ${n.top.length} largest relay hosts also run Bitcoin nodes and Tor relays.` : ""}`}
             </p>
             <p className="lt-method">
               {de
