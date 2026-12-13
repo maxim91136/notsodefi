@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui';
 import { getAllCriteria } from '@/lib/framework';
 import { localizeCriterion } from '@/lib/i18n/de-framework';
 import { deMeta } from '@/lib/i18n/meta';
+import { Collapse } from '@/components/ui';
 
 export const metadata = deMeta('Methodik', 'Warum Dezentralisierung auf diese Weise bewertet wird.', '/methodology');
 
@@ -39,8 +40,7 @@ export default function MethodologyPageDe() {
       </div>
 
       {/* Why 40/40/20 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Warum 40/40/20?</h2>
+      <Collapse title={"Warum 40/40/20?"}>
         <div className="space-y-4 text-white/80">
           <p>
             <strong>Chain Score (40 %)</strong> misst die technische Dezentralisierung: Übersteht das Netz
@@ -62,11 +62,10 @@ export default function MethodologyPageDe() {
             Dezentralisierung beeinflusst, aber nicht bestimmt.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Kill Switch Cap */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Warum der Deckel bei 1,0 für Kill-Switches?</h2>
+      <Collapse title={"Warum der Deckel bei 1,0 f\u00fcr Kill-Switches?"}>
         <div className="space-y-4 text-white/80">
           <p>
             Hat ein Projekt einen Kill-Switch in der Architektur (B5 = 0), ist es
@@ -94,11 +93,10 @@ export default function MethodologyPageDe() {
             Andere Probleme, andere Einordnung. Der Wert ohne Deckel wird zur Transparenz mit angezeigt.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Why These 14 Criteria */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Warum diese 14 Kriterien?</h2>
+      <Collapse title={"Warum diese 14 Kriterien?"}>
         <div className="space-y-6 text-white/80">
           <p>
             Die Kriterien wurden ausgewählt, weil sie <strong>messbar</strong>, <strong>aussagekräftig</strong>
@@ -139,11 +137,10 @@ export default function MethodologyPageDe() {
             </ul>
           </div>
         </div>
-      </section>
+      </Collapse>
 
       {/* Scoring Rubric */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Bewertungsraster</h2>
+      <Collapse title={"Bewertungsraster"}>
         <div className="space-y-6 text-white/80">
           <p>
             Jedes Kriterium wird von 0 bis 10 bewertet. Innerhalb einer Kategorie zählen alle Kriterien
@@ -203,11 +200,10 @@ export default function MethodologyPageDe() {
             </p>
           </div>
         </div>
-      </section>
+      </Collapse>
 
       {/* Highest Scoring Project */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Das Projekt mit dem höchsten Dreier-DeFi-Score</h2>
+      <Collapse title={"Das Projekt mit dem h\u00f6chsten Dreier-DeFi-Score"}>
         <div className="space-y-4 text-white/80">
           <p>
             Bitcoin hat derzeit den höchsten Dreier-DeFi-Score. Das ist ein Ergebnis der Kriterien,
@@ -223,11 +219,10 @@ export default function MethodologyPageDe() {
             Andere Projekte können höher bewertet werden, wenn sie sich weiterentwickeln oder die Kriterien des Modells verfeinert werden.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* What Is Not Measured */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Was nicht gemessen wird</h2>
+      <Collapse title={"Was nicht gemessen wird"}>
         <div className="space-y-4 text-white/80">
           <p>
             Dezentralisierung ist nicht dasselbe wie Qualität. Bewusst nicht gemessen werden:
@@ -244,12 +239,11 @@ export default function MethodologyPageDe() {
             Für andere Zwecke können andere Faktoren wichtig sein.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Data Sources & Objectivity */}
       {/* Modellversionen */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Modellversionen</h2>
+      <Collapse title={"Modellversionen"}>
         <div className="space-y-4 text-white/80">
           <p>
             <strong>Version 0.2, 10. Dezember 2026.</strong> Zwei Kriterien kommen jetzt aus den täglichen Messungen statt aus einem
@@ -272,10 +266,9 @@ export default function MethodologyPageDe() {
             <strong>Version 0.1.</strong> Alle 14 Kriterien von Hand anhand öffentlicher Quellen bewertet.
           </p>
         </div>
-      </section>
+      </Collapse>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Datenquellen und Objektivität</h2>
+      <Collapse title={"Datenquellen und Objektivit\u00e4t"}>
         <div className="space-y-4 text-white/80">
           <p>
             Gemessen wird nur, was sich messen lässt. Wo ein Urteil nötig ist, wird es offen dokumentiert.
@@ -365,7 +358,7 @@ export default function MethodologyPageDe() {
             Das braucht ein Urteil. Dieses Urteil ist aber dokumentiert, mit Quellen belegt und kann angefochten werden.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Limitations */}
       <section>

@@ -13,6 +13,7 @@ import { loadHero } from '@/networks/heroData';
 import { projects } from '@/lib/data/projects';
 import { autoValues } from '@/lib/data/auto-values';
 import { XrayHero } from '@/components/home/XrayHero';
+import { Collapse, VaultDial } from '@/components/ui';
 
 const CAT_COLOR = {
   chain: { text: 'text-[#7cf7ff]', rule: 'border-[#7cf7ff]/50' },
@@ -83,11 +84,18 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* The one number that tells the story */}
+      {/* The one number that tells the story: an X-rayed vault, the pools are the keys */}
       {pools !== null && top5 !== null && autoDate && (
-        <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-20 pb-10 grid gap-4 md:gap-14 md:grid-cols-[auto_1fr] md:items-center" aria-labelledby="stat-heading">
-          <p aria-hidden="true" className="font-[family-name:var(--font-display)] font-bold leading-[0.8] tracking-[-0.06em] text-[clamp(10rem,24vw,22rem)] text-[#ff3b5c] [text-shadow:0_0_80px_rgb(255_59_92/0.45)]">{pools}</p>
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-6 grid gap-6 md:gap-14 md:grid-cols-[minmax(0,26rem)_1fr] md:items-center" aria-labelledby="stat-heading">
+          <VaultDial
+            value={String(pools)}
+            caption={t('keys are enough', 'Schlüssel reichen')}
+            label={t(`${pools} mining pools build half of all Bitcoin blocks`, `${pools} Mining-Pools bauen die Hälfte aller Bitcoin-Blöcke`)}
+            hot={pools}
+            className="max-w-[300px] md:max-w-none mx-auto"
+          />
           <div>
+            <p className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.3em] text-[#7cf7ff] mb-4">{t('Who holds the keys?', 'Wer hat die Schlüssel?')}</p>
             <h2 id="stat-heading" className="text-3xl sm:text-4xl lg:text-5xl leading-[1.1]">
               {t(
                 `${pools} mining pools are enough to build half of all Bitcoin blocks.`,
@@ -149,10 +157,12 @@ export function HomeView({ lang }: { lang: Lang }) {
       </p>
 
       {/* Returning visitors + what's new */}
-      <div className="mb-14 [&>section]:max-w-none [&>section]:mx-0 [&>section]:mb-6">
-        <VisitDigest />
-        <WhatsNew lang={lang} />
-      </div>
+      <VisitDigest />
+      <Collapse className="mb-6" title={t("What's new", 'Was ist neu')} hint={t('The latest changes, with dates', 'Die letzten Änderungen mit Datum')}>
+        <div className="[&>section]:max-w-none [&>section]:mx-0 [&>section]:mb-0">
+          <WhatsNew lang={lang} />
+        </div>
+      </Collapse>
 
       {/* Benchmark */}
       <section className="mb-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-white/10 py-6">
@@ -179,6 +189,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         <p className="mb-8 inline-block rounded-md border border-white/15 px-4 py-2 font-mono text-sm sm:text-base text-white/85 overflow-x-auto max-w-full">
           {t('Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness', 'Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness')}
         </p>
+        <Collapse title={t('All 14 criteria', 'Alle 14 Kriterien')} hint={t('Chain, Control and Fairness in detail', 'Chain, Control und Fairness im Einzelnen')}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {cats.map((c) => (
             <div key={c.key} className={`border-t-2 ${CAT_COLOR[c.key].rule} pt-4`}>
@@ -195,6 +206,7 @@ export function HomeView({ lang }: { lang: Lang }) {
             </div>
           ))}
         </div>
+        </Collapse>
         <p className="mt-6 text-sm">
           <Link href={href('/methodology')} className="text-blue-400 hover:text-blue-300 underline underline-offset-4">
             {t('How the Dreier DeFi Score works', 'So entsteht der Dreier-DeFi-Score')} →
@@ -203,7 +215,8 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       {/* Why it matters: three short points, no boxes */}
-      <section className="mb-14 grid gap-8 md:grid-cols-3">
+      <Collapse className="mb-14" title={t('Why it matters', 'Warum das wichtig ist')}>
+        <div className="grid gap-8 md:grid-cols-3">
         {[
           [t('Quantifiable metrics', 'Messbare Kennzahlen'), t('14 criteria measuring validator concentration, token distribution, governance power and corporate control.', '14 Kriterien zu Validator-Konzentration, Token-Verteilung, Macht in der Governance und Kontrolle durch Unternehmen.')],
           [t('Concentration data', 'Daten zur Konzentration'), t('The framework surfaces concentration metrics. Users determine relevance for their own use cases.', 'Das Modell macht Konzentration sichtbar. Was davon für den eigenen Fall wichtig ist, entscheidest du.')],
@@ -214,7 +227,8 @@ export function HomeView({ lang }: { lang: Lang }) {
             <p className="text-sm text-white/65">{p}</p>
           </div>
         ))}
-      </section>
+        </div>
+      </Collapse>
 
       {/* Notice */}
       <section className="mb-14 rounded-md border border-yellow-500/40 px-5 py-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">

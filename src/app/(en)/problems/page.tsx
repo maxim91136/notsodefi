@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui';
 import { alternates } from '@/lib/i18n/meta';
+import { Collapse } from '@/components/ui';
 
 export const metadata = {
   title: 'Known Problems – NotSoDeFi.com',
@@ -57,8 +58,7 @@ export default function ProblemsPage() {
       </Card>
 
       {/* 1. Development Centralization */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">1. Development Centralization</h2>
+      <Collapse title={"1. Development Centralization"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -79,11 +79,10 @@ export default function ProblemsPage() {
             Complete development decentralization is probably impossible. The goal is minimization, not elimination.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 2. Mining Pool Centralization */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">2. Mining Pool Centralization</h2>
+      <Collapse title={"2. Mining Pool Centralization"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -104,11 +103,10 @@ export default function ProblemsPage() {
             The question becomes &ldquo;Who controls hashrate?&rdquo; instead of &ldquo;Who controls pools?&rdquo;
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 3. Hardware Centralization */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">3. Hardware Centralization</h2>
+      <Collapse title={"3. Hardware Centralization"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -129,11 +127,10 @@ export default function ProblemsPage() {
             GPU mining remains possible. Specialization will come – it just becomes expensive and short-lived.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 4. Long-Term Security Funding */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">4. Long-Term Security Funding</h2>
+      <Collapse title={"4. Long-Term Security Funding"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -154,11 +151,10 @@ export default function ProblemsPage() {
             Trade-off between absolute scarcity and long-term security.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 5. Quantum Vulnerability */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">5. Quantum Vulnerability</h2>
+      <Collapse title={"5. Quantum Vulnerability"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -180,11 +176,10 @@ export default function ProblemsPage() {
             But estimates have been wrong before. Migration is complex.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 6. Reorg/Double-Spend Attacks */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">6. Reorg &amp; Double-Spend Attacks</h2>
+      <Collapse title={"6. Reorg & Double-Spend Attacks"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -205,11 +200,10 @@ export default function ProblemsPage() {
             Absolute finality means: Long network partitions split the chain permanently. That is a trade-off, not a bug.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 7. Funding Dependency */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">7. Funding Dependency</h2>
+      <Collapse title={"7. Funding Dependency"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -227,11 +221,10 @@ export default function ProblemsPage() {
             <strong>Honest limitation:</strong> Someone has to pay. The only question is who and under what conditions.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 8. Liquid Staking Centralization */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">8. Liquid Staking Centralization</h2>
+      <Collapse title={"8. Liquid Staking Centralization"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -253,11 +246,10 @@ export default function ProblemsPage() {
             Market forces favor concentration.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 9. MEV (Maximal Extractable Value) */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">9. MEV (Maximal Extractable Value)</h2>
+      <Collapse title={"9. MEV (Maximal Extractable Value)"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -278,11 +270,10 @@ export default function ProblemsPage() {
             Solutions redistribute or obscure it, but do not eliminate it.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 10. Geographic Centralization */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">10. Geographic Centralization</h2>
+      <Collapse title={"10. Geographic Centralization"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -303,11 +294,10 @@ export default function ProblemsPage() {
             Market forces work against distribution.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 11. RPC/Infrastructure Centralization */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">11. RPC/Infrastructure Centralization</h2>
+      <Collapse title={"11. RPC/Infrastructure Centralization"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -328,11 +318,10 @@ export default function ProblemsPage() {
             Centralized services offer better UX. Convenience wins.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 12. Oracle Centralization */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">12. Oracle Centralization</h2>
+      <Collapse title={"12. Oracle Centralization"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -354,11 +343,10 @@ export default function ProblemsPage() {
             The oracle problem has no perfect solution.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 13. Social Layer Attacks */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">13. Social Layer Attacks</h2>
+      <Collapse title={"13. Social Layer Attacks"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -379,11 +367,10 @@ export default function ProblemsPage() {
             Social attacks are always possible. The goal is resilience, not immunity.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* 14. Collateral Contagion */}
-      <section className="mb-10">
-        <h2 className="text-2xl font-bold mb-4">14. Collateral Contagion</h2>
+      <Collapse title={"14. Collateral Contagion"}>
         <div className="space-y-4 text-white/80">
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -406,7 +393,7 @@ export default function ProblemsPage() {
             Centralized collateral is often more liquid. Market pressure favors convenience over purity.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Conclusion */}
       <Card>

@@ -169,3 +169,8 @@ strong { font-weight: 600; }
 /* Calmer rhythm: smaller radii on panels, tighter caption style */
 .rounded-xl { border-radius: 0.625rem; }
 .rounded-2xl { border-radius: 0.75rem; }
+
+/* Tresor dial ring (Röntgen look): turns slowly back and forth */
+.vault-dial { transform-origin: 320px 320px; transform-box: view-box; animation: vault-turn 14s cubic-bezier(.6,0,.2,1) infinite alternate; }
+@keyframes vault-turn { from { transform: rotate(-40deg); } to { transform: rotate(75deg); } }
+@media (prefers-reduced-motion: reduce) { .vault-dial { animation: none; } }
