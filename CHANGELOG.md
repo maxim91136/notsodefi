@@ -12,6 +12,7 @@ All notable changes to the NotSoDeFi.com Framework.
 - New section on the home page: how many mining pools build half of all Bitcoin blocks, with the top-5 share, source and date.
 - Score rings, ranking bars and the score on project pages glow in the signal colours (green from 7, yellow from 4, red below).
 - New emblem in the header, as favicon and home-screen icon.
+- Networks section in the same colours and heading font (layout unchanged).
 - "Who holds the keys?": the mining-pool count on the home page and the score on every project page sit in an X-rayed vault door (cyan line art, red bolts for the pools).
 - Long sections fold open and shut (native details): on the home page "What's new", all 14 criteria and "Why it matters"; on project pages notes, embedding and sources; every section of Methodology and Known Problems.
 

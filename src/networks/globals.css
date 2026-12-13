@@ -1,15 +1,15 @@
 /* Bereich „Netze“ (früher NoSinglePoint): eigene Tokens, eingehegt unter .nsp,
-   Farben an NotSoDeFi angeglichen (Aubergine, Creme), Schriften IBM Plex wie die übrige Seite. */
+   Farben und Schriften wie die übrige Seite (Röntgen-Look: Nacht, kaltes Weiß, Scan-Cyan; Space Grotesk, IBM Plex Sans). */
 .nsp {
-  --ink: #150d19;
-  --ink-2: #1d1322;
-  --ink-3: #2b1c30;
-  --line: rgb(243 234 211 / 0.14);
-  --line-2: rgb(243 234 211 / 0.26);
-  --text: #f7f0dc;
-  --text-2: #e2d8c3;
-  --muted: #b4a9a0;
-  --faint: #8a7f86;
+  --ink: #05070d;
+  --ink-2: #0a101c;
+  --ink-3: #111a2e;
+  --line: rgb(190 210 245 / 0.14);
+  --line-2: rgb(190 210 245 / 0.26);
+  --text: #e9f1ff;
+  --text-2: #cfdcf5;
+  --muted: #9fb0cf;
+  --faint: #7686a6;
   --btc: #d9862f;
   --tor: #5b8ce6;
   --ln: #d8729f;
@@ -18,7 +18,7 @@
   --good: #63b58c;
   --bad: #e06a5c;
 
-  --serif: "IBM Plex Mono", ui-monospace, monospace;
+  --serif: "Space Grotesk", system-ui, sans-serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
 
   --s1: 4px;
