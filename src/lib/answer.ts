@@ -33,7 +33,7 @@ export function projectJsonLd(p: Pick<Project, 'id' | 'name' | 'scores' | 'lastU
         '@type': 'WebPage',
         '@id': `${url}#page`,
         url,
-        name: de ? `${p.name}: Dezentralisierungswertung` : `${p.name}: decentralization score`,
+        name: de ? `${p.name}: Dreier-DeFi-Score` : `${p.name}: Dreier DeFi Score`,
         description: answerSentence(p, lang),
         dateModified: p.lastUpdated,
         inLanguage: lang,
