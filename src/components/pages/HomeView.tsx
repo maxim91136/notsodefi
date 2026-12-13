@@ -10,11 +10,14 @@ import { CATEGORIES } from '@/lib/framework';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils';
 import { loadHero } from '@/networks/heroData';
+import { projects } from '@/lib/data/projects';
+import { autoValues } from '@/lib/data/auto-values';
+import { XrayHero } from '@/components/home/XrayHero';
 
 const CAT_COLOR = {
-  chain: { text: 'text-[#6fd6cf]', rule: 'border-[#6fd6cf]/50' },
+  chain: { text: 'text-[#7cf7ff]', rule: 'border-[#7cf7ff]/50' },
   control: { text: 'text-[#d2b0e6]', rule: 'border-[#d2b0e6]/50' },
-  fairness: { text: 'text-[#f2b544]', rule: 'border-[#f2b544]/50' },
+  fairness: { text: 'text-[#ffcc4d]', rule: 'border-[#ffcc4d]/50' },
 } as const;
 
 /** Startseite in beiden Sprachen: ein Aufbau, Texte je Sprache. */
@@ -30,69 +33,85 @@ export function HomeView({ lang }: { lang: Lang }) {
   }));
 
   const hero = loadHero();
+  const auto = autoValues('bitcoin');
+  const pools = auto?.values.A1 ?? null;
+  const top5 = auto?.values.A2 ?? null;
+  const autoDate = auto?.date ?? null;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
-      {/* Hero */}
-      <section className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-center mb-14">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#6fd6cf] mb-4">
-            {t('Open decentralization metrics', 'Offene Dezentralisierungs-Kennzahlen')}
+    <>
+      {/* Hero „Röntgen“: looks decentralized, the scan shows who it hangs on */}
+      <section className="relative isolate overflow-hidden sm:min-h-[640px] sm:h-[calc(100svh-4rem)] sm:max-h-[1000px]" aria-labelledby="hero-heading">
+        <XrayHero hubs={pools ?? 3} hubLabel={t('POOL', 'POOL')} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_62%_48%,transparent_28%,#05070d_86%)]" />
+        {pools !== null && autoDate && (
+          <p className="hidden sm:block absolute right-8 lg:right-12 top-6 z-10 text-right font-mono text-[11px] sm:text-xs leading-[1.9] text-white/60">
+            {t('SCAN · BITCOIN', 'SCAN · BITCOIN')}<br />
+            {t('BLOCKS BY MINING POOL', 'BLÖCKE NACH MINING-POOL')}<br />
+            <b className="text-[15px] text-[#ff3b5c]">{pools} {t('POOLS', 'POOLS')} ≥ 50 %</b><br />
+            {t('AS OF', 'STAND')} {formatDate(autoDate, lang)}
           </p>
-          <h1 className="text-4xl sm:text-5xl font-semibold leading-[1.1] mb-5">
-            {t(
-              'How decentralized is DeFi, really? In the projects and in the networks underneath.',
-              'Wie dezentral ist DeFi wirklich, bei den Projekten und bei den Netzen darunter?',
-            )}
-          </h1>
-          <p className="text-lg text-white/70 mb-4 max-w-xl">
-            {t(
-              'Three dimensions, fourteen criteria, public data: consensus control, governance power and fund distribution. Together they make the Dreier DeFi Score, from 0 to 10 for every project.',
-              'Drei Dimensionen, vierzehn Kriterien, öffentliche Daten: Kontrolle über den Konsens, Macht in der Governance und Verteilung der Mittel. Daraus entsteht für jedes Projekt der Dreier-DeFi-Score von 0 bis 10.',
-            )}
-          </p>
-          <p className="text-sm text-white/60 mb-7 max-w-xl">
-            {t(
-              'Many crypto projects call themselves “decentralized” (no single person or company in charge). This site checks that claim, so you can see who really holds the power before you trust a project.',
-              'Viele Krypto-Projekte nennen sich „dezentral“ (keine einzelne Person und keine einzelne Firma hat das Sagen). Diese Seite prüft das, damit du siehst, wer wirklich die Macht hat, bevor du einem Projekt vertraust.',
-            )}
-          </p>
-          <p className="font-mono text-sm text-white/80 mb-7">
-            {t('Benchmark: Bitcoin reaches a Dreier DeFi Score of', 'Maßstab: Bitcoin erreicht einen Dreier-DeFi-Score von')} {fmt1(lang, bitcoin.scores.totalScore)} {t('out of 10', 'von 10')}
-            {' '}({t('reviewed on', 'geprüft am')} {formatDate(bitcoin.lastUpdated, lang)}
-            {bitcoin.auto
-              ? `; ${t('pool values measured on', 'Pool-Werte gemessen am')} ${formatDate(bitcoin.auto.date, lang)}`
-              : `; ${t('network figures update daily', 'Netzzahlen werden täglich aktualisiert')}`}).
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href={href('/projects')} className="px-6 py-3 bg-white text-black font-medium rounded-md font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors">
-              {t('View projects', 'Projekte ansehen')}
-            </Link>
-            <Link href={href('/networks')} className="px-6 py-3 border border-white/20 text-white font-medium rounded-md hover:bg-white/10 transition-colors">
-              {t('View networks', 'Netze ansehen')}
-            </Link>
-            <Link href={href('/learn')} className="px-6 py-3 border border-white/20 text-white font-medium rounded-md hover:bg-white/10 transition-colors">
-              {t('New here? Learn', 'Neu hier? Lernen')}
-            </Link>
-            <Link href={href('/calculator')} className="px-6 py-3 text-white/80 font-medium rounded-md hover:text-white underline underline-offset-4 decoration-white/30">
-              {t('Calculator', 'Rechner')}
-            </Link>
+        )}
+        <div className="relative z-10 pt-[340px] pb-12 sm:pt-0 sm:pb-0 sm:absolute sm:inset-x-0 sm:bottom-[7vh]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <p className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.3em] text-[#7cf7ff] mb-5 flex items-center">
+              <span aria-hidden="true" className="mr-3 inline-block h-2 w-2 rounded-full bg-[#ff3b5c] shadow-[0_0_12px_#ff3b5c] motion-safe:animate-pulse" />
+              {t('X-ray for crypto', 'Röntgenblick auf Krypto')}
+            </p>
+            <h1 id="hero-heading" className="max-w-[16ch] text-[clamp(3rem,7.4vw,7.4rem)] font-bold leading-[0.92] tracking-[-0.035em]">
+              <span className="block text-transparent [-webkit-text-stroke:1.5px_rgb(233_241_255/0.6)]">{t('Looks decentralized.', 'Sieht dezentral aus.')}</span>
+              <span className="block bg-gradient-to-r from-[#7cf7ff] to-white bg-clip-text text-transparent">{t('Is it?', 'Ist es das?')}</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-white/80">
+              {t(
+                `Almost every crypto project calls itself decentralized. NotSoDeFi looks through: who really controls the network? ${projects.length} projects, 14 criteria, open data, one Dreier DeFi Score from 0 to 10.`,
+                `Fast jedes Krypto-Projekt nennt sich dezentral. NotSoDeFi leuchtet durch: Wer kontrolliert das Netz wirklich? ${projects.length} Projekte, 14 Kriterien, offene Daten, ein Dreier-DeFi-Score von 0 bis 10.`,
+              )}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={href('/projects')} className="rounded px-6 py-3.5 font-mono font-bold bg-[#7cf7ff] text-[#001018] shadow-[0_0_40px_rgb(124_247_255/0.35)] hover:bg-white transition-colors">
+                {t('Start the scan', 'Scan starten')} ▸
+              </Link>
+              <Link href={href('/networks')} className="rounded px-6 py-3.5 font-mono font-bold border border-white/25 text-white hover:border-white/60 transition-colors">
+                {t('Networks', 'Netze')}
+              </Link>
+              <Link href={href('/learn')} className="rounded px-6 py-3.5 font-mono font-bold border border-white/25 text-white hover:border-white/60 transition-colors">
+                {t('New here? Learn', 'Neu hier? Lernen')}
+              </Link>
+            </div>
           </div>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/panel.svg"
-          width={400}
-          height={140}
-          alt={t('Instrument panel with three gauges: Chain, Control, Fairness', 'Instrumententafel mit drei Anzeigen: Chain, Control, Fairness')}
-          className="w-full max-w-md lg:max-w-none h-auto mx-auto drop-shadow-[0_18px_30px_rgba(0,0,0,0.55)]"
-        />
       </section>
 
+      {/* The one number that tells the story */}
+      {pools !== null && top5 !== null && autoDate && (
+        <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-20 pb-10 grid gap-4 md:gap-14 md:grid-cols-[auto_1fr] md:items-center" aria-labelledby="stat-heading">
+          <p aria-hidden="true" className="font-[family-name:var(--font-display)] font-bold leading-[0.8] tracking-[-0.06em] text-[clamp(10rem,24vw,22rem)] text-[#ff3b5c] [text-shadow:0_0_80px_rgb(255_59_92/0.45)]">{pools}</p>
+          <div>
+            <h2 id="stat-heading" className="text-3xl sm:text-4xl lg:text-5xl leading-[1.1]">
+              {t(
+                `${pools} mining pools are enough to build half of all Bitcoin blocks.`,
+                `${pools} Mining-Pools reichen, um die Hälfte aller Bitcoin-Blöcke zu bauen.`,
+              )}
+            </h2>
+            <p className="mt-5 text-lg text-white/70 max-w-xl">
+              {t(
+                `Bitcoin is the benchmark for decentralization, with a Dreier DeFi Score of ${fmt1(lang, bitcoin.scores.totalScore)}. Even so, the five largest pools together build ${top5} percent of the blocks.`,
+                `Bitcoin ist der Maßstab für Dezentralität, mit einem Dreier-DeFi-Score von ${fmt1(lang, bitcoin.scores.totalScore)}. Trotzdem bauen die fünf größten Pools zusammen ${top5} Prozent der Blöcke.`,
+              )}
+            </p>
+            <p className="mt-4 font-mono text-xs text-white/55">
+              {t('Source: mempool.space, blocks by pool', 'Quelle: mempool.space, Blöcke nach Pool')} · {t('as of', 'Stand')} {formatDate(autoDate, lang)} · {t('score reviewed on', 'Wertung geprüft am')} {formatDate(bitcoin.lastUpdated, lang)}
+            </p>
+          </div>
+        </section>
+      )}
+
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
       {/* Zwei Bereiche: Projekte (Wertungen) und Netze (tägliche Hosting-Messung) */}
       <section className="mb-14 grid gap-4 md:grid-cols-2" aria-label={t('Two sections', 'Zwei Bereiche')}>
         <Link href={href('/projects')} className="block rounded-md border border-white/15 p-5 hover:border-white/40 transition-colors">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#6fd6cf] mb-2">{t('Projects', 'Projekte')}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7cf7ff] mb-2">{t('Projects', 'Projekte')}</p>
           <p className="text-white/80">
             {t(
               'Who controls consensus, governance and the money? Eight protocols, each with a Dreier DeFi Score from 0 to 10 on fourteen criteria.',
@@ -101,7 +120,7 @@ export function HomeView({ lang }: { lang: Lang }) {
           </p>
         </Link>
         <Link href={href('/networks')} className="block rounded-md border border-white/15 p-5 hover:border-white/40 transition-colors">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#f2b544] mb-2">{t('Networks', 'Netze')}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#ff3b5c] mb-2">{t('Networks', 'Netze')}</p>
           <p className="text-white/80">
             {t(
               'Where do the computers run? How few hosting providers carry half of Bitcoin, Tor, Lightning and Nostr, measured daily.',
@@ -227,5 +246,6 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </section>
     </div>
+    </>
   );
 }

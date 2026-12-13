@@ -24,7 +24,7 @@ export function MissingCoin({ lang = 'en' }: { lang?: Lang }) {
         </Link>
       </p>
       <details className="group">
-        <summary className="cursor-pointer text-[#6fd6cf] hover:text-white font-medium">
+        <summary className="cursor-pointer text-[#7cf7ff] hover:text-white font-medium">
           {t('No time to research? Let an AI draft it', 'Keine Zeit zum Recherchieren? Lass eine KI vorarbeiten')}
         </summary>
         <div className="mt-3 space-y-3">

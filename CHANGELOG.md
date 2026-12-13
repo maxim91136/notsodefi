@@ -4,6 +4,15 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-13
+
+### Changed
+- New look "Röntgen" (X-ray): near-black night, scan cyan, alarm red for concentrated power; headings in Space Grotesk, technical text in JetBrains Mono.
+- Home page hero: an animated network that looks decentralized; a scan beam sweeps through and shows the mining pools most nodes really hang on. The number of pools comes from the daily pool measurement (criterion A1); with reduced motion one still frame.
+- New section on the home page: how many mining pools build half of all Bitcoin blocks, with the top-5 share, source and date.
+- Score rings, ranking bars and the score on project pages glow in the signal colours (green from 7, yellow from 4, red below).
+- New emblem in the header.
+
 ## [2.3.0] - 2026-12-13
 
 ### Added

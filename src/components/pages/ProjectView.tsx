@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { scoreGlow } from '@/components/ui/ScoreRing';
 import { Card, CardContent, CardHeader, Badge } from '@/components/ui';
 import { CriterionRow } from '@/components/scores';
 import { NetworkData, TrendCard } from '@/components/data';
@@ -62,7 +63,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
           </div>
           <div className="border-t border-white/15 pt-5">
             <p className="font-mono text-xs uppercase tracking-widest text-white/50">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</p>
-            <p className="mt-1 font-mono text-7xl font-semibold text-orange-400 leading-none">
+            <p className="mt-1 font-[family-name:var(--font-display)] text-8xl font-bold leading-none tracking-[-0.04em]" style={{ color: scoreGlow(project.scores.totalScore), textShadow: `0 0 50px ${scoreGlow(project.scores.totalScore)}66` }}>
               {fmt1(lang, project.scores.totalScore)}
               <span className="text-2xl text-white/40"> / 10</span>
             </p>

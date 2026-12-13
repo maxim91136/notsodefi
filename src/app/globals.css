@@ -1,32 +1,33 @@
 @import "tailwindcss";
 
 /*
- * Design system "Messinstrument" (Dreier Labs, Retro-Future).
- * Palette from the Dreier Labs look: aubergine wall, cream ink, turquoise, orange and yellow, chrome edges.
- * Fonts are self-hosted (@fontsource): IBM Plex Mono for titles and technical text, IBM Plex Sans for body text.
+ * Design system "Röntgen" (3.0): a scan through crypto networks.
+ * Palette: near-black night, cold ink, scan cyan, alarm red for concentrated power, green/yellow signals.
+ * Fonts are self-hosted (@fontsource): Space Grotesk for headings, JetBrains Mono for technical text, IBM Plex Sans for body text.
  */
 :root {
-  --background: #150d19;
-  --foreground: #f7f0dc;
-  --wall: #2b1c30;
-  --ink: #f7f0dc;
-  --cream: #efe3c8;
-  --teal: #2c8c88;
-  --teal-light: #6fd6cf;
-  --orange: #ee6c2b;
-  --yellow: #f2b544;
-  --chrome-1: #f4f1ea;
-  --chrome-2: #9a9aa3;
-  --chrome-3: #4a4750;
-  --line: rgb(243 234 211 / 0.16);
-  --line-strong: rgb(243 234 211 / 0.28);
+  --background: #05070d;
+  --foreground: #e9f1ff;
+  --wall: #0c1424;
+  --ink: #e9f1ff;
+  --cream: #cfe0ff;
+  --teal: #1fa3b0;
+  --teal-light: #7cf7ff;
+  --orange: #ff3b5c;
+  --yellow: #ffcc4d;
+  --chrome-1: #e9f1ff;
+  --chrome-2: #7cf7ff;
+  --chrome-3: #1b2742;
+  --line: rgb(190 210 245 / 0.16);
+  --line-strong: rgb(190 210 245 / 0.28);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
 }
 
 body {
@@ -34,20 +35,23 @@ body {
   font-family: var(--font-sans);
   background-color: var(--background);
   background-image:
-    radial-gradient(900px 520px at 10% -6%, rgb(242 181 68 / 0.13), transparent 62%),
-    radial-gradient(800px 600px at 100% 4%, rgb(44 140 136 / 0.14), transparent 58%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg stroke='%23efe3c8' stroke-opacity='0.07' stroke-width='1' fill='none'%3E%3Cpath d='M80 66v28M66 80h28M70 70l20 20M90 70L70 90'/%3E%3Ccircle cx='80' cy='80' r='2.2' fill='%23efe3c8' fill-opacity='0.09' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
-  background-attachment: fixed, fixed, scroll;
+    radial-gradient(1000px 560px at 85% -10%, rgb(124 247 255 / 0.10), transparent 62%),
+    radial-gradient(700px 500px at -5% 10%, rgb(255 59 92 / 0.07), transparent 60%),
+    linear-gradient(rgb(124 247 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(124 247 255 / 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed, fixed, scroll, scroll;
 }
 
 h1, h2, h3 {
-  font-family: var(--font-mono);
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
-h1 { font-weight: 600; }
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 700; }
 
-::selection { background: var(--orange); color: #1b1120; }
+::selection { background: var(--teal-light); color: #001018; }
 
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 
@@ -78,33 +82,33 @@ html {
 /* Palette overrides for the utility classes used across the pages.
    Deliberately outside the Tailwind layers so these rules win. Text on the dark ground keeps at least 4.5 : 1 (WCAG 1.4.3). */
 .text-white { color: var(--ink); }
-.text-white\/90 { color: rgb(247 240 220 / 0.94); }
-.text-white\/80 { color: rgb(247 240 220 / 0.9); }
-.text-white\/70 { color: rgb(247 240 220 / 0.82); }
-.text-white\/60 { color: rgb(247 240 220 / 0.76); }
-.text-white\/20, .text-white\/30, .text-white\/40, .text-white\/50 { color: rgb(247 240 220 / 0.68); }
-.text-gray-300 { color: rgb(247 240 220 / 0.86); }
-.text-gray-400 { color: rgb(247 240 220 / 0.76); }
-.text-gray-500, .text-gray-600 { color: rgb(247 240 220 / 0.68); }
+.text-white\/90 { color: rgb(233 241 255 / 0.94); }
+.text-white\/80 { color: rgb(233 241 255 / 0.9); }
+.text-white\/70 { color: rgb(233 241 255 / 0.82); }
+.text-white\/60 { color: rgb(233 241 255 / 0.76); }
+.text-white\/20, .text-white\/30, .text-white\/40, .text-white\/50 { color: rgb(233 241 255 / 0.68); }
+.text-gray-300 { color: rgb(233 241 255 / 0.86); }
+.text-gray-400 { color: rgb(233 241 255 / 0.76); }
+.text-gray-500, .text-gray-600 { color: rgb(233 241 255 / 0.68); }
 .text-blue-400 { color: var(--teal-light); }
-.text-blue-300, .hover\:text-blue-300:hover { color: #a9ece7; }
-.text-black { color: #1b1120; }
+.text-blue-300, .hover\:text-blue-300:hover { color: #c4fbff; }
+.text-black { color: #001018; }
 
 .bg-black { background-color: var(--background); }
-.bg-black\/80 { background-color: rgb(21 13 25 / 0.82); }
-.bg-black\/50 { background-color: rgb(21 13 25 / 0.6); }
-.bg-black\/40 { background-color: rgb(12 7 15 / 0.55); }
-.bg-white { background-color: var(--cream); }
-.hover\:bg-white\/90:hover { background-color: #f8eed3; }
-.bg-white\/10 { background-color: rgb(243 234 211 / 0.1); }
-.hover\:bg-white\/10:hover, .hover\:bg-white\/20:hover { background-color: rgb(243 234 211 / 0.16); }
+.bg-black\/80 { background-color: rgb(5 7 13 / 0.82); }
+.bg-black\/50 { background-color: rgb(5 7 13 / 0.6); }
+.bg-black\/40 { background-color: rgb(3 4 9 / 0.55); }
+.bg-white { background-color: var(--teal-light); }
+.hover\:bg-white\/90:hover { background-color: #b5fbff; }
+.bg-white\/10 { background-color: rgb(190 210 245 / 0.1); }
+.hover\:bg-white\/10:hover, .hover\:bg-white\/20:hover { background-color: rgb(190 210 245 / 0.16); }
 
 /* Panels: flat instrument surface, hairline top highlight, no heavy shadow */
 .bg-white\/5 {
-  background-color: rgb(43 28 48 / 0.42);
-  box-shadow: inset 0 1px 0 rgb(255 244 222 / 0.07);
+  background-color: rgb(14 22 40 / 0.42);
+  box-shadow: inset 0 1px 0 rgb(200 240 255 / 0.07);
 }
-.hover\:bg-white\/5:hover { background-color: rgb(243 234 211 / 0.08); }
+.hover\:bg-white\/5:hover { background-color: rgb(190 210 245 / 0.08); }
 
 .border-white\/10 { border-color: var(--line); }
 .border-white\/15, .border-white\/20 { border-color: var(--line-strong); }
@@ -118,35 +122,35 @@ html {
 }
 
 /* Signal colours mapped to the instrument palette (teal = ok, yellow = caution, orange/red = central control) */
-.text-green-400, .text-emerald-400, .text-green-300 { color: #4fc7c0; }
-.text-yellow-400, .text-yellow-500, .text-amber-400, .text-yellow-200 { color: #f2b544; }
-.text-amber-400\/80 { color: rgb(242 181 68 / 0.85); }
-.text-orange-400 { color: #f58a52; }
-.text-red-400, .text-red-300 { color: #ff7a6a; }
-.text-red-500 { color: #f05442; }
+.text-green-400, .text-emerald-400, .text-green-300 { color: #52e8a0; }
+.text-yellow-400, .text-yellow-500, .text-amber-400, .text-yellow-200 { color: #ffcc4d; }
+.text-amber-400\/80 { color: rgb(255 204 77 / 0.85); }
+.text-orange-400 { color: #ff9f43; }
+.text-red-400, .text-red-300 { color: #ff7d93; }
+.text-red-500 { color: #ff3b5c; }
 .text-purple-400 { color: #d2b0e6; }
-.bg-green-500\/10, .bg-green-900\/20 { background-color: rgb(44 140 136 / 0.14); }
-.bg-green-500\/20 { background-color: rgb(44 140 136 / 0.24); }
-.border-green-500\/20, .border-green-500\/30, .border-green-700\/50 { border-color: rgb(59 176 170 / 0.34); }
-.bg-yellow-500\/5, .bg-yellow-500\/10, .bg-yellow-900\/20 { background-color: rgb(242 181 68 / 0.1); }
-.bg-yellow-500\/20 { background-color: rgb(242 181 68 / 0.18); }
-.border-yellow-500\/20, .border-yellow-500\/30, .border-yellow-700\/50 { border-color: rgb(242 181 68 / 0.36); }
-.bg-red-500\/10, .bg-red-900\/20 { background-color: rgb(240 84 66 / 0.12); }
-.bg-red-500\/20 { background-color: rgb(240 84 66 / 0.2); }
-.border-red-500\/20, .border-red-500\/30, .border-red-700\/50 { border-color: rgb(240 84 66 / 0.38); }
-.border-orange-500\/30 { border-color: rgb(238 108 43 / 0.4); }
-.bg-blue-500\/10 { background-color: rgb(111 214 207 / 0.1); }
-.border-blue-500\/20, .border-blue-500\/30 { border-color: rgb(111 214 207 / 0.3); }
+.bg-green-500\/10, .bg-green-900\/20 { background-color: rgb(40 200 130 / 0.14); }
+.bg-green-500\/20 { background-color: rgb(40 200 130 / 0.24); }
+.border-green-500\/20, .border-green-500\/30, .border-green-700\/50 { border-color: rgb(82 232 160 / 0.34); }
+.bg-yellow-500\/5, .bg-yellow-500\/10, .bg-yellow-900\/20 { background-color: rgb(255 204 77 / 0.1); }
+.bg-yellow-500\/20 { background-color: rgb(255 204 77 / 0.18); }
+.border-yellow-500\/20, .border-yellow-500\/30, .border-yellow-700\/50 { border-color: rgb(255 204 77 / 0.36); }
+.bg-red-500\/10, .bg-red-900\/20 { background-color: rgb(255 59 92 / 0.12); }
+.bg-red-500\/20 { background-color: rgb(255 59 92 / 0.2); }
+.border-red-500\/20, .border-red-500\/30, .border-red-700\/50 { border-color: rgb(255 59 92 / 0.38); }
+.border-orange-500\/30 { border-color: rgb(255 59 92 / 0.4); }
+.bg-blue-500\/10 { background-color: rgb(124 247 255 / 0.1); }
+.border-blue-500\/20, .border-blue-500\/30 { border-color: rgb(124 247 255 / 0.3); }
 .bg-purple-500\/10 { background-color: rgb(210 176 230 / 0.1); }
 .border-purple-500\/30 { border-color: rgb(210 176 230 / 0.32); }
-.text-emerald-500 { color: #4fc7c0; }
-.text-lime-500, .text-lime-400 { color: #8fd6a0; }
-.text-orange-500 { color: #ee6c2b; }
-.bg-emerald-500\/10 { background-color: rgb(44 140 136 / 0.16); }
-.bg-lime-500\/10 { background-color: rgb(111 214 207 / 0.1); }
-.bg-orange-500\/10 { background-color: rgb(238 108 43 / 0.12); }
-.border-emerald-500\/30 { border-color: rgb(59 176 170 / 0.38); }
-.border-lime-500\/30 { border-color: rgb(111 214 207 / 0.3); }
+.text-emerald-500 { color: #52e8a0; }
+.text-lime-500, .text-lime-400 { color: #9df5c4; }
+.text-orange-500 { color: #ff3b5c; }
+.bg-emerald-500\/10 { background-color: rgb(40 200 130 / 0.16); }
+.bg-lime-500\/10 { background-color: rgb(124 247 255 / 0.1); }
+.bg-orange-500\/10 { background-color: rgb(255 59 92 / 0.12); }
+.border-emerald-500\/30 { border-color: rgb(82 232 160 / 0.38); }
+.border-lime-500\/30 { border-color: rgb(124 247 255 / 0.3); }
 
 /* Readability: comfortable line length and spacing, balanced headings, no tiny print */
 body { line-height: 1.65; font-size: 1rem; }

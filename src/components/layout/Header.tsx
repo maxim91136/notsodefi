@@ -132,7 +132,7 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
               <img src="/logo-mark.svg" width={36} height={36} alt="" className="h-9 w-9 flex-none" />
               <span>
                 <span className="text-white">NotSo</span>
-                <span style={{ color: '#F05442' }}>DeFi</span>
+                <span style={{ color: '#ff3b5c' }}>DeFi</span>
                 <span className="text-white">.com</span>
               </span>
             </Link>
