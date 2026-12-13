@@ -4,6 +4,10 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- AI prompt: primary sources only (project docs, repositories, block explorers, official dashboards, governance forums); no AI-generated summaries, exchange/mining/affiliate blogs or price portals.
+- AI prompt: if any category has fewer than half of its criteria backed, no Dreier DeFi Score number is given, only "incomplete" with the missing data named.
+
 ## [3.1.0] - 2026-12-13
 
 ### Changed

@@ -42,6 +42,8 @@ test('prompt asks to flag thinly backed categories as uncertain', async () => {
   const { scorePrompt } = await import('../src/lib/framework/prompt.ts');
   assert.match(scorePrompt('de'), /weniger als die Hälfte.*unsicher/);
   assert.match(scorePrompt('en'), /fewer than half.*uncertain/);
+  assert.match(scorePrompt('de'), /KEINEN Dreier-DeFi-Score als Zahl.*unvollständig/);
+  assert.match(scorePrompt('en'), /NO Dreier DeFi Score as a number.*incomplete/);
 });
 
 test('prompt asks for full source URLs', () => {
@@ -54,4 +56,9 @@ test('prompt separates facts from judgements and forbids accusations', () => {
   assert.match(scorePrompt('de'), /Keine Vorwürfe/);
   assert.match(scorePrompt('en'), /only with a source and the date/);
   assert.match(scorePrompt('en'), /no accusations/);
+});
+
+test('prompt demands primary sources and excludes AI summaries', () => {
+  assert.match(scorePrompt('de'), /Nur Primärquellen.*Keine KI-generierten/);
+  assert.match(scorePrompt('en'), /Primary sources only.*No AI-generated/);
 });
