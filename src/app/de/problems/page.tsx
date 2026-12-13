@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui';
 import { deMeta } from '@/lib/i18n/meta';
+import { Collapse } from '@/components/ui';
 
 export const metadata = deMeta('Bekannte Probleme', 'Bekannte Probleme von Blockchain-Systemen und ihre Zielkonflikte.', '/problems');
 
@@ -194,8 +195,7 @@ export default function ProblemsPageDe() {
       </Card>
 
       {PROBLEMS.map((p) => (
-        <section key={p.title} className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">{p.title}</h2>
+        <Collapse key={p.title} title={p.title}>
           <div className="space-y-4 text-white/80">
             <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
               <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
@@ -217,7 +217,7 @@ export default function ProblemsPageDe() {
               <strong>Ehrliche Grenze:</strong> {p.limit}
             </p>
           </div>
-        </section>
+        </Collapse>
       ))}
 
       {/* Conclusion */}

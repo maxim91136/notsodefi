@@ -4,6 +4,7 @@ import { Cite } from '@/components/missing';
 import { Card, CardContent, CardHeader } from '@/components/ui';
 import { getAllCriteria } from '@/lib/framework';
 import { alternates } from '@/lib/i18n/meta';
+import { Collapse } from '@/components/ui';
 
 export const metadata = {
   title: 'Methodology – NotSoDeFi.com',
@@ -42,8 +43,7 @@ export default function MethodologyPage() {
       </div>
 
       {/* Why 40/40/20 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Why 40/40/20?</h2>
+      <Collapse title={"Why 40/40/20?"}>
         <div className="space-y-4 text-white/80">
           <p>
             <strong>Chain Score (40%)</strong> measures technical decentralization – can the network
@@ -65,11 +65,10 @@ export default function MethodologyPage() {
             that affects but does not determine ongoing decentralization.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Kill Switch Cap */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Why Cap at 1.0 for Kill Switches?</h2>
+      <Collapse title={"Why Cap at 1.0 for Kill Switches?"}>
         <div className="space-y-4 text-white/80">
           <p>
             If a project has an architectural kill switch (B5=0), it is
@@ -98,11 +97,10 @@ export default function MethodologyPage() {
             Different problems, different scores. The uncapped score is shown for transparency.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Why These 14 Criteria */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Why These 14 Criteria?</h2>
+      <Collapse title={"Why These 14 Criteria?"}>
         <div className="space-y-6 text-white/80">
           <p>
             The criteria were selected because they are <strong>measurable</strong>, <strong>meaningful</strong>,
@@ -143,11 +141,10 @@ export default function MethodologyPage() {
             </ul>
           </div>
         </div>
-      </section>
+      </Collapse>
 
       {/* Scoring Rubric */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Scoring Rubric</h2>
+      <Collapse title={"Scoring Rubric"}>
         <div className="space-y-6 text-white/80">
           <p>
             Each criterion is scored 0-10. Within each category, all criteria are
@@ -207,11 +204,10 @@ export default function MethodologyPage() {
             </p>
           </div>
         </div>
-      </section>
+      </Collapse>
 
       {/* Highest Scoring Project */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">The Project with the Highest Dreier DeFi Score</h2>
+      <Collapse title={"The Project with the Highest Dreier DeFi Score"}>
         <div className="space-y-4 text-white/80">
           <p>
             Bitcoin currently has the highest Dreier DeFi Score. This is an outcome of the criteria,
@@ -227,11 +223,10 @@ export default function MethodologyPage() {
             Other projects may score higher as they evolve or as framework criteria are refined.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* What Is Not Measured */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">What Is Not Measured</h2>
+      <Collapse title={"What Is Not Measured"}>
         <div className="space-y-4 text-white/80">
           <p>
             Decentralization is not the same as quality. The following are deliberately excluded:
@@ -248,11 +243,10 @@ export default function MethodologyPage() {
             Other factors may be relevant for different use cases.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Model versions */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Model versions</h2>
+      <Collapse title={"Model versions"}>
         <div className="space-y-4 text-white/80">
           <p>
             <strong>Version 0.2, 10 December 2026.</strong> Two criteria are now taken from the daily measurements instead of a
@@ -274,11 +268,10 @@ export default function MethodologyPage() {
             <strong>Version 0.1.</strong> All 14 criteria rated by hand from public sources.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Data Sources & Objectivity */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Data Sources &amp; Objectivity</h2>
+      <Collapse title={"Data Sources & Objectivity"}>
         <div className="space-y-4 text-white/80">
           <p>
             Only what is measurable is measured, and where judgment is required, it is documented transparently.
@@ -367,7 +360,7 @@ export default function MethodologyPage() {
             These require judgment – but that judgment is documented, sourced, and open to challenge.
           </p>
         </div>
-      </section>
+      </Collapse>
 
       {/* Limitations */}
       <section>

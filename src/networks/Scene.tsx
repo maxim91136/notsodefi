@@ -431,9 +431,9 @@ function useGroundTexture() {
     const ctx = canvas.getContext("2d")!;
 
     const base = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    base.addColorStop(0, "#1a1d22");
-    base.addColorStop(0.5, "#111317");
-    base.addColorStop(1, "#0b0c0e");
+    base.addColorStop(0, "#0f1a2e");
+    base.addColorStop(0.5, "#0a1222");
+    base.addColorStop(1, "#070b14");
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, size, size);
 
@@ -708,7 +708,7 @@ export default function Scene({ data }: { data: NetworkData | null }) {
         gl={GL_CONFIG}
         onPointerMissed={() => setSelected(null)}
       >
-        <color attach="background" args={["#0b0c0e"]} />
+        <color attach="background" args={["#070b14"]} />
         <Suspense fallback={null}>
           {data && (
             <SceneContents

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getProjectsByScore } from '@/lib/data';
 import { getScoreTextColor } from '@/lib/utils';
+import { scoreGlow } from '@/components/ui/ScoreRing';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
 /** Home page ranking: every project with its total score, best first. */
@@ -25,14 +26,15 @@ export function Leaderboard({ lang = 'en' }: { lang?: Lang }) {
                 {p.name} <span className="font-mono text-sm text-white/55">{p.symbol}</span>
                 {p.scores.killSwitchActive && <span className="ml-2 text-xs text-amber-400/90">{de ? 'Kill-Switch' : 'kill switch'}</span>}
               </span>
-              <span className={`font-mono text-2xl font-semibold tabular-nums ${getScoreTextColor(p.scores.totalScore)}`}>{fmt1(lang, p.scores.totalScore)}</span>
+              <span className={`font-[family-name:var(--font-display)] text-3xl font-bold tabular-nums ${getScoreTextColor(p.scores.totalScore)}`}>{fmt1(lang, p.scores.totalScore)}</span>
               <span aria-hidden="true" />
               <span className="col-span-2 h-1 rounded-full bg-white/10" aria-hidden="true">
                 <span
                   className="block h-1 rounded-full"
                   style={{
                     width: `${Math.min(100, p.scores.totalScore * 10)}%`,
-                    backgroundColor: p.scores.totalScore >= 7 ? '#3BB0AA' : p.scores.totalScore >= 4 ? '#F2B544' : '#EE6C2B',
+                    backgroundColor: scoreGlow(p.scores.totalScore),
+                    boxShadow: `0 0 10px ${scoreGlow(p.scores.totalScore)}`,
                   }}
                 />
               </span>

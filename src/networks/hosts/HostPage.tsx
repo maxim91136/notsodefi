@@ -105,8 +105,8 @@ function ShareChart({ h, lang, narrow = false }: { h: Host; lang: Lang; narrow?:
       >
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="rgb(243 234 211 / 0.14)" strokeWidth={1} />
-            <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="12" fill="#b4a9a0">
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="rgb(190 210 245 / 0.14)" strokeWidth={1} />
+            <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="12" fill="#9fb0cf">
               {lang === "de" ? `${String(v).replace(".", ",")} %` : `${v}%`}
             </text>
           </g>
@@ -114,19 +114,19 @@ function ShareChart({ h, lang, narrow = false }: { h: Host; lang: Lang; narrow?:
         <path d={path("tor")} fill="none" stroke="#5b8ce6" strokeWidth={2} strokeLinejoin="round" />
         <path d={path("bitcoin")} fill="none" stroke="#d9862f" strokeWidth={2} strokeLinejoin="round" />
         {lb && (
-          <text x={x(lb.i) + 8} y={yb + 4} fontSize="12" fill="#f7f0dc">
+          <text x={x(lb.i) + 8} y={yb + 4} fontSize="12" fill="#e9f1ff">
             Bitcoin {fmtShare(lb.v, lang)}
           </text>
         )}
         {lt && (
-          <text x={x(lt.i) + 8} y={yt + 4} fontSize="12" fill="#f7f0dc">
+          <text x={x(lt.i) + 8} y={yt + 4} fontSize="12" fill="#e9f1ff">
             Tor {fmtShare(lt.v, lang)}
           </text>
         )}
-        <text x={L} y={H - 6} fontSize="12" fill="#b4a9a0">
+        <text x={L} y={H - 6} fontSize="12" fill="#9fb0cf">
           {day(h.series[0]!.date, lang)}
         </text>
-        <text x={W - R} y={H - 6} fontSize="12" fill="#b4a9a0" textAnchor="end">
+        <text x={W - R} y={H - 6} fontSize="12" fill="#9fb0cf" textAnchor="end">
           {day(h.series[n - 1]!.date, lang)}
         </text>
       </svg>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, Badge } from '@/components/ui';
+import { scoreGlow } from '@/components/ui/ScoreRing';
+import { Card, CardContent, CardHeader, Badge, Collapse, VaultDial } from '@/components/ui';
 import { CriterionRow } from '@/components/scores';
 import { NetworkData, TrendCard } from '@/components/data';
 import { PROJECT_ID_TO_KV_KEY } from '@/lib/config/projects';
@@ -62,10 +63,14 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
           </div>
           <div className="border-t border-white/15 pt-5">
             <p className="font-mono text-xs uppercase tracking-widest text-white/50">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</p>
-            <p className="mt-1 font-mono text-7xl font-semibold text-orange-400 leading-none">
-              {fmt1(lang, project.scores.totalScore)}
-              <span className="text-2xl text-white/40"> / 10</span>
-            </p>
+            <VaultDial
+              value={fmt1(lang, project.scores.totalScore)}
+              caption={de ? 'von 10' : 'out of 10'}
+              label={`${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'} ${project.name}: ${fmt1(lang, project.scores.totalScore)} ${de ? 'von' : 'out of'} 10`}
+              arc={project.scores.totalScore / 10}
+              arcColor={scoreGlow(project.scores.totalScore)}
+              className="mt-3 max-w-[300px] mx-auto"
+            />
             <p className="mt-3 font-mono text-xs text-white/50">
               {de ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'}
             </p>
@@ -95,21 +100,16 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
 
       {/* Notes */}
       {project.notes && project.notes.length > 0 && (
-        <Card className="mb-8 border-yellow-500/20">
-          <CardHeader>
-            <h2 className="font-semibold text-yellow-400">{de ? 'Hinweise' : 'Notes'}</h2>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-2">
-              {project.notes.map((note, i) => (
-                <li key={i} className="text-sm text-white/70 flex gap-2">
-                  <span className="text-yellow-500">*</span>
-                  {note}
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
+        <Collapse className="mb-8" title={de ? 'Hinweise' : 'Notes'} hint={de ? `${project.notes.length} Anmerkungen zur Wertung` : `${project.notes.length} notes on the score`}>
+          <ul className="space-y-2">
+            {project.notes.map((note, i) => (
+              <li key={i} className="text-sm text-white/70 flex gap-2">
+                <span className="text-yellow-500">*</span>
+                {note}
+              </li>
+            ))}
+          </ul>
+        </Collapse>
       )}
 
       {/* Detailed Breakdown */}
@@ -171,11 +171,8 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       </div>
 
       {/* Embeddable badge */}
-      <Card className="mt-12">
-        <CardHeader>
-          <h2 className="font-semibold text-white">{de ? 'Diesen Dreier-DeFi-Score einbetten' : 'Embed this Dreier DeFi Score'}</h2>
-        </CardHeader>
-        <CardContent className="space-y-3">
+      <Collapse className="mt-12" title={de ? 'Diesen Dreier-DeFi-Score einbetten' : 'Embed this Dreier DeFi Score'} hint={de ? 'Badge für deine Seite oder README' : 'Badge for your site or README'}>
+        <div className="space-y-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/badge/${project.id}.svg`} alt={de ? `Badge mit dem Dreier-DeFi-Score von ${project.name}` : `Dreier DeFi Score badge for ${project.name}`} height={20} />
           <p className="text-sm text-white/60">{de ? 'Zeige den aktuellen Dreier-DeFi-Score auf deiner eigenen Seite oder in deiner README. Das Badge wird mit jeder Version dieser Seite aktualisiert.' : 'Show the current Dreier DeFi Score on your own site or README. The badge updates with each release of this site.'}</p>
@@ -183,16 +180,12 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
           <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`[![Dreier DeFi Score](https://notsodefi.com/badge/${project.id}.svg)](https://notsodefi.com/projects/${project.id})`}</pre>
           <p className="text-xs text-white/40 mb-1">HTML</p>
           <pre className="overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-white/70">{`<a href="https://notsodefi.com/projects/${project.id}"><img src="https://notsodefi.com/badge/${project.id}.svg" alt="Dreier DeFi Score" height="20"></a>`}</pre>
-        </CardContent>
-      </Card>
+        </div>
+      </Collapse>
 
       {/* Sources */}
       {project.sources && project.sources.length > 0 && (
-        <Card className="mt-12">
-          <CardHeader>
-            <h2 className="font-semibold text-white">{de ? 'Quellen' : 'Sources'}</h2>
-          </CardHeader>
-          <CardContent>
+        <Collapse title={de ? 'Quellen' : 'Sources'} hint={de ? `${project.sources.length} öffentliche Quellen` : `${project.sources.length} public sources`}>
             <ul className="space-y-2">
               {project.sources.map((source, i) => (
                 <li key={i}>
@@ -207,8 +200,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
                 </li>
               ))}
             </ul>
-          </CardContent>
-        </Card>
+        </Collapse>
       )}
     </div>
   );

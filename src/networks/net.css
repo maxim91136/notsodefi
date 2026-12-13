@@ -1,7 +1,7 @@
 /* Bereichsleiste und Fuß im Bereich „Netze“. */
 .nsp .netbar {
   border-bottom: 1px solid var(--line);
-  background: rgb(21 13 25 / 0.6);
+  background: rgb(5 7 13 / 0.6);
 }
 .nsp .netbar-inner {
   display: flex;
@@ -38,7 +38,7 @@
 }
 .nsp .netbar-nav a[aria-current="page"] {
   color: var(--text);
-  border-bottom-color: #f2b544;
+  border-bottom-color: #7cf7ff;
 }
 .nsp .netfoot {
   border-top: 1px solid var(--line);

@@ -3,7 +3,7 @@ import { alternates } from '@/lib/i18n/meta';
 import { RootShell } from '@/components/layout/RootShell';
 
 export const viewport: Viewport = {
-  themeColor: '#150d19',
+  themeColor: '#05070d',
 };
 
 export const metadata: Metadata = {
