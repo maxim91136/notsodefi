@@ -5,12 +5,13 @@ import { CopyButton } from './CopyButton';
 import { LICENSE_URL } from '@/lib/framework/citation';
 
 /** "Your coin is missing?": points to the calculator and offers a copyable AI prompt. No coin names, no rating. */
-export function MissingCoin({ lang = 'en' }: { lang?: Lang }) {
+export function MissingCoin({ lang = 'en', compact = false }: { lang?: Lang; compact?: boolean }) {
   const de = lang === 'de';
   const t = (en: string, d: string) => (de ? d : en);
   const prompt = scorePrompt(lang);
   return (
-    <section aria-labelledby="missing-coin" className="rounded-md border border-white/15 bg-white/[0.03] px-5 py-5">
+    <section aria-labelledby={compact ? undefined : 'missing-coin'} aria-label={compact ? t('Calculator and AI prompt', 'Rechner und KI-Prompt') : undefined} className={compact ? '' : 'rounded-md border border-white/15 bg-white/[0.03] px-5 py-5'}>
+      {!compact && <>
       <h2 id="missing-coin" className="text-xl sm:text-2xl font-semibold mb-2">{t('Your coin is missing? Score it yourself.', 'Dein Coin fehlt? Rechne ihn selbst.')}</h2>
       <p className="text-white/75 max-w-2xl mb-4">
         {t(
@@ -18,13 +19,14 @@ export function MissingCoin({ lang = 'en' }: { lang?: Lang }) {
           'Die Liste bleibt mit Absicht kurz. Im Rechner gibst du die 14 Kriterien ein und bekommst den Dreier-DeFi-Score mit derselben Formel wie hier.',
         )}
       </p>
+      </>}
       <p className="mb-5">
-        <Link href={localePath(lang, '/calculator')} className="inline-block px-5 py-2.5 rounded-md bg-white text-black font-medium font-mono hover:bg-white/90 shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)] transition-colors">
+        <Link href={localePath(lang, '/calculator')} className="btn-brass inline-block px-6 py-3.5 rounded-sm font-semibold transition-colors">
           {t('Open the calculator', 'Zum Rechner')} →
         </Link>
       </p>
       <details className="group">
-        <summary className="cursor-pointer text-[#7cf7ff] hover:text-white font-medium">
+        <summary className="cursor-pointer text-[#e8b85a] hover:text-[#ffe2a0] font-medium">
           {t('No time to research? Let an AI draft it', 'Keine Zeit zum Recherchieren? Lass eine KI vorarbeiten')}
         </summary>
         <div className="mt-3 space-y-3">

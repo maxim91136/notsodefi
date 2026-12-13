@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, ScoreRing } from '@/components/ui';
+import { Card, CardContent, CardHeader, VaultDial } from '@/components/ui';
+import { scoreGlow } from '@/components/ui/ScoreRing';
 import {
   getAllCriteria,
   getCriteriaByCategory,
@@ -96,13 +97,21 @@ export default function CalculatorPage() {
               <CardContent className="space-y-6">
                 {hasAnyValue ? (
                   <>
-                    <div className="flex justify-center">
-                      <ScoreRing
-                        score={scores.totalScore}
-                        size="lg"
-                        label={de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}
-                        lang={lang}
+                    <div>
+                      <VaultDial
+                        value={fmt1(lang, scores.totalScore)}
+                        caption={de ? 'Dein Tresor · /10' : 'Your vault · /10'}
+                        label={`${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}: ${fmt1(lang, scores.totalScore)} ${de ? 'von' : 'out of'} 10`}
+                        arc={scores.totalScore / 10}
+                        arcColor={scoreGlow(scores.totalScore)}
+                        detail="small"
+                        className="max-w-[220px] mx-auto"
                       />
+                      <p className="mt-3 text-center text-xs text-white/60">
+                        {de
+                          ? 'Eigene Einschätzung mit dem NotSoDeFi-Baukasten, keine Bewertung von NotSoDeFi.'
+                          : 'Your own estimate with the NotSoDeFi toolkit, not a NotSoDeFi rating.'}
+                      </p>
                     </div>
                     <div className="space-y-3">
                       <ScoreRow label="Chain" score={scores.chainScore} color="blue" lang={lang} />

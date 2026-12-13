@@ -1,15 +1,15 @@
 /* Bereich „Netze“ (früher NoSinglePoint): eigene Tokens, eingehegt unter .nsp,
-   Farben und Schriften wie die übrige Seite (Röntgen-Look: Nacht, kaltes Weiß, Scan-Cyan; Space Grotesk, IBM Plex Sans). */
+   Farben und Schriften wie die übrige Seite (Tresor-Look: warmes Schwarz, Pergament, Messing; Fraunces, Inter). */
 .nsp {
-  --ink: #05070d;
-  --ink-2: #0a101c;
-  --ink-3: #111a2e;
-  --line: rgb(190 210 245 / 0.14);
-  --line-2: rgb(190 210 245 / 0.26);
-  --text: #e9f1ff;
-  --text-2: #cfdcf5;
-  --muted: #9fb0cf;
-  --faint: #7686a6;
+  --ink: #0d0a07;
+  --ink-2: #15100b;
+  --ink-3: #221a11;
+  --line: rgb(232 184 90 / 0.14);
+  --line-2: rgb(232 184 90 / 0.28);
+  --text: #f6ead2;
+  --text-2: #e1d2b3;
+  --muted: #b9a684;
+  --faint: #8f7c5c;
   --btc: #d9862f;
   --tor: #5b8ce6;
   --ln: #d8729f;
@@ -18,8 +18,8 @@
   --good: #63b58c;
   --bad: #e06a5c;
 
-  --serif: "Space Grotesk", system-ui, sans-serif;
-  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --serif: "Fraunces Variable", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
 
   --s1: 4px;
   --s2: 8px;

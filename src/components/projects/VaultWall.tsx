@@ -1,0 +1,80 @@
+import Link from 'next/link';
+import { getProjectsByScore } from '@/lib/data';
+import { scoreGlow } from '@/components/ui/ScoreRing';
+import { VaultDial } from '@/components/ui/VaultDial';
+import { fmt1, localePath, type Lang } from '@/lib/i18n';
+
+/**
+ * The vault wall: every project is a vault, best Dreier DeFi Score first.
+ * Each card links to the project page; the last card invites visitors to check their own coin.
+ */
+export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
+  const de = lang === 'de';
+  const ranked = getProjectsByScore('totalScore', 'desc');
+  return (
+    <ol className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 [&>li]:max-w-none [&>li+li]:mt-0">
+      {ranked.map((p, i) => {
+        const s = p.scores;
+        return (
+          <li key={p.id}>
+            <Link
+              href={localePath(lang, `/projects/${p.id}`)}
+              className="safe group grid h-full items-center gap-2 px-3 pt-4 pb-3 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
+            >
+              <span className="absolute top-1.5 right-2 sm:top-2.5 sm:right-3.5 font-mono text-[10px] sm:text-xs text-[#a08a60]">
+                {de ? 'Nr.' : 'No.'} {i + 1}
+              </span>
+              <VaultDial
+                value={fmt1(lang, s.totalScore)}
+                label={`${p.name}: ${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'} ${fmt1(lang, s.totalScore)} ${de ? 'von' : 'out of'} 10`}
+                arc={s.totalScore / 10}
+                arcColor={scoreGlow(s.totalScore)}
+                detail="small"
+                className="max-w-[110px] mx-auto sm:max-w-none"
+              />
+              <span className="block">
+                <span className="block font-[family-name:var(--font-display)] text-[17px] sm:text-[22px] font-semibold leading-tight text-[#f6ead2]">{p.name}</span>
+                <span className="block mt-0.5 font-mono text-[11px] text-[#b9a684]">
+                  {p.symbol}
+                  <span className="hidden sm:inline"> · {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</span>
+                </span>
+                {s.killSwitchActive && <span className="block mt-1 text-xs text-amber-400/90">{de ? 'Kill-Switch' : 'kill switch'}</span>}
+                <span className="hidden sm:grid mt-2.5 gap-[5px] font-mono text-[11px] text-[#b9a684]">
+                  {([
+                    ['Chain', s.chainScore],
+                    ['Control', s.controlScore],
+                    ['Fairness', s.fairnessScore],
+                  ] as const).map(([k, v]) => (
+                    <span key={k} className="grid grid-cols-[60px_1fr_28px] items-center gap-1.5">
+                      {k}
+                      <span className="relative h-1 rounded-sm bg-[#3a2c1a]">
+                        <span className="absolute inset-y-0 left-0 rounded-sm bg-gradient-to-r from-[#f0c56c] to-[#b07a2c]" style={{ width: `${Math.min(100, v * 10)}%` }} />
+                      </span>
+                      <span className="text-right">{fmt1(lang, v)}</span>
+                    </span>
+                  ))}
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+      <li>
+        <Link
+          href={localePath(lang, '/calculator')}
+          className="safe safe-mine grid h-full items-center gap-2 px-3 pt-4 pb-3 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
+        >
+          <svg viewBox="0 0 640 640" className="w-full max-w-[110px] mx-auto sm:max-w-none" aria-hidden="true">
+            <circle cx="320" cy="320" r="300" fill="none" stroke="#8a6a35" strokeWidth="10" strokeDasharray="30 22" />
+            <text x="320" y="410" textAnchor="middle" fontFamily="var(--font-display)" fontSize="260" fontWeight="400" fill="#e8b85a">+</text>
+          </svg>
+          <span className="block">
+            <span className="block font-[family-name:var(--font-display)] text-[17px] sm:text-[22px] font-semibold leading-tight text-[#e8b85a]">{de ? 'Dein Coin' : 'Your coin'}</span>
+            <span className="block mt-0.5 font-mono text-[11px] text-[#b9a684]">{de ? 'Nicht dabei? Selbst prüfen' : 'Not listed? Check it yourself'}</span>
+            <span className="hidden sm:block mt-2.5 text-[13px] text-[#d9c9a8]">{de ? '14 Kriterien, dieselbe Formel, Ergebnis sofort.' : '14 criteria, the same formula, result right away.'}</span>
+          </span>
+        </Link>
+      </li>
+    </ol>
+  );
+}

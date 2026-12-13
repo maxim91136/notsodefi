@@ -14,10 +14,10 @@ const sizes = {
   lg: { width: 144, fontSize: 'text-base' },
 };
 
-export const scoreGlow = (v: number) => (v >= 7 ? '#52e8a0' : v >= 4 ? '#ffcc4d' : '#ff3b5c');
+export const scoreGlow = (v: number) => (v >= 7 ? '#7fd99a' : v >= 4 ? '#f0c050' : '#e8664a');
 
 /**
- * Score as a glowing scan ring (0 to 10, full circle), design "Röntgen".
+ * Score as a small brass dial with a glowing arc (0 to 10, full circle), design "Tresor".
  * Colour: green from 7, yellow from 4, red below (concentrated control).
  */
 export function ScoreRing({ score, size = 'md', showLabel = true, label, lang = 'en' }: ScoreRingProps) {
@@ -36,9 +36,10 @@ export function ScoreRing({ score, size = 'md', showLabel = true, label, lang = 
         role="img"
         aria-label={`${label ? `${label}: ` : ''}${fmt1(lang, score)} ${lang === 'de' ? 'von' : 'out of'} 10`}
       >
-        <circle r="41" fill="#070b14" />
-        <circle r={r} fill="none" stroke="#18233d" strokeWidth="6" />
-        <g stroke="#2a3a5e" strokeWidth="1" strokeLinecap="round">
+        <circle r="41" fill="#b88235" />
+        <circle r="38.5" fill="#120d08" />
+        <circle r={r} fill="none" stroke="#2a2014" strokeWidth="6" />
+        <g stroke="#6b4c22" strokeWidth="1" strokeLinecap="round">
           {Array.from({ length: 10 }, (_, i) => (
             <line key={i} x1="0" y1="-40" x2="0" y2="-38" transform={`rotate(${i * 36})`} />
           ))}
@@ -53,7 +54,7 @@ export function ScoreRing({ score, size = 'md', showLabel = true, label, lang = 
           transform="rotate(-90)"
           style={{ filter: `drop-shadow(0 0 3px ${col})` }}
         />
-        <text x="0" y="6.5" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="19" fill="#e9f1ff">
+        <text x="0" y="6.5" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="800" fontSize="19" fill="#f6ead2">
           {fmt1(lang, score)}
         </text>
       </svg>
