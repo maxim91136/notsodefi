@@ -129,7 +129,7 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
           <div className="flex items-center gap-2">
             <Link href={localePath(lang, '/')} className="flex items-center gap-2.5 font-mono text-xl font-semibold tracking-tight" aria-label={nav.home}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-mark.svg" width={36} height={36} alt="" className="h-9 w-9 flex-none" />
+              <img src="/logo-mark.svg?v=3" width={36} height={36} alt="" className="h-9 w-9 flex-none" />
               <span>
                 <span className="text-white">NotSo</span>
                 <span style={{ color: '#ff3b5c' }}>DeFi</span>
