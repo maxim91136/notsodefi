@@ -34,6 +34,8 @@ export function scorePrompt(lang: Lang): string {
       '- Recherchiere ehrlich und aktuell, mit überprüfbaren Quellen (zu jedem Wert ein Link). Keine Werbeaussagen übernehmen, nichts schönreden.',
       '- Fehlen Daten oder bist du unsicher, schreib „N/A“ statt zu raten. Eine Lücke ist besser als eine Schätzung.',
       '- Bewerte jedes der 14 Kriterien von 0 bis 10 nach den Stufen unten.',
+      '- Tatsachen (Zahlen, Anteile, Rechte, Ereignisse) nur mit Quelle und Abrufdatum. Wertungen klar als Einschätzung formulieren.',
+      '- Keine Vorwürfe gegen Personen oder Firmen (etwa Betrug, Scam, Absicht). Der Score misst Dezentralisierung, nicht Redlichkeit.',
       '',
       'Kriterien:',
     );
@@ -47,6 +49,8 @@ export function scorePrompt(lang: Lang): string {
       '- Research honestly and with current, verifiable sources (one link per value). Do not repeat marketing claims, do not talk anything up.',
       '- If data is missing or you are unsure, write "N/A" instead of guessing. A gap is better than an estimate.',
       '- Score each of the 14 criteria from 0 to 10 using the bands below.',
+      '- State facts (numbers, shares, powers, events) only with a source and the date you accessed it. Phrase judgements clearly as an assessment.',
+      '- Make no accusations against people or companies (such as fraud, scam, intent). The score measures decentralization, not honesty.',
       '',
       'Criteria:',
     );
@@ -66,7 +70,7 @@ export function scorePrompt(lang: Lang): string {
       '',
       'Ausgabe: eine Tabelle (Kriterium, Rohwert, Wert, Quelle), die drei Kategoriewerte, den Dreier-DeFi-Score und die drei schwächsten Punkte.',
       'Schreib jede Quelle als vollständige URL in die Tabelle (https://…), nicht nur als Namen oder verlinkten Text.',
-      'Schreib dazu: „KI-Schätzung mit dem Dreier-DeFi-Score von Steve Dreier (Dreier Labs), keine Bewertung von NotSoDeFi.“',
+      'Schreib dazu: „Eigene Einschätzung mit dem Dreier-DeFi-Score von Steve Dreier (Dreier Labs): KI-Schätzung aus öffentlichen Quellen, keine Bewertung von NotSoDeFi.“',
       `Setz ganz unten diese Quellenangabe (Formel und Kriterien stehen unter CC BY 4.0, die Namensnennung ist Pflicht): „${citation('de')}“`,
     );
   } else {
@@ -79,7 +83,7 @@ export function scorePrompt(lang: Lang): string {
       '',
       'Output: a table (criterion, raw value, score, source), the three category scores, the Dreier DeFi Score and the three weakest points.',
       'Write every source as a full URL in the table (https://…), not just a name or linked text.',
-      'Add: "AI estimate using the Dreier DeFi Score by Steve Dreier (Dreier Labs), not a NotSoDeFi rating."',
+      'Add: "Own assessment using the Dreier DeFi Score by Steve Dreier (Dreier Labs): an AI estimate from public sources, not a NotSoDeFi rating."',
       `At the very end, add this credit line (formula and criteria are licensed CC BY 4.0, attribution is required): "${citation('en')}"`,
     );
   }

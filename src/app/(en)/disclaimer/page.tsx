@@ -69,6 +69,24 @@ export default function DisclaimerPage() {
         </section>
 
         <section>
+          <h2 className="text-xl font-bold text-white mb-4">Calculator and AI Prompt</h2>
+          <p className="mb-4">
+            With the calculator and the AI prompt, anyone can assess a project with the methodology themselves. They are a
+            tool, not a NotSoDeFi rating.
+          </p>
+          <ul className="space-y-2 list-disc list-inside mb-4">
+            <li>The calculator runs only in your browser. Inputs and results are not stored, not transmitted and not seen by NotSoDeFi.</li>
+            <li>A result you calculate is your own assessment. NotSoDeFi does not review, adopt or publish such results.</li>
+            <li>Whoever publishes a result is responsible for it: facts only with a source, judgements as assessments, no accusations.</li>
+            <li>AI answers can be wrong. Check every value and every source yourself.</li>
+            <li>
+              The methodology is licensed CC BY 4.0. Attribution is required, but it does not imply endorsement by the
+              licensor (Section 2(a)(6) of the license). Please mark changed criteria or weights as changed.
+            </li>
+          </ul>
+        </section>
+
+        <section>
           <h2 className="text-xl font-bold text-white mb-4">No Liability</h2>
           <p className="mb-4">NotSoDeFi.com, its contributors, operators, and affiliates:</p>
           <ul className="space-y-2 list-disc list-inside mb-4">
@@ -76,6 +94,10 @@ export default function DisclaimerPage() {
             <li>Make no warranties about the accuracy, reliability, or completeness of any content</li>
             <li>Are not responsible for any losses, damages, or consequences arising from use of this site</li>
           </ul>
+          <p className="mb-4">
+            This applies to the extent permitted by law. Liability for intent and gross negligence and for injury to life,
+            body or health remains unaffected.
+          </p>
           <p>
             Users should conduct their own research and consult qualified professionals before making any financial or
             investment decisions.

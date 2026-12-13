@@ -39,7 +39,8 @@ export default function TermsPage() {
           <p>
             IN NO EVENT SHALL NOTSODEFI.COM, ITS CONTRIBUTORS, OR OPERATORS BE LIABLE FOR ANY DIRECT, INDIRECT,
             INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE WEBSITE OR RELIANCE ON
-            ANY INFORMATION PROVIDED.
+            ANY INFORMATION PROVIDED. THIS APPLIES TO THE EXTENT PERMITTED BY LAW; LIABILITY FOR INTENT AND GROSS NEGLIGENCE
+            AND FOR INJURY TO LIFE, BODY OR HEALTH REMAINS UNAFFECTED.
           </p>
         </section>
 
@@ -57,8 +58,10 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">6. Intellectual Property</h2>
           <p>
-            All content, methodology, and branding are the property of NotSoDeFi.com. You may share content with
-            attribution but may not reproduce it for commercial purposes without permission.
+            The methodology, formula, criteria and project analyses are licensed CC BY 4.0 (attribution required, commercial
+            use allowed); the code is licensed MIT. Details are in the repository. The NotSoDeFi name and visual identity are
+            not covered. Results you create yourself with the calculator or the AI prompt are your own statements, not
+            NotSoDeFi ratings.
           </p>
         </section>
 

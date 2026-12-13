@@ -13,6 +13,11 @@ All notable changes to the NotSoDeFi.com Framework.
 - Calculator: the result sits in "your vault" and is labelled as your own estimate with the NotSoDeFi toolkit, not a NotSoDeFi rating.
 - New vault emblem in the header, as favicon and home-screen icon; new share images for the site and every project.
 - Removed the animated X-ray network from the home page.
+- Disclaimer (DE/EN): new section "Calculator and AI Prompt": results people calculate themselves are their own assessments, not stored, reviewed or published by NotSoDeFi; CC BY 4.0 attribution implies no endorsement.
+- Disclaimer and terms: liability limits now apply "to the extent permitted by law" (intent, gross negligence, life/body/health excepted).
+- Terms §6 matched to the actual licences (methodology CC BY 4.0, code MIT) instead of "no commercial reuse".
+- AI prompt: facts only with source and access date, judgements as assessments, no accusations; result labelled as own assessment from public sources.
+- Fixed a duplicated line in the German disclaimer.
 
 ## [3.0.0] - 2026-12-13
 
