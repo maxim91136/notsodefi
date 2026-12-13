@@ -72,6 +72,24 @@ export default function DisclaimerPageDe() {
         </section>
 
         <section>
+          <h2 className="text-xl font-bold text-white mb-4">Rechner und KI-Prompt</h2>
+          <p className="mb-4">
+            Mit dem Rechner und dem KI-Prompt kann jede und jeder ein Projekt selbst nach der Methodik einschätzen. Das ist
+            ein Werkzeug, keine Bewertung von NotSoDeFi.
+          </p>
+          <ul className="space-y-2 list-disc list-inside mb-4">
+            <li>Der Rechner läuft nur in deinem Browser. Eingaben und Ergebnisse werden nicht gespeichert, nicht übertragen und von NotSoDeFi nicht gesehen.</li>
+            <li>Ein selbst berechnetes Ergebnis ist deine eigene Einschätzung. NotSoDeFi prüft, übernimmt und veröffentlicht solche Ergebnisse nicht.</li>
+            <li>Wer ein Ergebnis veröffentlicht, ist selbst dafür verantwortlich: Tatsachen nur mit Quelle, Wertungen als Einschätzung, keine Vorwürfe.</li>
+            <li>KI-Antworten können falsch sein. Prüf jeden Wert und jede Quelle selbst.</li>
+            <li>
+              Die Methodik steht unter CC BY 4.0. Die Namensnennung ist Pflicht, sie bedeutet aber keine Billigung durch
+              den Urheber (Abschnitt 2(a)(6) der Lizenz). Geänderte Kriterien oder Gewichte bitte als geändert kennzeichnen.
+            </li>
+          </ul>
+        </section>
+
+        <section>
           <h2 className="text-xl font-bold text-white mb-4">Keine Haftung</h2>
           <p className="mb-4">NotSoDeFi.com, die Beitragenden, Betreiber und verbundene Personen:</p>
           <ul className="space-y-2 list-disc list-inside mb-4">
@@ -79,6 +97,10 @@ export default function DisclaimerPageDe() {
             <li>geben keine Zusicherung zu Richtigkeit, Verlässlichkeit oder Vollständigkeit der Inhalte</li>
             <li>sind nicht verantwortlich für Verluste, Schäden oder Folgen, die sich aus der Nutzung dieser Seite ergeben</li>
           </ul>
+          <p className="mb-4">
+            Das gilt, soweit das Gesetz es zulässt. Die Haftung für Vorsatz und grobe Fahrlässigkeit sowie für Schäden an
+            Leben, Körper oder Gesundheit bleibt unberührt.
+          </p>
           <p>
             Nutzer sollten selbst recherchieren und qualifizierte Fachleute hinzuziehen, bevor sie finanzielle oder
             Anlageentscheidungen treffen.
@@ -116,7 +138,6 @@ export default function DisclaimerPageDe() {
           <p>
             Einzelne Seiten (darunter „Risikoindikatoren“) enthalten satirische Kommentare, die zum kritischen Denken
             anregen sollen. Diese Inhalte sind klar gekennzeichnet und sind nicht als Tatsachenbehauptungen über einzelne Projekte zu verstehen.
-            über bestimmte Projekte zu verstehen.
           </p>
         </section>
 

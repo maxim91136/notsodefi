@@ -48,3 +48,10 @@ test('prompt asks for full source URLs', () => {
   assert.match(scorePrompt('de'), /vollständige URL/);
   assert.match(scorePrompt('en'), /full URL/);
 });
+
+test('prompt separates facts from judgements and forbids accusations', () => {
+  assert.match(scorePrompt('de'), /Tatsachen.*nur mit Quelle und Abrufdatum/);
+  assert.match(scorePrompt('de'), /Keine Vorwürfe/);
+  assert.match(scorePrompt('en'), /only with a source and the date/);
+  assert.match(scorePrompt('en'), /no accusations/);
+});
