@@ -54,7 +54,7 @@ export function ScoreRing({ score, size = 'md', showLabel = true, label, lang = 
           transform="rotate(-90)"
           style={{ filter: `drop-shadow(0 0 3px ${col})` }}
         />
-        <text x="0" y="6.5" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="800" fontSize="19" fill="#f6ead2">
+        <text x="0" y="7.5" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="400" fontSize="23" fill="#f6ead2">
           {fmt1(lang, score)}
         </text>
       </svg>

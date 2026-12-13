@@ -9,9 +9,9 @@ import { fmt1, localePath } from '@/lib/i18n';
 import { DEFAULT_WEIGHTS, PRESETS, normalizeWeights, rankProjects, type Weights } from '@/lib/finder';
 
 const SLIDERS: { key: keyof Weights; label: string; hint: string; labelDe: string; hintDe: string; color: string }[] = [
-  { key: 'chain', label: 'Network', hint: 'Nodes, miners or validators, client diversity', labelDe: 'Netzwerk', hintDe: 'Nodes, Miner oder Validatoren, Client-Vielfalt', color: 'accent-blue-400' },
-  { key: 'control', label: 'Control', hint: 'Who can change, stop or steer the project', labelDe: 'Kontrolle', hintDe: 'Wer das Projekt ändern, stoppen oder steuern kann', color: 'accent-purple-400' },
-  { key: 'fairness', label: 'Fair launch', hint: 'Premine, token concentration, governance', labelDe: 'Fairer Start', hintDe: 'Premine, Token-Konzentration, Governance', color: 'accent-green-400' },
+  { key: 'chain', label: 'Network', hint: 'Nodes, miners or validators, client diversity', labelDe: 'Netzwerk', hintDe: 'Nodes, Miner oder Validatoren, Client-Vielfalt', color: 'accent-[#e8b85a]' },
+  { key: 'control', label: 'Control', hint: 'Who can change, stop or steer the project', labelDe: 'Kontrolle', hintDe: 'Wer das Projekt ändern, stoppen oder steuern kann', color: 'accent-[#e8b85a]' },
+  { key: 'fairness', label: 'Fair launch', hint: 'Premine, token concentration, governance', labelDe: 'Fairer Start', hintDe: 'Premine, Token-Konzentration, Governance', color: 'accent-[#e8b85a]' },
 ];
 
 export default function FinderPage() {

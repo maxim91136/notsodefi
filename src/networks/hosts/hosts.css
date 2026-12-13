@@ -60,11 +60,12 @@
 }
 .nsp .host-big {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 56px;
+  font-weight: 400;
+  font-size: 64px;
   line-height: 1;
   color: var(--text);
   margin-top: var(--s3);
+  font-synthesis: none;
 }
 .nsp .host-sub {
   font-size: 14px;
@@ -78,10 +79,11 @@
 .nsp .host-outage h2,
 .nsp .host-history h2 {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 24px;
+  font-weight: 400;
+  font-size: 28px;
   color: var(--text);
   margin: 0 0 var(--s3);
+  font-synthesis: none;
 }
 .nsp .host-outage p {
   font-size: 15px;

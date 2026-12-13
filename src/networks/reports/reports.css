@@ -11,13 +11,14 @@
 }
 .nsp .report h1 {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 38px;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--text);
   margin: 0 0 var(--s4);
   text-wrap: balance;
+  font-synthesis: none;
 }
 .nsp .report-kicker {
   margin: 0 0 var(--s3);
@@ -64,10 +65,11 @@
   align-items: center;
   gap: var(--s2);
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 28px;
+  font-weight: 400;
+  font-size: 32px;
   color: var(--text);
   margin: 0 0 var(--s4);
+  font-synthesis: none;
 }
 .nsp .report-side h3 {
   font: 600 15px/1.4 var(--sans);
@@ -102,9 +104,10 @@
 }
 .nsp .report-avg {
   font-family: var(--serif);
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 28px;
+  font-weight: 400;
   line-height: 1.1;
+  font-synthesis: none;
 }
 .nsp .report-change {
   display: block;
@@ -241,9 +244,10 @@
 }
 .nsp .report-list-month {
   font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 600;
+  font-size: 30px;
+  font-weight: 400;
   color: var(--text);
+  font-synthesis: none;
 }
 .nsp .report-list-meta {
   font-size: 14px;

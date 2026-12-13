@@ -11,7 +11,7 @@
   flex-wrap: wrap;
 }
 .nsp .netbar-title {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.04em;

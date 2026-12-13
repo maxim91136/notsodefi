@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Project, ConsensusType, ProjectCategory } from '@/lib/framework';
-import { getScoreTextColor } from '@/lib/utils';
+import { scoreGlow } from '@/components/ui/ScoreRing';
 import { useLang } from '@/components/layout/LangProvider';
 import { fmt1, localePath } from '@/lib/i18n';
 
@@ -11,23 +11,25 @@ interface ProjectTableProps {
   projects: Project[];
 }
 
+const CHIP = 'border border-[#e8b85a]/30 bg-[#e8b85a]/[0.06] text-[#e8c477]';
+
 const CONSENSUS_LABELS: Record<ConsensusType, { label: string; color: string }> = {
-  pow: { label: 'PoW', color: 'bg-orange-500/20 text-orange-400' },
-  pos: { label: 'PoS', color: 'bg-blue-500/20 text-blue-400' },
-  npos: { label: 'NPoS', color: 'bg-emerald-500/20 text-emerald-400' },
-  dpos: { label: 'DPoS', color: 'bg-purple-500/20 text-purple-400' },
-  hybrid: { label: 'Hybrid', color: 'bg-cyan-500/20 text-cyan-400' },
-  federated: { label: 'Federated', color: 'bg-gray-500/20 text-gray-400' },
+  pow: { label: 'PoW', color: CHIP },
+  pos: { label: 'PoS', color: CHIP },
+  npos: { label: 'NPoS', color: CHIP },
+  dpos: { label: 'DPoS', color: CHIP },
+  hybrid: { label: 'Hybrid', color: CHIP },
+  federated: { label: 'Federated', color: CHIP },
 };
 
 const CATEGORY_LABELS: Record<ProjectCategory, { label: string; color: string }> = {
-  L1: { label: 'L1', color: 'bg-sky-500/20 text-sky-400' },
-  L2: { label: 'L2', color: 'bg-indigo-500/20 text-indigo-400' },
-  DEX: { label: 'DEX', color: 'bg-pink-500/20 text-pink-400' },
-  Lending: { label: 'Lending', color: 'bg-amber-500/20 text-amber-400' },
-  Oracle: { label: 'Oracle', color: 'bg-violet-500/20 text-violet-400' },
-  Stablecoin: { label: 'Stable', color: 'bg-green-500/20 text-green-400' },
-  Infrastructure: { label: 'Infra', color: 'bg-slate-500/20 text-slate-400' },
+  L1: { label: 'L1', color: CHIP },
+  L2: { label: 'L2', color: CHIP },
+  DEX: { label: 'DEX', color: CHIP },
+  Lending: { label: 'Lending', color: CHIP },
+  Oracle: { label: 'Oracle', color: CHIP },
+  Stablecoin: { label: 'Stable', color: CHIP },
+  Infrastructure: { label: 'Infra', color: CHIP },
 };
 
 // Get unique values that exist in projects
@@ -309,10 +311,10 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                     disabled={!isComparing && compareIds.size >= 3}
                     onClick={(e) => e.stopPropagation()}
                     aria-label={de ? `${project.name} vergleichen` : `Compare ${project.name}`}
-                    className="w-4 h-4 rounded border-white/30 bg-white/5 text-blue-500 focus:ring-0 cursor-pointer disabled:opacity-30"
+                    className="w-4 h-4 rounded border-white/30 bg-white/5 accent-[#e8b85a] focus:ring-0 cursor-pointer disabled:opacity-30"
                   />
                   <span
-                    className={`font-mono text-sm ${isFirst ? 'text-yellow-400 font-bold' : 'text-white/40'}`}
+                    className={`font-mono text-sm ${isFirst ? 'text-[#e8b85a] font-bold' : 'text-white/40'}`}
                   >
                     #{globalRank}
                   </span>
@@ -329,7 +331,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                   </div>
                 </div>
                 <span
-                  className={`text-lg font-bold ${getScoreTextColor(project.scores.totalScore)}`}
+                  style={{ color: scoreGlow(project.scores.totalScore) }} className="font-display text-[26px] leading-none"
                 >
                   {fmt1(lang, project.scores.totalScore)}
                 </span>
@@ -344,9 +346,9 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </div>
               <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-xs text-white/50">
                 <div className="flex gap-3">
-                  <span>Chain: <span className="text-blue-400">{fmt1(lang, project.scores.chainScore)}</span></span>
-                  <span>Control: <span className="text-purple-400">{fmt1(lang, project.scores.controlScore)}</span></span>
-                  <span>Fairness: <span className="text-yellow-400">{fmt1(lang, project.scores.fairnessScore)}</span></span>
+                  <span>Chain: <span className="text-[#e8c477]">{fmt1(lang, project.scores.chainScore)}</span></span>
+                  <span>Control: <span className="text-[#e8c477]">{fmt1(lang, project.scores.controlScore)}</span></span>
+                  <span>Fairness: <span className="text-[#e8c477]">{fmt1(lang, project.scores.fairnessScore)}</span></span>
                 </div>
                 <span className="text-white/30">→</span>
               </div>
@@ -358,7 +360,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       {/* Desktop Table View */}
       <div className={`hidden sm:block overflow-x-auto relative z-0 ${compareIds.size > 0 ? 'pb-32' : ''}`}>
       <table className="w-full">
-        <thead className="sticky top-0 bg-black z-10">
+        <thead className="sticky top-0 bg-[#15100b] z-10 font-mono [&_th]:text-[11px] [&_th]:uppercase [&_th]:tracking-[0.08em] [&_th]:whitespace-nowrap">
           <tr className="border-b border-white/10">
             <th className="w-8 py-3 px-2" aria-label={de ? 'Spalte zum Vergleichen: bis zu 3 Projekte auswählen' : 'Compare column - select up to 3 projects'}>
               <span
@@ -394,21 +396,21 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-blue-400 cursor-pointer hover:text-blue-300"
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
               onClick={() => toggleSort('chain')}
               title={de ? 'Technische Dezentralisierung (40 %): Nakamoto-Koeffizient, Stake-Konzentration, Client-Vielfalt, Infrastruktur' : 'Technical Decentralization (40%): Nakamoto Coefficient, Stake Concentration, Client Diversity, Infrastructure'}
             >
               Chain<SortIcon field="chain" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-purple-400 cursor-pointer hover:text-purple-300"
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
               onClick={() => toggleSort('control')}
               title={de ? 'Dezentralisierung der Kontrolle (40 %): Einfluss von Organisationen, Codekontrolle, Marke, Treasury, Kill-Switch' : 'Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill Switch'}
             >
               Control<SortIcon field="control" sortField={sortField} sortDir={sortDir} />
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-yellow-400 cursor-pointer hover:text-yellow-300"
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
               onClick={() => toggleSort('fairness')}
               title={de ? 'Fairness der Token-Verteilung (20 %): Insider-Anteile, Zugang zur Governance' : 'Token Distribution Fairness (20%): Insider Allocation, Governance Accessibility'}
             >
@@ -428,8 +430,8 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               key={project.id}
               onClick={() => router.push(localePath(lang, `/projects/${project.id}`))}
               className={`border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer group ${
-                isFirst ? 'bg-yellow-500/5 shadow-[inset_0_0_20px_rgba(234,179,8,0.1)]' : ''
-              } ${compareIds.has(project.id) ? 'bg-blue-500/10' : ''}`}
+                isFirst ? 'bg-[#e8b85a]/[0.05]' : ''
+              } ${compareIds.has(project.id) ? 'bg-[#e8b85a]/10' : ''}`}
             >
               <td className="py-3 sm:py-4 px-2 text-center" onClick={(e) => e.stopPropagation()}>
                 <input
@@ -438,17 +440,17 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                   onChange={() => toggleCompare(project.id)}
                   disabled={!compareIds.has(project.id) && compareIds.size >= 3}
                   aria-label={de ? `${project.name} vergleichen` : `Compare ${project.name}`}
-                  className="w-4 h-4 rounded border-white/30 bg-white/5 text-blue-500 focus:ring-blue-500 focus:ring-offset-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="w-4 h-4 rounded border-white/30 bg-white/5 accent-[#e8b85a] focus:ring-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                 />
               </td>
               <td className="py-3 sm:py-4 px-2 sm:px-4 text-center">
-                <span className={`font-mono ${isFirst ? 'text-yellow-400 font-bold' : 'text-white/40'}`}>
+                <span className={`font-mono ${isFirst ? 'text-[#e8b85a] font-bold' : 'text-white/45'}`}>
                   {globalRank}
                 </span>
               </td>
               <td className="py-3 sm:py-4 px-2 sm:px-4">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="font-medium text-white text-sm sm:text-base">{project.name}</span>
+                  <span className="font-display text-white text-[20px] sm:text-[24px] leading-none">{project.name}</span>
                   {project.symbol && (
                     <span className="text-xs sm:text-sm text-white/40 hidden sm:inline">{project.symbol}</span>
                   )}
@@ -469,7 +471,8 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </td>
               <td className="py-3 sm:py-4 px-2 sm:px-4 text-center">
                 <span
-                  className={`font-bold cursor-help text-sm sm:text-base ${getScoreTextColor(project.scores.totalScore)}`}
+                  style={{ color: scoreGlow(project.scores.totalScore) }}
+                  className="font-display cursor-help text-[24px] sm:text-[30px] leading-none"
                   title={`${fmt1(lang, project.scores.chainScore)}×40% + ${fmt1(lang, project.scores.controlScore)}×40% + ${fmt1(lang, project.scores.fairnessScore)}×20%${project.scores.killSwitchActive ? (de ? ' (auf 1,0 begrenzt)' : ' (capped at 1.0)') : ''}`}
                 >
                   {fmt1(lang, project.scores.totalScore)}
@@ -477,7 +480,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </td>
               <td className="hidden lg:table-cell py-4 px-4 text-center">
                 <span
-                  className="text-white/70 cursor-help"
+                  className="font-mono text-[#e8c477] cursor-help"
                   title={de ? 'Validatoren, Stake-Verteilung, Client-Vielfalt, Infrastruktur' : 'Validators, Stake Distribution, Client Diversity, Infrastructure'}
                 >
                   {fmt1(lang, project.scores.chainScore)}
@@ -485,7 +488,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </td>
               <td className="hidden lg:table-cell py-4 px-4 text-center">
                 <span
-                  className="text-white/70 cursor-help"
+                  className="font-mono text-[#e8c477] cursor-help"
                   title={de ? 'Einfluss von Organisationen, Codekontrolle, Marke, Treasury, Kill-Switch' : 'Org Influence, Code Control, Brand, Treasury, Kill Switch'}
                 >
                   {fmt1(lang, project.scores.controlScore)}
@@ -493,7 +496,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </td>
               <td className="hidden lg:table-cell py-4 px-4 text-center">
                 <span
-                  className="text-white/70 cursor-help"
+                  className="font-mono text-[#e8c477] cursor-help"
                   title={de ? 'Insider-Anteile, Zugang zur Governance' : 'Insider Allocation, Governance Access'}
                 >
                   {fmt1(lang, project.scores.fairnessScore)}
@@ -513,7 +516,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 
       {/* Comparison Panel */}
       {compareProjects.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 bg-black border-t border-white/10 p-4 z-50">
+        <div className="fixed bottom-0 left-0 right-0 bg-[#15100b] border-t border-[#e8b85a]/30 p-4 z-50">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center justify-between mb-3">
               <span className="text-sm text-white/50">{de ? 'Vergleich' : 'Compare'} ({compareProjects.length}/3)</span>
@@ -529,21 +532,21 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                 <div key={p.id} className="bg-white/5 rounded-lg p-3 border border-white/10">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-medium text-white">{p.name}</span>
-                    <span className={`font-bold ${getScoreTextColor(p.scores.totalScore)}`}>
+                    <span style={{ color: scoreGlow(p.scores.totalScore) }} className="font-display text-2xl leading-none">
                       {fmt1(lang, p.scores.totalScore)}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div className="text-center">
-                      <div className="text-blue-400">{fmt1(lang, p.scores.chainScore)}</div>
+                      <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.chainScore)}</div>
                       <div className="text-white/30">Chain</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-purple-400">{fmt1(lang, p.scores.controlScore)}</div>
+                      <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.controlScore)}</div>
                       <div className="text-white/30">Control</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-yellow-400">{fmt1(lang, p.scores.fairnessScore)}</div>
+                      <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.fairnessScore)}</div>
                       <div className="text-white/30">Fairness</div>
                     </div>
                   </div>

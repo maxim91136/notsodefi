@@ -26,7 +26,7 @@ export function Leaderboard({ lang = 'en' }: { lang?: Lang }) {
                 {p.name} <span className="font-mono text-sm text-white/55">{p.symbol}</span>
                 {p.scores.killSwitchActive && <span className="ml-2 text-xs text-amber-400/90">{de ? 'Kill-Switch' : 'kill switch'}</span>}
               </span>
-              <span className={`font-[family-name:var(--font-display)] text-3xl font-bold tabular-nums ${getScoreTextColor(p.scores.totalScore)}`}>{fmt1(lang, p.scores.totalScore)}</span>
+              <span className={`font-display text-3xl tabular-nums ${getScoreTextColor(p.scores.totalScore)}`}>{fmt1(lang, p.scores.totalScore)}</span>
               <span aria-hidden="true" />
               <span className="col-span-2 h-1 rounded-full bg-white/10" aria-hidden="true">
                 <span

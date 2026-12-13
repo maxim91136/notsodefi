@@ -94,7 +94,7 @@ export function VaultDial({
         )}
       </svg>
       <div aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-        <div className="font-[family-name:var(--font-display)] font-extrabold leading-none tracking-[-0.02em] text-[#f6ead2] text-[18.5cqw]">{value}</div>
+        <div className="font-display leading-none tracking-[-0.02em] text-[#f6ead2] text-[23cqw]">{value}</div>
         {caption && <div className="mt-[1.5cqw] font-mono text-[3cqw] tracking-[0.18em] text-[#b9a684] uppercase whitespace-nowrap">{caption}</div>}
       </div>
     </div>

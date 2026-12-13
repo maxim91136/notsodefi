@@ -21,10 +21,11 @@
   align-items: center;
   gap: 10px;
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 20px;
+  font-weight: 400;
+  font-size: 24px;
   letter-spacing: -0.01em;
   color: var(--text);
+  font-synthesis: none;
 }
 .nsp .topbar-nav {
   display: flex;
@@ -68,13 +69,14 @@
 }
 .nsp .hero h1 {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 40px;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
   color: var(--text);
   margin: 0 0 var(--s5);
   text-wrap: balance;
+  font-synthesis: none;
 }
 .nsp .hero-ask {
   font-size: 19px;
@@ -117,9 +119,10 @@
 }
 .nsp .hero-facts dt {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 56px;
+  font-weight: 400;
+  font-size: 64px;
   line-height: 1;
+  font-synthesis: none;
 }
 .nsp .hero-facts dd {
   margin: 0;
@@ -196,7 +199,7 @@
 
 @media (max-width: 1100px) {
   .nsp .hero h1 {
-    font-size: 36px;
+    font-size: clamp(2.4rem, 7vw, 3.4rem);
   }
 }
 @media (max-width: 900px) {

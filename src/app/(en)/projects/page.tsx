@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui';
 import { ProjectTable } from '@/components/projects';
+import { VaultWall } from '@/components/projects/VaultWall';
 import { MissingCoin } from '@/components/missing';
 import { ApiStatusCard } from '@/components/data';
 import { getProjectsByScore } from '@/lib/data';
@@ -16,10 +17,10 @@ export default function ProjectsPage() {
   const projects = getProjectsByScore('totalScore', 'desc');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
 
-      <h1 className="text-4xl font-bold mb-4">Projects</h1>
-      <div className="mb-8 max-w-2xl space-y-3 text-white/60">
+      <h1 className="text-[clamp(2.8rem,5vw,4.4rem)] leading-none mb-4">Projects</h1>
+      <div className="max-w-2xl space-y-3 text-white/70">
         <p>
           The Dreier DeFi Score for major blockchain projects. Each score combines 14 criteria in three categories:
           Chain (technical), Control (governance) and Fairness (premine, token concentration, governance control).
@@ -30,6 +31,9 @@ export default function ProjectsPage() {
         </p>
       </div>
 
+      <VaultWall lang="en" />
+
+      <h2 className="mt-14 mb-4 text-[clamp(1.9rem,3.2vw,2.8rem)] leading-none">Compare and filter</h2>
       <Card>
         <CardContent className="p-0">
           <ProjectTable projects={projects} />
