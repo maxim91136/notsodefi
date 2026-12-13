@@ -1,5 +1,5 @@
 name: dl360
-# Holt einmal täglich das aktuelle Dreier-Labs-360-Siegel dieser Seite von dreierlabs.com und legt es als eigene Datei ab.
+# Holt einmal täglich das aktuelle Dreier-360-Siegel dieser Seite von dreierlabs.com und legt es als eigene Datei ab.
 # So baut der Besucher keine Verbindung zu einer fremden Adresse auf.
 on:
   schedule:

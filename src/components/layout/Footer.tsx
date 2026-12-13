@@ -45,18 +45,18 @@ export function Footer({ lang = 'en' }: { lang?: Lang }) {
               Impressum
             </a>
           </div>
-          {/* Dreier-Labs-360-Siegel: Bild liegt als /dl360.svg auf dieser Seite, täglicher Abgleich per .github/workflows/dl360.yml */}
+          {/* Dreier-360-Siegel: Bild liegt als /dl360.svg auf dieser Seite, täglicher Abgleich per .github/workflows/dl360.yml */}
           <a
             id="dl360-marke"
             href={de ? 'https://dreierlabs.com/audit/#dl360-notsodefi.com' : 'https://dreierlabs.com/en/audit/#dl360-notsodefi.com'}
             target="_blank"
             rel="noopener noreferrer"
-            title={de ? 'Dreier-Labs-360-Siegel: aktuelles Ergebnis auf dreierlabs.com' : 'Dreier Labs 360 Seal: current result on dreierlabs.com'}
+            title={de ? 'Dreier-360-Siegel: aktuelles Ergebnis auf dreierlabs.com' : 'Dreier 360 Seal: current result on dreierlabs.com'}
             className="mt-3 inline-flex min-h-[44px] items-center gap-2.5 text-white/60 underline underline-offset-4 transition-colors hover:text-white"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/dl360.svg" width={44} height={44} alt="" className="h-11 w-11 flex-none" />
-            {de ? 'Dreier-Labs-360-Siegel ↗' : 'Dreier Labs 360 Seal ↗'}
+            {de ? 'Dreier-360-Siegel ↗' : 'Dreier 360 Seal ↗'}
           </a>
         </div>
       </div>
