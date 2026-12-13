@@ -37,3 +37,14 @@ test('prompt ends with the CC BY 4.0 credit line', async () => {
     assert.ok(p.includes('CC BY 4.0'));
   }
 });
+
+test('prompt asks to flag thinly backed categories as uncertain', async () => {
+  const { scorePrompt } = await import('../src/lib/framework/prompt.ts');
+  assert.match(scorePrompt('de'), /weniger als die Hälfte.*unsicher/);
+  assert.match(scorePrompt('en'), /fewer than half.*uncertain/);
+});
+
+test('prompt asks for full source URLs', () => {
+  assert.match(scorePrompt('de'), /vollständige URL/);
+  assert.match(scorePrompt('en'), /full URL/);
+});

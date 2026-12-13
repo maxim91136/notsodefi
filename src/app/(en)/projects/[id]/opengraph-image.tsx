@@ -6,7 +6,7 @@ import { getProjectById, projects } from '@/lib/data';
 // Own share card per project (1200x630): name, total score and the three scores, drawn from the published numbers.
 // No third-party images or logos. Built once at export time.
 export const dynamic = 'force-static';
-export const alt = 'Decentralization score on NotSoDeFi.com';
+export const alt = 'Dreier DeFi Score on NotSoDeFi.com';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -48,7 +48,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 28, color: MUTED }}>
-          <div style={{ display: 'flex' }}>NotSoDeFi.com · decentralization score</div>
+          <div style={{ display: 'flex' }}>NotSoDeFi.com · Dreier DeFi Score</div>
           <div style={{ display: 'flex' }}>{p ? `scores reviewed ${p.lastUpdated}` : ''}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
