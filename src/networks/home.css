@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: #070b14;
+  background: #0d0a07;
   border-bottom: 1px solid var(--line);
 }
 .nsp .topbar-inner {
@@ -171,7 +171,7 @@
   inset: 0;
   /* Above the scene's HTML labels, which use very high z-indexes. */
   z-index: 2147483647;
-  background: rgba(5, 6, 7, 0.94);
+  background: rgba(13, 10, 7, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -305,7 +305,7 @@
   padding: 0 12px;
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
-  background: rgba(17, 19, 23, 0.9);
+  background: rgba(26, 19, 12, 0.9);
   color: var(--text-2);
   font: 500 13px/1 var(--sans);
   cursor: pointer;
@@ -386,7 +386,7 @@
   padding: 0 10px;
   border: 1px solid var(--line-2);
   border-radius: 15px;
-  background: rgba(17, 19, 23, 0.9);
+  background: rgba(26, 19, 12, 0.9);
   color: var(--text);
   font: 500 12px/1 var(--sans);
   cursor: pointer;

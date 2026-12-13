@@ -1,33 +1,34 @@
 @import "tailwindcss";
 
 /*
- * Design system "Röntgen" (3.0): a scan through crypto networks.
- * Palette: near-black night, cold ink, scan cyan, alarm red for concentrated power, green/yellow signals.
- * Fonts are self-hosted (@fontsource): Space Grotesk for headings, JetBrains Mono for technical text, IBM Plex Sans for body text.
+ * Design system "Tresor" (3.1): every crypto project is a vault, the question is who holds the keys.
+ * Palette: warm black, parchment ink, brass/gold, signal green/amber/red for the score.
+ * Fonts are self-hosted (@fontsource): Fraunces for headings, Inter for body text, JetBrains Mono for technical text.
  */
 :root {
-  --background: #05070d;
-  --foreground: #e9f1ff;
-  --wall: #0c1424;
-  --ink: #e9f1ff;
-  --cream: #cfe0ff;
-  --teal: #1fa3b0;
-  --teal-light: #7cf7ff;
-  --orange: #ff3b5c;
-  --yellow: #ffcc4d;
-  --chrome-1: #e9f1ff;
-  --chrome-2: #7cf7ff;
-  --chrome-3: #1b2742;
-  --line: rgb(190 210 245 / 0.16);
-  --line-strong: rgb(190 210 245 / 0.28);
+  --background: #0d0a07;
+  --foreground: #f6ead2;
+  --wall: #1a130c;
+  --ink: #f6ead2;
+  --cream: #e1d2b3;
+  --dim: #b9a684;
+  --teal: #b47c2c;
+  --teal-light: #e8b85a;
+  --orange: #e8664a;
+  --yellow: #f0c050;
+  --chrome-1: #fbe3a8;
+  --chrome-2: #e8b85a;
+  --chrome-3: #3d2f1c;
+  --line: rgb(232 184 90 / 0.16);
+  --line-strong: rgb(232 184 90 / 0.3);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
 }
 
 body {
@@ -35,12 +36,9 @@ body {
   font-family: var(--font-sans);
   background-color: var(--background);
   background-image:
-    radial-gradient(1000px 560px at 85% -10%, rgb(124 247 255 / 0.10), transparent 62%),
-    radial-gradient(700px 500px at -5% 10%, rgb(255 59 92 / 0.07), transparent 60%),
-    linear-gradient(rgb(124 247 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(124 247 255 / 0.035) 1px, transparent 1px);
-  background-size: auto, auto, 48px 48px, 48px 48px;
-  background-attachment: fixed, fixed, scroll, scroll;
+    radial-gradient(1100px 620px at 75% -8%, rgb(120 80 30 / 0.32), transparent 62%),
+    radial-gradient(700px 500px at -5% 20%, rgb(232 184 90 / 0.05), transparent 60%);
+  background-attachment: fixed, fixed;
 }
 
 h1, h2, h3 {
@@ -48,10 +46,13 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
 }
 
-h1 { font-weight: 700; }
-h2, h3 { font-weight: 700; }
+h1 { font-weight: 500; }
+h2 { font-weight: 500; }
+h3 { font-weight: 600; }
+h1 em, h2 em { font-style: italic; font-weight: 800; color: var(--teal-light); }
+.gold-text { background: linear-gradient(180deg, #ffe2a0, #c98b2f 70%, #8a5a1a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-::selection { background: var(--teal-light); color: #001018; }
+::selection { background: var(--teal-light); color: #1b1105; }
 
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 
@@ -82,33 +83,33 @@ html {
 /* Palette overrides for the utility classes used across the pages.
    Deliberately outside the Tailwind layers so these rules win. Text on the dark ground keeps at least 4.5 : 1 (WCAG 1.4.3). */
 .text-white { color: var(--ink); }
-.text-white\/90 { color: rgb(233 241 255 / 0.94); }
-.text-white\/80 { color: rgb(233 241 255 / 0.9); }
-.text-white\/70 { color: rgb(233 241 255 / 0.82); }
-.text-white\/60 { color: rgb(233 241 255 / 0.76); }
-.text-white\/20, .text-white\/30, .text-white\/40, .text-white\/50 { color: rgb(233 241 255 / 0.68); }
-.text-gray-300 { color: rgb(233 241 255 / 0.86); }
-.text-gray-400 { color: rgb(233 241 255 / 0.76); }
-.text-gray-500, .text-gray-600 { color: rgb(233 241 255 / 0.68); }
+.text-white\/90 { color: rgb(246 234 210 / 0.94); }
+.text-white\/80 { color: rgb(246 234 210 / 0.9); }
+.text-white\/70 { color: rgb(246 234 210 / 0.82); }
+.text-white\/60 { color: rgb(246 234 210 / 0.76); }
+.text-white\/20, .text-white\/30, .text-white\/40, .text-white\/50 { color: rgb(246 234 210 / 0.68); }
+.text-gray-300 { color: rgb(246 234 210 / 0.86); }
+.text-gray-400 { color: rgb(246 234 210 / 0.76); }
+.text-gray-500, .text-gray-600 { color: rgb(246 234 210 / 0.68); }
 .text-blue-400 { color: var(--teal-light); }
-.text-blue-300, .hover\:text-blue-300:hover { color: #c4fbff; }
-.text-black { color: #001018; }
+.text-blue-300, .hover\:text-blue-300:hover { color: #ffe2a0; }
+.text-black { color: #1b1105; }
 
 .bg-black { background-color: var(--background); }
-.bg-black\/80 { background-color: rgb(5 7 13 / 0.82); }
-.bg-black\/50 { background-color: rgb(5 7 13 / 0.6); }
-.bg-black\/40 { background-color: rgb(3 4 9 / 0.55); }
-.bg-white { background-color: var(--teal-light); }
-.hover\:bg-white\/90:hover { background-color: #b5fbff; }
-.bg-white\/10 { background-color: rgb(190 210 245 / 0.1); }
-.hover\:bg-white\/10:hover, .hover\:bg-white\/20:hover { background-color: rgb(190 210 245 / 0.16); }
+.bg-black\/80 { background-color: rgb(13 10 7 / 0.82); }
+.bg-black\/50 { background-color: rgb(13 10 7 / 0.6); }
+.bg-black\/40 { background-color: rgb(8 6 4 / 0.55); }
+.bg-white { background-image: linear-gradient(180deg, #f3c76c, #b47c2c); background-color: #e8b85a; }
+.hover\:bg-white\/90:hover { background-image: linear-gradient(180deg, #ffd98a, #c48a34); }
+.bg-white\/10 { background-color: rgb(232 184 90 / 0.1); }
+.hover\:bg-white\/10:hover, .hover\:bg-white\/20:hover { background-color: rgb(232 184 90 / 0.16); }
 
 /* Panels: flat instrument surface, hairline top highlight, no heavy shadow */
 .bg-white\/5 {
-  background-color: rgb(14 22 40 / 0.42);
-  box-shadow: inset 0 1px 0 rgb(200 240 255 / 0.07);
+  background-image: linear-gradient(160deg, rgb(44 34 24 / 0.75), rgb(21 16 11 / 0.75));
+  box-shadow: inset 0 1px 0 rgb(255 220 150 / 0.08), 0 14px 34px rgb(0 0 0 / 0.35);
 }
-.hover\:bg-white\/5:hover { background-color: rgb(190 210 245 / 0.08); }
+.hover\:bg-white\/5:hover { background-color: rgb(232 184 90 / 0.08); }
 
 .border-white\/10 { border-color: var(--line); }
 .border-white\/15, .border-white\/20 { border-color: var(--line-strong); }
@@ -121,36 +122,36 @@ html {
   html { scroll-behavior: auto; }
 }
 
-/* Signal colours mapped to the instrument palette (teal = ok, yellow = caution, orange/red = central control) */
-.text-green-400, .text-emerald-400, .text-green-300 { color: #52e8a0; }
-.text-yellow-400, .text-yellow-500, .text-amber-400, .text-yellow-200 { color: #ffcc4d; }
-.text-amber-400\/80 { color: rgb(255 204 77 / 0.85); }
-.text-orange-400 { color: #ff9f43; }
-.text-red-400, .text-red-300 { color: #ff7d93; }
-.text-red-500 { color: #ff3b5c; }
-.text-purple-400 { color: #d2b0e6; }
-.bg-green-500\/10, .bg-green-900\/20 { background-color: rgb(40 200 130 / 0.14); }
-.bg-green-500\/20 { background-color: rgb(40 200 130 / 0.24); }
-.border-green-500\/20, .border-green-500\/30, .border-green-700\/50 { border-color: rgb(82 232 160 / 0.34); }
-.bg-yellow-500\/5, .bg-yellow-500\/10, .bg-yellow-900\/20 { background-color: rgb(255 204 77 / 0.1); }
-.bg-yellow-500\/20 { background-color: rgb(255 204 77 / 0.18); }
-.border-yellow-500\/20, .border-yellow-500\/30, .border-yellow-700\/50 { border-color: rgb(255 204 77 / 0.36); }
-.bg-red-500\/10, .bg-red-900\/20 { background-color: rgb(255 59 92 / 0.12); }
-.bg-red-500\/20 { background-color: rgb(255 59 92 / 0.2); }
-.border-red-500\/20, .border-red-500\/30, .border-red-700\/50 { border-color: rgb(255 59 92 / 0.38); }
-.border-orange-500\/30 { border-color: rgb(255 59 92 / 0.4); }
-.bg-blue-500\/10 { background-color: rgb(124 247 255 / 0.1); }
-.border-blue-500\/20, .border-blue-500\/30 { border-color: rgb(124 247 255 / 0.3); }
+/* Signal colours mapped to the vault palette (green = ok, amber = caution, red = central control) */
+.text-green-400, .text-emerald-400, .text-green-300 { color: #7fd99a; }
+.text-yellow-400, .text-yellow-500, .text-amber-400, .text-yellow-200 { color: #f0c050; }
+.text-amber-400\/80 { color: rgb(240 192 80 / 0.85); }
+.text-orange-400 { color: #f0a050; }
+.text-red-400, .text-red-300 { color: #f08a70; }
+.text-red-500 { color: #e8664a; }
+.text-purple-400 { color: #e8a07a; }
+.bg-green-500\/10, .bg-green-900\/20 { background-color: rgb(127 217 154 / 0.14); }
+.bg-green-500\/20 { background-color: rgb(127 217 154 / 0.24); }
+.border-green-500\/20, .border-green-500\/30, .border-green-700\/50 { border-color: rgb(127 217 154 / 0.34); }
+.bg-yellow-500\/5, .bg-yellow-500\/10, .bg-yellow-900\/20 { background-color: rgb(240 192 80 / 0.1); }
+.bg-yellow-500\/20 { background-color: rgb(240 192 80 / 0.18); }
+.border-yellow-500\/20, .border-yellow-500\/30, .border-yellow-700\/50 { border-color: rgb(240 192 80 / 0.36); }
+.bg-red-500\/10, .bg-red-900\/20 { background-color: rgb(232 102 74 / 0.12); }
+.bg-red-500\/20 { background-color: rgb(232 102 74 / 0.2); }
+.border-red-500\/20, .border-red-500\/30, .border-red-700\/50 { border-color: rgb(232 102 74 / 0.38); }
+.border-orange-500\/30 { border-color: rgb(232 102 74 / 0.4); }
+.bg-blue-500\/10 { background-color: rgb(232 184 90 / 0.1); }
+.border-blue-500\/20, .border-blue-500\/30 { border-color: rgb(232 184 90 / 0.3); }
 .bg-purple-500\/10 { background-color: rgb(210 176 230 / 0.1); }
 .border-purple-500\/30 { border-color: rgb(210 176 230 / 0.32); }
-.text-emerald-500 { color: #52e8a0; }
-.text-lime-500, .text-lime-400 { color: #9df5c4; }
-.text-orange-500 { color: #ff3b5c; }
-.bg-emerald-500\/10 { background-color: rgb(40 200 130 / 0.16); }
-.bg-lime-500\/10 { background-color: rgb(124 247 255 / 0.1); }
-.bg-orange-500\/10 { background-color: rgb(255 59 92 / 0.12); }
-.border-emerald-500\/30 { border-color: rgb(82 232 160 / 0.38); }
-.border-lime-500\/30 { border-color: rgb(124 247 255 / 0.3); }
+.text-emerald-500 { color: #7fd99a; }
+.text-lime-500, .text-lime-400 { color: #a8e6b8; }
+.text-orange-500 { color: #e8664a; }
+.bg-emerald-500\/10 { background-color: rgb(127 217 154 / 0.16); }
+.bg-lime-500\/10 { background-color: rgb(232 184 90 / 0.1); }
+.bg-orange-500\/10 { background-color: rgb(232 102 74 / 0.12); }
+.border-emerald-500\/30 { border-color: rgb(127 217 154 / 0.38); }
+.border-lime-500\/30 { border-color: rgb(232 184 90 / 0.3); }
 
 /* Readability: comfortable line length and spacing, balanced headings, no tiny print */
 body { line-height: 1.65; font-size: 1rem; }
@@ -170,7 +171,18 @@ strong { font-weight: 600; }
 .rounded-xl { border-radius: 0.625rem; }
 .rounded-2xl { border-radius: 0.75rem; }
 
-/* Tresor dial ring (Röntgen look): turns slowly back and forth */
+/* Vault dial ring: turns slowly back and forth */
 .vault-dial { transform-origin: 320px 320px; transform-box: view-box; animation: vault-turn 14s cubic-bezier(.6,0,.2,1) infinite alternate; }
 @keyframes vault-turn { from { transform: rotate(-40deg); } to { transform: rotate(75deg); } }
 @media (prefers-reduced-motion: reduce) { .vault-dial { animation: none; } }
+
+/* Brass buttons and vault cards */
+.btn-brass { background: linear-gradient(180deg, #f3c76c, #b47c2c); color: #1b1105; box-shadow: 0 10px 40px rgb(232 184 90 / 0.22), inset 0 1px 0 #ffe8b0; }
+.btn-brass:hover { background: linear-gradient(180deg, #ffd98a, #c48a34); }
+.btn-ghost { border: 1px solid #5c4627; color: var(--ink); }
+.btn-ghost:hover { border-color: #a07a40; }
+.safe { position: relative; border-radius: 6px; background: linear-gradient(160deg, #2c2218, #15100b); border: 1px solid #3d2f1c; box-shadow: inset 0 1px 0 rgb(255 220 150 / 0.08), 0 18px 40px rgb(0 0 0 / 0.45); transition: border-color .2s, transform .2s; }
+.safe::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgb(232 184 90 / 0.12); border-radius: 4px; pointer-events: none; }
+a.safe:hover { border-color: #8a6a35; transform: translateY(-2px); }
+.safe-mine { border: 1.5px dashed #8a6a35; background: linear-gradient(160deg, #1c150e, #120d08); }
+@media (prefers-reduced-motion: reduce) { a.safe:hover { transform: none; } }

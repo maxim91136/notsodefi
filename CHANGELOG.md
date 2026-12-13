@@ -4,6 +4,16 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-13
+
+### Changed
+- New look "Tresor" (vault) replaces "Röntgen": warm black, parchment, brass; headings in Fraunces, body text in Inter, technical text in JetBrains Mono. Same look on every page, including the Networks section.
+- Home page: every project is a vault. The hero asks "Who holds the keys?" next to a brass vault with the top score; the toolkit (calculator and AI prompt) comes first; then the vault wall with all projects (score dial, Chain/Control/Fairness bars) and a "Your coin" card that leads to the calculator.
+- The mining-pool measurement is now a visible side note under the vault wall ("Good to know"), no longer the headline: miners can switch pools, so it is one of 14 criteria and not a knockout.
+- Calculator: the result sits in "your vault" and is labelled as your own estimate with the NotSoDeFi toolkit, not a NotSoDeFi rating.
+- New vault emblem in the header, as favicon and home-screen icon; new share images for the site and every project.
+- Removed the animated X-ray network from the home page.
+
 ## [3.0.0] - 2026-12-13
 
 ### Changed

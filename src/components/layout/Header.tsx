@@ -127,13 +127,13 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <Link href={localePath(lang, '/')} className="flex items-center gap-2.5 font-mono text-xl font-semibold tracking-tight" aria-label={nav.home}>
+            <Link href={localePath(lang, '/')} className="flex items-center gap-2.5 font-[family-name:var(--font-display)] italic text-[22px] font-semibold tracking-tight" aria-label={nav.home}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-mark.svg?v=3" width={36} height={36} alt="" className="h-9 w-9 flex-none" />
+              <img src="/logo-mark.svg?v=4" width={36} height={36} alt="" className="h-9 w-9 flex-none" />
               <span>
                 <span className="text-white">NotSo</span>
-                <span style={{ color: '#ff3b5c' }}>DeFi</span>
-                <span className="text-white">.com</span>
+                <span style={{ color: '#e8b85a' }}>DeFi</span>
+                <span className="text-white/60 not-italic font-mono text-sm font-normal">.com</span>
               </span>
             </Link>
           </div>

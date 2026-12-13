@@ -1,97 +1,101 @@
+import { useId } from 'react';
+
 /**
- * A vault door seen through an X-ray: the "Tresor" motif drawn in the "Röntgen" look.
- * Cyan line art with glow, the locking bolts and gears visible inside, the dial ring turning slowly
- * (CSS class vault-dial, off with prefers-reduced-motion). In the centre one value (score or count)
- * with an optional glowing arc (share of the ring). Decorative; the value is given in the label.
+ * A brass vault door, the central motif of the "Tresor" design: every project is a vault.
+ * Brass frame with locking bolts, a dial ring that turns slowly (CSS class vault-dial, only when `turning`,
+ * off with prefers-reduced-motion), a dark core with an optional glowing arc (score share of the ring)
+ * and one value in the centre. Decorative; the value is given in the label.
  */
 export function VaultDial({
   value,
   caption,
   label,
   arc,
-  arcColor = '#7cf7ff',
-  bolts = 12,
-  hot = 0,
+  arcColor = '#7fd99a',
+  turning = false,
+  detail = 'full',
   className = '',
 }: {
   value: string;
-  caption: string;
+  caption?: string;
   label: string;
   /** 0..1 share of the inner ring to light up; omit for none */
   arc?: number;
   arcColor?: string;
-  /** locking bolts around the door */
-  bolts?: number;
-  /** how many of the bolts are shown red (the "keys" that open it) */
-  hot?: number;
+  /** dial ring turns slowly (use for one big vault per page) */
+  turning?: boolean;
+  /** "small" drops fine ticks for small sizes */
+  detail?: 'full' | 'small';
   className?: string;
 }) {
+  const id = useId().replace(/:/g, '');
   const rad = (d: number) => (d * Math.PI) / 180;
   const circ = 2 * Math.PI * 150;
-  const C = '#7cf7ff';
-  const glow = { filter: 'drop-shadow(0 0 6px rgba(124,247,255,.55))' };
-  const ticks = Array.from({ length: 60 }, (_, i) => i);
+  const n = detail === 'full' ? 100 : 60;
+  const ticks = Array.from({ length: n }, (_, i) => i);
+  const bolts = Array.from({ length: 12 }, (_, i) => i);
+  const shadow = detail === 'full' ? 'drop-shadow(0 30px 60px rgba(0,0,0,.6))' : 'drop-shadow(0 10px 20px rgba(0,0,0,.6))';
 
   return (
     <div role="img" aria-label={label} className={`relative aspect-square w-full [container-type:inline-size] ${className}`}>
-      <svg viewBox="0 0 640 640" className="h-full w-full" aria-hidden="true">
+      <svg viewBox="0 0 640 640" className="h-full w-full" aria-hidden="true" style={{ filter: shadow }}>
         <defs>
-          <radialGradient id="vault-film" cx="50%" cy="45%">
-            <stop offset="0" stopColor="#0f1d33" />
-            <stop offset="1" stopColor="#05070d" stopOpacity="0" />
+          <radialGradient id={`${id}b`} cx="40%" cy="30%">
+            <stop offset="0" stopColor="#f5d48d" />
+            <stop offset=".55" stopColor="#b88235" />
+            <stop offset="1" stopColor="#4b3011" />
           </radialGradient>
+          <radialGradient id={`${id}d`} cx="50%" cy="40%">
+            <stop offset="0" stopColor="#2a2016" />
+            <stop offset="1" stopColor="#0f0b07" />
+          </radialGradient>
+          <linearGradient id={`${id}r`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fbe3a8" />
+            <stop offset="1" stopColor="#7d5418" />
+          </linearGradient>
         </defs>
-        <circle cx="320" cy="320" r="318" fill="url(#vault-film)" />
-        <g fill="none" stroke={C} style={glow}>
-          {/* door frame */}
-          <circle cx="320" cy="320" r="300" strokeWidth="2" opacity=".55" />
-          <circle cx="320" cy="320" r="286" strokeWidth="1" opacity=".3" strokeDasharray="2 6" />
-          <circle cx="320" cy="320" r="244" strokeWidth="2.5" opacity=".8" />
-          {/* locking bolts: rods from the door edge inwards */}
-          {Array.from({ length: bolts }, (_, i) => {
-            const a = rad((i * 360) / bolts - 90);
-            const isHot = i < hot;
-            const col = isHot ? '#ff3b5c' : C;
+        <circle cx="320" cy="320" r="310" fill={`url(#${id}b)`} />
+        <circle cx="320" cy="320" r="290" fill="#1a130c" />
+        {bolts.map((i) => {
+          const a = rad(i * 30);
+          return <circle key={i} cx={320 + Math.sin(a) * 262} cy={320 - Math.cos(a) * 262} r="12" fill={`url(#${id}b)`} stroke="#2b1c0b" strokeWidth="2" />;
+        })}
+        <circle cx="320" cy="320" r="232" fill={`url(#${id}d)`} stroke="#6b4c22" strokeWidth="3" />
+        <g className={turning ? 'vault-dial' : undefined}>
+          <circle cx="320" cy="320" r="212" fill="none" stroke={`url(#${id}r)`} strokeWidth="26" />
+          {ticks.map((i) => {
+            const a = rad((i * 360) / n);
+            const major = i % (n / 10) === 0;
+            const r1 = major ? 194 : 204;
             return (
-              <g key={i} stroke={col} style={isHot ? { filter: 'drop-shadow(0 0 10px #ff3b5c)' } : undefined}>
-                <line x1={320 + Math.cos(a) * 248} y1={320 + Math.sin(a) * 248} x2={320 + Math.cos(a) * 296} y2={320 + Math.sin(a) * 296} strokeWidth={isHot ? 10 : 7} opacity={isHot ? 1 : 0.5} strokeLinecap="round" />
-                <circle cx={320 + Math.cos(a) * 296} cy={320 + Math.sin(a) * 296} r={isHot ? 9 : 6} fill={isHot ? '#ff3b5c' : '#05070d'} strokeWidth="2" />
-              </g>
+              <line
+                key={i}
+                x1={320 + Math.sin(a) * r1}
+                y1={320 - Math.cos(a) * r1}
+                x2={320 + Math.sin(a) * 220}
+                y2={320 - Math.cos(a) * 220}
+                stroke="#3a2610"
+                strokeWidth={major ? 3.5 : 1.5}
+              />
             );
           })}
-          {/* hidden gears behind the dial */}
-          <g opacity=".28" strokeWidth="1.5">
-            <circle cx="214" cy="430" r="52" strokeDasharray="6 5" />
-            <circle cx="214" cy="430" r="18" />
-            <circle cx="438" cy="214" r="40" strokeDasharray="5 5" />
-            <circle cx="438" cy="214" r="13" />
-            <path d="M214 430 L320 320 L438 214" />
-          </g>
+          <path d="M320 92 l-12 -22 h24z" fill="#d9472b" />
         </g>
-        {/* dial ring */}
-        <g className="vault-dial" fill="none" stroke={C} style={glow}>
-          <circle cx="320" cy="320" r="212" strokeWidth="2" opacity=".9" />
-          <circle cx="320" cy="320" r="188" strokeWidth="1" opacity=".45" />
-          {ticks.map((i) => {
-            const a = rad(i * 6);
-            const r1 = i % 5 ? 202 : 192;
-            return <line key={i} x1={320 + Math.sin(a) * r1} y1={320 - Math.cos(a) * r1} x2={320 + Math.sin(a) * 210} y2={320 - Math.cos(a) * 210} strokeWidth={i % 5 ? 1 : 2.2} opacity={i % 5 ? 0.5 : 0.95} />;
-          })}
-          <path d="M320 98 l-11 -20 h22z" fill="#ff3b5c" stroke="none" />
-        </g>
-        <circle cx="320" cy="320" r="164" fill="#05070d" stroke={C} strokeOpacity=".35" strokeWidth="1.5" />
-        <circle cx="320" cy="320" r="150" fill="none" stroke="#18233d" strokeWidth="10" />
+        <circle cx="320" cy="320" r="168" fill="#120d08" stroke="#3b2c19" strokeWidth="2" />
         {arc !== undefined && (
-          <circle
-            cx="320" cy="320" r="150" fill="none" stroke={arcColor} strokeWidth="10" strokeLinecap="round"
-            strokeDasharray={`${Math.max(0, Math.min(1, arc)) * circ} ${circ}`} transform="rotate(-90 320 320)"
-            style={{ filter: `drop-shadow(0 0 10px ${arcColor})` }}
-          />
+          <>
+            <circle cx="320" cy="320" r="150" fill="none" stroke="#2a2014" strokeWidth="16" />
+            <circle
+              cx="320" cy="320" r="150" fill="none" stroke={arcColor} strokeWidth="16" strokeLinecap="round"
+              strokeDasharray={`${Math.max(0, Math.min(1, arc)) * circ} ${circ}`} transform="rotate(-90 320 320)"
+              style={{ filter: `drop-shadow(0 0 10px ${arcColor})` }}
+            />
+          </>
         )}
       </svg>
       <div aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-        <div className="font-[family-name:var(--font-display)] font-bold leading-none tracking-[-0.04em] text-[#e9f1ff] text-[18cqw]">{value}</div>
-        <div className="mt-2 font-mono text-[3.4cqw] tracking-[0.2em] text-[#7cf7ff] uppercase">{caption}</div>
+        <div className="font-[family-name:var(--font-display)] font-extrabold leading-none tracking-[-0.02em] text-[#f6ead2] text-[18.5cqw]">{value}</div>
+        {caption && <div className="mt-[1.5cqw] font-mono text-[3cqw] tracking-[0.18em] text-[#b9a684] uppercase whitespace-nowrap">{caption}</div>}
       </div>
     </div>
   );

@@ -14,15 +14,19 @@ export function generateStaticParams() {
   return projects.map((p) => ({ id: p.id }));
 }
 
-const INK = '#f7f0dc';
-const MUTED = 'rgba(247,240,220,0.62)';
+const INK = '#f6ead2';
+const MUTED = 'rgba(246,234,210,0.62)';
+const GOLD = '#e8b85a';
+const glow = (v: number) => (v >= 7 ? '#7fd99a' : v >= 4 ? '#f0c050' : '#e8664a');
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const p = getProjectById(id);
-  const font = await readFile(
-    join(process.cwd(), 'node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff'),
-  );
+  const dir = join(process.cwd(), 'node_modules/@fontsource/inter/files');
+  const [regular, bold] = await Promise.all([
+    readFile(join(dir, 'inter-latin-400-normal.woff')),
+    readFile(join(dir, 'inter-latin-800-normal.woff')),
+  ]);
   const s = p?.scores;
   const parts = s
     ? [
@@ -31,6 +35,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         ['Fairness', s.fairnessScore],
       ]
     : [];
+  const circ = 2 * Math.PI * 150;
+  const col = s ? glow(s.totalScore) : GOLD;
   return new ImageResponse(
     (
       <div
@@ -38,38 +44,72 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           width: '100%',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
+          alignItems: 'center',
           justifyContent: 'space-between',
-          padding: 64,
-          background: '#150d19',
+          padding: '56px 72px',
+          background: 'radial-gradient(ellipse at 75% 0%, #3a2814 0%, #0d0a07 60%)',
           color: INK,
-          fontFamily: 'Plex',
-          border: '14px solid #2b1c30',
+          fontFamily: 'Inter',
+          border: '14px solid #1a130c',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 28, color: MUTED }}>
-          <div style={{ display: 'flex' }}>NotSoDeFi.com · Dreier DeFi Score</div>
-          <div style={{ display: 'flex' }}>{p ? `scores reviewed ${p.lastUpdated}` : ''}</div>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: 72 }}>{p?.name ?? 'NotSoDeFi.com'}</div>
-          <div style={{ display: 'flex', alignItems: 'baseline', marginTop: 8 }}>
-            <div style={{ display: 'flex', fontSize: 170, color: '#6fd6cf' }}>{s ? s.totalScore.toFixed(1) : ''}</div>
-            <div style={{ display: 'flex', fontSize: 56, color: MUTED, marginLeft: 16 }}>{s ? '/ 10' : ''}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
+          <div style={{ display: 'flex', fontSize: 28, color: MUTED }}>
+            <span style={{ color: INK, fontWeight: 800 }}>NotSo</span>
+            <span style={{ color: GOLD, fontWeight: 800 }}>DeFi</span>
+            <span>.com · Dreier DeFi Score</span>
           </div>
-        </div>
-        <div style={{ display: 'flex', fontSize: 34 }}>
-          <div style={{ display: 'flex', gap: 48 }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div style={{ display: 'flex', fontSize: 84, fontWeight: 800, letterSpacing: -2 }}>{p?.name ?? 'NotSoDeFi.com'}</div>
+            <div style={{ display: 'flex', fontSize: 30, color: MUTED, marginTop: 6 }}>{p ? `${p.symbol} · scores reviewed ${p.lastUpdated}` : ''}</div>
+          </div>
+          <div style={{ display: 'flex', gap: 40, fontSize: 32 }}>
             {parts.map(([label, v]) => (
               <div key={label as string} style={{ display: 'flex' }}>
                 <span style={{ color: MUTED, marginRight: 12 }}>{label}</span>
-                <span>{(v as number).toFixed(1)}</span>
+                <span style={{ color: GOLD, fontWeight: 800 }}>{(v as number).toFixed(1)}</span>
               </div>
             ))}
           </div>
         </div>
+        <div style={{ display: 'flex', position: 'relative', width: 420, height: 420 }}>
+          <svg width="420" height="420" viewBox="0 0 640 640">
+            <defs>
+              <radialGradient id="b" cx="40%" cy="30%">
+                <stop offset="0" stopColor="#f5d48d" />
+                <stop offset=".55" stopColor="#b88235" />
+                <stop offset="1" stopColor="#4b3011" />
+              </radialGradient>
+            </defs>
+            <circle cx="320" cy="320" r="310" fill="url(#b)" />
+            <circle cx="320" cy="320" r="290" fill="#1a130c" />
+            {Array.from({ length: 12 }, (_, i) => {
+              const an = (i * 30 * Math.PI) / 180;
+              return <circle key={i} cx={320 + Math.sin(an) * 262} cy={320 - Math.cos(an) * 262} r="12" fill="url(#b)" />;
+            })}
+            <circle cx="320" cy="320" r="212" fill="none" stroke="#c99a4e" strokeWidth="26" />
+            <circle cx="320" cy="320" r="168" fill="#120d08" />
+            <circle cx="320" cy="320" r="150" fill="none" stroke="#2a2014" strokeWidth="16" />
+            {s && (
+              <circle
+                cx="320" cy="320" r="150" fill="none" stroke={col} strokeWidth="16" strokeLinecap="round"
+                strokeDasharray={`${(s.totalScore / 10) * circ} ${circ}`} transform="rotate(-90 320 320)"
+              />
+            )}
+          </svg>
+          <div style={{ position: 'absolute', left: 0, top: 0, width: 420, height: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', fontSize: 96, fontWeight: 800 }}>{s ? s.totalScore.toFixed(1) : '?'}</div>
+            <div style={{ display: 'flex', fontSize: 22, color: MUTED, letterSpacing: 3 }}>/ 10</div>
+          </div>
+        </div>
       </div>
     ),
-    { ...size, fonts: [{ name: 'Plex', data: font, weight: 600, style: 'normal' }] },
+    {
+      ...size,
+      fonts: [
+        { name: 'Inter', data: regular, weight: 400, style: 'normal' },
+        { name: 'Inter', data: bold, weight: 800, style: 'normal' },
+      ],
+    },
   );
 }

@@ -33,7 +33,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       <div className="mb-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_26rem] gap-10 lg:gap-16 items-start">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-teal-300/80 mb-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#e8b85a]/80 mb-3">
               {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}
             </p>
             <div className="flex items-center gap-3">
@@ -76,8 +76,8 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
             </p>
             <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-white/10 pt-4">
               {([
-                ['Chain', project.scores.chainScore, 'text-teal-300'],
-                ['Control', project.scores.controlScore, 'text-purple-300'],
+                ['Chain', project.scores.chainScore, 'text-[#e8b85a]'],
+                ['Control', project.scores.controlScore, 'text-[#e8a07a]'],
                 ['Fairness', project.scores.fairnessScore, 'text-yellow-400'],
               ] as const).map(([label, value, color]) => (
                 <div key={label}>
@@ -117,7 +117,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         {/* Chain Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-teal-400/70">
           <CardHeader>
-            <h2 className="font-semibold text-teal-300">Chain Score</h2>
+            <h2 className="font-semibold text-[#e8b85a]">Chain Score</h2>
             <p className="text-sm text-white/50">
               {de ? 'Technische/wirtschaftliche Dezentralisierung' : 'Technical/economic decentralization'}
             </p>
