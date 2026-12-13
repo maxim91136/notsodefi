@@ -19,7 +19,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
           <li key={p.id}>
             <Link
               href={localePath(lang, `/projects/${p.id}`)}
-              className="safe group grid h-full items-center gap-2 px-3 pt-4 pb-3 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
+              className="safe group grid h-full items-center gap-1.5 px-2.5 pt-3.5 pb-2.5 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
             >
               <span className="absolute top-1.5 right-2 sm:top-2.5 sm:right-3.5 font-mono text-[10px] sm:text-xs text-[#a08a60]">
                 {de ? 'Nr.' : 'No.'} {i + 1}
@@ -30,7 +30,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
                 arc={s.totalScore / 10}
                 arcColor={scoreGlow(s.totalScore)}
                 detail="small"
-                className="max-w-[110px] mx-auto sm:max-w-none"
+                className="max-w-[84px] mx-auto sm:max-w-none"
               />
               <span className="block">
                 <span className="block font-display text-[20px] sm:text-[27px] leading-none text-[#f6ead2] sm:pr-8">{p.name}</span>
@@ -62,9 +62,9 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
       <li>
         <Link
           href={localePath(lang, '/calculator')}
-          className="safe safe-mine grid h-full items-center gap-2 px-3 pt-4 pb-3 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
+          className="safe safe-mine grid h-full items-center gap-1.5 px-2.5 pt-3.5 pb-2.5 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
         >
-          <svg viewBox="0 0 640 640" className="w-full max-w-[110px] mx-auto sm:max-w-none" aria-hidden="true">
+          <svg viewBox="0 0 640 640" className="w-full max-w-[84px] mx-auto sm:max-w-none" aria-hidden="true">
             <circle cx="320" cy="320" r="300" fill="none" stroke="#8a6a35" strokeWidth="10" strokeDasharray="30 22" />
             <text x="320" y="410" textAnchor="middle" fontFamily="var(--font-display)" fontSize="260" fontWeight="400" fill="#e8b85a">+</text>
           </svg>

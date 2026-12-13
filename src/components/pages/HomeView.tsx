@@ -76,9 +76,26 @@ export function HomeView({ lang }: { lang: Lang }) {
         />
       </section>
 
+      {/* Second door: the Networks section, visible right below the hero */}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-8">
+        <Link href={href('/networks')} className="safe group flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 px-5 py-4 sm:px-6">
+          <b className="font-mono text-xs tracking-[0.2em] text-[#e8b85a] whitespace-nowrap">{t('NETWORKS', 'NETZE')}</b>
+          <span className="flex-1 text-[15px] sm:text-base text-[#e1d2b3]">
+            {t('Where do the computers run? ', 'Wo laufen die Rechner? ')}
+            {hero ? (
+              <>
+                <span className="font-display text-[22px] text-white">{hero.btcInfra}</span> {t('hosting providers carry half of Bitcoin, ', 'Hoster tragen die Hälfte von Bitcoin, ')}
+                <span className="font-display text-[22px] text-white">{hero.torInfra}</span> {t('half of Tor. Measured daily, also Lightning and Nostr.', 'die Hälfte von Tor. Täglich gemessen, dazu Lightning und Nostr.')}
+              </>
+            ) : t('Hosting concentration of Bitcoin, Tor, Lightning and Nostr, measured daily.', 'Hoster-Konzentration von Bitcoin, Tor, Lightning und Nostr, täglich gemessen.')}
+          </span>
+          <span className="font-semibold text-[#e8b85a] whitespace-nowrap group-hover:text-[#ffe2a0]">{t('To the networks', 'Zu den Netzen')} →</span>
+        </Link>
+      </div>
+
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* The vault wall: every project a vault */}
-        <section id="tresorwand" className="scroll-mt-20 border-t border-white/10 pt-8 sm:pt-10 pb-10" aria-labelledby="wall-heading">
+        <section id="tresorwand" className="scroll-mt-20 pb-8" aria-labelledby="wall-heading">
           <h2 id="wall-heading" className="text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[1.05]">
             {t('The ', 'Die ')}<em>{t('vault wall', 'Tresorwand')}</em>
           </h2>
@@ -108,7 +125,7 @@ export function HomeView({ lang }: { lang: Lang }) {
           </aside>
         )}
         {/* The toolkit: anyone can score their own coin */}
-        <section className="safe mb-14 p-5 sm:p-8" aria-labelledby="toolkit-heading">
+        <section className="safe mb-10 p-5 sm:p-8" aria-labelledby="toolkit-heading">
           <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-10 lg:items-start">
             <div>
               <h2 id="toolkit-heading" className="text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.02]">
@@ -135,64 +152,24 @@ export function HomeView({ lang }: { lang: Lang }) {
         </section>
       </div>
 
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-16">
-      {/* Zwei Bereiche: Projekte (Wertungen) und Netze (tägliche Hosting-Messung) */}
-      <section className="mb-14 grid gap-4 md:grid-cols-2" aria-label={t('Two sections', 'Zwei Bereiche')}>
-        <Link href={href('/projects')} className="safe block p-5 sm:p-6">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#e8b85a] mb-2">{t('Projects', 'Projekte')}</p>
-          <p className="text-white/80">
-            {t(
-              'Who controls consensus, governance and the money? Eight protocols, each with a Dreier DeFi Score from 0 to 10 on fourteen criteria.',
-              'Wer kontrolliert Konsens, Governance und Geld? Acht Protokolle, jedes mit einem Dreier-DeFi-Score von 0 bis 10 nach vierzehn Kriterien.',
-            )}
-          </p>
-        </Link>
-        <Link href={href('/networks')} className="safe block p-5 sm:p-6">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#e8b85a] mb-2">{t('Networks', 'Netze')}</p>
-          <p className="text-white/80">
-            {t(
-              'Where do the computers run? How few hosting providers carry half of Bitcoin, Tor, Lightning and Nostr, measured daily.',
-              'Wo laufen die Rechner? Wie wenige Hoster die Hälfte von Bitcoin, Tor, Lightning und Nostr tragen, täglich gemessen.',
-            )}
-          </p>
-          {hero && (
-            <p className="font-mono text-sm text-white/70 mt-3">
-              {t('Bitcoin', 'Bitcoin')}: {hero.btcInfra} · Tor: {hero.torInfra} {t('hosting providers hold half', 'Hoster halten die Hälfte')} ({formatDate(hero.snapshot_date, lang)})
-            </p>
-          )}
-        </Link>
-      </section>
-
-      <p className="mb-14 max-w-3xl text-sm text-white/60">
-        {t(
-          'The framework currently covers open, permissionless protocols. Some have a foundation (Ethereum, for example); the Dreier DeFi Score weighs how much control it actually has. Coverage may expand as the methodology is refined. Decentralization ≠ price.',
-          'Das Modell deckt derzeit offene, erlaubnisfreie Protokolle ab. Manche haben eine Stiftung (etwa Ethereum); der Dreier-DeFi-Score misst, wie viel Kontrolle sie tatsächlich hat. Der Umfang kann wachsen, wenn die Methodik weiterentwickelt wird. Dezentralisierung ≠ Kurs.',
-        )}
-      </p>
-
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-12">
       {/* Returning visitors + what's new */}
       <VisitDigest />
-      <Collapse className="mb-6" title={t("What's new", 'Was ist neu')} hint={t('The latest changes, with dates', 'Die letzten Änderungen mit Datum')}>
+      <Collapse title={t("What's new", 'Was ist neu')} hint={t('The latest changes, with dates', 'Die letzten Änderungen mit Datum')}>
         <div className="[&>section]:max-w-none [&>section]:mx-0 [&>section]:mb-0">
           <WhatsNew lang={lang} />
         </div>
       </Collapse>
 
-      {/* Framework */}
-      <section className="mb-14">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/60 mb-2">{t('The framework: Dreier DeFi Score', 'Das Modell: Dreier-DeFi-Score')}</p>
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-3">{t('14 criteria in three categories', '14 Kriterien in drei Kategorien')}</h2>
-        <p className="text-white/70 mb-6 max-w-2xl">
-          {t('Projects with an admin kill switch are capped at 1.0.', 'Projekte mit einem Admin-Kill-Switch werden auf 1,0 begrenzt.')}
-        </p>
-        <p className="mb-8 inline-block rounded-md border border-white/15 px-4 py-2 font-mono text-sm sm:text-base text-white/85 overflow-x-auto max-w-full">
-          {t('Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness', 'Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness')}
-        </p>
-        <Collapse title={t('All 14 criteria', 'Alle 14 Kriterien')} hint={t('Chain, Control and Fairness in detail', 'Chain, Control und Fairness im Einzelnen')}>
+      {/* The model in one fold: formula, cap, criteria, scope, why */}
+      <Collapse
+        title={t('The model: 14 criteria, one formula', 'Das Modell: 14 Kriterien, eine Formel')}
+        hint={t('0.4 × Chain + 0.4 × Control + 0.2 × Fairness, admin kill switch caps at 1.0', '0,4 × Chain + 0,4 × Control + 0,2 × Fairness, Admin-Kill-Switch deckelt auf 1,0')}
+      >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {cats.map((c) => (
             <div key={c.key} className={`border-t-2 ${CAT_COLOR[c.key].rule} pt-4`}>
-              <h3 className={`font-semibold ${CAT_COLOR[c.key].text}`}>{c.name}</h3>
+              <h3 className={`${CAT_COLOR[c.key].text}`}>{c.name}</h3>
               <p className="text-sm text-white/65 mb-4">{c.description}</p>
               <ul className="space-y-2">
                 {c.criteria.map((k) => (
@@ -205,59 +182,35 @@ export function HomeView({ lang }: { lang: Lang }) {
             </div>
           ))}
         </div>
-        </Collapse>
-        <p className="mt-6 text-sm">
+        <p className="mt-6 text-sm text-white/65">
+          {t(
+            'The framework covers open, permissionless protocols. Some have a foundation (Ethereum, for example); the Dreier DeFi Score weighs how much control it actually has. Decentralization ≠ price.',
+            'Das Modell deckt offene, erlaubnisfreie Protokolle ab. Manche haben eine Stiftung (etwa Ethereum); der Dreier-DeFi-Score misst, wie viel Kontrolle sie tatsächlich hat. Dezentralisierung ≠ Kurs.',
+          )}
+        </p>
+        <p className="mt-3 text-sm">
           <Link href={href('/methodology')} className="text-blue-400 hover:text-blue-300 underline underline-offset-4">
             {t('How the Dreier DeFi Score works', 'So entsteht der Dreier-DeFi-Score')} →
           </Link>
         </p>
-      </section>
-
-      {/* Why it matters: three short points, no boxes */}
-      <Collapse className="mb-14" title={t('Why it matters', 'Warum das wichtig ist')}>
-        <div className="grid gap-8 md:grid-cols-3">
-        {[
-          [t('Quantifiable metrics', 'Messbare Kennzahlen'), t('14 criteria measuring validator concentration, token distribution, governance power and corporate control.', '14 Kriterien zu Validator-Konzentration, Token-Verteilung, Macht in der Governance und Kontrolle durch Unternehmen.')],
-          [t('Concentration data', 'Daten zur Konzentration'), t('The framework surfaces concentration metrics. Users determine relevance for their own use cases.', 'Das Modell macht Konzentration sichtbar. Was davon für den eigenen Fall wichtig ist, entscheidest du.')],
-          [t('Track progress', 'Fortschritt verfolgen'), t('Decentralization is a journey. Track how projects evolve over time with consistent measurement.', 'Dezentralisierung ist ein Weg. Mit gleichbleibender Messung siehst du, wie sich Projekte über die Zeit entwickeln.')],
-        ].map(([h, p]) => (
-          <div key={h} className="border-t border-white/15 pt-4">
-            <h3 className="font-semibold mb-2">{h}</h3>
-            <p className="text-sm text-white/65">{p}</p>
-          </div>
-        ))}
-        </div>
       </Collapse>
 
-      {/* Notice */}
-      <section className="mb-14 rounded-md border border-yellow-500/40 px-5 py-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <p className="font-mono text-sm font-semibold text-yellow-400">{t('Work in progress', 'In Arbeit')}</p>
-        <p className="text-sm text-white/75 flex-1 min-w-[16rem]">
-          {t('The scores may contain errors. If you spot inaccuracies, please ', 'Die Werte können Fehler enthalten. Wenn dir etwas Ungenaues auffällt, bitte ')}
-          <a href="https://github.com/maxim91136/notsodefi/issues" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:text-yellow-300 underline font-medium">
-            {t('open an issue', 'ein Issue öffnen')}
+      {/* Small print in one row: corrections welcome, sister projects */}
+      <p className="mt-10 text-sm text-white/60 flex flex-wrap gap-x-6 gap-y-2">
+        <span>
+          <b className="font-mono text-xs tracking-[0.18em] text-[#e8b85a] mr-2">{t('WORK IN PROGRESS', 'IN ARBEIT')}</b>
+          {t('Spot an error? ', 'Fehler entdeckt? ')}
+          <a href="https://github.com/maxim91136/notsodefi/issues" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">
+            {t('Open an issue', 'Issue öffnen')}
           </a>
-          {t(' or submit a PR.', ' oder einen Pull Request schicken.')}
-        </p>
-      </section>
-
-      {/* Series */}
-      <section>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55 mb-4">
-          {t('Part of a series on network decentralization', 'Teil einer Reihe zur Dezentralisierung von Netzwerken')}
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[
-            ['https://satoshisgrid.com', 'SatoshisGrid', t('Bitcoin network visualization', 'Das Bitcoin-Netzwerk sichtbar gemacht')],
-            ['https://bittensor-labs.com', 'Bittensor-Labs', t('Bittensor network & subnet dashboard', 'Dashboard für das Bittensor-Netzwerk und seine Subnets')],
-          ].map(([u, n, d]) => (
-            <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="border-t border-white/15 pt-3 hover:border-white/40 transition-colors">
-              <p className="font-semibold text-white">{n}</p>
-              <p className="text-sm text-white/60">{d}</p>
-            </a>
-          ))}
-        </div>
-      </section>
+        </span>
+        <span>
+          {t('Also: ', 'Aus derselben Reihe: ')}
+          <a href="https://satoshisgrid.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">SatoshisGrid</a>
+          {' · '}
+          <a href="https://bittensor-labs.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">Bittensor-Labs</a>
+        </span>
+      </p>
     </div>
     </>
   );

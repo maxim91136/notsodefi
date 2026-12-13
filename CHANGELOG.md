@@ -4,6 +4,12 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-13
+
+### Changed
+- Home page about a third shorter: the Networks section gets its own door right below the hero (hosting providers that carry half of Bitcoin and Tor, measured daily); the model (formula, kill-switch cap, 14 criteria, scope) folds into one section; work-in-progress note and sister projects in one line.
+- Vault wall on phones more compact (smaller dials).
+
 ## [3.2.0] - 2026-12-13
 
 ### Changed
