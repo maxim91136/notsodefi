@@ -43,20 +43,20 @@ export function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       {/* Hero „Tresor“: every project is a vault, the question is who holds the keys */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-10 sm:pt-14 sm:pb-12 grid gap-4 md:gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center" aria-labelledby="hero-heading">
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-6 sm:pt-8 sm:pb-8 grid gap-3 md:gap-10 md:grid-cols-[1.15fr_0.85fr] md:items-center" aria-labelledby="hero-heading">
         <div>
-          <p className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.3em] text-[#e8b85a] mb-4 sm:mb-6">{t('The decentralization test', 'Der Dezentralitäts-Test')}</p>
-          <h1 id="hero-heading" className="text-[clamp(2.9rem,6.2vw,6rem)] font-light leading-[0.95] tracking-[-0.03em]">
+          <p className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.3em] text-[#e8b85a] mb-3 sm:mb-5">{t('The decentralization test', 'Der Dezentralitäts-Test')}</p>
+          <h1 id="hero-heading" className="text-[clamp(3.4rem,7vw,6.6rem)] leading-[0.92] tracking-[-0.015em]">
             {t('Who holds the ', 'Wer hat die ')}
             <em className="gold-text">{t('keys?', 'Schlüssel?')}</em>
           </h1>
-          <p className="mt-6 max-w-[34rem] text-[17px] sm:text-[19px] leading-relaxed text-[#e1d2b3]">
+          <p className="mt-5 max-w-[34rem] text-[17px] sm:text-[19px] leading-relaxed text-[#e1d2b3]">
             {t(
               'Every crypto project is a vault. Decentralized means: nobody can open it alone. Check your own coin with the toolkit: 14 criteria, one open formula, result right away.',
               'Jedes Krypto-Projekt ist ein Tresor. Dezentral heißt: Niemand kann ihn allein aufsperren. Prüf deinen eigenen Coin mit dem Baukasten: 14 Kriterien, eine offene Formel, Ergebnis sofort.',
             )}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <Link href={href('/calculator')} className="btn-brass rounded-sm px-6 py-3.5 font-semibold">
               {t('Check your coin', 'Deinen Coin prüfen')}
             </Link>
@@ -72,40 +72,17 @@ export function HomeView({ lang }: { lang: Lang }) {
           arc={bitcoin.scores.totalScore / 10}
           arcColor={scoreGlow(bitcoin.scores.totalScore)}
           turning
-          className="order-first md:order-none max-w-[260px] sm:max-w-[440px] mx-auto"
+          className="order-first md:order-none max-w-[220px] sm:max-w-[380px] mx-auto"
         />
       </section>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* The toolkit comes first: anyone can score their own coin */}
-        <section className="border-t border-white/10 py-12 sm:py-16" aria-labelledby="toolkit-heading">
-          <h2 id="toolkit-heading" className="text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[1.05]">
-            {t('The ', 'Der ')}<em>{t('toolkit', 'Baukasten')}</em>{t(': check your own coin.', ': prüf deinen eigenen Coin.')}
-          </h2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-3 [&>li]:max-w-none [&>li+li]:mt-0">
-            {[
-              [t('Rate 14 criteria', '14 Kriterien einschätzen'), t('Consensus, governance, distribution: one value per criterion, from public sources.', 'Konsens, Governance, Verteilung: für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
-              [t('See the score at once', 'Score sofort sehen'), t('The calculator uses the same formula as the vault wall: 0.4 × Chain + 0.4 × Control + 0.2 × Fairness.', 'Der Rechner nutzt dieselbe Formel wie die Tresorwand: 0,4 × Chain + 0,4 × Control + 0,2 × Fairness.')],
-              [t('Or let an AI draft it', 'Oder KI vorarbeiten lassen'), t('A ready-made prompt collects the sources for you. Checking them stays your job.', 'Ein fertiger Prompt sammelt die Quellen für dich. Prüfen bleibt deine Aufgabe.')],
-            ].map(([h, p], i) => (
-              <li key={h} className="rounded-md border border-[#3d2f1c] bg-[#2b2117]/40 p-5 sm:p-6">
-                <span className="block font-[family-name:var(--font-display)] text-[44px] font-extrabold leading-none text-[#e8b85a]">{i + 1}</span>
-                <h3 className="mt-2.5 mb-1.5 text-[22px]">{h}</h3>
-                <p className="text-[15px] text-[#b9a684]">{p}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-8">
-            <MissingCoin lang={lang} compact />
-          </div>
-        </section>
-
         {/* The vault wall: every project a vault */}
-        <section id="tresorwand" className="scroll-mt-20 border-t border-white/10 pt-12 sm:pt-16 pb-8" aria-labelledby="wall-heading">
+        <section id="tresorwand" className="scroll-mt-20 border-t border-white/10 pt-8 sm:pt-10 pb-10" aria-labelledby="wall-heading">
           <h2 id="wall-heading" className="text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[1.05]">
             {t('The ', 'Die ')}<em>{t('vault wall', 'Tresorwand')}</em>
           </h2>
-          <p className="mt-3 max-w-2xl text-[17px] text-[#b9a684]">
+          <p className="mt-2 max-w-2xl text-[16px] text-[#b9a684]">
             {t(
               `The higher the Dreier DeFi Score, the more keys it would take to seize control. None of the ${projects.length} projects reaches 10 out of 10; the best is at ${fmt1(lang, best)}.`,
               `Je höher der Dreier-DeFi-Score, desto mehr Schlüssel bräuchte es, um die Kontrolle zu übernehmen. Keins der ${projects.length} Projekte erreicht 10 von 10, das beste steht bei ${fmt1(lang, best)}.`,
@@ -120,7 +97,7 @@ export function HomeView({ lang }: { lang: Lang }) {
 
         {/* Side note: visible, but it does not carry the page */}
         {pools !== null && top5 !== null && autoDate && (
-          <aside className="mb-14 flex flex-col sm:flex-row gap-1.5 sm:gap-4 border-l-[3px] border-[#e8b85a] bg-[#e8b85a]/[0.06] px-5 py-4 text-[15px] leading-relaxed text-[#d9c9a8]" aria-label={t('Good to know', 'Gut zu wissen')}>
+          <aside className="mb-8 flex flex-col sm:flex-row gap-1.5 sm:gap-4 border-l-[3px] border-[#e8b85a] bg-[#e8b85a]/[0.06] px-5 py-4 text-[15px] leading-relaxed text-[#d9c9a8]" aria-label={t('Good to know', 'Gut zu wissen')}>
             <b className="font-mono text-xs tracking-[0.2em] text-[#e8b85a] whitespace-nowrap pt-1">{t('GOOD TO KNOW', 'GUT ZU WISSEN')}</b>
             <span>
               {t(
@@ -130,6 +107,32 @@ export function HomeView({ lang }: { lang: Lang }) {
             </span>
           </aside>
         )}
+        {/* The toolkit: anyone can score their own coin */}
+        <section className="safe mb-14 p-5 sm:p-8" aria-labelledby="toolkit-heading">
+          <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-10 lg:items-start">
+            <div>
+              <h2 id="toolkit-heading" className="text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.02]">
+                {t('The ', 'Der ')}<em>{t('toolkit', 'Baukasten')}</em>{t(': check your own coin.', ': prüf deinen eigenen Coin.')}
+              </h2>
+              <ol className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-3 [&>li]:max-w-none [&>li+li]:mt-0">
+                {[
+                  [t('Rate 14 criteria', '14 Kriterien einschätzen'), t('One value per criterion, from public sources.', 'Für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
+                  [t('See the score at once', 'Score sofort sehen'), t('Same formula as the vault wall: 0.4 × Chain + 0.4 × Control + 0.2 × Fairness.', 'Dieselbe Formel wie die Tresorwand: 0,4 × Chain + 0,4 × Control + 0,2 × Fairness.')],
+                  [t('Or let an AI draft it', 'Oder KI vorarbeiten lassen'), t('A ready-made prompt collects sources. Checking stays your job.', 'Ein fertiger Prompt sammelt Quellen. Prüfen bleibt deine Aufgabe.')],
+                ].map(([h, p], i) => (
+                  <li key={h} className="border-t border-[#e8b85a]/25 pt-3">
+                    <span className="font-mono text-xs tracking-[0.2em] text-[#e8b85a]">0{i + 1}</span>
+                    <h3 className="mt-1 text-[22px] leading-tight">{h}</h3>
+                    <p className="mt-1 text-[14px] leading-snug text-[#b9a684]">{p}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="lg:border-l lg:border-[#e8b85a]/20 lg:pl-8 lg:pt-2">
+              <MissingCoin lang={lang} compact />
+            </div>
+          </div>
+        </section>
       </div>
 
     <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-16">

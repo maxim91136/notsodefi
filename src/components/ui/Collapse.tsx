@@ -21,7 +21,7 @@ export function Collapse({
     <details className={`group collapse-x border-t border-white/15 ${className}`} open={defaultOpen}>
       <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
         <span className="flex-1 min-w-0">
-          <span className="block font-[family-name:var(--font-display)] text-lg sm:text-xl font-bold text-white">{title}</span>
+          <span className="block font-display text-[24px] sm:text-[28px] leading-tight text-white">{title}</span>
           {hint && <span className="mt-0.5 block text-sm text-white/60">{hint}</span>}
         </span>
         <span aria-hidden="true" className="grid h-9 w-9 flex-none place-items-center rounded-full border border-[#e8b85a]/55 font-mono text-lg text-[#e8b85a] transition-transform group-open:rotate-45 shadow-[0_0_14px_rgb(232_184_90/0.2)]">+</span>

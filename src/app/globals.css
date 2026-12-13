@@ -3,7 +3,7 @@
 /*
  * Design system "Tresor" (3.1): every crypto project is a vault, the question is who holds the keys.
  * Palette: warm black, parchment ink, brass/gold, signal green/amber/red for the score.
- * Fonts are self-hosted (@fontsource): Fraunces for headings, Inter for body text, JetBrains Mono for technical text.
+ * Fonts are self-hosted (@fontsource): Instrument Serif for headings, Inter for body text, JetBrains Mono for technical text.
  */
 :root {
   --background: #0d0a07;
@@ -28,7 +28,7 @@
   --color-foreground: var(--foreground);
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-display: "Instrument Serif", Georgia, serif;
 }
 
 body {
@@ -41,16 +41,25 @@ body {
   background-attachment: fixed, fixed;
 }
 
+/* Headings: the editorial serif only where it is big enough to carry it; small headings in Inter */
 h1, h2, h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
-
-h1 { font-weight: 500; }
-h2 { font-weight: 500; }
-h3 { font-weight: 600; }
-h1 em, h2 em { font-style: italic; font-weight: 800; color: var(--teal-light); }
-.gold-text { background: linear-gradient(180deg, #ffe2a0, #c98b2f 70%, #8a5a1a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1,
+:is(h2, h3):is(.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, [class*="text-[clamp"], [class*="text-[2"], [class*="text-[3"], [class*="text-[4"]) {
+  font-family: var(--font-display);
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+}
+/* One size for every page title (the home hero sets its own) */
+main h1:not([class*="text-[clamp"]) { font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1; margin-bottom: 1rem; }
+h1 em, h2 em, h3 em { font-style: italic; color: var(--teal-light); }
+/* Gold gradient text; padding keeps the italic overhang (e.g. the question mark) inside the painted box */
+.gold-text { background: linear-gradient(180deg, #ffe2a0, #c98b2f 70%, #8a5a1a); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.14em 0.08em 0.02em; margin-right: -0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.font-display { font-family: var(--font-display); font-weight: 400; font-synthesis: none; }
 
 ::selection { background: var(--teal-light); color: #1b1105; }
 
@@ -142,8 +151,6 @@ html {
 .border-orange-500\/30 { border-color: rgb(232 102 74 / 0.4); }
 .bg-blue-500\/10 { background-color: rgb(232 184 90 / 0.1); }
 .border-blue-500\/20, .border-blue-500\/30 { border-color: rgb(232 184 90 / 0.3); }
-.bg-purple-500\/10 { background-color: rgb(210 176 230 / 0.1); }
-.border-purple-500\/30 { border-color: rgb(210 176 230 / 0.32); }
 .text-emerald-500 { color: #7fd99a; }
 .text-lime-500, .text-lime-400 { color: #a8e6b8; }
 .text-orange-500 { color: #e8664a; }
@@ -186,3 +193,13 @@ strong { font-weight: 600; }
 a.safe:hover { border-color: #8a6a35; transform: translateY(-2px); }
 .safe-mine { border: 1.5px dashed #8a6a35; background: linear-gradient(160deg, #1c150e, #120d08); }
 @media (prefers-reduced-motion: reduce) { a.safe:hover { transform: none; } }
+
+/* Leftover accent utilities folded into the vault palette */
+.bg-blue-500\/20 { background-color: rgb(232 184 90 / 0.16); }
+.border-blue-500 { border-color: #e8b85a; }
+.bg-purple-500\/20, .bg-purple-900\/50 { background-color: rgb(232 160 122 / 0.16); }
+.border-purple-500\/20 { border-color: rgb(232 160 122 / 0.26); }
+.border-purple-400\/70 { border-color: rgb(232 160 122 / 0.7); }
+.border-teal-400\/70 { border-color: rgb(232 184 90 / 0.7); }
+.bg-purple-500\/10 { background-color: rgb(232 160 122 / 0.1); }
+.border-purple-500\/30 { border-color: rgb(232 160 122 / 0.32); }

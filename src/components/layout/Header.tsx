@@ -127,7 +127,7 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <Link href={localePath(lang, '/')} className="flex items-center gap-2.5 font-[family-name:var(--font-display)] italic text-[22px] font-semibold tracking-tight" aria-label={nav.home}>
+            <Link href={localePath(lang, '/')} className="flex items-center gap-2.5 font-display italic text-[26px] tracking-normal" aria-label={nav.home}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo-mark.svg?v=4" width={36} height={36} alt="" className="h-9 w-9 flex-none" />
               <span>

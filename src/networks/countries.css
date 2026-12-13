@@ -18,11 +18,12 @@
 }
 .nsp .ctry-big {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 56px;
+  font-weight: 400;
+  font-size: 64px;
   line-height: 1;
   color: var(--text);
   margin-top: var(--s3);
+  font-synthesis: none;
 }
 .nsp .ctry-big-label {
   font-size: 14px;

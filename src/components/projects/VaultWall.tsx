@@ -33,7 +33,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
                 className="max-w-[110px] mx-auto sm:max-w-none"
               />
               <span className="block">
-                <span className="block font-[family-name:var(--font-display)] text-[17px] sm:text-[22px] font-semibold leading-tight text-[#f6ead2]">{p.name}</span>
+                <span className="block font-display text-[20px] sm:text-[27px] leading-none text-[#f6ead2] sm:pr-8">{p.name}</span>
                 <span className="block mt-0.5 font-mono text-[11px] text-[#b9a684]">
                   {p.symbol}
                   <span className="hidden sm:inline"> · {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</span>
@@ -69,7 +69,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
             <text x="320" y="410" textAnchor="middle" fontFamily="var(--font-display)" fontSize="260" fontWeight="400" fill="#e8b85a">+</text>
           </svg>
           <span className="block">
-            <span className="block font-[family-name:var(--font-display)] text-[17px] sm:text-[22px] font-semibold leading-tight text-[#e8b85a]">{de ? 'Dein Coin' : 'Your coin'}</span>
+            <span className="block font-display text-[20px] sm:text-[27px] leading-none text-[#e8b85a]">{de ? 'Dein Coin' : 'Your coin'}</span>
             <span className="block mt-0.5 font-mono text-[11px] text-[#b9a684]">{de ? 'Nicht dabei? Selbst prüfen' : 'Not listed? Check it yourself'}</span>
             <span className="hidden sm:block mt-2.5 text-[13px] text-[#d9c9a8]">{de ? '14 Kriterien, dieselbe Formel, Ergebnis sofort.' : '14 criteria, the same formula, result right away.'}</span>
           </span>

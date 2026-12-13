@@ -1,5 +1,5 @@
 /* Bereich „Netze“ (früher NoSinglePoint): eigene Tokens, eingehegt unter .nsp,
-   Farben und Schriften wie die übrige Seite (Tresor-Look: warmes Schwarz, Pergament, Messing; Fraunces, Inter). */
+   Farben und Schriften wie die übrige Seite (Tresor-Look: warmes Schwarz, Pergament, Messing; Instrument Serif, Inter). */
 .nsp {
   --ink: #0d0a07;
   --ink-2: #15100b;
@@ -18,7 +18,7 @@
   --good: #63b58c;
   --bad: #e06a5c;
 
-  --serif: "Fraunces Variable", Georgia, serif;
+  --serif: "Instrument Serif", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
 
   --s1: 4px;
@@ -98,12 +98,13 @@
 }
 .nsp .section h2 {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 32px;
+  font-weight: 400;
+  font-size: 38px;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--text);
   margin: 0 0 var(--s3);
+  font-synthesis: none;
 }
 .nsp .rail p {
   font-size: 15px;

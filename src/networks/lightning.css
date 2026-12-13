@@ -11,10 +11,11 @@
 }
 .nsp .lt-big {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 56px;
+  font-weight: 400;
+  font-size: 64px;
   line-height: 1;
   color: var(--net, var(--shared));
+  font-synthesis: none;
 }
 .nsp .lt-figures p {
   font-size: 14px;

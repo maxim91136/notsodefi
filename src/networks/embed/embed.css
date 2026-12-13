@@ -9,10 +9,11 @@
 }
 .nsp .embed-item h2 {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 26px;
+  font-weight: 400;
+  font-size: 30px;
   color: var(--text);
   margin: 0 0 var(--s4);
+  font-synthesis: none;
 }
 .nsp .embed-previews {
   display: flex;

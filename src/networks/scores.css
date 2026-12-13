@@ -46,9 +46,10 @@
 }
 .nsp .score-big {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 48px;
+  font-weight: 400;
+  font-size: 56px;
   line-height: 1;
+  font-synthesis: none;
 }
 .nsp .score-btc .score-big {
   color: var(--btc);

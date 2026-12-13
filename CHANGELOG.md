@@ -4,6 +4,15 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-13
+
+### Changed
+- Headings in Instrument Serif (calm editorial serif) instead of Fraunces; small headings in Inter. One size for every page title, also in the Networks section.
+- Home page more compact: the vault wall now follows the hero directly, the good-to-know note sits below it, the toolkit is one panel (three steps, calculator and AI prompt).
+- Projects page opens with the vault wall; the table ("Compare and filter") in the vault look: brass chips, scores in the heading serif with signal colours, mono numbers.
+- Question mark in the hero headline no longer cut off.
+- Finder sliders, compare panel and leftover blue/purple accents moved to the vault palette.
+
 ### Changed
 - AI prompt: primary sources only (project docs, repositories, block explorers, official dashboards, governance forums); no AI-generated summaries, exchange/mining/affiliate blogs or price portals.
 - AI prompt: if any category has fewer than half of its criteria backed, no Dreier DeFi Score number is given, only "incomplete" with the missing data named.

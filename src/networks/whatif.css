@@ -32,12 +32,13 @@
 }
 .nsp .whatif-big {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 56px;
+  font-weight: 400;
+  font-size: 64px;
   line-height: 1;
   color: var(--text);
   margin-top: var(--s3);
   font-variant-numeric: tabular-nums;
+  font-synthesis: none;
 }
 .nsp .whatif-big span {
   display: block;

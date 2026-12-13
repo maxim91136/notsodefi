@@ -31,11 +31,12 @@
 }
 .nsp .guide h1 {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 2rem;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
   color: var(--text);
   margin: 0.2rem 0 0.4rem;
   line-height: 1.2;
+  font-synthesis: none;
 }
 .nsp .guide-lead {
   font-size: 1rem;
@@ -119,12 +120,13 @@
 }
 .nsp .guide-home .wordmark {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: 18px;
+  font-weight: 400;
+  font-size: 22px;
   color: var(--text);
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  font-synthesis: none;
 }
 .nsp .guide-cta .btn {
   color: var(--text);
