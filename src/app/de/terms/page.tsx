@@ -47,7 +47,8 @@ export default function TermsPageDe() {
           <p>
             NOTSODEFI.COM, SEINE BEITRAGENDEN ODER BETREIBER HAFTEN IN KEINEM FALL FÜR DIREKTE, INDIREKTE,
             ZUFÄLLIGE, BESONDERE, FOLGE- ODER STRAFSCHÄDEN, DIE AUS DER NUTZUNG DER WEBSITE ODER DEM VERTRAUEN AUF
-            BEREITGESTELLTE INFORMATIONEN ENTSTEHEN.
+            BEREITGESTELLTE INFORMATIONEN ENTSTEHEN. DAS GILT, SOWEIT DAS GESETZ ES ZULÄSST; DIE HAFTUNG FÜR VORSATZ UND GROBE
+            FAHRLÄSSIGKEIT SOWIE FÜR SCHÄDEN AN LEBEN, KÖRPER ODER GESUNDHEIT BLEIBT UNBERÜHRT.
           </p>
         </section>
 
@@ -65,8 +66,10 @@ export default function TermsPageDe() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">6. Geistiges Eigentum</h2>
           <p>
-            Alle Inhalte, die Methodik und die Marke gehören NotSoDeFi.com. Du darfst Inhalte mit Quellenangabe
-            teilen, sie aber nicht ohne Erlaubnis für kommerzielle Zwecke vervielfältigen.
+            Methodik, Formel, Kriterien und Projektanalysen stehen unter CC BY 4.0 (Namensnennung Pflicht, auch kommerziell
+            nutzbar), der Code unter der MIT-Lizenz; Einzelheiten im Repository. Name und Erscheinungsbild von NotSoDeFi sind
+            davon nicht erfasst. Ergebnisse, die du mit Rechner oder KI-Prompt selbst erstellst, sind deine eigenen Aussagen,
+            keine Bewertungen von NotSoDeFi.
           </p>
         </section>
 
