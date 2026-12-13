@@ -62,8 +62,10 @@ export function scorePrompt(lang: Lang): string {
       '- Chain = Mittelwert der Chain-Kriterien, Control = Mittelwert der Control-Kriterien, Fairness = Mittelwert der Fairness-Kriterien (N/A zählt nicht mit).',
       `- Dreier-DeFi-Score = ${weight(w.chain, lang)} × Chain + ${weight(w.control, lang)} × Control + ${weight(w.fairness, lang)} × Fairness, auf eine Nachkommastelle.`,
       '- Kill-Switch: Hat B5 den Wert 0 (eine Stelle kann die Chain anhalten), ist der Dreier-DeFi-Score höchstens 1,0.',
+      '- Nenne je Kategorie, wie viele Kriterien belegt sind (z. B. Fairness 1 von 3). Sind es weniger als die Hälfte, kennzeichne den Kategoriewert und den Dreier-DeFi-Score deutlich als unsicher.',
       '',
       'Ausgabe: eine Tabelle (Kriterium, Rohwert, Wert, Quelle), die drei Kategoriewerte, den Dreier-DeFi-Score und die drei schwächsten Punkte.',
+      'Schreib jede Quelle als vollständige URL in die Tabelle (https://…), nicht nur als Namen oder verlinkten Text.',
       'Schreib dazu: „KI-Schätzung mit dem Dreier-DeFi-Score von Steve Dreier (Dreier Labs), keine Bewertung von NotSoDeFi.“',
       `Setz ganz unten diese Quellenangabe (Formel und Kriterien stehen unter CC BY 4.0, die Namensnennung ist Pflicht): „${citation('de')}“`,
     );
@@ -73,8 +75,10 @@ export function scorePrompt(lang: Lang): string {
       '- Chain = average of the Chain criteria, Control = average of the Control criteria, Fairness = average of the Fairness criteria (N/A is left out).',
       `- Dreier DeFi Score = ${w.chain} × Chain + ${w.control} × Control + ${w.fairness} × Fairness, to one decimal.`,
       '- Kill switch: if B5 scores 0 (one party can halt the chain), the Dreier DeFi Score is capped at 1.0.',
+      '- For each category, state how many criteria are backed by sources (e.g. Fairness 1 of 3). If fewer than half are, clearly mark that category score and the Dreier DeFi Score as uncertain.',
       '',
       'Output: a table (criterion, raw value, score, source), the three category scores, the Dreier DeFi Score and the three weakest points.',
+      'Write every source as a full URL in the table (https://…), not just a name or linked text.',
       'Add: "AI estimate using the Dreier DeFi Score by Steve Dreier (Dreier Labs), not a NotSoDeFi rating."',
       `At the very end, add this credit line (formula and criteria are licensed CC BY 4.0, attribution is required): "${citation('en')}"`,
     );
