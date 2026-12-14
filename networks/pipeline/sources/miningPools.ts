@@ -1,4 +1,6 @@
-const POOLS_URL = "https://mempool.space/api/v1/mining/pools/1w";
+import { fetchMempool } from "./mempool.js";
+
+const POOLS_PATH = "/api/v1/mining/pools/1w";
 
 export interface PoolShare {
   poolName: string;
@@ -11,11 +13,7 @@ interface MempoolPoolsResponse {
 
 /** Mining pool block shares over the trailing 7 days. */
 export async function fetchPoolShares(): Promise<PoolShare[]> {
-  const res = await fetch(POOLS_URL);
-  if (!res.ok) {
-    throw new Error(`mempool.space pools request failed: ${res.status} ${res.statusText}`);
-  }
-  const body = (await res.json()) as MempoolPoolsResponse;
+  const body = await fetchMempool<MempoolPoolsResponse>(POOLS_PATH, "pools");
 
   return body.pools.map((p) => ({ poolName: p.name, blockCount: p.blockCount }));
 }
