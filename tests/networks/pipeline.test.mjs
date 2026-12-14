@@ -102,3 +102,25 @@ test('Nostr: no answering monitor is an error, not an empty network', async () =
     globalThis.WebSocket = real;
   }
 });
+
+test('mempool.space down: pools and Lightning come from the mirror mempool.emzy.de', async () => {
+  const real = globalThis.fetch;
+  const backing = fakeFetch();
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    const u = String(url);
+    calls.push(u);
+    if (u.startsWith('https://mempool.space/')) throw new TypeError('fetch failed');
+    return backing(u.replace('https://mempool.emzy.de/', 'https://mempool.space/'), init);
+  };
+  try {
+    const { fetchPoolShares } = await import('../../networks/pipeline/sources/miningPools.ts');
+    const { fetchLightning } = await import('../../networks/pipeline/sources/lightning.ts');
+    assert.equal((await fetchPoolShares()).length, 6);
+    assert.equal((await fetchLightning()).node_count, 90);
+  } finally {
+    globalThis.fetch = real;
+  }
+  assert.ok(calls.some((u) => u.startsWith('https://mempool.emzy.de/api/v1/mining/pools/1w')));
+  assert.ok(calls.some((u) => u.startsWith('https://mempool.emzy.de/api/v1/lightning/nodes/isp-ranking')));
+});

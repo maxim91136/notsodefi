@@ -1,9 +1,10 @@
 import { nakamotoCoefficient, herfindahlIndex } from "../scoring.js";
+import { fetchMempool } from "./mempool.js";
 
 // Lightning nodes per hosting provider, as published by mempool.space.
 // Only clearnet nodes with a known provider are counted; Tor-only nodes have
 // no visible host (their capacity share is reported separately).
-const ISP_RANKING_URL = "https://mempool.space/api/v1/lightning/nodes/isp-ranking";
+const ISP_RANKING_PATH = "/api/v1/lightning/nodes/isp-ranking";
 
 /** One row: [ASNs comma-separated, provider name, capacity in sats, channels, nodes]. */
 type IspRow = [string, string, number, number, number];
@@ -71,9 +72,5 @@ export function parseIspRanking(body: IspRankingResponse): LightningSnapshot {
 }
 
 export async function fetchLightning(): Promise<LightningSnapshot> {
-  const res = await fetch(ISP_RANKING_URL);
-  if (!res.ok) {
-    throw new Error(`mempool.space Lightning ISP ranking failed: ${res.status} ${res.statusText}`);
-  }
-  return parseIspRanking((await res.json()) as IspRankingResponse);
+  return parseIspRanking(await fetchMempool<IspRankingResponse>(ISP_RANKING_PATH, "Lightning ISP ranking"));
 }
