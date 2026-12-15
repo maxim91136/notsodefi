@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Doppeltipp vergrößert nicht, Zwei-Finger-Zoom bleibt */
+*{touch-action:manipulation}
+
 /*
  * Design system "Tresor" (3.1): every crypto project is a vault, the question is who holds the keys.
  * Palette: warm black, parchment ink, brass/gold, signal green/amber/red for the score.
