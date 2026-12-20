@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-19T09:15:39.619Z",
+  "as_of": "2026-12-20T09:25:12.058Z",
   "window_days": 7,
   "bitcoin": {
     "network_name": "Bitcoin",
     "days_averaged": 7,
     "avg_nakamoto_network": 3,
     "avg_nakamoto_infra": 33,
-    "avg_hhi_infra": 192
+    "avg_hhi_infra": 193.5
   },
   "tor": {
     "network_name": "Tor",
     "days_averaged": 7,
-    "avg_nakamoto_network": 63.29,
-    "avg_nakamoto_infra": 13.14,
-    "avg_hhi_infra": 319.57
+    "avg_nakamoto_network": 71.43,
+    "avg_nakamoto_infra": 13.29,
+    "avg_hhi_infra": 314.14
   }
 }
