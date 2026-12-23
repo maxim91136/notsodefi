@@ -15,7 +15,7 @@ const UNITS: Record<string, { en: string; de: string }> = {
   B3: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
   B4: { en: 'independent signers', de: 'unabhängige Unterzeichner' },
   B5: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
-  B6: { en: 'major rule changes', de: 'große Regeländerungen' },
+  B6: { en: 'level, 0 = no change', de: 'Stufe, 0 = keine Änderung' },
   C1: { en: '% allocated in advance', de: '% vorab zugeteilt' },
   C2: { en: '% held by insiders', de: '% bei Insidern' },
   C3: { en: '% of votes with insiders', de: '% der Stimmen bei Insidern' },
