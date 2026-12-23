@@ -4,6 +4,11 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.5.1] - 2026-12-23
+
+### Fixed
+- Ethereum Classic: the block explorer used so far now answers only with an API key. Block height and block time come from a public Ethereum Classic node instead. The total number of transactions has no open source at the moment and is shown as a gap.
+
 ## [3.5.0] - 2026-12-23
 
 ### Added
