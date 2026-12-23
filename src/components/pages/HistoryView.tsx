@@ -34,9 +34,9 @@ export function HistoryView({ lang }: { lang: Lang }) {
             ? `Erfasst seit ${formatDate(dates[0], 'de')}, bisher ${dates.length} ${dates.length === 1 ? 'Tag' : 'Tage'}.`
             : `Tracked since ${formatDate(dates[0], 'en')}, ${dates.length} ${dates.length === 1 ? 'day' : 'days'} so far.`
           : de ? 'Noch keine Daten.' : 'No data yet.'}{' '}
-        <Link href="/feed.xml" className="underline hover:text-white/70">{de ? 'Atom-Feed' : 'Atom feed'}</Link>
+        <a href="/feed.xml" className="underline hover:text-white/70">{de ? 'Atom-Feed' : 'Atom feed'}</a>
         {' · '}
-        <Link href="/scores.json" className="underline hover:text-white/70">scores.json</Link>
+        <a href="/scores.json" className="underline hover:text-white/70">scores.json</a>
       </p>
 
       <section aria-labelledby="changes-heading" className="mb-10">

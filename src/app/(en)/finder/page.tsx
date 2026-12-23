@@ -53,7 +53,7 @@ export default function FinderPage() {
                 <label htmlFor={`w-${s.key}`} className="font-medium text-white/90">
                   {de ? s.labelDe : s.label}
                 </label>
-                <span className="font-mono text-sm text-white/60">{Math.round(normalized[s.key] * 100)} %</span>
+                <span className="font-mono text-sm text-white/60">{Math.round(normalized[s.key] * 100)}{de ? '\u00a0%' : '%'}</span>
               </div>
               <input
                 id={`w-${s.key}`}

@@ -14,17 +14,7 @@ import { formatTimeAgo } from '@/lib/utils/formatting';
 import { useLang } from '@/components/layout/LangProvider';
 import { tr } from '@/lib/i18n/de-labels';
 import { LOCALE_TAG } from '@/lib/i18n';
-
-// Format large hashrates to human-readable format
-function formatHashrate(hashrate: number): string {
-  if (hashrate >= 1e18) return `${(hashrate / 1e18).toFixed(2)} EH/s`;
-  if (hashrate >= 1e15) return `${(hashrate / 1e15).toFixed(2)} PH/s`;
-  if (hashrate >= 1e12) return `${(hashrate / 1e12).toFixed(2)} TH/s`;
-  if (hashrate >= 1e9) return `${(hashrate / 1e9).toFixed(2)} GH/s`;
-  if (hashrate >= 1e6) return `${(hashrate / 1e6).toFixed(2)} MH/s`;
-  if (hashrate >= 1e3) return `${(hashrate / 1e3).toFixed(2)} KH/s`;
-  return `${hashrate.toFixed(0)} H/s`;
-}
+import { formatMetricValue } from '@/lib/metric-format';
 
 interface MetricRowProps {
   label: string;
@@ -41,7 +31,7 @@ function MetricRow({ label, value }: MetricRowProps) {
         {value !== null && value !== undefined ? (
           typeof value === 'number' ? value.toLocaleString(LOCALE_TAG[lang]) : value
         ) : (
-          <span className="text-white/30">N/A</span>
+          <span className="text-white/60">{lang === 'de' ? 'k.\u00a0A.' : 'N/A'}</span>
         )}
       </span>
     </div>
@@ -112,14 +102,17 @@ export function NetworkData({ projectId }: NetworkDataProps) {
 function MetricsDisplay({ projectId, metrics, lang }: { projectId: string; metrics: Record<string, unknown>; lang: 'en' | 'de' }) {
   const m = metrics;
   const num = (v: unknown) => (typeof v === 'number' ? v : null);
+  // Same units and number style as the history charts below
+  const watched = (key: string) => (num(m[key]) ? formatMetricValue(key, m[key] as number, lang, projectId) : null);
+  const dec = (v: number, digits: number) => v.toLocaleString(LOCALE_TAG[lang], { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
   switch (projectId) {
     case 'bitcoin':
       return (
         <>
           <MetricRow label={typeof m.nodesStaleSince === 'string' ? (lang === 'de' ? `Nodes gesamt (Stand ${m.nodesStaleSince})` : `Total Nodes (as of ${m.nodesStaleSince})`) : 'Total Nodes'} value={num(m.totalNodes)} />
-          <MetricRow label="Top 5 Pool Concentration" value={num(m.top5PoolConcentration) ? `${m.top5PoolConcentration}%` : null} />
-          <MetricRow label="Largest Pool" value={num(m.largestPoolPercentage) ? `${m.largestPoolPercentage}%` : null} />
+          <MetricRow label="Top 5 Pool Concentration" value={watched('top5PoolConcentration')} />
+          <MetricRow label="Largest Pool" value={watched('largestPoolPercentage')} />
           <MetricRow label="Pool Diversity" value={num(m.poolDiversity) ? `${m.poolDiversity} ${lang === 'de' ? 'Pools' : 'pools'}` : null} />
         </>
       );
@@ -139,7 +132,7 @@ function MetricsDisplay({ projectId, metrics, lang }: { projectId: string; metri
         <>
           <MetricRow label="Block Height" value={num(m.blocks)} />
           <MetricRow label="Total Transactions" value={num(m.transactions)} />
-          <MetricRow label="Avg Block Time" value={num(m.avgBlockTime) ? `${(m.avgBlockTime as number / 1000).toFixed(1)}s` : null} />
+          <MetricRow label="Avg Block Time" value={num(m.avgBlockTime) ? `${dec((m.avgBlockTime as number) / 1000, 1)}\u00a0s` : null} />
         </>
       );
 
@@ -147,8 +140,8 @@ function MetricsDisplay({ projectId, metrics, lang }: { projectId: string; metri
       return (
         <>
           <MetricRow label="Block Height" value={num(m.blocks)} />
-          <MetricRow label="Hashrate (24h)" value={num(m.hashrate24h) ? formatHashrate(m.hashrate24h as number) : null} />
-          <MetricRow label="Difficulty" value={num(m.difficulty) ? (m.difficulty as number).toExponential(2) : null} />
+          <MetricRow label="Hashrate (24h)" value={watched('hashrate24h')} />
+          <MetricRow label="Difficulty" value={watched('difficulty')} />
           <MetricRow label="Network Nodes" value={num(m.nodes)} />
         </>
       );
@@ -157,8 +150,8 @@ function MetricsDisplay({ projectId, metrics, lang }: { projectId: string; metri
       return (
         <>
           <MetricRow label="Block Height" value={num(m.blocks)} />
-          <MetricRow label="Hashrate (24h)" value={num(m.hashrate24h) ? formatHashrate(m.hashrate24h as number) : null} />
-          <MetricRow label="Difficulty" value={num(m.difficulty) ? (m.difficulty as number).toExponential(2) : null} />
+          <MetricRow label="Hashrate (24h)" value={watched('hashrate24h')} />
+          <MetricRow label="Difficulty" value={watched('difficulty')} />
           <MetricRow label="Network Nodes" value={num(m.nodes)} />
         </>
       );
@@ -167,8 +160,8 @@ function MetricsDisplay({ projectId, metrics, lang }: { projectId: string; metri
       return (
         <>
           <MetricRow label="Block Height" value={num(m.blocks)} />
-          <MetricRow label="Hashrate (24h)" value={num(m.hashrate24h) ? formatHashrate(m.hashrate24h as number) : null} />
-          <MetricRow label="Difficulty" value={num(m.difficulty) ? (m.difficulty as number).toExponential(2) : null} />
+          <MetricRow label="Hashrate (24h)" value={watched('hashrate24h')} />
+          <MetricRow label="Difficulty" value={watched('difficulty')} />
           <MetricRow label="Network Nodes" value={num(m.nodes)} />
         </>
       );
@@ -177,8 +170,8 @@ function MetricsDisplay({ projectId, metrics, lang }: { projectId: string; metri
       return (
         <>
           <MetricRow label="Block Height" value={num(m.blocks)} />
-          <MetricRow label="Hashrate (24h)" value={num(m.hashrate24h) ? formatHashrate(m.hashrate24h as number) : null} />
-          <MetricRow label="Difficulty" value={num(m.difficulty) ? (m.difficulty as number).toExponential(2) : null} />
+          <MetricRow label="Hashrate (24h)" value={watched('hashrate24h')} />
+          <MetricRow label="Difficulty" value={watched('difficulty')} />
         </>
       );
 
@@ -186,9 +179,9 @@ function MetricsDisplay({ projectId, metrics, lang }: { projectId: string; metri
       return (
         <>
           <MetricRow label="Block Count" value={num(m.blockCount)} />
-          <MetricRow label="Hashrate" value={num(m.hashrate) ? `${(m.hashrate as number).toLocaleString(LOCALE_TAG[lang])} PH/s` : null} />
-          <MetricRow label="Circulating Supply" value={num(m.circulatingSupply) ? `${(m.circulatingSupply as number / 1e9).toFixed(2)}B KAS` : null} />
-          <MetricRow label="Block Reward" value={num(m.blockReward) ? `${(m.blockReward as number).toFixed(2)} KAS` : null} />
+          <MetricRow label="Hashrate" value={watched('hashrate')} />
+          <MetricRow label="Circulating Supply" value={num(m.circulatingSupply) ? `${dec((m.circulatingSupply as number) / 1e9, 2)}\u00a0${lang === 'de' ? 'Mrd.' : 'B'}\u00a0KAS` : null} />
+          <MetricRow label="Block Reward" value={num(m.blockReward) ? `${dec(m.blockReward as number, 2)}\u00a0KAS` : null} />
         </>
       );
 

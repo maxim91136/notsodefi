@@ -38,8 +38,9 @@ test('diffSnapshots sorts by how far a change exceeds its threshold and ignores 
 });
 
 test('formatDelta shows percent change or percentage points', () => {
-  assert.equal(formatDelta({ kind: 'count', delta: 0.1234 }), '+12\u00a0%');
-  assert.equal(formatDelta({ kind: 'rate', delta: -0.25 }), '\u221225\u00a0%');
+  assert.equal(formatDelta({ kind: 'count', delta: 0.1234 }), '+12%');
+  assert.equal(formatDelta({ kind: 'count', delta: 0.1234 }, 'de'), '+12\u00a0%');
+  assert.equal(formatDelta({ kind: 'rate', delta: -0.25 }), '\u221225%');
   assert.equal(formatDelta({ kind: 'percent', delta: 2.26 }), '+2.3\u00a0pp');
   assert.equal(formatDelta({ kind: 'percent', delta: -1 }), '\u22121\u00a0pp');
 });

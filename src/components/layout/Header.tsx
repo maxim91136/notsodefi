@@ -162,7 +162,7 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
                     className="fixed inset-0 z-40 cursor-default"
                     onClick={() => setMoreOpen(false)}
                   />
-                  <div className="absolute right-0 z-50 mt-3 w-56 rounded-xl border border-white/10 bg-black/95 p-2 shadow-xl">
+                  <div className="absolute right-0 z-50 mt-3 w-56 rounded-xl border border-white/10 bg-[#120d08]/95 p-2 shadow-xl">
                     {MORE.map((item) => (
                       <NavLink
                         key={item.href}

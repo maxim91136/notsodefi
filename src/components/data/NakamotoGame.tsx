@@ -86,7 +86,7 @@ export function NakamotoGame() {
               }`}
             >
               <span className="block text-xs text-white/50">{de ? 'Beteiligter' : 'Party'} {i + 1}</span>
-              <span className="font-mono text-lg">{s} %</span>
+              <span className="font-mono text-lg">{s}{de ? '\u00a0%' : '%'}</span>
             </button>
           );
         })}
@@ -94,7 +94,7 @@ export function NakamotoGame() {
 
       <div className="mb-2 flex items-baseline justify-between text-sm">
         <span className="text-white/60">{de ? 'Du kontrollierst' : 'You control'}</span>
-        <span className={`font-mono ${won ? 'text-red-400' : 'text-white'}`}>{share.toFixed(0)} %</span>
+        <span className={`font-mono ${won ? 'text-red-400' : 'text-white'}`}>{share.toFixed(0)}{de ? '\u00a0%' : '%'}</span>
       </div>
       <div className="relative h-3 rounded bg-white/10" aria-hidden="true">
         <div className={`h-3 rounded ${won ? 'bg-red-500' : 'bg-white/60'}`} style={{ width: `${Math.min(100, share)}%` }} />

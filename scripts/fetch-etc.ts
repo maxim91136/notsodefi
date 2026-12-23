@@ -78,8 +78,8 @@ async function main() {
     console.log('   Error:', e);
   }
 
-  // Determine status
-  data.fetchStatus = successCount === 0 ? 'failed' : successCount >= 4 ? 'success' : 'partial';
+  // Determine status: a node delivers two figures (height, block time); the known gaps are no failure
+  data.fetchStatus = successCount === 0 ? 'failed' : successCount >= 2 ? 'success' : 'partial';
 
   // Save to file
   const dataDir = path.join(process.cwd(), 'data');

@@ -22,7 +22,7 @@ export default function LearnPage() {
         <h2 id="game-heading" className="text-2xl font-semibold mb-2">1. Try it: the Nakamoto coefficient</h2>
         <p className="text-white/60 mb-4">
           The Nakamoto coefficient is the smallest number of parties that together control more than half of a network&rsquo;s power
-          (for example mining pools or validators). Take over parties until you pass 50 %, then switch the scenario.
+          (for example mining pools or validators). Take over parties until you pass 50%, then switch the scenario.
         </p>
         <NakamotoGame />
         <p className="mt-3 text-xs text-white/40">Teaching numbers, not a real project. Real values are on the project pages.</p>

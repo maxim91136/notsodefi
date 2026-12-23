@@ -4,6 +4,17 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.5.2] - 2026-12-23
+
+### Fixed
+- Projects: the comparison of up to three projects appears at the bottom of the screen again. It was stuck at the end of the list, out of sight.
+- Network data on project pages uses the same units and number style as the history below it (German: `2,21 PH/s` instead of `2.21 PH/s`, difficulty no longer as `7.77e+7`).
+- Data status: the known gap at Ethereum Classic no longer shows as a problem. Bitcoin names its sources.
+- Litecoin A1 and A2: the reasons no longer carry fixed figures next to a value that changes every day.
+- Phones: criteria lists have a proper margin, the caption in the big vault is readable, labels on the networks map no longer sit on the spheres.
+- History page: links to the feed and `scores.json` no longer cause a failed request in the background.
+- English pages write percentages without a space; a missing space on the German methodology page.
+
 ## [3.5.1] - 2026-12-23
 
 ### Fixed

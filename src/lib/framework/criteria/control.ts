@@ -60,7 +60,7 @@ export const controlCriteria: Criterion[] = [
       'Composition of treasury/upgrade multisigs and admin keys. More independent signers is better.',
     category: 'control',
     mappings: [
-      { min: 10, max: Infinity, score: [8, 10], label: '>= 10 independent signers' },
+      { min: 10, max: Infinity, score: [8, 10], label: '≥ 10 independent signers' },
       { min: 5, max: 10, score: [4, 7], label: '5-9 signers, partly team/VC' },
       { min: 0, max: 5, score: [1, 3], label: '2-4 core dev/founder signers' },
     ],
