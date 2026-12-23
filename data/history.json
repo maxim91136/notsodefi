@@ -567,8 +567,11 @@
     "connectedPeers": 205
    },
    "litecoin": {
-    "nodes": 851,
-    "hashrate24h": 2179965054003882,
+    "nodes": 854,
+    "top5PoolConcentration": 89,
+    "largestPoolPercentage": 38,
+    "nakamotoCoefficient": 2,
+    "hashrate24h": 2208838763328437,
     "difficulty": 77657088.99418491
    },
    "monero": {
