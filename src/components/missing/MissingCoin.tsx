@@ -46,7 +46,7 @@ export function MissingCoin({ lang = 'en', compact = false }: { lang?: Lang; com
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">{t('AI prompt', 'KI-Prompt')}</span>
               <CopyButton text={prompt} label={t('Copy prompt', 'Prompt kopieren')} done={t('Copied', 'Kopiert')} />
             </div>
-            <pre className="max-h-80 overflow-auto p-3 text-xs leading-relaxed text-white/80 whitespace-pre-wrap">{prompt}</pre>
+            <pre tabIndex={0} className="max-h-80 overflow-auto p-3 text-xs leading-relaxed text-white/80 whitespace-pre-wrap">{prompt}</pre>
           </div>
         </div>
       </details>

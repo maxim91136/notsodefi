@@ -26,7 +26,7 @@ export default function MethodologyPageDe() {
       {/* Summary */}
       <Card className="mb-8">
         <CardHeader>
-          <h3 className="text-lg font-semibold">Kurzfassung</h3>
+          <h2 className="font-semibold">Kurzfassung</h2>
         </CardHeader>
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formel:</strong> Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness</p>
@@ -293,7 +293,7 @@ export default function MethodologyPageDe() {
 
             {/* Control Score - Expert Assessment */}
             <div className="p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1–B6) – Einschätzung durch Fachleute</h3>
+              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1–B6) – Einschätzung</h3>
               <p className="text-sm text-white/60 mb-3">
                 Dafür braucht es menschliches Urteil. Keine Schnittstelle kann sagen, ob eine Stiftung eine Chain anhalten kann.
                 Jede Einschätzung ist mit Quellen und Begründung dokumentiert.
@@ -334,7 +334,7 @@ export default function MethodologyPageDe() {
           </div>
 
           <p className="mt-6">
-            Bei Einschätzungen durch Fachleute gehören zu jedem Wert:
+            Bei Einschätzungen gehören zu jedem Wert:
           </p>
           <ul className="list-disc list-inside space-y-1 ml-2">
             <li>Quellenlinks mit Datum</li>

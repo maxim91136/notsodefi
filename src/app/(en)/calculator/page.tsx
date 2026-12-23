@@ -127,7 +127,7 @@ export default function CalculatorPage() {
                     <div>
                       <VaultDial
                         value={fmt1(lang, scores.totalScore)}
-                        caption={de ? 'Dein Tresor · /10' : 'Your vault · /10'}
+                        caption={de ? 'von 10' : 'out of 10'}
                         label={`${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}: ${fmt1(lang, scores.totalScore)} ${de ? 'von' : 'out of'} 10`}
                         arc={scores.totalScore / 10}
                         arcColor={scoreGlow(scores.totalScore)}
