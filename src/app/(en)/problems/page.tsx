@@ -21,7 +21,7 @@ export default function ProblemsPage() {
       {/* The Trilemma */}
       <Card className="mb-8 border-yellow-500/30 bg-yellow-500/5">
         <CardHeader>
-          <h3 className="text-lg font-semibold text-yellow-400">The Blockchain Trilemma</h3>
+          <h2 className="font-semibold text-yellow-400">The Blockchain Trilemma</h2>
         </CardHeader>
         <CardContent className="space-y-4 text-white/80">
           <div className="flex justify-center">

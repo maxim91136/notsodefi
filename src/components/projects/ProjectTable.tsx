@@ -423,7 +423,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                 Fairness<SortIcon field="fairness" sortField={sortField} sortDir={sortDir} />
               </button>
             </th>
-            <th className="w-6 sm:w-8"></th>
+            <td className="w-6 sm:w-8"></td>
           </tr>
         </thead>
         <tbody>

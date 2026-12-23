@@ -40,6 +40,9 @@ All notable changes to the NotSoDeFi.com Framework.
 - Calculator: emptying a field counted as 0. For criterion B5 this switched on the kill-switch cap. An empty field now counts as "not rated".
 - Projects table: the first click on a score column sorted the lowest score to the top while the arrow pointed down. Column headers now work with the keyboard and announce the order.
 - The category filter with a single option is gone.
+- Accessibility: path bar is a landmark, scrollable code boxes can be reached with the keyboard, headings no longer skip a level, no empty table header.
+- Calculator: the caption in the dial no longer touches the ring.
+- Methodology: judgements are called assessments, not expert assessments.
 
 ## [3.3.0] - 2026-12-13
 

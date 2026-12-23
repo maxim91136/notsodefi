@@ -30,7 +30,7 @@ export default function MethodologyPage() {
       {/* Summary */}
       <Card className="mb-8">
         <CardHeader>
-          <h3 className="text-lg font-semibold">Summary</h3>
+          <h2 className="font-semibold">Summary</h2>
         </CardHeader>
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formula:</strong> Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness</p>
@@ -298,7 +298,7 @@ export default function MethodologyPage() {
 
             {/* Control Score - Expert Assessment */}
             <div className="p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1-B6) - Expert Assessment</h3>
+              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1-B6) - Assessment</h3>
               <p className="text-sm text-white/60 mb-3">
                 Requires human judgment. No API can determine if a foundation can halt a chain.
                 Each assessment is documented with sources and reasoning.
@@ -339,7 +339,7 @@ export default function MethodologyPage() {
           </div>
 
           <p className="mt-6">
-            For expert assessments, each value includes:
+            For assessments, each value includes:
           </p>
           <ul className="list-disc list-inside space-y-1 ml-2">
             <li>Source links with dates</li>
