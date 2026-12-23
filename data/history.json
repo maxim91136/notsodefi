@@ -554,6 +554,41 @@
     "hashrate": 201,
     "difficulty": 10048144116205674
    }
+  },
+  "2026-12-23": {
+   "bitcoin": {
+    "totalNodes": 23382,
+    "top5PoolConcentration": 80,
+    "largestPoolPercentage": 24,
+    "poolDiversity": 10,
+    "nakamotoCoefficient": 3
+   },
+   "ethereum": {
+    "connectedPeers": 205
+   },
+   "litecoin": {
+    "nodes": 851,
+    "hashrate24h": 2179965054003882,
+    "difficulty": 77657088.99418491
+   },
+   "monero": {
+    "hashrate24h": 6990829180,
+    "difficulty": 838899501611
+   },
+   "dogecoin": {
+    "nodes": 425,
+    "hashrate24h": 1661540003928941,
+    "difficulty": 24372018.05599273
+   },
+   "bitcoincash": {
+    "nodes": 591,
+    "hashrate24h": 3705056418667622000,
+    "difficulty": 547783175915.6783
+   },
+   "kaspa": {
+    "hashrate": 205,
+    "difficulty": 10255580155124016
+   }
   }
  }
 }
