@@ -95,7 +95,7 @@ Some criteria may be N/A depending on the consensus type.
 | Bitcoin Cash | BCH | PoW | [Blockchair](https://blockchair.com) |
 | Dogecoin | DOGE | PoW | [Blockchair](https://blockchair.com) |
 | Ethereum | ETH | PoS | [Beacon API](https://beaconcha.in) |
-| Ethereum Classic | ETC | PoW | [Blockscout](https://etc.blockscout.com) |
+| Ethereum Classic | ETC | PoW | [Public node](https://ethereumclassic.org/network/endpoints) |
 | Kaspa | KAS | PoW | [Kaspa REST API](https://api.kaspa.org) |
 | Litecoin | LTC | PoW | [Blockchair](https://blockchair.com) + [litecoinspace.org](https://litecoinspace.org) (mining pools) |
 | Monero | XMR | PoW | [Blockchair](https://blockchair.com) |

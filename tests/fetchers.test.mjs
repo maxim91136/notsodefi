@@ -104,7 +104,7 @@ test('Kaspa: metrics converted to whole units, nulls on failure', async () => {
   assert.ok(Object.values(n).every((v) => v === null));
 });
 
-test('Blockchair (Litecoin, Monero, Dogecoin, Bitcoin Cash) and Blockscout (ETC)', async () => {
+test('Blockchair (Litecoin, Monero, Dogecoin, Bitcoin Cash) and an ETC node', async () => {
   globalThis.fetch = fakeFetch();
   for (const f of [getLitecoinFetcher(), getDogecoinFetcher(), getBitcoinCashFetcher()]) {
     const s = await f.getNetworkStats();
@@ -113,7 +113,11 @@ test('Blockchair (Litecoin, Monero, Dogecoin, Bitcoin Cash) and Blockscout (ETC)
     assert.equal(s.nodes, 1200);
   }
   assert.equal((await getMoneroFetcher().getNetworkStats()).mempoolTxs, 42);
-  assert.equal((await F.getETCFetcher().getNetworkStats()).blocks, 21000000);
+  const etc = await F.getETCFetcher().getNetworkStats();
+  assert.equal(etc.blocks, 21000000);
+  assert.ok(Math.abs(etc.avgBlockTime - 13100) <= 1, 'measured over 1,000 blocks');
+  assert.equal(etc.transactions, null, 'a gap, not an estimate');
+  assert.equal(etc.addresses, null);
   for (const status of [500]) {
     globalThis.fetch = fakeFetch({ status });
     for (const f of [getLitecoinFetcher(), getMoneroFetcher(), getDogecoinFetcher(), getBitcoinCashFetcher(), F.getETCFetcher()]) {
@@ -128,4 +132,19 @@ test('Blockchair (Litecoin, Monero, Dogecoin, Bitcoin Cash) and Blockscout (ETC)
   for (const f of [getLitecoinFetcher(), getMoneroFetcher(), getDogecoinFetcher(), getBitcoinCashFetcher()]) {
     assert.equal(await f.getNetworkStats(), null, 'no data block, no numbers');
   }
+});
+
+test('Ethereum Classic: falls back to the second node, rejects a wrong chain and an old block', async () => {
+  const node = (chain, age) => async (_url, init) => {
+    const { method } = JSON.parse(init.body);
+    const time = Math.floor(Date.now() / 1000) - age;
+    return Response.json({ result: method === 'eth_chainId' ? chain : { number: '0x1406f40', timestamp: '0x' + time.toString(16) } });
+  };
+  const good = fakeFetch();
+  globalThis.fetch = async (url, init) => (String(url).includes('rivet') ? new Response('', { status: 403 }) : good(url, init));
+  assert.equal((await F.getETCFetcher().getNetworkStats()).source, 'etc.etcdesktop.com');
+  globalThis.fetch = node('0x1', 60);
+  assert.equal(await F.getETCFetcher().getNetworkStats(), null, 'Ethereum is not Ethereum Classic');
+  globalThis.fetch = node('0x3d', 7200);
+  assert.equal(await F.getETCFetcher().getNetworkStats(), null, 'node out of sync');
 });

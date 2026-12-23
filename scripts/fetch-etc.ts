@@ -2,7 +2,8 @@
 /**
  * Fetch Ethereum Classic Network Data
  *
- * Uses Blockscout API to fetch ETC network metrics.
+ * Reads block height and block time from a public Ethereum Classic node.
+ * Total transactions and addresses have no open source at the moment and stay empty.
  * Saves results to data/etc.json
  *
  * Usage: npx tsx scripts/fetch-etc.ts
@@ -33,7 +34,7 @@ async function main() {
 
   const data: ETCData = {
     lastUpdated: new Date().toISOString(),
-    source: 'etc.blockscout.com',
+    source: 'Ethereum Classic node',
     totalScore: etc.scores.totalScore,
     metrics: {
       blocks: null,
@@ -47,10 +48,11 @@ async function main() {
   let successCount = 0;
 
   // Fetch all network stats
-  console.log('Fetching network stats (Blockscout API)...');
+  console.log('Fetching network stats (public node)...');
   try {
     const stats = await fetcher.getNetworkStats();
     if (stats) {
+      data.source = stats.source;
       if (stats.blocks !== null) {
         data.metrics.blocks = stats.blocks;
         console.log(`   Blocks: ${stats.blocks.toLocaleString()}`);

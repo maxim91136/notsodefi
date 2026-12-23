@@ -1,5 +1,5 @@
 // Stand-ins for the public APIs the data scripts call (Bitnodes, mempool.space, Blockchain.info,
-// Blockchair, Blockscout, Kaspa, Ethereum beacon). Shapes follow the documented responses;
+// Blockchair, Ethereum Classic node, Kaspa, Ethereum beacon). Shapes follow the documented responses;
 // values are small round numbers so expected results can be worked out by hand.
 export const POOLS = { Foundry: 300, AntPool: 200, ViaBTC: 120, F2Pool: 100, MARA: 80, Small: 5, Unknown: 195 };
 
@@ -23,6 +23,16 @@ export const TOR_RELAYS = [
   { fingerprint: 'D', or_addresses: [] },
 ];
 
+/** Ethereum Classic node: block 21,000,000 is one minute old, 1,000 blocks took 13,100 seconds. */
+let etcTime = 0;
+function etcNode({ method, params }) {
+  const hex = (n) => '0x' + n.toString(16);
+  if (method === 'eth_chainId') return { result: '0x3d' };
+  if (params[0] !== 'latest') return { result: { number: params[0], timestamp: hex(etcTime - 13100) } };
+  etcTime = Math.floor(Date.now() / 1000) - 60;
+  return { result: { number: hex(21000000), timestamp: hex(etcTime) } };
+}
+
 const ROUTES = [
   [/onionoo\.torproject\.org\/details/, () => ({ relays: TOR_RELAYS })],
   [/mempool\.space\/api\/v1\/lightning\/nodes\/isp-ranking/, () => ({
@@ -37,7 +47,7 @@ const ROUTES = [
   })],
   [/api\.blockchain\.info\/pools/, () => POOLS],
   [/blockchair\.com\/([\w-]+)\/stats/, () => ({ data: { blocks: 3000000, transactions: 1, difficulty: 25.5, hashrate_24h: '1500000', mempool_transactions: 42, nodes: 1200, market_price_usd: 1 } })],
-  [/blockscout\.com\/api\/v2\/stats/, () => ({ total_blocks: '21000000', total_transactions: '99', total_addresses: '1234', average_block_time: 13100, transactions_today: '1', gas_used_today: '1' })],
+  [/etc\.rivet\.link|etc\.etcdesktop\.com/, (_m, init) => etcNode(JSON.parse(init.body))],
   [/kaspa\.org\/info\/network/, () => ({ networkName: 'kaspa-mainnet', blockCount: '123456', headerCount: '1', difficulty: 7.5, virtualDaaScore: '1' })],
   [/kaspa\.org\/info\/hashrate/, () => ({ hashrate: 250000 })],
   [/kaspa\.org\/info\/coinsupply/, () => ({ circulatingSupply: '2600000000000000000', maxSupply: '2870000000000000000' })],
@@ -52,14 +62,14 @@ const ROUTES = [
 /** fetch replacement: answers known URLs, 404 for the rest; `down` makes every call fail. */
 export function fakeFetch({ down = false, status = 200 } = {}) {
   const calls = [];
-  const fn = async (url) => {
+  const fn = async (url, init) => {
     const u = String(url);
     calls.push(u);
     if (down) throw new Error('network down');
     for (const [re, body] of ROUTES) {
       const m = u.match(re);
       if (m) {
-        return new Response(JSON.stringify(body(m)), { status, statusText: status === 200 ? 'OK' : 'Error', headers: { 'content-type': 'application/json' } });
+        return new Response(JSON.stringify(body(m, init)), { status, statusText: status === 200 ? 'OK' : 'Error', headers: { 'content-type': 'application/json' } });
       }
     }
     return new Response('not found', { status: 404, statusText: 'Not Found' });
