@@ -4,6 +4,12 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.5.3] - 2026-12-23
+
+### Fixed
+- English project pages: the review date is written out like everywhere else.
+- Phones, English: the filter label no longer touches its first button.
+
 ## [3.5.2] - 2026-12-23
 
 ### Fixed

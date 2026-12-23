@@ -221,7 +221,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 
           {/* Category Filters: only when there is something to choose */}
           {availableCategories.length > 1 && <div className="flex items-center gap-2">
-            <span className="text-xs text-white/40 uppercase tracking-wider w-20 sm:w-auto">{de ? 'Kategorie' : 'Category'}:</span>
+            <span className="text-xs text-white/40 uppercase tracking-wider min-w-20 mr-1 sm:min-w-0">{de ? 'Kategorie' : 'Category'}:</span>
             <div className="flex flex-wrap gap-1">
               {availableCategories.map((cat) => {
                 const { label, color } = CATEGORY_LABELS[cat];
@@ -245,7 +245,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
 
           {/* Consensus Filters */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-white/40 uppercase tracking-wider w-20 sm:w-auto">{de ? 'Konsens' : 'Consensus'}:</span>
+            <span className="text-xs text-white/40 uppercase tracking-wider min-w-20 mr-1 sm:min-w-0">{de ? 'Konsens' : 'Consensus'}:</span>
             <div className="flex flex-wrap gap-1">
               {availableConsensus.map((cons) => {
                 const { label, color } = CONSENSUS_LABELS[cons];
