@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { CopyButton } from '@/components/missing/CopyButton';
 import { Card, CardContent, CardHeader, VaultDial } from '@/components/ui';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import {
@@ -10,7 +11,7 @@ import {
   getScoreFromMapping,
   CATEGORIES,
 } from '@/lib/framework';
-import { bandValue, completeness, inBand, unitOf, valuesFromScores, withValue, type CalcValues } from '@/lib/calculator';
+import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, type CalcValues } from '@/lib/calculator';
 import { getProjectsByScore } from '@/lib/data';
 import { getScoreTextColor } from '@/lib/utils';
 import { useLang } from '@/components/layout/LangProvider';
@@ -26,6 +27,15 @@ export default function CalculatorPage() {
   const chainCriteria = getCriteriaByCategory('chain');
   const controlCriteria = getCriteriaByCategory('control');
   const fairnessCriteria = getCriteriaByCategory('fairness');
+
+  const [shared, setShared] = useState(false);
+  useEffect(() => {
+    const fromLink = fromHash(window.location.hash, getAllCriteria());
+    if (Object.keys(fromLink).length === 0) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the hash exists only in the browser, after the first render
+    setValues(fromLink);
+    setShared(true);
+  }, []);
 
   const handleChange = (id: string, value: number | null) => setValues((prev) => withValue(prev, id, value));
   const projects = getProjectsByScore();
@@ -43,6 +53,14 @@ export default function CalculatorPage() {
           ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sofort mit. Was nicht zutrifft oder keine Quelle hat, bleibt leer und zählt nicht.'
           : 'Tap the band that fits each criterion, or enter the exact value. The result updates right away. Leave empty what does not apply or has no source; it does not count.'}
       </p>
+
+      {shared && (
+        <p className="mb-6 border-l-[3px] border-[#e8b85a] bg-[#e8b85a]/[0.06] px-5 py-4 text-[15px] text-[#d9c9a8]">
+          {de
+            ? 'Diese Werte kommen aus einem Link, den jemand geteilt hat. Sie sind keine Bewertung von NotSoDeFi. Prüf sie, bevor du ihnen traust.'
+            : 'These values come from a link somebody shared. They are not a NotSoDeFi rating. Check them before you trust them.'}
+        </p>
+      )}
 
       <div className="safe mb-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
         <label className="flex flex-col gap-1.5 text-sm text-white/80 sm:flex-row sm:items-center sm:gap-3">
@@ -162,6 +180,16 @@ export default function CalculatorPage() {
                         color="green"
                         lang={lang}
                       />
+                    </div>
+                    <div className="text-center">
+                      <CopyButton
+                        text={`https://notsodefi.com${de ? '/de' : ''}/calculator#${toHash(values, getAllCriteria())}`}
+                        label={de ? 'Link zu diesen Werten kopieren' : 'Copy a link to these values'}
+                        done={de ? 'Kopiert' : 'Copied'}
+                      />
+                      <p className="mt-2 text-xs text-white/60">
+                        {de ? 'Die Werte stehen nur im Link. Nichts wird gespeichert oder veröffentlicht.' : 'The values are only in the link. Nothing is stored or published.'}
+                      </p>
                     </div>
                     <div className="pt-4 border-t border-white/10">
                       <p className="text-xs text-white/40 text-center">

@@ -94,7 +94,7 @@ export interface Project {
   scores: ProjectScores;
   /** ISO date of last update */
   lastUpdated: string;
-  /** Criteria whose value comes from the daily measurements (model v0.2), with the date of those measurements */
+  /** Criteria whose value comes from the daily measurements (since model v0.2), with the date of those measurements */
   auto?: { criteria: string[]; date: string };
   /** Data sources */
   sources?: string[];

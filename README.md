@@ -97,7 +97,7 @@ Some criteria may be N/A depending on the consensus type.
 | Ethereum | ETH | PoS | [Beacon API](https://beaconcha.in) |
 | Ethereum Classic | ETC | PoW | [Blockscout](https://etc.blockscout.com) |
 | Kaspa | KAS | PoW | [Kaspa REST API](https://api.kaspa.org) |
-| Litecoin | LTC | PoW | [Blockchair](https://blockchair.com) |
+| Litecoin | LTC | PoW | [Blockchair](https://blockchair.com) + [litecoinspace.org](https://litecoinspace.org) (mining pools) |
 | Monero | XMR | PoW | [Blockchair](https://blockchair.com) |
 
 Data is fetched daily via GitHub Actions and stored in Cloudflare KV. A second daily workflow (`history.yml`) saves a snapshot of the public numbers into `data/history.json`. If a provider is temporarily unreachable, the last known values are kept and marked as stale instead of being hidden.
@@ -105,7 +105,7 @@ Data is fetched daily via GitHub Actions and stored in Cloudflare KV. A second d
 **API Endpoints:**
 - `/api/metrics?project=xxx` - Current metrics from KV
 - `/api/all-metrics` - All project metrics
-- `/scores.json` - Current scores of all projects (static file, CORS open)
+- `/scores.json` - Current scores of all projects with the evidence for every criterion (static file, CORS open)
 
 ## Development
 
@@ -171,7 +171,7 @@ functions/
 
 This is a community project. Contributions welcome:
 
-- **Add a project** – Fork, create project file in `src/lib/data/projects/`, submit PR
+- **Add a project** – Fork, create project file in `src/lib/data/projects/` and its evidence in `src/lib/data/evidence/`, submit PR
 - **Improve scoring** – Open an issue to discuss methodology changes
 - **Fix bugs** – PRs welcome
 - **Spread the word** – Share the project

@@ -63,6 +63,22 @@ export function completeness(values: CalcValues, criteria: Criterion[]): { rated
   };
 }
 
+/** The values as the part behind the # of a link. It never reaches a server; nothing is stored. */
+export function toHash(values: CalcValues, criteria: Criterion[]): string {
+  return criteria.filter((c) => values[c.id] !== undefined).map((c) => `${c.id}=${values[c.id]}`).join('&');
+}
+
+/** Reads such a link defensively: unknown criteria and anything but plain non-negative numbers are ignored. */
+export function fromHash(hash: string, criteria: Criterion[]): CalcValues {
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  let out: CalcValues = {};
+  for (const c of criteria) {
+    const v = params.get(c.id);
+    if (v !== null && /^\d{1,9}(\.\d{1,4})?$/.test(v)) out = withValue(out, c.id, Number(v));
+  }
+  return out;
+}
+
 /** Raw values of a scored project as a starting point; criteria without a value stay empty. */
 export function valuesFromScores(criterionScores: { criterionId: string; rawValue: number | string | null }[]): CalcValues {
   const out: CalcValues = {};

@@ -11,8 +11,14 @@ export const KEYS = [
 ];
 export const MAX_DAYS = 800;
 
-// Measured values that feed the score (model v0.2). Criterion id -> metric key, per project.
-export const AUTO_CRITERIA = { bitcoin: { A1: 'nakamotoCoefficient', A2: 'top5PoolConcentration' } };
+// Measured values that feed the score (model v0.2, node counts since v0.3). Criterion id -> metric key, per project.
+export const AUTO_CRITERIA = {
+  bitcoin: { A1: 'nakamotoCoefficient', A2: 'top5PoolConcentration', A5: 'totalNodes' },
+  litecoin: { A1: 'nakamotoCoefficient', A2: 'top5PoolConcentration', A5: 'nodes' },
+  dogecoin: { A5: 'nodes' },
+  bitcoincash: { A5: 'nodes' },
+};
+const POOL_CRITERIA = ['A1', 'A2'];
 
 // Pool figures only count if at most this share of blocks has no known pool (otherwise shares are too low).
 export const MAX_UNKNOWN_SHARE = 10;
@@ -23,9 +29,10 @@ export function autoValues(date, apiJson) {
   const values = {};
   for (const [project, map] of Object.entries(AUTO_CRITERIA)) {
     const unknown = apiJson?.metrics?.[project]?.metrics?.poolUnknownShare;
-    if (typeof unknown !== 'number' || !Number.isFinite(unknown) || unknown > MAX_UNKNOWN_SHARE) continue;
+    const poolsUsable = typeof unknown === 'number' && Number.isFinite(unknown) && unknown <= MAX_UNKNOWN_SHARE;
     const got = {};
     for (const [criterion, key] of Object.entries(map)) {
+      if (POOL_CRITERIA.includes(criterion) && !poolsUsable) continue;
       const v = today[project]?.[key];
       if (typeof v === 'number') got[criterion] = v;
     }

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-const { bandValue, inBand, withValue, completeness, valuesFromScores, unitOf } = await import('../src/lib/calculator.ts');
+const { bandValue, inBand, withValue, completeness, valuesFromScores, unitOf, toHash, fromHash } = await import('../src/lib/calculator.ts');
 const { getAllCriteria, calculateProjectScores, getScoreFromMapping } = await import('../src/lib/framework/scoring.ts');
 const { projects } = await import('../src/lib/data/projects/index.ts');
 
@@ -50,4 +50,13 @@ test('starting from a project reproduces its published score', () => {
 test('every criterion has a unit in both languages', () => {
   for (const c of getAllCriteria()) for (const l of ['en', 'de']) assert.ok(unitOf(c.id, l), `${c.id} ${l}`);
   assert.equal(unitOf('X9', 'en'), '');
+});
+
+test('a shared link carries the values and nothing else', () => {
+  const all = getAllCriteria();
+  const values = { A1: 3, A2: 66.5, B5: 0 };
+  assert.equal(toHash(values, all), 'A1=3&A2=66.5&B5=0');
+  assert.deepEqual(fromHash(`#${toHash(values, all)}`, all), values);
+  assert.deepEqual(fromHash('#A1=-3&A2=1e9&A3=<b>&X1=4&A4=', all), {});
+  assert.deepEqual(fromHash('', all), {});
 });

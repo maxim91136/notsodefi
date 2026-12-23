@@ -2,7 +2,7 @@
 /**
  * Fetch Litecoin Network Data
  *
- * Uses Blockchair API to fetch Litecoin network metrics.
+ * Uses Blockchair (network metrics) and litecoinspace.org (mining pools, 7 days).
  * Saves results to data/litecoin.json
  *
  * Usage: npx tsx scripts/fetch-ltc.ts
@@ -13,6 +13,7 @@ import * as path from 'path';
 import { litecoin } from '../src/lib/data/projects/litecoin';
 
 import { getLitecoinFetcher } from '../src/lib/data/fetchers/litecoin';
+import { getLitecoinPoolsFetcher } from '../src/lib/data/fetchers/mempool';
 
 interface LitecoinData {
   lastUpdated: string;
@@ -24,6 +25,10 @@ interface LitecoinData {
     hashrate24h: number | null;
     mempoolTxs: number | null;
     nodes: number | null;
+    top5PoolConcentration: number | null;
+    largestPoolPercentage: number | null;
+    nakamotoCoefficient: number | null;
+    poolUnknownShare: number | null;
   };
   fetchStatus: 'success' | 'partial' | 'failed';
 }
@@ -35,7 +40,7 @@ async function main() {
 
   const data: LitecoinData = {
     lastUpdated: new Date().toISOString(),
-    source: 'blockchair.com',
+    source: 'blockchair.com, litecoinspace.org',
     totalScore: litecoin.scores.totalScore,
     metrics: {
       blocks: null,
@@ -43,6 +48,10 @@ async function main() {
       hashrate24h: null,
       mempoolTxs: null,
       nodes: null,
+      top5PoolConcentration: null,
+      largestPoolPercentage: null,
+      nakamotoCoefficient: null,
+      poolUnknownShare: null,
     },
     fetchStatus: 'failed',
   };
@@ -80,6 +89,19 @@ async function main() {
         successCount++;
       }
     }
+  } catch (e) {
+    console.log('   Error:', e);
+  }
+
+  console.log('Fetching mining pools (litecoinspace.org)...');
+  try {
+    const pools = getLitecoinPoolsFetcher();
+    const read = async (p: Promise<{ value: unknown } | null>) => ((await p)?.value as number | undefined) ?? null;
+    data.metrics.top5PoolConcentration = await read(pools.getTop5PoolConcentration());
+    data.metrics.largestPoolPercentage = await read(pools.getLargestPoolPercentage());
+    data.metrics.nakamotoCoefficient = await read(pools.getNakamotoCoefficient());
+    data.metrics.poolUnknownShare = await read(pools.getUnknownShare());
+    console.log(`   Top 5: ${data.metrics.top5PoolConcentration}%, more than half: ${data.metrics.nakamotoCoefficient} pools`);
   } catch (e) {
     console.log('   Error:', e);
   }

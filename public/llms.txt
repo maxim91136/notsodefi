@@ -9,7 +9,7 @@
 - [Learn](https://notsodefi.com/learn): beginner guide with an interactive Nakamoto coefficient game
 - [Finder](https://notsodefi.com/finder): rank projects with your own weights
 - [History](https://notsodefi.com/history): daily snapshots and trend charts (Atom feed at /feed.xml)
-- [Scores as JSON](https://notsodefi.com/scores.json): current Dreier DeFi Score of all projects, CORS open
+- [Scores as JSON](https://notsodefi.com/scores.json): current Dreier DeFi Score of all projects, with value, reason, date and sources for each of the 14 criteria, CORS open
 - [Methodology](https://notsodefi.com/methodology): the framework, criteria and weights
 - [Calculator](https://notsodefi.com/calculator): compute the Dreier DeFi Score with your own inputs; the home page also offers a copyable AI prompt for coins that are not listed (results are the reader's own estimate, not a NotSoDeFi rating)
 - [Known problems](https://notsodefi.com/problems): documented limitations across blockchain systems

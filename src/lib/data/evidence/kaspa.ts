@@ -1,0 +1,160 @@
+// Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
+import { noTokenVotes, powNoHalt, type ProjectEvidence } from './types';
+
+export const kaspaEvidence: ProjectEvidence = {
+  A1: {
+    value: 2,
+    kind: 'measured',
+    asOf: '2026-12-17',
+    why: {
+      en: 'Two mining pools found more than half of the attributed blocks in the sample of one week: F2Pool and Humpool.',
+      de: 'Zwei Mining-Pools fanden mehr als die Hälfte der zugeordneten Blöcke in der Stichprobe einer Woche: F2Pool und Humpool.',
+    },
+    secondHand: {
+      en: 'The site counts a sample of blocks from the public interface api.kaspa.org. A second list names the same two pools first.',
+      de: 'Die Seite zählt eine Stichprobe von Blöcken aus der öffentlichen Schnittstelle api.kaspa.org. Eine zweite Liste nennt dieselben zwei Pools zuerst.',
+    },
+    sources: [
+      { label: 'ASIC Profit, KAS blocks per pool', url: 'https://asicprofit.com/pools/KAS' },
+      { label: 'MiningBoard, KAS pools (second list)', url: 'https://miningboard.com/pool-stats/kaspa' },
+    ],
+  },
+  A2: {
+    value: 91,
+    kind: 'measured',
+    asOf: '2026-12-17',
+    why: {
+      en: 'Share of the five largest pools in the attributed blocks. 21.4% of the 2,575 blocks in the sample have no known pool; with them in the total it is 71%.',
+      de: 'Anteil der fünf größten Pools an den zugeordneten Blöcken. 21,4 % der 2.575 Blöcke in der Stichprobe haben keinen bekannten Pool; zählt man sie mit, sind es 71 %.',
+    },
+    secondHand: {
+      en: 'The site counts a sample of blocks from the public interface api.kaspa.org. A second list names the same two pools first.',
+      de: 'Die Seite zählt eine Stichprobe von Blöcken aus der öffentlichen Schnittstelle api.kaspa.org. Eine zweite Liste nennt dieselben zwei Pools zuerst.',
+    },
+    sources: [
+      { label: 'ASIC Profit, KAS blocks per pool', url: 'https://asicprofit.com/pools/KAS' },
+      { label: 'MiningBoard, KAS pools (second list)', url: 'https://miningboard.com/pool-stats/kaspa' },
+    ],
+  },
+  A3: {
+    value: 1,
+    kind: 'assessed',
+    asOf: '2026-12-22',
+    why: {
+      en: 'One client: rusty-kaspa. The older Go version is marked as deprecated by its developers.',
+      de: 'Ein Client: rusty-kaspa. Die ältere Go-Version ist von ihren Entwicklern als überholt gekennzeichnet.',
+    },
+    sources: [
+      { label: 'kaspad repository', url: 'https://github.com/kaspanet/kaspad' },
+    ],
+  },
+  A4: {
+    value: null,
+    kind: 'na',
+    asOf: '2026-12-22',
+    why: {
+      en: 'No reliable measurement found. A gap is better than an estimate, so the criterion does not count until there is one.',
+      de: 'Keine verlässliche Messung gefunden. Lieber eine Lücke als eine Schätzung: Das Kriterium zählt erst, wenn es eine gibt.',
+    },
+    sources: [],
+  },
+  A5: {
+    value: 692,
+    kind: 'dated',
+    asOf: '2025-01',
+    why: {
+      en: 'Active nodes in January 2025. A newer count was not found.',
+      de: 'Aktive Nodes im Januar 2025. Eine neuere Zählung wurde nicht gefunden.',
+    },
+    sources: [
+      { label: 'kaspanodes.com', url: 'https://kaspanodes.com' },
+    ],
+  },
+  B1: {
+    value: 8,
+    kind: 'assessed',
+    asOf: '2026-12-22',
+    why: {
+      en: 'The founding company DAGlabs was dissolved. Since then there is no legal entity behind the network.',
+      de: 'Die Gründungsfirma DAGlabs wurde aufgelöst. Seither steht keine juristische Person hinter dem Netz.',
+    },
+    sources: [
+      { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },
+      { label: 'Kaspa wiki, prehistory', url: 'https://wiki.kaspa.org/en/prehistory' },
+    ],
+  },
+  B2: {
+    value: 5,
+    kind: 'assessed',
+    asOf: '2026-01-06',
+    why: {
+      en: 'A small team, largely from the founding years, does most of the development. The code is open.',
+      de: 'Ein kleines Team, großenteils aus der Gründungszeit, leistet den Hauptteil der Entwicklung. Der Code ist offen.',
+    },
+    sources: [
+      { label: 'rusty-kaspa repository', url: 'https://github.com/kaspanet/rusty-kaspa' },
+    ],
+  },
+  B3: {
+    value: 8,
+    kind: 'assessed',
+    asOf: '2026-01-06',
+    why: {
+      en: 'No company owns the brand. There are several independent wallets.',
+      de: 'Keine Firma besitzt die Marke. Es gibt mehrere unabhängige Wallets.',
+    },
+    sources: [
+      { label: 'kaspa.org', url: 'https://kaspa.org' },
+    ],
+  },
+  B4: {
+    value: null,
+    kind: 'na',
+    asOf: '2026-12-22',
+    why: {
+      en: 'The protocol has no treasury and no upgrade keys. The community fund with four key holders (two must sign) pays for development, but has no power over the protocol. Until model 0.2 it was counted here by mistake.',
+      de: 'Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Die Community-Kasse mit vier Schlüsseln (zwei müssen unterschreiben) bezahlt Entwicklung, hat aber keine Macht über das Protokoll. Bis Modell 0.2 zählte sie hier irrtümlich mit.',
+    },
+    sources: [
+      { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },
+    ],
+  },
+  B5: powNoHalt('2026-01-06'),
+  B6: {
+    value: 2,
+    kind: 'assessed',
+    asOf: '2026-12-22',
+    why: {
+      en: 'Proof of work stayed. The emission schedule was changed in the first months, and hard forks extended the protocol, last in June 2026 (Toccata).',
+      de: 'Proof of Work blieb. Der Ausgabeplan wurde in den ersten Monaten geändert, Hard Forks erweiterten das Protokoll, zuletzt im Juni 2026 (Toccata).',
+    },
+    sources: [
+      { label: 'Kaspa News', url: 'https://kaspa.news' },
+    ],
+  },
+  C1: {
+    value: 30,
+    kind: 'assessed',
+    asOf: '2026-01-06',
+    why: {
+      en: 'No premine. DAGlabs, funded by investors, mined about 3% after the start with more computing power than others had. This head start is rated like an allocation in advance; by the plain share it would be 3. The founder said himself that Kaspa does not claim to be a fair launch.',
+      de: 'Kein Premine. Die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start rund 3 %, mit mehr Rechenleistung als andere. Dieser Vorsprung wird wie eine Vorab-Zuteilung bewertet; nach dem reinen Anteil wären es 3. Der Gründer schrieb selbst, dass Kaspa keinen fairen Start beansprucht.',
+    },
+    sources: [
+      { label: 'Yonatan Sompolinsky on the launch, Dec 2021', url: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b' },
+    ],
+  },
+  C2: {
+    value: 25,
+    kind: 'assessed',
+    asOf: '2026-01-06',
+    why: {
+      en: 'The holdings of early insiders are not published. Rated with caution because of the head start in mining at the beginning.',
+      de: 'Die Bestände früher Beteiligter sind nicht veröffentlicht. Vorsichtig bewertet wegen des Vorsprungs beim Mining am Anfang.',
+    },
+    sources: [
+      { label: 'Yonatan Sompolinsky on the launch, Dec 2021', url: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b' },
+    ],
+  },
+  C3: noTokenVotes('2026-01-06'),
+};
