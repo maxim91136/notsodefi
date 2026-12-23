@@ -89,14 +89,35 @@ export function diffSnapshots(
   return changes.sort((a, b) => weight(b) - weight(a));
 }
 
+/** Metrics that swing from day to day by chance; they rank behind everything about who runs the network. */
+const NOISY = new Set(['hashrate', 'hashrate24h', 'difficulty']);
+
+/**
+ * The changes worth a line in the public log: at most one per project and subject (hashrate and
+ * hashrate 24 h say the same), decentralization metrics first, chance swings last.
+ */
+export function headlineChanges(changes: Change[], max = 5): Change[] {
+  const seen = new Set<string>();
+  const unique = changes.filter((c) => {
+    const key = `${c.projectKey}:${NOISY.has(c.metric) ? 'mining' : c.metric}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return [...unique.filter((c) => !NOISY.has(c.metric)), ...unique.filter((c) => NOISY.has(c.metric))].slice(0, max);
+}
+
+/** Real minus sign and a space that does not break, so "−17 %" stays on one line. */
+const typo = (t: string) => t.replace('-', '\u2212').replace(' ', '\u00a0');
+
 export function formatDelta(c: Change, lang: 'en' | 'de' = 'en'): string {
   if (c.kind === 'percent') {
     const pp = Math.round(c.delta * 10) / 10;
     const t = `${pp > 0 ? '+' : ''}${pp}`;
-    return `${lang === 'de' ? t.replace('.', ',') : t} ${lang === 'de' ? 'Pkt.' : 'pp'}`;
+    return typo(`${lang === 'de' ? t.replace('.', ',') : t} ${lang === 'de' ? 'Pkt.' : 'pp'}`);
   }
   const pct = Math.round(c.delta * 100);
-  return `${pct > 0 ? '+' : ''}${pct} %`;
+  return typo(`${pct > 0 ? '+' : ''}${pct} %`);
 }
 
 /** True when the saved snapshot is old enough to be replaced (a reload must not wipe the baseline). */

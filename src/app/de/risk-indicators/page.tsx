@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PatternList } from '@/components/PatternList';
 import { deMeta } from '@/lib/i18n/meta';
 
 export const metadata = deMeta('Risikoindikatoren', 'Gängige Marketingbegriffe und beobachtbare Muster in Blockchain-Projekten.', '/risk-indicators');
@@ -44,35 +45,11 @@ export default function RiskIndicatorsPageDe() {
         </p>
       </div>
 
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tabelle, seitlich scrollbar">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="border-b border-gray-700">
-              <th className="text-left py-4 px-4 text-gray-400 font-medium">
-                Marketingbegriff
-              </th>
-              <th className="text-left py-4 px-4 text-gray-400 font-medium">
-                Beobachtbares Muster
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {marketingPatterns.map((item, index) => (
-              <tr
-                key={index}
-                className="border-b border-gray-800 hover:bg-gray-800/50 transition-colors"
-              >
-                <td className="py-4 px-4">
-                  <span className="text-white font-mono">&bdquo;{item.marketing}&ldquo;</span>
-                </td>
-                <td className="py-4 px-4">
-                  <span className="text-gray-300">{item.pattern}</span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <PatternList
+        termHead="Marketingbegriff"
+        patternHead="Beobachtbares Muster"
+        items={marketingPatterns.map((item) => ({ term: <>&bdquo;{item.marketing}&ldquo;</>, pattern: item.pattern }))}
+      />
 
       <div className="mt-12 p-6 bg-gray-800/50 rounded-lg">
         <h2 className="text-xl font-bold mb-4">Prüfmethoden</h2>

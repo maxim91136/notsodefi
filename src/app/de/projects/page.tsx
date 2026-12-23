@@ -31,7 +31,7 @@ export default function ProjectsPageDe() {
 
       <h2 className="mt-14 mb-4 text-[clamp(1.9rem,3.2vw,2.8rem)] leading-none">Vergleichen und filtern</h2>
       <Card>
-        <CardContent className="p-0">
+        <CardContent className="!p-0">
           <ProjectTable projects={projects} />
         </CardContent>
       </Card>

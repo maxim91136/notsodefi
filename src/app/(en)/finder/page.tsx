@@ -71,7 +71,7 @@ export default function FinderPage() {
         </CardContent>
       </Card>
 
-      <ol className="space-y-2" aria-label={de ? 'Rangliste' : 'Ranking'}>
+      <ol className="space-y-2 wide-list" aria-label={de ? 'Rangliste' : 'Ranking'}>
         {ranked.map((r) => {
           const move = r.officialRank - r.rank;
           return (
@@ -89,7 +89,7 @@ export default function FinderPage() {
                 <span className="w-12 text-right font-mono text-lg">{fmt1(lang, r.score)}</span>
               </div>
               <div className="mt-2 h-1.5 rounded bg-white/10" aria-hidden="true">
-                <div className="h-1.5 rounded bg-white/60" style={{ width: `${Math.min(100, r.score * 10)}%` }} />
+                <div className="h-1.5 rounded bg-gradient-to-r from-[#f0c56c] to-[#b07a2c]" style={{ width: `${Math.min(100, r.score * 10)}%` }} />
               </div>
               {r.project.scores.killSwitchActive && (
                 <p className="mt-1 text-xs text-amber-400/80">{de ? 'Admin-Kill-Switch: auf 1,0 begrenzt, egal welche Gewichte.' : 'Admin kill switch: capped at 1.0 whatever the weights.'}</p>

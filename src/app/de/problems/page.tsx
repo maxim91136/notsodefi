@@ -158,7 +158,7 @@ export default function ProblemsPageDe() {
       {/* The Trilemma */}
       <Card className="mb-8 border-yellow-500/30 bg-yellow-500/5">
         <CardHeader>
-          <h3 className="text-lg font-semibold text-yellow-400">Das Blockchain-Trilemma</h3>
+          <h2 className="font-semibold text-yellow-400">Das Blockchain-Trilemma</h2>
         </CardHeader>
         <CardContent className="space-y-4 text-white/80">
           <div className="flex justify-center">
@@ -206,7 +206,7 @@ export default function ProblemsPageDe() {
               {typeof p.approach === 'string' ? (
                 <p className="text-sm">{p.approach}</p>
               ) : (
-                <ul className="list-disc list-inside space-y-1 text-sm mt-2">
+                <ul className="list-disc pl-6 space-y-1 text-sm mt-2">
                   {p.approach.map((a) => (
                     <li key={a.lead}><strong>{a.lead}</strong> {a.text}</li>
                   ))}
@@ -221,7 +221,7 @@ export default function ProblemsPageDe() {
       ))}
 
       {/* Conclusion */}
-      <Card>
+      <Card className="mt-10">
         <CardHeader>
           <h3 className="text-lg font-semibold">Fazit</h3>
         </CardHeader>

@@ -37,6 +37,18 @@ export function metricsFor(projectKey: string, h: HistoryFile = history): string
   return Object.keys(WATCHED).filter((m) => seen.has(m));
 }
 
+/** Breaks in a series that come from a new data source, not from the network. Shown next to the chart. */
+const SOURCE_CHANGES: Record<string, { en: string; de: string }> = {
+  bitcoin: {
+    en: 'The jump in the mining pool figures on Dec 12, 2026 comes from the new source (mempool.space), not from the network.',
+    de: 'Der Sprung bei den Mining-Pool-Zahlen am 12. Dezember 2026 kommt von der neuen Quelle (mempool.space), nicht vom Netz.',
+  },
+};
+
+export function sourceChangeNote(projectKey: string, lang: 'en' | 'de'): string | undefined {
+  return SOURCE_CHANGES[projectKey]?.[lang];
+}
+
 export interface DayChanges {
   date: string;
   changes: Change[];
@@ -60,7 +72,7 @@ export function formatMetricValue(metric: string, value: number, lang: 'en' | 'd
   const kind = WATCHED[metric]?.kind;
   value *= RATE_SCALE[`${projectKey}:${metric}`] ?? 1;
   const dec = (t: string) => (lang === 'de' ? t.replace('.', ',') : t);
-  if (kind === 'percent') return dec(`${Math.round(value * 10) / 10}`) + ' %';
+  if (kind === 'percent') return dec(`${Math.round(value * 10) / 10}`) + '\u00a0%';
   if (kind === 'rate') {
     const hs = metric.startsWith('hashrate') ? 'H/s' : '';
     const units = [
@@ -71,8 +83,8 @@ export function formatMetricValue(metric: string, value: number, lang: 'en' | 'd
       [1e6, 'M'],
       [1e3, 'k'],
     ] as const;
-    for (const [size, sym] of units) if (Math.abs(value) >= size) return `${dec((value / size).toFixed(2))} ${sym}${hs}`;
-    return `${dec(value.toFixed(2))}${hs ? ` ${hs}` : ''}`;
+    for (const [size, sym] of units) if (Math.abs(value) >= size) return `${dec((value / size).toFixed(2))}\u00a0${sym}${hs}`;
+    return `${dec(value.toFixed(2))}${hs ? `\u00a0${hs}` : ''}`;
   }
   return Math.round(value).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US');
 }

@@ -131,7 +131,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               <h2 id="toolkit-heading" className="text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.02]">
                 {t('The ', 'Der ')}<em>{t('toolkit', 'Baukasten')}</em>{t(': check your own coin.', ': prüf deinen eigenen Coin.')}
               </h2>
-              <ol className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-3 [&>li]:max-w-none [&>li+li]:mt-0">
+              <ol className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-3 wide-list">
                 {[
                   [t('Rate 14 criteria', '14 Kriterien einschätzen'), t('One value per criterion, from public sources.', 'Für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
                   [t('See the score at once', 'Score sofort sehen'), t('Same formula as the vault wall: 0.4 × Chain + 0.4 × Control + 0.2 × Fairness.', 'Dieselbe Formel wie die Tresorwand: 0,4 × Chain + 0,4 × Control + 0,2 × Fairness.')],

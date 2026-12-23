@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-const { pickWatched, diffSnapshots, formatDelta, shouldSave, parseSnapshot, daysBetween } =
+const { pickWatched, diffSnapshots, formatDelta, headlineChanges, shouldSave, parseSnapshot, daysBetween } =
   await import('../src/lib/changes.ts');
 
 const api = (metrics) => ({ bitcoin: { metrics } });
@@ -38,10 +38,10 @@ test('diffSnapshots sorts by how far a change exceeds its threshold and ignores 
 });
 
 test('formatDelta shows percent change or percentage points', () => {
-  assert.equal(formatDelta({ kind: 'count', delta: 0.1234 }), '+12 %');
-  assert.equal(formatDelta({ kind: 'rate', delta: -0.25 }), '-25 %');
-  assert.equal(formatDelta({ kind: 'percent', delta: 2.26 }), '+2.3 pp');
-  assert.equal(formatDelta({ kind: 'percent', delta: -1 }), '-1 pp');
+  assert.equal(formatDelta({ kind: 'count', delta: 0.1234 }), '+12\u00a0%');
+  assert.equal(formatDelta({ kind: 'rate', delta: -0.25 }), '\u221225\u00a0%');
+  assert.equal(formatDelta({ kind: 'percent', delta: 2.26 }), '+2.3\u00a0pp');
+  assert.equal(formatDelta({ kind: 'percent', delta: -1 }), '\u22121\u00a0pp');
 });
 
 test('shouldSave keeps the baseline for 12 hours', () => {
@@ -75,4 +75,11 @@ test('badge svg: escaped name, score and color by range', async () => {
   assert.equal(badgeColor(5), '#c69026');
   assert.equal(badgeColor(2), '#d4691e');
   assert.equal(badgeColor(1), '#d1242f');
+});
+
+test('headlineChanges: one line per subject, chance swings last', () => {
+  const c = (projectKey, metric) => ({ projectKey, metric });
+  const got = headlineChanges([c('a', 'hashrate'), c('a', 'hashrate24h'), c('a', 'difficulty'), c('b', 'totalNodes'), c('b', 'top5PoolConcentration')]);
+  assert.deepEqual(got.map((x) => `${x.projectKey}:${x.metric}`), ['b:totalNodes', 'b:top5PoolConcentration', 'a:hashrate']);
+  assert.equal(headlineChanges([c('a', 'totalNodes'), c('b', 'totalNodes')], 1).length, 1);
 });

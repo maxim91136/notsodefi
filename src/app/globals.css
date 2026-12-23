@@ -71,6 +71,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--teal-light); }
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 /* Custom scrollbar */
@@ -168,8 +169,10 @@ body { line-height: 1.65; font-size: 1rem; }
 h1, h2, h3, h4 { text-wrap: balance; line-height: 1.25; }
 p, li, dd { text-wrap: pretty; }
 main p, main li { max-width: 70ch; }
+main .wide-list > li { max-width: none; }
 main .text-center p, main p.text-center, main .mx-auto p.mx-auto, main p.mx-auto { margin-inline: auto; }
-main li + li { margin-top: 0.25rem; }
+/* Grids set their own gaps; the list margin would push every card but the first down. */
+main :is(ul, ol):not(.grid) > li + li { margin-top: 0.25rem; }
 main p + p { margin-top: 0.75rem; }
 .text-xs { font-size: 0.8125rem; line-height: 1.5; }
 .text-sm { font-size: 0.9375rem; line-height: 1.6; }
@@ -198,6 +201,12 @@ a.safe:hover { border-color: #8a6a35; transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { a.safe:hover { transform: none; } }
 
 /* Leftover accent utilities folded into the vault palette */
+.bg-gray-800, .bg-gray-800\/50 { background-color: rgb(30 23 16 / 0.8); }
+.hover\:bg-gray-800\/50:hover { background-color: rgb(232 184 90 / 0.07); }
+.border-gray-700, .border-gray-700\/50 { border-color: var(--line-strong); }
+.border-gray-800, .border-gray-800\/50 { border-color: var(--line); }
+.focus\:border-blue-500:focus { border-color: #e8b85a; }
+.bg-green-900\/50 { background-color: rgb(127 217 154 / 0.18); }
 .bg-blue-500\/20 { background-color: rgb(232 184 90 / 0.16); }
 .border-blue-500 { border-color: #e8b85a; }
 .bg-purple-500\/20, .bg-purple-900\/50 { background-color: rgb(232 160 122 / 0.16); }

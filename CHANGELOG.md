@@ -4,6 +4,30 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-23
+
+### Added
+- Calculator: tap a band instead of typing, start from the values of a listed project, clear everything with one button, units next to every field, and a note while a category has fewer than half of its criteria. Criteria fold open and shut, so the page is a fraction of its former length on phones.
+- History and trend charts say where a jump comes from a new data source instead of the network (Bitcoin mining pools, Dec 12, 2026).
+
+### Changed
+- Phones: Risk Indicators and Roadmap Tracking no longer cut off their tables; every entry is readable without scrolling sideways.
+- One colour scale for every score (green from 7, yellow from 4, red below), as on the vault dials; before, 6.0 to 6.9 looked greenish in some places and yellow in others.
+- Project pages: the 14 criteria come right after the score, each opens with keyboard and screen reader; duplicate lines removed.
+- History: one compact list of changes, one line per subject, decentralization metrics before chance swings in hashrate.
+- Single Point of Failure page: neutral wording ("No single party can stop it") and a criterion that matches the data (open source code instead of "multiple implementations").
+- Roadmap Tracking: empty groups are hidden, entries link to the project and, where available, to the source.
+- Leftover blue-grey panels, inputs and bars moved to the vault palette; vault wall cards line up; the "Your coin" card fills the last row on phones.
+- README and STRUCTURE describe the current design and features.
+
+### Fixed
+- Calculator: emptying a field counted as 0. For criterion B5 this switched on the kill-switch cap. An empty field now counts as "not rated".
+- Projects table: the first click on a score column sorted the lowest score to the top while the arrow pointed down. Column headers now work with the keyboard and announce the order.
+- The category filter with a single option is gone.
+- Accessibility: path bar is a landmark, scrollable code boxes can be reached with the keyboard, headings no longer skip a level, no empty table header.
+- Calculator: the caption in the dial no longer touches the ring.
+- Methodology: judgements are called assessments, not expert assessments.
+
 ## [3.3.0] - 2026-12-13
 
 ### Changed

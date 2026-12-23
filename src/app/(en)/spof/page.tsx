@@ -7,22 +7,22 @@ import { useLang } from '@/components/layout/LangProvider';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
 const DE: Record<string, string> = {
-  Unkillable: 'Nicht totzukriegen',
-  'Small dev team': 'Kleines Entwicklerteam',
-  'Survivable via open source': 'Überlebt dank Open Source',
+  'No single party can stop it': 'Niemand kann es allein anhalten',
+  'Small developer team': 'Kleines Entwicklerteam',
+  'Open source: others can continue the code': 'Open Source: Andere können den Code weiterführen',
   'Small community': 'Kleine Community',
-  'Survives as zombie chain': 'Überlebt als Zombie-Chain',
-  'Founder (social influence)': 'Gründer (sozialer Einfluss)',
-  'Survives, loses direction': 'Überlebt, verliert die Richtung',
+  'Keeps running, with less development': 'Läuft weiter, mit weniger Entwicklung',
+  'Foundation and founder (informal influence)': 'Stiftung und Gründer (informeller Einfluss)',
+  'Keeps running, coordination gets harder': 'Läuft weiter, Abstimmung wird schwieriger',
 };
 
-type SPOFType = 'none' | 'person';
+type SPOFType = 'none' | 'influence';
 
 interface SPOFData {
   symbol: string;
   spofType: SPOFType;
   element: string;
-  deathScenario: string;
+  scenario: string;
 }
 
 interface SPOFEntry extends SPOFData {
@@ -31,19 +31,21 @@ interface SPOFEntry extends SPOFData {
   score: number;
 }
 
+const NO_SPOF = 'No single party can stop it';
+
 // SPOF-specific data only - scores come from projects dynamically
 const spofDataRaw: SPOFData[] = [
-  // Unkillable
-  { symbol: 'BTC', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
-  { symbol: 'XMR', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
-  { symbol: 'DOGE', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
-  { symbol: 'BCH', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
-  { symbol: 'LTC', spofType: 'none', element: '–', deathScenario: 'Unkillable' },
-  { symbol: 'KAS', spofType: 'none', element: 'Small dev team', deathScenario: 'Survivable via open source' },
-  { symbol: 'ETC', spofType: 'none', element: 'Small community', deathScenario: 'Survives as zombie chain' },
+  // No single point of failure identified
+  { symbol: 'BTC', spofType: 'none', element: '–', scenario: NO_SPOF },
+  { symbol: 'XMR', spofType: 'none', element: '–', scenario: NO_SPOF },
+  { symbol: 'DOGE', spofType: 'none', element: '–', scenario: NO_SPOF },
+  { symbol: 'BCH', spofType: 'none', element: '–', scenario: NO_SPOF },
+  { symbol: 'LTC', spofType: 'none', element: '–', scenario: NO_SPOF },
+  { symbol: 'KAS', spofType: 'none', element: 'Small developer team', scenario: 'Open source: others can continue the code' },
+  { symbol: 'ETC', spofType: 'none', element: 'Small community', scenario: 'Keeps running, with less development' },
 
-  // Fragile (can survive)
-  { symbol: 'ETH', spofType: 'person', element: 'Founder (social influence)', deathScenario: 'Survives, loses direction' },
+  // Limited dependency
+  { symbol: 'ETH', spofType: 'influence', element: 'Foundation and founder (informal influence)', scenario: 'Keeps running, coordination gets harder' },
 ];
 
 // Build lookup map from projects
@@ -65,16 +67,16 @@ const spofData: SPOFEntry[] = spofDataRaw
 
 const getTierInfo = (entry: SPOFEntry, lang: Lang = 'en') => {
   const de = lang === 'de';
-  if (entry.spofType === 'none' && entry.deathScenario === 'Unkillable') {
-    return { tier: 'unkillable', label: de ? 'Kein einzelner Ausfallpunkt erkannt' : 'No SPOF Identified', color: 'text-green-400', bg: 'bg-green-900/20', border: 'border-green-700/50', icon: '○' };
+  if (entry.spofType === 'none' && entry.scenario === NO_SPOF) {
+    return { tier: 'none', label: de ? 'Kein einzelner Ausfallpunkt erkannt' : 'No SPOF Identified', color: 'text-green-400', bg: 'bg-green-900/20', border: 'border-green-700/50', icon: '○' };
   }
-  return { tier: 'fragile', label: de ? 'Begrenzte Abhängigkeit' : 'Limited Dependency', color: 'text-yellow-400', bg: 'bg-yellow-900/20', border: 'border-yellow-700/50', icon: '△' };
+  return { tier: 'limited', label: de ? 'Begrenzte Abhängigkeit' : 'Limited Dependency', color: 'text-yellow-400', bg: 'bg-yellow-900/20', border: 'border-yellow-700/50', icon: '△' };
 };
 
 const getSpofTypeLabel = (type: SPOFType, lang: Lang = 'en') => {
   switch (type) {
-    case 'none': return lang === 'de' ? 'Keiner' : 'None';
-    case 'person': return lang === 'de' ? 'Person' : 'Person';
+    case 'none': return lang === 'de' ? 'Keiner erkannt' : 'None identified';
+    case 'influence': return lang === 'de' ? 'Einfluss' : 'Influence';
     default: return type;
   }
 };
@@ -97,15 +99,15 @@ export default function SPOFPage() {
   }, [search, typeFilter]);
 
   const byScoreDesc = (a: SPOFEntry, b: SPOFEntry) => b.score - a.score;
-  const unkillable = filteredData.filter(e => getTierInfo(e, lang).tier === 'unkillable').sort(byScoreDesc);
-  const fragile = filteredData.filter(e => getTierInfo(e, lang).tier === 'fragile').sort(byScoreDesc);
+  const independent = filteredData.filter(e => getTierInfo(e, lang).tier === 'none').sort(byScoreDesc);
+  const limited = filteredData.filter(e => getTierInfo(e, lang).tier === 'limited').sort(byScoreDesc);
 
   const renderTable = (entries: SPOFEntry[], tierInfo: ReturnType<typeof getTierInfo>) => (
     <div className={`${tierInfo.bg} border ${tierInfo.border} rounded-lg p-4 mb-6`}>
       <h2 className={`text-xl font-bold mb-4 ${tierInfo.color}`}>
         {tierInfo.icon} {tierInfo.label} ({entries.length})
       </h2>
-      <ul className="sm:hidden space-y-3">
+      <ul className="sm:hidden space-y-3 wide-list">
         {entries.map((entry) => (
           <li key={entry.symbol} className="rounded-md border border-white/10 bg-black/20 p-3">
             <div className="flex items-baseline justify-between gap-3">
@@ -117,15 +119,19 @@ export default function SPOFPage() {
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="text-gray-500">{de ? 'Ausfallpunkt' : 'SPOF type'}</dt>
               <dd>{getSpofTypeLabel(entry.spofType, lang)}</dd>
-              <dt className="text-gray-500">{de ? 'Abhängigkeit' : 'Dependency'}</dt>
-              <dd className="text-gray-300">{tx(entry.element)}</dd>
+              {entry.element !== '–' && (
+                <>
+                  <dt className="text-gray-500">{de ? 'Abhängigkeit' : 'Dependency'}</dt>
+                  <dd className="text-gray-300">{tx(entry.element)}</dd>
+                </>
+              )}
               <dt className="text-gray-500">{de ? 'Szenario' : 'Scenario'}</dt>
-              <dd className="text-gray-400">{tx(entry.deathScenario)}</dd>
+              <dd className="text-gray-400">{tx(entry.scenario)}</dd>
             </dl>
           </li>
         ))}
       </ul>
-      <div className="hidden sm:block overflow-x-auto" tabIndex={0} role="region" aria-label={de ? 'Tabelle, seitlich scrollbar' : 'Table, scrolls sideways'}>
+      <div className="hidden sm:block overflow-x-auto" tabIndex={0} role="region" aria-label={`${tierInfo.label}, ${de ? 'Tabelle' : 'table'}`}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-700">
@@ -155,7 +161,7 @@ export default function SPOFPage() {
                   </span>
                 </td>
                 <td className="py-2 px-2 text-gray-300">{tx(entry.element)}</td>
-                <td className="py-2 px-2 text-gray-400">{tx(entry.deathScenario)}</td>
+                <td className="py-2 px-2 text-gray-400">{tx(entry.scenario)}</td>
               </tr>
             ))}
           </tbody>
@@ -169,7 +175,7 @@ export default function SPOFPage() {
 
       <h1 className="text-3xl font-bold mb-2">{de ? 'Analyse einzelner Ausfallpunkte' : 'Single Point of Failure Analysis'}</h1>
       <p className="text-gray-400 mb-4">
-        {de ? 'Was jedes Protokoll technisch beenden könnte, für Protokolle ohne kontrollierende Stelle.' : <>What could technically end each protocol &mdash; for protocols without a controlling entity.</>}
+        {de ? 'Hängt ein Netz an einer einzelnen Person, Firma oder Stelle? Was passiert, wenn sie wegfällt?' : 'Does a network depend on a single person, company or body? What happens if that one is gone?'}
       </p>
 
       <div className="bg-yellow-900/20 border border-yellow-700/50 rounded-lg p-4 mb-8">
@@ -195,48 +201,49 @@ export default function SPOFPage() {
       <div className="flex flex-col sm:flex-row gap-4 mb-6">
         <input
           type="text"
-          placeholder={de ? 'Projekt suchen …' : 'Search project...'}
+          aria-label={de ? 'Projekt suchen' : 'Search project'}
+          placeholder={de ? 'Projekt suchen …' : 'Search project …'}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500"
+          className="flex-1 min-h-11 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-base sm:text-sm focus:outline-none focus:border-blue-500"
         />
         <select
           aria-label={de ? 'Nach Art filtern' : 'Filter by type'}
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as SPOFType | 'all')}
-          className="bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500"
+          className="min-h-11 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-base sm:text-sm focus:outline-none focus:border-blue-500"
         >
           <option value="all">{de ? 'Alle Arten' : 'All Types'}</option>
           <option value="none">{de ? 'Keiner' : 'None'}</option>
-          <option value="person">Person</option>
+          <option value="influence">{de ? 'Einfluss' : 'Influence'}</option>
         </select>
       </div>
 
       <div className="grid grid-cols-2 gap-4 mb-8">
         <div className="bg-green-900/20 border border-green-700/50 rounded-lg p-4 text-center">
-          <div className="text-3xl font-bold text-green-400">{unkillable.length}</div>
+          <div className="text-3xl font-bold text-green-400">{independent.length}</div>
           <div className="text-sm text-gray-400">{de ? 'Kein Ausfallpunkt' : 'No SPOF'}</div>
         </div>
         <div className="bg-yellow-900/20 border border-yellow-700/50 rounded-lg p-4 text-center">
-          <div className="text-3xl font-bold text-yellow-400">{fragile.length}</div>
+          <div className="text-3xl font-bold text-yellow-400">{limited.length}</div>
           <div className="text-sm text-gray-400">{de ? 'Begrenzt' : 'Limited'}</div>
         </div>
       </div>
 
-      {renderTable(unkillable, { tier: 'unkillable', label: de ? 'Kein einzelner Ausfallpunkt erkannt' : 'No SPOF Identified', color: 'text-green-400', bg: 'bg-green-900/20', border: 'border-green-700/50', icon: '○' })}
-      {renderTable(fragile, { tier: 'fragile', label: de ? 'Begrenzte Abhängigkeit' : 'Limited Dependency', color: 'text-yellow-400', bg: 'bg-yellow-900/20', border: 'border-yellow-700/50', icon: '△' })}
+      {renderTable(independent, { tier: 'none', label: de ? 'Kein einzelner Ausfallpunkt erkannt' : 'No SPOF Identified', color: 'text-green-400', bg: 'bg-green-900/20', border: 'border-green-700/50', icon: '○' })}
+      {renderTable(limited, { tier: 'limited', label: de ? 'Begrenzte Abhängigkeit' : 'Limited Dependency', color: 'text-yellow-400', bg: 'bg-yellow-900/20', border: 'border-yellow-700/50', icon: '△' })}
 
       <div className="mt-12 p-8 bg-gray-800/50 border border-gray-700 rounded-lg">
         <h2 className="text-xl font-bold mb-4">{de ? 'Kriterien der Einordnung' : 'Classification Criteria'}</h2>
         <p className="text-gray-300 mb-4">
           {de ? (
             <>
-              <span className="text-green-400 font-bold">{unkillable.length} von {spofData.length} Projekten</span> zeigen nach den vorliegenden Daten keinen erkennbaren einzelnen Ausfallpunkt.
+              <span className="text-green-400 font-bold">{independent.length} von {spofData.length} Projekten</span> zeigen nach den vorliegenden Daten keinen erkennbaren einzelnen Ausfallpunkt.
               Häufige Merkmale:
             </>
           ) : (
             <>
-              <span className="text-green-400 font-bold">{unkillable.length} of {spofData.length} projects</span> show no identifiable single point of failure based on available data.
+              <span className="text-green-400 font-bold">{independent.length} of {spofData.length} projects</span> show no identifiable single point of failure based on available data.
               Common characteristics observed:
             </>
           )}
@@ -256,7 +263,7 @@ export default function SPOFPage() {
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">4.</span>
-            <span>{de ? <><strong>Mehrere unabhängige Implementierungen</strong> – Client-Vielfalt</> : <><strong>Multiple independent implementations</strong> – Client diversity</>}</span>
+            <span>{de ? <><strong>Offener Quellcode</strong> – andere können weitermachen, wenn ein Team aufhört. Wie viele unabhängige Programme es wirklich gibt, zeigt Kriterium A3</> : <><strong>Open source code</strong> – others can carry on if a team stops. How many independent implementations really exist is shown by criterion A3</>}</span>
           </li>
         </ul>
       </div>

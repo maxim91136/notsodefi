@@ -21,7 +21,7 @@ export default function ProblemsPage() {
       {/* The Trilemma */}
       <Card className="mb-8 border-yellow-500/30 bg-yellow-500/5">
         <CardHeader>
-          <h3 className="text-lg font-semibold text-yellow-400">The Blockchain Trilemma</h3>
+          <h2 className="font-semibold text-yellow-400">The Blockchain Trilemma</h2>
         </CardHeader>
         <CardContent className="space-y-4 text-white/80">
           <div className="flex justify-center">
@@ -189,7 +189,7 @@ export default function ProblemsPage() {
           </div>
           <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
             <h4 className="font-semibold text-green-400 mb-2">Possible Approaches</h4>
-            <ul className="list-disc list-inside space-y-1 text-sm mt-2">
+            <ul className="list-disc pl-6 space-y-1 text-sm mt-2">
               <li><strong>Reward Vesting:</strong> Rewards locked over time. On reorg, attacker loses unvested rewards.</li>
               <li><strong>Reorg Penalty:</strong> Quadratically scaling costs for deep reorgs.</li>
               <li><strong>Absolute Finality:</strong> After X time, nodes reject reorgs.</li>
@@ -396,7 +396,7 @@ export default function ProblemsPage() {
       </Collapse>
 
       {/* Conclusion */}
-      <Card>
+      <Card className="mt-10">
         <CardHeader>
           <h3 className="text-lg font-semibold">Conclusion</h3>
         </CardHeader>

@@ -1,6 +1,5 @@
-'use client';
-
 import Link from 'next/link';
+import { PatternList } from '@/components/PatternList';
 
 const marketingPatterns = [
   {
@@ -97,35 +96,11 @@ export default function RiskIndicatorsPage() {
         </p>
       </div>
 
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="border-b border-gray-700">
-              <th className="text-left py-4 px-4 text-gray-400 font-medium">
-                Marketing term
-              </th>
-              <th className="text-left py-4 px-4 text-gray-400 font-medium">
-                Observable pattern
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {marketingPatterns.map((item, index) => (
-              <tr
-                key={index}
-                className="border-b border-gray-800 hover:bg-gray-800/50 transition-colors"
-              >
-                <td className="py-4 px-4">
-                  <span className="text-white font-mono">&ldquo;{item.marketing}&rdquo;</span>
-                </td>
-                <td className="py-4 px-4">
-                  <span className="text-gray-300">{item.pattern}</span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <PatternList
+        termHead="Marketing term"
+        patternHead="Observable pattern"
+        items={marketingPatterns.map((item) => ({ term: <>&ldquo;{item.marketing}&rdquo;</>, pattern: item.pattern }))}
+      />
 
       <div className="mt-12 p-6 bg-gray-800/50 rounded-lg">
         <h2 className="text-xl font-bold mb-4">Verification Methods</h2>

@@ -1,7 +1,8 @@
 /**
  * Score Color Utilities
  *
- * Color mappings for score visualization.
+ * Color mappings for score visualization. One scale everywhere, the same as the vault dials
+ * (scoreGlow in components/ui/ScoreRing.tsx): green from 7, yellow from 4, red below.
  */
 
 export type ScoreLevel = 'excellent' | 'good' | 'moderate' | 'concerning' | 'critical';
@@ -26,43 +27,22 @@ export function getScoreLabel(score: number): string {
   return labels[level];
 }
 
+type Signal = 'green' | 'yellow' | 'red';
+const getSignal = (score: number): Signal => (score >= 7 ? 'green' : score >= 4 ? 'yellow' : 'red');
+
 /** Tailwind text color class */
 export function getScoreTextColor(score: number): string {
-  const level = getScoreLevel(score);
-  const colors: Record<ScoreLevel, string> = {
-    excellent: 'text-emerald-500',
-    good: 'text-lime-500',
-    moderate: 'text-yellow-500',
-    concerning: 'text-orange-500',
-    critical: 'text-red-500',
-  };
-  return colors[level];
+  return { green: 'text-green-400', yellow: 'text-yellow-400', red: 'text-red-400' }[getSignal(score)];
 }
 
 /** Tailwind background color class */
 export function getScoreBgColor(score: number): string {
-  const level = getScoreLevel(score);
-  const colors: Record<ScoreLevel, string> = {
-    excellent: 'bg-emerald-500/10',
-    good: 'bg-lime-500/10',
-    moderate: 'bg-yellow-500/10',
-    concerning: 'bg-orange-500/10',
-    critical: 'bg-red-500/10',
-  };
-  return colors[level];
+  return { green: 'bg-green-500/10', yellow: 'bg-yellow-500/10', red: 'bg-red-500/10' }[getSignal(score)];
 }
 
 /** Tailwind border color class */
 export function getScoreBorderColor(score: number): string {
-  const level = getScoreLevel(score);
-  const colors: Record<ScoreLevel, string> = {
-    excellent: 'border-emerald-500/30',
-    good: 'border-lime-500/30',
-    moderate: 'border-yellow-500/30',
-    concerning: 'border-orange-500/30',
-    critical: 'border-red-500/30',
-  };
-  return colors[level];
+  return { green: 'border-green-500/30', yellow: 'border-yellow-500/30', red: 'border-red-500/30' }[getSignal(score)];
 }
 
 /** Ring gradient for SVG (hue: 0=red to 120=green) */

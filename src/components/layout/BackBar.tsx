@@ -122,7 +122,7 @@ export function BackBar({ lang, names }: { lang: Lang; names: Record<string, str
   };
 
   return (
-    <div className="backbar border-b border-white/10 bg-black/40">
+    <nav aria-label={lang === 'de' ? 'Zurück und Pfad' : 'Back and breadcrumb'} className="backbar border-b border-white/10 bg-black/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4 h-11 text-sm">
         <a
           href={parent.href}
@@ -131,7 +131,7 @@ export function BackBar({ lang, names }: { lang: Lang; names: Record<string, str
         >
           <span aria-hidden="true">←</span> {back}
         </a>
-        <nav aria-label={lang === 'de' ? 'Pfad' : 'Breadcrumb'} className="min-w-0 overflow-x-auto">
+        <div className="min-w-0 overflow-x-auto">
           <ol className="flex items-center gap-1.5 whitespace-nowrap text-white/55">
             {crumbs.map((c, i) => {
               const last = i === crumbs.length - 1;
@@ -151,8 +151,8 @@ export function BackBar({ lang, names }: { lang: Lang; names: Record<string, str
               );
             })}
           </ol>
-        </nav>
+        </div>
       </div>
-    </div>
+    </nav>
   );
 }

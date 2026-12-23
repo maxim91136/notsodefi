@@ -1,0 +1,53 @@
+// Tests for the calculator helpers (src/lib/calculator.ts)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+const { bandValue, inBand, withValue, completeness, valuesFromScores, unitOf } = await import('../src/lib/calculator.ts');
+const { getAllCriteria, calculateProjectScores, getScoreFromMapping } = await import('../src/lib/framework/scoring.ts');
+const { projects } = await import('../src/lib/data/projects/index.ts');
+
+test('a tapped band enters a value that lies in this very band', () => {
+  for (const c of getAllCriteria()) {
+    for (const m of c.mappings) {
+      const v = bandValue(m);
+      const hits = c.mappings.filter((x) => inBand(v, x, c.mappings));
+      assert.deepEqual(hits, [m], `${c.id} ${m.label}`);
+      const range = Array.isArray(m.score) ? m.score : [m.score, m.score];
+      const s = getScoreFromMapping(v, c.mappings);
+      assert.ok(s >= Math.min(...range) && s <= Math.max(...range), `${c.id} ${m.label}: ${s}`);
+    }
+  }
+});
+
+test('values above the last band count as the last band, empty fields as no band', () => {
+  const m = [{ min: 0, max: 5, score: 1 }, { min: 5, max: 10, score: 2 }];
+  assert.equal(inBand(12, m[1], m), true);
+  assert.equal(inBand(12, m[0], m), false);
+  assert.equal(inBand(undefined, m[0], m), false);
+});
+
+test('clearing a field removes the value (B5 must not fall to 0 and trip the kill switch)', () => {
+  const v = withValue(withValue({}, 'B5', 10), 'B5', null);
+  assert.deepEqual(v, {});
+  assert.equal(calculateProjectScores(v).killSwitchActive, false);
+  assert.deepEqual(withValue({ A1: 3 }, 'A1', NaN), {});
+  assert.deepEqual(withValue({ A1: 3 }, 'A1', -1), {});
+});
+
+test('completeness needs half of the criteria in every category', () => {
+  const all = getAllCriteria();
+  assert.deepEqual(completeness({}, all), { rated: 0, total: 14, enough: false });
+  assert.equal(completeness({ A1: 1, A2: 1, A3: 1, B1: 1, B2: 1, B3: 1, C1: 1 }, all).enough, false);
+  assert.equal(completeness({ A1: 1, A2: 1, A3: 1, B1: 1, B2: 1, B3: 1, C1: 1, C2: 1 }, all).enough, true);
+});
+
+test('starting from a project reproduces its published score', () => {
+  for (const p of projects) {
+    assert.equal(calculateProjectScores(valuesFromScores(p.scores.criterionScores)).totalScore, p.scores.totalScore, p.id);
+  }
+});
+
+test('every criterion has a unit in both languages', () => {
+  for (const c of getAllCriteria()) for (const l of ['en', 'de']) assert.ok(unitOf(c.id, l), `${c.id} ${l}`);
+  assert.equal(unitOf('X9', 'en'), '');
+});

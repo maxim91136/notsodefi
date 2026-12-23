@@ -29,7 +29,7 @@ export default function MethodologyPage() {
       {/* Summary */}
       <Card className="mb-8">
         <CardHeader>
-          <h3 className="text-lg font-semibold">Summary</h3>
+          <h2 className="font-semibold">Summary</h2>
         </CardHeader>
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formula:</strong> Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness</p>
@@ -110,7 +110,7 @@ export default function MethodologyPage() {
 
           <div>
             <h3 className="text-lg font-semibold text-blue-400 mb-2">Chain Score (A1-A5)</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul className="list-disc space-y-1 pl-6">
               {chainCriteria.map((c) => (
                 <li key={c.id}>
                   <strong>{c.id}:</strong> {c.name} - {c.description.split('.')[0]}.
@@ -121,7 +121,7 @@ export default function MethodologyPage() {
 
           <div>
             <h3 className="text-lg font-semibold text-purple-400 mb-2">Control Score (B1-B6)</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul className="list-disc space-y-1 pl-6">
               {controlCriteria.map((c) => (
                 <li key={c.id}>
                   <strong>{c.id}:</strong> {c.name} - {c.description.split('.')[0]}.
@@ -132,7 +132,7 @@ export default function MethodologyPage() {
 
           <div>
             <h3 className="text-lg font-semibold text-yellow-400 mb-2">Fairness Score (C1-C3)</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul className="list-disc space-y-1 pl-6">
               {fairnessCriteria.map((c) => (
                 <li key={c.id}>
                   <strong>{c.id}:</strong> {c.name} - {c.description.split('.')[0]}.
@@ -186,7 +186,7 @@ export default function MethodologyPage() {
 
           <div className="mt-6 space-y-4">
             <h3 className="text-lg font-semibold">Category Weights</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul className="list-disc space-y-1 pl-6">
               <li><strong>Chain Score:</strong> A1-A5 equally weighted (each 20% of Chain Score)</li>
               <li><strong>Control Score:</strong> B1-B6 equally weighted (each ~16.7% of Control Score)</li>
               <li><strong>Fairness Score:</strong> C1-C3 equally weighted (each ~33.3% of Fairness Score)</li>
@@ -213,7 +213,7 @@ export default function MethodologyPage() {
             Bitcoin currently has the highest Dreier DeFi Score. This is an outcome of the criteria,
             not a predetermined choice. Key characteristics that contribute to its Dreier DeFi Score:
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
+          <ul className="list-disc space-y-1 pl-6">
             <li>No premine, no VC allocation, no foundation treasury (C1, C2)</li>
             <li>No documented halt or censorship capability (B5)</li>
             <li>Limited protocol changes since launch (B6)</li>
@@ -231,7 +231,7 @@ export default function MethodologyPage() {
           <p>
             Decentralization is not the same as quality. The following are deliberately excluded:
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
+          <ul className="list-disc space-y-1 pl-6">
             <li><strong>Price / Market Cap</strong> – Not a decentralization metric</li>
             <li><strong>TVL</strong> – Measures adoption, not decentralization</li>
             <li><strong>TPS / Performance</strong> – Often traded for centralization</li>
@@ -285,7 +285,7 @@ export default function MethodologyPage() {
               <p className="text-sm text-white/60 mb-3">
                 Network metrics fetched daily via chain-specific APIs.
               </p>
-              <ul className="list-disc list-inside space-y-1 text-sm">
+              <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>A1</strong> – Nakamoto Coefficient</li>
                 <li><strong>A2</strong> – Validator/Miner Concentration</li>
                 <li><strong>A3</strong> – Client Independence</li>
@@ -296,12 +296,12 @@ export default function MethodologyPage() {
 
             {/* Control Score - Expert Assessment */}
             <div className="p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1-B6) - Expert Assessment</h3>
+              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1-B6) - Assessment</h3>
               <p className="text-sm text-white/60 mb-3">
                 Requires human judgment. No API can determine if a foundation can halt a chain.
                 Each assessment is documented with sources and reasoning.
               </p>
-              <ul className="list-disc list-inside space-y-1 text-sm">
+              <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>B1</strong> – Corporate/Foundation capture – Who controls roadmap, hiring, marketing?</li>
                 <li><strong>B2</strong> – Repo ownership – GitHub contributor analysis, merge rights distribution</li>
                 <li><strong>B3</strong> – Brand &amp; frontend control – Domain ownership, official apps, alternatives</li>
@@ -317,7 +317,7 @@ export default function MethodologyPage() {
               <p className="text-sm text-white/60 mb-3">
                 Historical and current distribution data. Verifiable from tokenomics sources.
               </p>
-              <ul className="list-disc list-inside space-y-1 text-sm">
+              <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>C1</strong> – Premine % – Historical, verifiable (Messari, docs, blockchain explorers)</li>
                 <li><strong>C2</strong> – Token concentration – Current insider holdings (on-chain data, Etherscan, etc.)</li>
                 <li><strong>C3</strong> – Governance control – Voting power distribution (Snapshot, governance dashboards)</li>
@@ -337,9 +337,9 @@ export default function MethodologyPage() {
           </div>
 
           <p className="mt-6">
-            For expert assessments, each value includes:
+            For assessments, each value includes:
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
+          <ul className="list-disc space-y-1 pl-6">
             <li>Source links with dates</li>
             <li>Reasoning for the specific score</li>
             <li>Known limitations or caveats</li>
@@ -370,7 +370,7 @@ export default function MethodologyPage() {
             This framework is an approximation. Decentralization is a spectrum, not a binary.
             Some caveats:
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
+          <ul className="list-disc space-y-1 pl-6">
             <li>Data is updated periodically – snapshots, not real-time</li>
             <li>Some criteria require manual assessment (brand ownership, governance dynamics)</li>
             <li>New attack vectors may emerge that our criteria do not capture</li>

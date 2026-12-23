@@ -17,7 +17,7 @@ export default function DisclaimerPage() {
           </p>
           <div className="mb-4">
             <p className="font-semibold text-white mb-2">This website:</p>
-            <ul className="space-y-2 list-disc list-inside">
+            <ul className="space-y-2 list-disc pl-6">
               <li>Provides educational analysis, not factual verdicts</li>
               <li>Expresses opinions based on our interpretation of public data</li>
               <li>Offers a framework for evaluating decentralization, not investment guidance</li>
@@ -26,7 +26,7 @@ export default function DisclaimerPage() {
           </div>
           <div>
             <p className="font-semibold text-white mb-2">This website does not provide:</p>
-            <ul className="space-y-2 list-disc list-inside">
+            <ul className="space-y-2 list-disc pl-6">
               <li>Financial, investment, legal, or tax advice</li>
               <li>Recommendations to buy, sell, or hold any cryptocurrency or token</li>
               <li>Accusations of fraud, illegality, or misconduct</li>
@@ -56,7 +56,7 @@ export default function DisclaimerPage() {
             The Dreier DeFi Score on NotSoDeFi reflects the methodology&rsquo;s assessment of decentralization factors. They do not
             represent:
           </p>
-          <ul className="space-y-2 list-disc list-inside mb-4">
+          <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>Overall project quality or potential</li>
             <li>Investment recommendations</li>
             <li>Accusations of misconduct</li>
@@ -74,7 +74,7 @@ export default function DisclaimerPage() {
             With the calculator and the AI prompt, anyone can assess a project with the methodology themselves. They are a
             tool, not a NotSoDeFi rating.
           </p>
-          <ul className="space-y-2 list-disc list-inside mb-4">
+          <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>The calculator runs only in your browser. Inputs and results are not stored, not transmitted and not seen by NotSoDeFi.</li>
             <li>A result you calculate is your own assessment. NotSoDeFi does not review, adopt or publish such results.</li>
             <li>Whoever publishes a result is responsible for it: facts only with a source, judgements as assessments, no accusations.</li>
@@ -89,7 +89,7 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">No Liability</h2>
           <p className="mb-4">NotSoDeFi.com, its contributors, operators, and affiliates:</p>
-          <ul className="space-y-2 list-disc list-inside mb-4">
+          <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>Accept no liability for any decisions made based on information presented here</li>
             <li>Make no warranties about the accuracy, reliability, or completeness of any content</li>
             <li>Are not responsible for any losses, damages, or consequences arising from use of this site</li>
@@ -109,7 +109,7 @@ export default function DisclaimerPage() {
           <p className="mb-4">
             All data is sourced from publicly available information including but not limited to:
           </p>
-          <ul className="space-y-2 list-disc list-inside mb-4">
+          <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>Blockchain explorers and on-chain data</li>
             <li>Official project documentation and announcements</li>
             <li>Public governance forums and voting records</li>
@@ -157,21 +157,21 @@ export default function DisclaimerPage() {
             with supporting evidence.
           </p>
           <p className="mb-4">Please include:</p>
-          <ul className="space-y-1 list-disc list-inside mb-4">
+          <ul className="space-y-1 list-disc pl-6 mb-4">
             <li>The specific content in question</li>
             <li>Evidence supporting your correction (links, documentation, on-chain data)</li>
             <li>Your relationship to the project (if any)</li>
           </ul>
 
           <h3 className="font-bold text-white mb-2">What We Will Correct</h3>
-          <ul className="space-y-1 list-disc list-inside mb-4">
+          <ul className="space-y-1 list-disc pl-6 mb-4">
             <li>Factual errors (incorrect numbers, dates, attributions)</li>
             <li>Outdated information when newer data is available</li>
             <li>Misattributed quotes or sources</li>
           </ul>
 
           <h3 className="font-bold text-white mb-2">What We Will Not Remove</h3>
-          <ul className="space-y-1 list-disc list-inside">
+          <ul className="space-y-1 list-disc pl-6">
             <li>Accurate information that projects may find unflattering</li>
             <li>Opinions and analysis based on sound methodology and public data</li>
             <li>Scores calculated per our documented methodology</li>
