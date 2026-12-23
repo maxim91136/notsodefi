@@ -55,7 +55,7 @@ export default function TermsPageDe() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">5. Pflichten der Nutzer</h2>
           <p className="mb-4">Du verpflichtest dich:</p>
-          <ul className="space-y-2 list-disc list-inside">
+          <ul className="space-y-2 list-disc pl-6">
             <li>die Website nur für rechtmäßige Zwecke zu nutzen</li>
             <li>Informationen von dieser Website nicht verfälscht wiederzugeben</li>
             <li>selbst zu recherchieren, bevor du finanzielle Entscheidungen triffst</li>

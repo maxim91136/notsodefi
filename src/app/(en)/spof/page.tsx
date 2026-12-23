@@ -75,7 +75,7 @@ const getTierInfo = (entry: SPOFEntry, lang: Lang = 'en') => {
 
 const getSpofTypeLabel = (type: SPOFType, lang: Lang = 'en') => {
   switch (type) {
-    case 'none': return lang === 'de' ? 'Keiner' : 'None';
+    case 'none': return lang === 'de' ? 'Keiner erkannt' : 'None identified';
     case 'influence': return lang === 'de' ? 'Einfluss' : 'Influence';
     default: return type;
   }

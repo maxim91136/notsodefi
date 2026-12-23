@@ -206,7 +206,7 @@ export default function ProblemsPageDe() {
               {typeof p.approach === 'string' ? (
                 <p className="text-sm">{p.approach}</p>
               ) : (
-                <ul className="list-disc list-inside space-y-1 text-sm mt-2">
+                <ul className="list-disc pl-6 space-y-1 text-sm mt-2">
                   {p.approach.map((a) => (
                     <li key={a.lead}><strong>{a.lead}</strong> {a.text}</li>
                   ))}
