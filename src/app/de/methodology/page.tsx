@@ -106,7 +106,7 @@ export default function MethodologyPageDe() {
 
           <div>
             <h3 className="text-lg font-semibold text-blue-400 mb-2">Chain Score (A1–A5)</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul className="list-disc space-y-1 pl-6">
               {chainCriteria.map((c) => (
                 <li key={c.id}>
                   <strong>{c.id}:</strong> {c.name} – {c.description.split('.')[0]}.
@@ -117,7 +117,7 @@ export default function MethodologyPageDe() {
 
           <div>
             <h3 className="text-lg font-semibold text-purple-400 mb-2">Control Score (B1–B6)</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul className="list-disc space-y-1 pl-6">
               {controlCriteria.map((c) => (
                 <li key={c.id}>
                   <strong>{c.id}:</strong> {c.name} – {c.description.split('.')[0]}.
@@ -128,7 +128,7 @@ export default function MethodologyPageDe() {
 
           <div>
             <h3 className="text-lg font-semibold text-yellow-400 mb-2">Fairness Score (C1–C3)</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul className="list-disc space-y-1 pl-6">
               {fairnessCriteria.map((c) => (
                 <li key={c.id}>
                   <strong>{c.id}:</strong> {c.name} – {c.description.split('.')[0]}.
@@ -182,7 +182,7 @@ export default function MethodologyPageDe() {
 
           <div className="mt-6 space-y-4">
             <h3 className="text-lg font-semibold">Gewichte der Kategorien</h3>
-            <ul className="list-disc list-inside space-y-1 ml-2">
+            <ul className="list-disc space-y-1 pl-6">
               <li><strong>Chain Score:</strong> A1–A5 gleich gewichtet (je 20 % des Chain Score)</li>
               <li><strong>Control Score:</strong> B1–B6 gleich gewichtet (je rund 16,7 % des Control Score)</li>
               <li><strong>Fairness Score:</strong> C1–C3 gleich gewichtet (je rund 33,3 % des Fairness Score)</li>
@@ -209,7 +209,7 @@ export default function MethodologyPageDe() {
             Bitcoin hat derzeit den höchsten Dreier-DeFi-Score. Das ist ein Ergebnis der Kriterien,
             keine vorab getroffene Entscheidung. Diese Eigenschaften tragen dazu bei:
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
+          <ul className="list-disc space-y-1 pl-6">
             <li>Kein Premine, keine Zuteilung an Risikokapital, keine Stiftungskasse (C1, C2)</li>
             <li>Keine dokumentierte Möglichkeit zum Anhalten oder Zensieren (B5)</li>
             <li>Wenige Änderungen am Protokoll seit dem Start (B6)</li>
@@ -227,7 +227,7 @@ export default function MethodologyPageDe() {
           <p>
             Dezentralisierung ist nicht dasselbe wie Qualität. Bewusst nicht gemessen werden:
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
+          <ul className="list-disc space-y-1 pl-6">
             <li><strong>Kurs / Marktkapitalisierung</strong> – keine Kennzahl für Dezentralisierung</li>
             <li><strong>TVL</strong> – misst Nutzung, nicht Dezentralisierung</li>
             <li><strong>TPS / Leistung</strong> – wird oft gegen Zentralisierung getauscht</li>
@@ -282,7 +282,7 @@ export default function MethodologyPageDe() {
               <p className="text-sm text-white/60 mb-3">
                 Netzwerkzahlen, die täglich über Schnittstellen der jeweiligen Chain abgerufen werden.
               </p>
-              <ul className="list-disc list-inside space-y-1 text-sm">
+              <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>A1</strong> – Nakamoto-Koeffizient</li>
                 <li><strong>A2</strong> – Konzentration bei Validatoren/Minern</li>
                 <li><strong>A3</strong> – Unabhängigkeit der Clients</li>
@@ -298,7 +298,7 @@ export default function MethodologyPageDe() {
                 Dafür braucht es menschliches Urteil. Keine Schnittstelle kann sagen, ob eine Stiftung eine Chain anhalten kann.
                 Jede Einschätzung ist mit Quellen und Begründung dokumentiert.
               </p>
-              <ul className="list-disc list-inside space-y-1 text-sm">
+              <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>B1</strong> – Zugriff durch Unternehmen oder Stiftung – Wer steuert Roadmap, Einstellungen, Marketing?</li>
                 <li><strong>B2</strong> – Eigentum am Repository – Analyse der GitHub-Beitragenden, Verteilung der Merge-Rechte</li>
                 <li><strong>B3</strong> – Kontrolle über Marke und Frontend – Domain-Eigentum, offizielle Apps, Alternativen</li>
@@ -314,7 +314,7 @@ export default function MethodologyPageDe() {
               <p className="text-sm text-white/60 mb-3">
                 Historische und aktuelle Verteilungsdaten. Überprüfbar anhand von Tokenomics-Quellen.
               </p>
-              <ul className="list-disc list-inside space-y-1 text-sm">
+              <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>C1</strong> – Premine in % – historisch, überprüfbar (Messari, Dokumentation, Blockchain-Explorer)</li>
                 <li><strong>C2</strong> – Token-Konzentration – aktuelle Bestände der Insider (On-Chain-Daten, Etherscan usw.)</li>
                 <li><strong>C3</strong> – Kontrolle über die Governance – Verteilung der Stimmrechte (Snapshot, Governance-Dashboards)</li>
@@ -336,7 +336,7 @@ export default function MethodologyPageDe() {
           <p className="mt-6">
             Bei Einschätzungen gehören zu jedem Wert:
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
+          <ul className="list-disc space-y-1 pl-6">
             <li>Quellenlinks mit Datum</li>
             <li>Die Begründung für die jeweilige Wertung</li>
             <li>Bekannte Grenzen und Vorbehalte</li>
@@ -368,7 +368,7 @@ export default function MethodologyPageDe() {
             Das Modell ist eine Annäherung. Dezentralisierung ist ein Spektrum, kein Entweder-oder.
             Einige Vorbehalte:
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-2">
+          <ul className="list-disc space-y-1 pl-6">
             <li>Die Daten werden regelmäßig aktualisiert – Momentaufnahmen, keine Echtzeit</li>
             <li>Manche Kriterien brauchen eine manuelle Einschätzung (Eigentum an der Marke, Dynamik der Governance)</li>
             <li>Es können neue Angriffswege entstehen, die die Kriterien nicht erfassen</li>

@@ -189,7 +189,7 @@ export default function ProblemsPage() {
           </div>
           <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
             <h4 className="font-semibold text-green-400 mb-2">Possible Approaches</h4>
-            <ul className="list-disc list-inside space-y-1 text-sm mt-2">
+            <ul className="list-disc pl-6 space-y-1 text-sm mt-2">
               <li><strong>Reward Vesting:</strong> Rewards locked over time. On reorg, attacker loses unvested rewards.</li>
               <li><strong>Reorg Penalty:</strong> Quadratically scaling costs for deep reorgs.</li>
               <li><strong>Absolute Finality:</strong> After X time, nodes reject reorgs.</li>

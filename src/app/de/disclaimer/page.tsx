@@ -20,7 +20,7 @@ export default function DisclaimerPageDe() {
           </p>
           <div className="mb-4">
             <p className="font-semibold text-white mb-2">Diese Website:</p>
-            <ul className="space-y-2 list-disc list-inside">
+            <ul className="space-y-2 list-disc pl-6">
               <li>bietet Bildungsanalysen, keine Tatsachenfeststellungen</li>
               <li>drückt Meinungen aus, die auf der Auslegung öffentlicher Daten beruhen</li>
               <li>bietet ein Modell zur Bewertung von Dezentralisierung, keine Anlageempfehlung</li>
@@ -29,7 +29,7 @@ export default function DisclaimerPageDe() {
           </div>
           <div>
             <p className="font-semibold text-white mb-2">Diese Website bietet nicht:</p>
-            <ul className="space-y-2 list-disc list-inside">
+            <ul className="space-y-2 list-disc pl-6">
               <li>Finanz-, Anlage-, Rechts- oder Steuerberatung</li>
               <li>Empfehlungen, eine Kryptowährung oder einen Token zu kaufen, zu verkaufen oder zu halten</li>
               <li>Vorwürfe von Betrug, Rechtswidrigkeit oder Fehlverhalten</li>
@@ -59,7 +59,7 @@ export default function DisclaimerPageDe() {
             Der Dreier-DeFi-Score auf NotSoDeFi gibt die Einschätzung der Methodik zu Faktoren der Dezentralisierung wieder. Er steht
             nicht für:
           </p>
-          <ul className="space-y-2 list-disc list-inside mb-4">
+          <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>die Gesamtqualität oder das Potenzial eines Projekts</li>
             <li>Anlageempfehlungen</li>
             <li>Vorwürfe von Fehlverhalten</li>
@@ -77,7 +77,7 @@ export default function DisclaimerPageDe() {
             Mit dem Rechner und dem KI-Prompt kann jede und jeder ein Projekt selbst nach der Methodik einschätzen. Das ist
             ein Werkzeug, keine Bewertung von NotSoDeFi.
           </p>
-          <ul className="space-y-2 list-disc list-inside mb-4">
+          <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>Der Rechner läuft nur in deinem Browser. Eingaben und Ergebnisse werden nicht gespeichert, nicht übertragen und von NotSoDeFi nicht gesehen.</li>
             <li>Ein selbst berechnetes Ergebnis ist deine eigene Einschätzung. NotSoDeFi prüft, übernimmt und veröffentlicht solche Ergebnisse nicht.</li>
             <li>Wer ein Ergebnis veröffentlicht, ist selbst dafür verantwortlich: Tatsachen nur mit Quelle, Wertungen als Einschätzung, keine Vorwürfe.</li>
@@ -92,7 +92,7 @@ export default function DisclaimerPageDe() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">Keine Haftung</h2>
           <p className="mb-4">NotSoDeFi.com, die Beitragenden, Betreiber und verbundene Personen:</p>
-          <ul className="space-y-2 list-disc list-inside mb-4">
+          <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>übernehmen keine Haftung für Entscheidungen, die auf Grundlage der hier gezeigten Informationen getroffen werden</li>
             <li>geben keine Zusicherung zu Richtigkeit, Verlässlichkeit oder Vollständigkeit der Inhalte</li>
             <li>sind nicht verantwortlich für Verluste, Schäden oder Folgen, die sich aus der Nutzung dieser Seite ergeben</li>
@@ -112,7 +112,7 @@ export default function DisclaimerPageDe() {
           <p className="mb-4">
             Alle Daten stammen aus öffentlich verfügbaren Informationen, unter anderem:
           </p>
-          <ul className="space-y-2 list-disc list-inside mb-4">
+          <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>Blockchain-Explorer und On-Chain-Daten</li>
             <li>Offizielle Dokumentation und Ankündigungen der Projekte</li>
             <li>Öffentliche Governance-Foren und Abstimmungsprotokolle</li>
@@ -159,21 +159,21 @@ export default function DisclaimerPageDe() {
             mit Belegen ein.
           </p>
           <p className="mb-4">Bitte nenne dabei:</p>
-          <ul className="space-y-1 list-disc list-inside mb-4">
+          <ul className="space-y-1 list-disc pl-6 mb-4">
             <li>den betroffenen Inhalt genau</li>
             <li>Belege für deine Korrektur (Links, Dokumentation, On-Chain-Daten)</li>
             <li>deine Verbindung zum Projekt (falls vorhanden)</li>
           </ul>
 
           <h3 className="font-bold text-white mb-2">Was korrigiert wird</h3>
-          <ul className="space-y-1 list-disc list-inside mb-4">
+          <ul className="space-y-1 list-disc pl-6 mb-4">
             <li>Sachfehler (falsche Zahlen, Daten, Zuordnungen)</li>
             <li>Veraltete Angaben, wenn neuere Daten vorliegen</li>
             <li>Falsch zugeordnete Zitate oder Quellen</li>
           </ul>
 
           <h3 className="font-bold text-white mb-2">Was nicht entfernt wird</h3>
-          <ul className="space-y-1 list-disc list-inside">
+          <ul className="space-y-1 list-disc pl-6">
             <li>Zutreffende Angaben, die Projekte als unvorteilhaft empfinden</li>
             <li>Meinungen und Analysen auf Grundlage einer soliden Methodik und öffentlicher Daten</li>
             <li>Wertungen, die nach der dokumentierten Methodik berechnet wurden</li>

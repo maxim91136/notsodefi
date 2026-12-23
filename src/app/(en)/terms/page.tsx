@@ -47,7 +47,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">5. User Responsibilities</h2>
           <p className="mb-4">You agree to:</p>
-          <ul className="space-y-2 list-disc list-inside">
+          <ul className="space-y-2 list-disc pl-6">
             <li>Use the Website for lawful purposes only</li>
             <li>Not misrepresent information from this Website</li>
             <li>Conduct your own research before making financial decisions</li>
