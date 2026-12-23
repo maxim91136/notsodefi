@@ -17,7 +17,7 @@ export function answerSentence(p: Pick<Project, 'name' | 'scores' | 'lastUpdated
   const cap = s.killSwitchActive ? ' An active admin kill switch caps the Dreier DeFi Score at 1.0.' : '';
   return (
     `${p.name} has a Dreier DeFi Score of ${s.totalScore.toFixed(1)} out of 10 for decentralization on NotSoDeFi.com ` +
-    `(Chain ${s.chainScore.toFixed(1)}, Control ${s.controlScore.toFixed(1)}, Fairness ${s.fairnessScore.toFixed(1)}; criteria reviewed ${p.lastUpdated}).${cap}`
+    `(Chain ${s.chainScore.toFixed(1)}, Control ${s.controlScore.toFixed(1)}, Fairness ${s.fairnessScore.toFixed(1)}; criteria reviewed ${formatDate(p.lastUpdated)}).${cap}`
   );
 }
 

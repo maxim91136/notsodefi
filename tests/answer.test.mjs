@@ -4,12 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const { answerSentence, projectJsonLd } = await import('../src/lib/answer.ts');
+const { formatDate } = await import('../src/lib/utils/formatting.ts');
 const { projects } = await import('../src/lib/data/projects/index.ts');
 
 test('answer sentence contains name, total and date', () => {
   for (const p of projects) {
     const a = answerSentence(p);
-    assert.ok(a.includes(p.name) && a.includes(p.scores.totalScore.toFixed(1)) && a.includes(p.lastUpdated));
+    assert.ok(a.includes(p.name) && a.includes(p.scores.totalScore.toFixed(1)) && a.includes(formatDate(p.lastUpdated)));
   }
 });
 
