@@ -333,7 +333,8 @@ export default function MethodologyPage() {
                 N/A values indicate genuine absence of a centralization vector (e.g., Bitcoin has no
                 treasury because there is no foundation). Projects cannot score poorly on metrics that
                 do not apply to them – this is intentional, as absence of control structures is
-                itself a form of decentralization.
+                itself a form of decentralization. N/A also stands where there is no reliable source. The criterion
+                on the project page says which of the two applies.
               </p>
             </div>
           </div>

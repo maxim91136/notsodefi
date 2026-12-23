@@ -10,6 +10,10 @@ export const bitcoincashEvidence: ProjectEvidence = {
       en: 'Three mining pools found more than half of the attributed blocks of the last seven days.',
       de: 'Drei Mining-Pools fanden mehr als die Hälfte der zugeordneten Blöcke der letzten sieben Tage.',
     },
+    secondHand: {
+      en: 'The site counts blocks from the blockchain.com explorer.',
+      de: 'Die Seite zählt Blöcke aus dem Explorer von blockchain.com.',
+    },
     sources: [
       { label: 'ASIC Profit, BCH blocks per pool', url: 'https://asicprofit.com/pools/BCH' },
     ],
@@ -21,6 +25,10 @@ export const bitcoincashEvidence: ProjectEvidence = {
     why: {
       en: 'Share of the five largest pools in the attributed blocks. 28.9% of the 1,020 blocks have no known pool; with them in the total it is 59%.',
       de: 'Anteil der fünf größten Pools an den zugeordneten Blöcken. 28,9 % der 1.020 Blöcke haben keinen bekannten Pool; zählt man sie mit, sind es 59 %.',
+    },
+    secondHand: {
+      en: 'The site counts blocks from the blockchain.com explorer.',
+      de: 'Die Seite zählt Blöcke aus dem Explorer von blockchain.com.',
     },
     sources: [
       { label: 'ASIC Profit, BCH blocks per pool', url: 'https://asicprofit.com/pools/BCH' },

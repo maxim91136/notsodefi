@@ -10,8 +10,13 @@ export const etcEvidence: ProjectEvidence = {
       en: 'Two mining pools found more than half of the blocks of one week: F2Pool 45.0%, 2Miners 38.4%.',
       de: 'Zwei Mining-Pools fanden mehr als die Hälfte der Blöcke einer Woche: F2Pool 45,0 %, 2Miners 38,4 %.',
     },
+    secondHand: {
+      en: 'The site counts blocks from the explorer of ETC Desktop. A second list names the same two pools first, in reverse order.',
+      de: 'Die Seite zählt Blöcke aus dem Explorer von ETC Desktop. Eine zweite Liste nennt dieselben zwei Pools zuerst, in umgekehrter Reihenfolge.',
+    },
     sources: [
       { label: 'ASIC Profit, ETC blocks per pool', url: 'https://asicprofit.com/pools/ETC' },
+      { label: 'MiningBoard, ETC pools (second list)', url: 'https://miningboard.com/en/pool-stats/ethereum-classic' },
     ],
   },
   A2: {
@@ -22,8 +27,13 @@ export const etcEvidence: ProjectEvidence = {
       en: 'Share of the five largest pools in 44,780 blocks. Only 0.4% of the blocks have no known pool.',
       de: 'Anteil der fünf größten Pools an 44.780 Blöcken. Nur 0,4 % der Blöcke haben keinen bekannten Pool.',
     },
+    secondHand: {
+      en: 'The site counts blocks from the explorer of ETC Desktop. A second list names the same two pools first, in reverse order.',
+      de: 'Die Seite zählt Blöcke aus dem Explorer von ETC Desktop. Eine zweite Liste nennt dieselben zwei Pools zuerst, in umgekehrter Reihenfolge.',
+    },
     sources: [
       { label: 'ASIC Profit, ETC blocks per pool', url: 'https://asicprofit.com/pools/ETC' },
+      { label: 'MiningBoard, ETC pools (second list)', url: 'https://miningboard.com/en/pool-stats/ethereum-classic' },
     ],
   },
   A3: {
@@ -134,15 +144,16 @@ export const etcEvidence: ProjectEvidence = {
     ],
   },
   C2: {
-    value: 16.7,
+    value: 7.5,
     kind: 'assessed',
     asOf: '2026-12-22',
     why: {
-      en: 'Upper limit: more cannot have stayed with insiders than they were given at the start. New coins have been mined since, so the real share is lower.',
-      de: 'Obergrenze: Mehr als die Zuteilung zum Start kann nicht bei Insidern liegen. Seither wurden neue Coins geschürft, der wahre Anteil ist also kleiner.',
+      en: 'The coins once given to the foundation and early contributors equal about 7.5% of today\'s supply of 159 million, counted as for Ethereum. How much insiders bought in the public sale is not known.',
+      de: 'Die einst an Stiftung und frühe Mitwirkende vergebenen Coins entsprechen rund 7,5 % der heutigen Menge von 159 Millionen, gerechnet wie bei Ethereum. Wie viel Insider beim öffentlichen Verkauf kauften, ist nicht bekannt.',
     },
     sources: [
       { label: 'Galaxy Research, supply since genesis', url: 'https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis' },
+      { label: 'CoinGecko, supply of ETC', url: 'https://coingecko.com/coins/ethereum-classic' },
     ],
   },
   C3: noTokenVotes('2025-12-28'),

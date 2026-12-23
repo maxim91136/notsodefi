@@ -10,6 +10,10 @@ export const moneroEvidence: ProjectEvidence = {
       en: 'Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8%. 18.2% come from other or solo miners and are left out.',
       de: 'Zwei Mining-Pools halten mehr als die Hälfte der zugeordneten Rechenleistung: SupportXMR 30,0 %, Nanopool 19,8 %. 18,2 % kommen von anderen oder einzelnen Minern und bleiben außen vor.',
     },
+    secondHand: {
+      en: 'The pools report these figures themselves. Monero blocks do not show who found them.',
+      de: 'Die Pools melden diese Zahlen selbst. An den Blöcken ist bei Monero nicht zu sehen, wer sie gefunden hat.',
+    },
     sources: [
       { label: 'XMR List, mining pools', url: 'https://xmrlist.com/tools/mining-pools' },
     ],
@@ -21,6 +25,10 @@ export const moneroEvidence: ProjectEvidence = {
     why: {
       en: 'Share of the five largest pools in the attributed hashrate. Measured against the whole network it is 76%. P2Pool, a pool without an operator, is one of the five.',
       de: 'Anteil der fünf größten Pools an der zugeordneten Rechenleistung. Gemessen am ganzen Netz sind es 76 %. P2Pool, ein Pool ohne Betreiber, ist einer der fünf.',
+    },
+    secondHand: {
+      en: 'The pools report these figures themselves. Monero blocks do not show who found them.',
+      de: 'Die Pools melden diese Zahlen selbst. An den Blöcken ist bei Monero nicht zu sehen, wer sie gefunden hat.',
     },
     sources: [
       { label: 'XMR List, mining pools', url: 'https://xmrlist.com/tools/mining-pools' },

@@ -22,7 +22,7 @@ export function GET() {
       url: `https://notsodefi.com/projects/${p.id}`,
       criteria: p.scores.criterionScores.map((c) => {
         const e = evidenceFor(p.id)[c.criterionId];
-        return { id: c.criterionId, value: c.rawValue, score: c.score, basis: e?.kind, asOf: e?.asOf, reason: e?.why.en, sources: e?.sources.map((s) => s.url) };
+        return { id: c.criterionId, value: c.rawValue, score: c.score, basis: e?.kind, asOf: e?.asOf, secondary: e?.secondHand !== undefined, reason: e?.why.en, sources: e?.sources.map((s) => s.url) };
       }),
     })),
   };

@@ -12,8 +12,10 @@ All notable changes to the NotSoDeFi.com Framework.
 - Calculator: a link that carries the entered values. They sit behind the `#` and never reach a server; the page says that such values are not a NotSoDeFi rating.
 
 ### Changed
-- Model 0.3 (rules, reasons and scores before and after: `/methodology`, "Model versions"). All eight networks reviewed again. Weights and formula are unchanged. Bitcoin 7.5 to 7.3, Monero 6.6, Litecoin 6.3 to 6.1, Ethereum 5.6 to 5.9, Dogecoin 6.3 to 5.9, Bitcoin Cash 6.4 to 5.6, Kaspa 6.0 to 5.1, Ethereum Classic 5.8 to 5.0.
+- Model 0.3 (rules, reasons and scores before and after: `/methodology`, "Model versions"). All eight networks reviewed again. The weights are unchanged. Bitcoin 7.5 to 7.3, Monero 6.6, Litecoin 6.3 to 6.1, Ethereum 5.6 to 5.9, Dogecoin 6.3 to 5.9, Bitcoin Cash 6.4 to 5.6, Kaspa 6.0 to 5.1, Ethereum Classic 5.8 to 5.1. The methodology page splits every change into new data, corrected mistakes and new rules.
 - Node counts (A5) of Bitcoin, Litecoin, Dogecoin and Bitcoin Cash now come from the daily measurements.
+- Litecoin's mining pools are read daily from the Litecoin blockchain (litecoinspace.org).
+- Figures that were not read from the network itself are marked as secondary source, on the page and in `scores.json`.
 - Pool values are no longer updated automatically while more than 10 % of the blocks have no known pool.
 
 ### Fixed

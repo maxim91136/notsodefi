@@ -10,6 +10,10 @@ export const dogecoinEvidence: ProjectEvidence = {
       en: 'Two mining pools found more than half of the attributed blocks of one week: F2Pool and ViaBTC. Dogecoin is mined together with Litecoin, so the same pools dominate.',
       de: 'Zwei Mining-Pools fanden mehr als die Hälfte der zugeordneten Blöcke einer Woche: F2Pool und ViaBTC. Dogecoin wird zusammen mit Litecoin geschürft, deshalb dominieren dieselben Pools.',
     },
+    secondHand: {
+      en: 'The site counts a sample of blocks from the Atomic Wallet explorer. No newer count was found.',
+      de: 'Die Seite zählt eine Stichprobe von Blöcken aus dem Explorer von Atomic Wallet. Eine neuere Zählung wurde nicht gefunden.',
+    },
     sources: [
       { label: 'ASIC Profit, DOGE blocks per pool', url: 'https://asicprofit.com/pools/DOGE' },
     ],
@@ -21,6 +25,10 @@ export const dogecoinEvidence: ProjectEvidence = {
     why: {
       en: 'Share of the five largest pools in the attributed blocks. 13.6% of the 5,037 blocks have no known pool; with them in the total it is 83%.',
       de: 'Anteil der fünf größten Pools an den zugeordneten Blöcken. 13,6 % der 5.037 Blöcke haben keinen bekannten Pool; zählt man sie mit, sind es 83 %.',
+    },
+    secondHand: {
+      en: 'The site counts a sample of blocks from the Atomic Wallet explorer. No newer count was found.',
+      de: 'Die Seite zählt eine Stichprobe von Blöcken aus dem Explorer von Atomic Wallet. Eine neuere Zählung wurde nicht gefunden.',
     },
     sources: [
       { label: 'ASIC Profit, DOGE blocks per pool', url: 'https://asicprofit.com/pools/DOGE' },

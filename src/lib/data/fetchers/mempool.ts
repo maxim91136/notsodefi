@@ -4,6 +4,8 @@
  * (checked 2026-12-11: 932 blocks, 1 % unknown; Blockchain.info left so many blocks unattributed that the
  * known pools never reached 50 %). Same derived figures as the Blockchain.info fetcher.
  *
+ * litecoinspace.org runs the same software for Litecoin and answers in the same format (model v0.3).
+ *
  * API: https://mempool.space/docs/api/rest#get-mining-pools
  */
 import { BlockchainFetcher } from './blockchain';
@@ -31,8 +33,8 @@ export function toDistribution(res: MempoolPools): PoolDistribution | null {
 export class MempoolPoolsFetcher extends BlockchainFetcher {
   private cached: Promise<PoolDistribution | null> | null = null;
 
-  constructor() {
-    super({ baseUrl: 'https://mempool.space', rateLimit: 10 });
+  constructor(baseUrl = 'https://mempool.space') {
+    super({ baseUrl, rateLimit: 10 });
   }
 
   /** One request per run; the window argument is ignored (always 7 days). */
@@ -51,4 +53,9 @@ let instance: MempoolPoolsFetcher | null = null;
 export function getMempoolPoolsFetcher(): MempoolPoolsFetcher {
   if (!instance) instance = new MempoolPoolsFetcher();
   return instance;
+}
+
+/** Litecoin pools: same request, read by litecoinspace.org from the Litecoin blockchain itself. */
+export function getLitecoinPoolsFetcher(): MempoolPoolsFetcher {
+  return new MempoolPoolsFetcher('https://litecoinspace.org');
 }

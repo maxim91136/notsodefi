@@ -31,7 +31,7 @@ const ROUTES = [
   })],
   [/bitnodes\.io\/api\/v1\/snapshots\/latest/, () => ({ timestamp: 1765497600, total_nodes: 21000, latest_height: 930000, nodes: NODES })],
   [/bitnodes\.io\/api\/v1\/nodes\/(.+)\//, (m) => nodeStatus(m[1])],
-  [/mempool\.space\/api\/v1\/mining\/pools\/1w/, () => ({
+  [/(mempool\.space|litecoinspace\.org)\/api\/v1\/mining\/pools\/1w/, () => ({
     blockCount: 1000,
     pools: Object.entries(POOLS).filter(([n]) => n !== 'Unknown').map(([name, blockCount]) => ({ name, blockCount })),
   })],

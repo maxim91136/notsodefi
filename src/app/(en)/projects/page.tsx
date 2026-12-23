@@ -26,7 +26,7 @@ export default function ProjectsPage() {
           Chain (technical), Control (governance) and Fairness (premine, token concentration, governance control).
         </p>
         <p>
-          Projects with an admin kill switch are capped at 1.0. Click any project to see all 14 criteria.
+          Projects with an admin kill switch are capped at 1.0. Click any project to see all 14 criteria with reason, date and source.
           This is an educational tool, not financial advice.
         </p>
       </div>

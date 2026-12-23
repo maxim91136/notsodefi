@@ -22,7 +22,7 @@ export default function ProjectsPageDe() {
           Chain (technisch), Control (Governance) und Fairness (Premine, Token-Konzentration, Kontrolle über die Governance).
         </p>
         <p>
-          Projekte mit einem Admin-Kill-Switch werden auf 1,0 begrenzt. Ein Klick auf ein Projekt zeigt alle 14 Kriterien.
+          Projekte mit einem Admin-Kill-Switch werden auf 1,0 begrenzt. Ein Klick auf ein Projekt zeigt alle 14 Kriterien mit Grund, Datum und Quelle.
           Das ist ein Bildungswerkzeug, keine Anlageberatung.
         </p>
       </div>

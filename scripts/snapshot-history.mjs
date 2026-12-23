@@ -14,7 +14,7 @@ export const MAX_DAYS = 800;
 // Measured values that feed the score (model v0.2, node counts since v0.3). Criterion id -> metric key, per project.
 export const AUTO_CRITERIA = {
   bitcoin: { A1: 'nakamotoCoefficient', A2: 'top5PoolConcentration', A5: 'totalNodes' },
-  litecoin: { A5: 'nodes' },
+  litecoin: { A1: 'nakamotoCoefficient', A2: 'top5PoolConcentration', A5: 'nodes' },
   dogecoin: { A5: 'nodes' },
   bitcoincash: { A5: 'nodes' },
 };

@@ -36,7 +36,7 @@ export function CriterionRow({ criterion: base, score, evidence, lang }: Criteri
         <span className="w-7 flex-none font-mono text-sm text-white/60">{criterion.id}</span>
         <span className="min-w-0 flex-1">
           <h4 className="text-[15px] font-medium leading-snug text-white">{criterion.name}</h4>
-          {evidence && <span className="block text-sm leading-snug text-white/70">{valueLine(criterion.id, evidence, lang)}</span>}
+          {evidence && <span className="block text-sm leading-snug text-white/70">{valueLine(criterion.id, evidence, lang)}{evidence.secondHand && (de ? ', Sekundärquelle' : ', secondary source')}</span>}
         </span>
         {value === null ? (
           <span className="flex-none rounded-sm bg-white/5 px-2.5 py-0.5 font-mono text-white/60">{de ? 'k.\u00a0A.' : 'N/A'}</span>
@@ -49,6 +49,11 @@ export function CriterionRow({ criterion: base, score, evidence, lang }: Criteri
         {evidence && (
           <>
             <p className="text-[15px] leading-relaxed text-white/90">{evidence.why[lang]}</p>
+            {evidence.secondHand && (
+              <p className="text-white/80">
+                <strong className="font-medium text-[#e8a07a]">{de ? 'Sekundärquelle.' : 'Secondary source.'}</strong> {evidence.secondHand[lang]}
+              </p>
+            )}
             <p className="text-white/70">
               {KIND[evidence.kind][lang]}, {de ? 'Stand' : 'as of'} {formatDate(evidence.asOf, lang)}
               {evidence.sources.length > 0 && (

@@ -10,8 +10,13 @@ export const kaspaEvidence: ProjectEvidence = {
       en: 'Two mining pools found more than half of the attributed blocks in the sample of one week: F2Pool and Humpool.',
       de: 'Zwei Mining-Pools fanden mehr als die Hälfte der zugeordneten Blöcke in der Stichprobe einer Woche: F2Pool und Humpool.',
     },
+    secondHand: {
+      en: 'The site counts a sample of blocks from the public interface api.kaspa.org. A second list names the same two pools first.',
+      de: 'Die Seite zählt eine Stichprobe von Blöcken aus der öffentlichen Schnittstelle api.kaspa.org. Eine zweite Liste nennt dieselben zwei Pools zuerst.',
+    },
     sources: [
       { label: 'ASIC Profit, KAS blocks per pool', url: 'https://asicprofit.com/pools/KAS' },
+      { label: 'MiningBoard, KAS pools (second list)', url: 'https://miningboard.com/pool-stats/kaspa' },
     ],
   },
   A2: {
@@ -22,8 +27,13 @@ export const kaspaEvidence: ProjectEvidence = {
       en: 'Share of the five largest pools in the attributed blocks. 21.4% of the 2,575 blocks in the sample have no known pool; with them in the total it is 71%.',
       de: 'Anteil der fünf größten Pools an den zugeordneten Blöcken. 21,4 % der 2.575 Blöcke in der Stichprobe haben keinen bekannten Pool; zählt man sie mit, sind es 71 %.',
     },
+    secondHand: {
+      en: 'The site counts a sample of blocks from the public interface api.kaspa.org. A second list names the same two pools first.',
+      de: 'Die Seite zählt eine Stichprobe von Blöcken aus der öffentlichen Schnittstelle api.kaspa.org. Eine zweite Liste nennt dieselben zwei Pools zuerst.',
+    },
     sources: [
       { label: 'ASIC Profit, KAS blocks per pool', url: 'https://asicprofit.com/pools/KAS' },
+      { label: 'MiningBoard, KAS pools (second list)', url: 'https://miningboard.com/pool-stats/kaspa' },
     ],
   },
   A3: {

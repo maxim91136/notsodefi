@@ -10,6 +10,10 @@ export const ethereumEvidence: ProjectEvidence = {
       en: 'Staking operators that together hold more than half of the attributed stake: Lido 21.8%, Binance 7.4%, ether.fi 4.0%. For 39.1% of the stake no operator is known; these shares are left out. Lido itself spreads its stake over many operators.',
       de: 'Staking-Anbieter, die zusammen mehr als die Hälfte des zugeordneten Stakes halten: Lido 21,8 %, Binance 7,4 %, ether.fi 4,0 %. Bei 39,1 % des Stakes ist kein Anbieter bekannt, dieser Teil bleibt außen vor. Lido selbst verteilt seinen Stake auf viele Betreiber.',
     },
+    secondHand: {
+      en: 'The assignment of stake to operators comes from the analyst hildobby on Dune. The share of Lido matches a direct reading of the blockchain (21.7%).',
+      de: 'Die Zuordnung des Stakes zu Anbietern stammt vom Analysten hildobby auf Dune. Der Anteil von Lido deckt sich mit einer direkten Auslesung der Blockchain (21,7 %).',
+    },
     sources: [
       { label: 'Who stakes Ethereum? (Dune data, read Nov 6, 2026)', url: 'https://katemgrey.substack.com/p/who-stakes-ethereum' },
     ],
@@ -22,20 +26,25 @@ export const ethereumEvidence: ProjectEvidence = {
       en: 'Share of the five largest staking operators in the attributed stake. Measured against the whole stake, including the unknown part, it is 40%.',
       de: 'Anteil der fünf größten Staking-Anbieter am zugeordneten Stake. Gemessen am gesamten Stake samt unbekanntem Teil sind es 40 %.',
     },
+    secondHand: {
+      en: 'The assignment of stake to operators comes from the analyst hildobby on Dune. The share of Lido matches a direct reading of the blockchain (21.7%).',
+      de: 'Die Zuordnung des Stakes zu Anbietern stammt vom Analysten hildobby auf Dune. Der Anteil von Lido deckt sich mit einer direkten Auslesung der Blockchain (21,7 %).',
+    },
     sources: [
       { label: 'Who stakes Ethereum? (Dune data, read Nov 6, 2026)', url: 'https://katemgrey.substack.com/p/who-stakes-ethereum' },
     ],
   },
   A3: {
-    value: 4,
+    value: 3,
     kind: 'measured',
     asOf: '2026-12-15',
     why: {
-      en: 'Four independent execution clients with at least 10% of the blocks: Geth 58.2%, Nethermind 19.0%, Reth 11.9%, Besu 10.0%. The best value on this list.',
-      de: 'Vier unabhängige Ausführungs-Clients mit mindestens 10 % der Blöcke: Geth 58,2 %, Nethermind 19,0 %, Reth 11,9 %, Besu 10,0 %. Der beste Wert auf dieser Liste.',
+      en: 'Three independent execution clients clearly above 10%: Geth 58.2%, Nethermind 19.0%, Reth 11.9% of the blocks that name their client (about six in ten). Besu is at the limit with 10.0% and has only 6.6% of the nodes, so it is left out. The best value on this list.',
+      de: 'Drei unabhängige Ausführungs-Clients liegen klar über 10 %: Geth 58,2 %, Nethermind 19,0 %, Reth 11,9 % der Blöcke, die ihren Client nennen (rund sechs von zehn). Besu liegt mit 10,0 % an der Grenze und stellt nur 6,6 % der Nodes, zählt also nicht mit. Der beste Wert auf dieser Liste.',
     },
     sources: [
       { label: 'stake.fish, client diversity Dec 8–15, 2026', url: 'https://blog.stake.fish/ethereum-client-diversity-2026/' },
+      { label: 'Ethernodes, clients by node', url: 'https://ethernodes.org' },
     ],
   },
   A4: {
@@ -55,11 +64,12 @@ export const ethereumEvidence: ProjectEvidence = {
     kind: 'measured',
     asOf: '2026-07',
     why: {
-      en: 'Full nodes found by the Cambridge study.',
-      de: 'Full Nodes, die die Studie aus Cambridge gefunden hat.',
+      en: 'Full nodes found by the Cambridge study. Ethernodes counts about as many (8,204).',
+      de: 'Full Nodes, die die Studie aus Cambridge gefunden hat. Ethernodes zählt ähnlich viele (8.204).',
     },
     sources: [
       { label: 'Cambridge Centre for Alternative Finance, July 2026', url: 'https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/ethereum-after-the-merge-a-change-in-power/' },
+      { label: 'Ethernodes, clients by node', url: 'https://ethernodes.org' },
     ],
   },
   B1: {
@@ -138,11 +148,11 @@ export const ethereumEvidence: ProjectEvidence = {
   },
   C2: {
     value: 10,
-    kind: 'measured',
+    kind: 'assessed',
     asOf: '2026-12-22',
     why: {
-      en: 'Upper limit: the coins once given to the foundation and early contributors equal about 10% of today\'s supply. How many they still hold is not known.',
-      de: 'Obergrenze: Die einst an Stiftung und frühe Mitwirkende vergebenen Coins entsprechen rund 10 % der heutigen Menge. Wie viele davon sie noch halten, ist nicht bekannt.',
+      en: 'The coins once given to the foundation and early contributors equal about 10% of today\'s supply. Many were sold since; the foundation itself holds well under 1%. How much insiders bought in the public sale is not known.',
+      de: 'Die einst an Stiftung und frühe Mitwirkende vergebenen Coins entsprechen rund 10 % der heutigen Menge. Viele wurden seither verkauft, die Stiftung selbst hält deutlich unter 1 %. Wie viel Insider beim öffentlichen Verkauf kauften, ist nicht bekannt.',
     },
     sources: [
       { label: 'Galaxy Research, supply since genesis', url: 'https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis' },

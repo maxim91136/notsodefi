@@ -97,7 +97,7 @@ Some criteria may be N/A depending on the consensus type.
 | Ethereum | ETH | PoS | [Beacon API](https://beaconcha.in) |
 | Ethereum Classic | ETC | PoW | [Blockscout](https://etc.blockscout.com) |
 | Kaspa | KAS | PoW | [Kaspa REST API](https://api.kaspa.org) |
-| Litecoin | LTC | PoW | [Blockchair](https://blockchair.com) |
+| Litecoin | LTC | PoW | [Blockchair](https://blockchair.com) + [litecoinspace.org](https://litecoinspace.org) (mining pools) |
 | Monero | XMR | PoW | [Blockchair](https://blockchair.com) |
 
 Data is fetched daily via GitHub Actions and stored in Cloudflare KV. A second daily workflow (`history.yml`) saves a snapshot of the public numbers into `data/history.json`. If a provider is temporarily unreachable, the last known values are kept and marked as stale instead of being hidden.

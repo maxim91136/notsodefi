@@ -330,7 +330,8 @@ export default function MethodologyPageDe() {
                 „k. A.“ steht dafür, dass es einen Zentralisierungshebel gar nicht gibt (Bitcoin hat zum Beispiel
                 keine Kasse, weil es keine Stiftung gibt). Ein Projekt kann bei Kriterien, die für es nicht gelten,
                 nicht schlecht abschneiden. Das ist Absicht, denn fehlende Kontrollstrukturen sind
-                selbst eine Form von Dezentralisierung.
+                selbst eine Form von Dezentralisierung. „k. A.“ steht auch dort, wo es keine verlässliche Quelle gibt.
+                Welcher Fall vorliegt, steht beim Kriterium auf der Projektseite.
               </p>
             </div>
           </div>

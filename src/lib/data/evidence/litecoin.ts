@@ -5,26 +5,26 @@ export const litecoinEvidence: ProjectEvidence = {
   A1: {
     value: 2,
     kind: 'measured',
-    asOf: '2026-12-22',
+    asOf: '2026-12-23',
     why: {
-      en: 'Two mining pools found more than half of the blocks of the last seven days: F2Pool 37.6%, AntPool 23.1%.',
-      de: 'Zwei Mining-Pools fanden mehr als die Hälfte der Blöcke der letzten sieben Tage: F2Pool 37,6 %, AntPool 23,1 %.',
+      en: 'Two mining pools found more than half of the blocks of the last seven days: F2Pool 37.7%, AntPool 23.3%. Read from the Litecoin blockchain.',
+      de: 'Zwei Mining-Pools fanden mehr als die Hälfte der Blöcke der letzten sieben Tage: F2Pool 37,7 %, AntPool 23,3 %. Ausgelesen aus der Litecoin-Blockchain.',
     },
     sources: [
-      { label: 'ASIC Profit, LTC blocks per pool', url: 'https://asicprofit.com/pools/LTC' },
+      { label: 'litecoinspace.org, blocks per pool, 7 days', url: 'https://litecoinspace.org/api/v1/mining/pools/1w' },
       { label: 'litecoinpool.org, cross-check', url: 'https://www.litecoinpool.org/pools' },
     ],
   },
   A2: {
     value: 89,
     kind: 'measured',
-    asOf: '2026-12-22',
+    asOf: '2026-12-23',
     why: {
-      en: 'Share of the five largest pools in 3,998 blocks. 3.2% of the blocks have no known pool.',
-      de: 'Anteil der fünf größten Pools an 3.998 Blöcken. 3,2 % der Blöcke haben keinen bekannten Pool.',
+      en: 'Share of the five largest pools in 4,000 blocks. 4.2% of the blocks have no known pool.',
+      de: 'Anteil der fünf größten Pools an 4.000 Blöcken. 4,2 % der Blöcke haben keinen bekannten Pool.',
     },
     sources: [
-      { label: 'ASIC Profit, LTC blocks per pool', url: 'https://asicprofit.com/pools/LTC' },
+      { label: 'litecoinspace.org, blocks per pool, 7 days', url: 'https://litecoinspace.org/api/v1/mining/pools/1w' },
       { label: 'litecoinpool.org, cross-check', url: 'https://www.litecoinpool.org/pools' },
     ],
   },

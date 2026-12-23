@@ -23,6 +23,8 @@ export interface Evidence {
   asOf: string;
   why: { en: string; de: string };
   sources: EvidenceSource[];
+  /** Set when the count was not read from the network itself but published by somebody else: where that count comes from. */
+  secondHand?: { en: string; de: string };
 }
 
 export type ProjectEvidence = Record<string, Evidence>;

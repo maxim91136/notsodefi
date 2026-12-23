@@ -39,12 +39,19 @@ test('fetch-btc: nodes from Bitnodes, pools from mempool.space', async () => {
   assert.notEqual(d.fetchStatus, 'failed');
 });
 
+test('fetch-ltc: pools from litecoinspace.org', async () => {
+  const d = await run('fetch-ltc.ts', 'litecoin.json');
+  assert.equal(typeof d.metrics.nakamotoCoefficient, 'number');
+  assert.equal(typeof d.metrics.top5PoolConcentration, 'number');
+  assert.equal(typeof d.metrics.poolUnknownShare, 'number');
+});
+
 test('fetch-eth: beacon chain figures', async () => {
   const d = await run('fetch-eth.ts', 'ethereum.json');
   assert.notEqual(d.fetchStatus, 'failed');
 });
 
-for (const [script, file] of [['fetch-ltc.ts', 'litecoin.json'], ['fetch-doge.ts', 'dogecoin.json'], ['fetch-bch.ts', 'bitcoincash.json'],
+for (const [script, file] of [['fetch-doge.ts', 'dogecoin.json'], ['fetch-bch.ts', 'bitcoincash.json'],
   ['fetch-xmr.ts', 'monero.json'], ['fetch-etc.ts', 'etc.json'], ['fetch-kas.ts', 'kaspa.json']]) {
   test(`${script}: writes ${file}`, async () => {
     const d = await run(script, file);
