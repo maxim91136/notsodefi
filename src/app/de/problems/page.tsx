@@ -221,7 +221,7 @@ export default function ProblemsPageDe() {
       ))}
 
       {/* Conclusion */}
-      <Card>
+      <Card className="mt-10">
         <CardHeader>
           <h3 className="text-lg font-semibold">Fazit</h3>
         </CardHeader>

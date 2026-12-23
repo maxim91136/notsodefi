@@ -396,7 +396,7 @@ export default function ProblemsPage() {
       </Collapse>
 
       {/* Conclusion */}
-      <Card>
+      <Card className="mt-10">
         <CardHeader>
           <h3 className="text-lg font-semibold">Conclusion</h3>
         </CardHeader>
