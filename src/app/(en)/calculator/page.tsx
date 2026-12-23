@@ -1,36 +1,38 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { Card, CardContent, CardHeader, VaultDial } from '@/components/ui';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import {
   getAllCriteria,
   getCriteriaByCategory,
   calculateProjectScores,
+  getScoreFromMapping,
   CATEGORIES,
 } from '@/lib/framework';
+import { bandValue, completeness, inBand, unitOf, valuesFromScores, withValue, type CalcValues } from '@/lib/calculator';
+import { getProjectsByScore } from '@/lib/data';
 import { getScoreTextColor } from '@/lib/utils';
 import { useLang } from '@/components/layout/LangProvider';
 import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
-import { fmt1, localePath, type Lang } from '@/lib/i18n';
+import { fmt1, type Lang } from '@/lib/i18n';
 
 export default function CalculatorPage() {
   const lang = useLang();
   const de = lang === 'de';
   const CAT = de ? CATEGORIES_DE : CATEGORIES;
-  const [values, setValues] = useState<Record<string, number>>({});
+  const [values, setValues] = useState<CalcValues>({});
 
   const chainCriteria = getCriteriaByCategory('chain');
   const controlCriteria = getCriteriaByCategory('control');
   const fairnessCriteria = getCriteriaByCategory('fairness');
 
-  const handleChange = (id: string, value: number) => {
-    setValues((prev) => ({ ...prev, [id]: value }));
-  };
+  const handleChange = (id: string, value: number | null) => setValues((prev) => withValue(prev, id, value));
+  const projects = getProjectsByScore();
 
   const scores = calculateProjectScores(values);
-  const hasAnyValue = Object.keys(values).length > 0;
+  const { rated, total, enough } = completeness(values, getAllCriteria());
+  const hasAnyValue = rated > 0;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -38,9 +40,36 @@ export default function CalculatorPage() {
       <h1 className="text-4xl font-bold mb-4">{de ? 'Rechner für den Dreier-DeFi-Score' : 'Dreier DeFi Score Calculator'}</h1>
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Gib für jedes Kriterium den Rohwert ein und berechne den Dreier-DeFi-Score. Die Werte aktualisieren sich sofort.'
-          : 'Enter raw values for each criterion to calculate the Dreier DeFi Score. Scores update in real time.'}
+          ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sofort mit. Was nicht zutrifft oder keine Quelle hat, bleibt leer und zählt nicht.'
+          : 'Tap the band that fits each criterion, or enter the exact value. The result updates right away. Leave empty what does not apply or has no source; it does not count.'}
       </p>
+
+      <div className="safe mb-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <label className="flex flex-col gap-1.5 text-sm text-white/80 sm:flex-row sm:items-center sm:gap-3">
+          {de ? 'Zum Vergleich mit Werten starten von' : 'Start from the values of'}
+          <select
+            value=""
+            onChange={(e) => {
+              const p = projects.find((x) => x.id === e.target.value);
+              if (p) setValues(valuesFromScores(p.scores.criterionScores));
+            }}
+            className="min-h-11 rounded-sm border border-white/20 bg-[#1b140d] px-3 text-base text-white sm:text-sm"
+          >
+            <option value="">{de ? 'Projekt wählen …' : 'Choose a project …'}</option>
+            {projects.map((p) => (
+              <option key={p.id} value={p.id}>{p.name}</option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          onClick={() => setValues({})}
+          disabled={!hasAnyValue}
+          className="btn-ghost min-h-11 rounded-sm px-4 text-sm font-semibold disabled:opacity-40"
+        >
+          {de ? 'Alles leeren' : 'Clear all'}
+        </button>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Input Forms */}
@@ -79,9 +108,7 @@ export default function CalculatorPage() {
           <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-black/90 backdrop-blur px-4 py-3" aria-live="polite">
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="font-mono text-white/70">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</span>
-              <span className="text-white/50 text-xs">
-                Chain {fmt1(lang, scores.chainScore)} · Control {fmt1(lang, scores.controlScore)} · Fairness {fmt1(lang, scores.fairnessScore)}
-              </span>
+              <span className="text-xs text-white/50">{rated} / {total}</span>
               <span className={`font-mono text-xl font-semibold ${getScoreTextColor(scores.totalScore)}`}>{fmt1(lang, scores.totalScore)}</span>
             </div>
           </div>
@@ -113,6 +140,14 @@ export default function CalculatorPage() {
                           : 'Your own estimate with the NotSoDeFi toolkit, not a NotSoDeFi rating.'}
                       </p>
                     </div>
+                    <p className="text-center text-sm text-white/70">
+                      {de ? `${rated} von ${total} Kriterien bewertet.` : `${rated} of ${total} criteria rated.`}
+                      {!enough && (
+                        <span className="mt-1 block text-yellow-400">
+                          {de ? 'Noch unvollständig: Jede Kategorie braucht mindestens die Hälfte ihrer Kriterien.' : 'Still incomplete: each category needs at least half of its criteria.'}
+                        </span>
+                      )}
+                    </p>
                     <div className="space-y-3">
                       <ScoreRow label="Chain" score={scores.chainScore} color="blue" lang={lang} />
                       <ScoreRow
@@ -136,7 +171,7 @@ export default function CalculatorPage() {
                   </>
                 ) : (
                   <p className="text-sm text-white/40 text-center py-8">
-                    {de ? 'Gib Werte ein, um den Dreier-DeFi-Score zu sehen' : 'Enter values to see the Dreier DeFi Score'}
+                    {de ? 'Noch leer. Tippe eine Stufe an, und dein Tresor erscheint hier' : 'Still empty. Tap a band and your vault appears here'}
                   </p>
                 )}
               </CardContent>
@@ -162,7 +197,7 @@ function CriteriaForm({
   description: string;
   criteria: ReturnType<typeof getAllCriteria>;
   values: Record<string, number>;
-  onChange: (id: string, value: number) => void;
+  onChange: (id: string, value: number | null) => void;
   color: 'blue' | 'purple' | 'green';
 }) {
   const de = lang === 'de';
@@ -183,61 +218,65 @@ function CriteriaForm({
         <h2 className={`font-semibold ${textColors[color]}`}>{title}</h2>
         <p className="text-sm text-white/50">{description}</p>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className="!py-1 max-sm:!px-4">
         {criteria.map((base) => {
           const criterion = localizeCriterion(base, lang);
+          const v = values[criterion.id];
+          const scored = v === undefined ? undefined : getScoreFromMapping(v, criterion.mappings);
           return (
-          <div key={criterion.id} className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-white/50 bg-white/5 px-2 py-0.5 rounded">
-                {criterion.id}
-              </span>
-              <label htmlFor={`calc-${criterion.id}`} className="font-medium text-white">{criterion.name}</label>
-            </div>
-            <p className="text-sm text-white/50">{criterion.description}</p>
-            <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
-              <div className="relative flex-none">
+          <details key={criterion.id} open={criterion.id === 'A1' || undefined} className="group border-b border-white/10 last:border-0">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-2.5 hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+              <span className="w-7 flex-none font-mono text-sm text-white/60">{criterion.id}</span>
+              <h3 id={`calc-${criterion.id}-name`} className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-white">{criterion.name}</h3>
+              {scored !== undefined && (
+                <span className={`flex-none font-mono font-bold ${getScoreTextColor(scored)}`}>{fmt1(lang, scored)}</span>
+              )}
+              <span aria-hidden="true" className="w-4 flex-none text-center font-mono text-lg text-[#e8b85a] transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="space-y-3 pb-5">
+            <p className="text-sm text-white/70">{criterion.description}</p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+              <div className="flex flex-none items-center gap-2 sm:w-40 sm:flex-col sm:items-start sm:gap-1">
                 <input
                   id={`calc-${criterion.id}`}
+                  aria-labelledby={`calc-${criterion.id}-name`}
+                  aria-describedby={`calc-${criterion.id}-unit`}
                   inputMode="decimal"
                   type="number"
                   min="0"
-                  max={criterion.mappings[criterion.mappings.length - 1]?.max ?? 100}
-                  step="1"
+                  step="any"
                   value={values[criterion.id] ?? ''}
-                  onChange={(e) => {
-                    const val = parseFloat(e.target.value);
-                    if (!isNaN(val) && val >= 0) {
-                      onChange(criterion.id, val);
-                    } else if (e.target.value === '') {
-                      onChange(criterion.id, 0);
-                    }
-                  }}
-                  className={`w-24 px-3 py-2 bg-white/5 border rounded-lg text-white focus:outline-none ${
-                    values[criterion.id] !== undefined && values[criterion.id] < 0
-                      ? 'border-red-500/50 focus:border-red-500'
-                      : 'border-white/10 focus:border-white/30'
-                  }`}
-                  placeholder={de ? 'Wert' : 'Value'}
+                  onChange={(e) => onChange(criterion.id, e.target.value === '' ? null : parseFloat(e.target.value))}
+                  className="min-h-11 w-28 rounded-sm border border-white/20 bg-[#1b140d] px-3 font-mono text-white"
+                  placeholder="–"
                 />
+                <span id={`calc-${criterion.id}-unit`} className="text-xs text-white/60">{unitOf(criterion.id, lang)}</span>
               </div>
-              <ul className="flex-1 grid gap-1 text-xs text-white/45" aria-label={de ? 'Stufen' : 'Bands'}>
-                {criterion.mappings.map((m, i) => {
-                  const v = values[criterion.id];
-                  const hit = v !== undefined && v >= m.min && v < m.max;
+              <div className="grid flex-1 gap-1" role="group" aria-label={`${criterion.name}: ${de ? 'Stufen' : 'bands'}`}>
+                {criterion.mappings.map((m) => {
+                  const hit = inBand(values[criterion.id], m, criterion.mappings);
                   const sc = Array.isArray(m.score)
                     ? `${fmt1(lang, Math.min(...m.score))}–${fmt1(lang, Math.max(...m.score))}`
                     : fmt1(lang, m.score);
                   return (
-                    <li key={i} className={`flex justify-between gap-3 rounded px-2 py-0.5 ${hit ? 'bg-white/10 text-white' : ''}`}>
+                    <button
+                      key={m.min}
+                      type="button"
+                      aria-pressed={hit}
+                      onClick={() => onChange(criterion.id, hit ? null : bandValue(m))}
+                      className={`flex min-h-11 items-center justify-between gap-3 rounded-sm border px-3 py-1 text-left text-sm transition-colors sm:min-h-8 ${
+                        hit ? 'border-[#e8b85a] bg-[#e8b85a]/15 text-white' : 'border-white/10 text-white/80 hover:border-[#e8b85a]/60'
+                      }`}
+                    >
                       <span>{m.label}</span>
-                      <span className="font-mono tabular-nums flex-none">{sc}</span>
-                    </li>
+                      <span className="flex-none font-mono tabular-nums">{sc}</span>
+                    </button>
                   );
                 })}
-              </ul>
+              </div>
             </div>
-          </div>
+            </div>
+          </details>
           );
         })}
       </CardContent>

@@ -28,6 +28,7 @@ Live: **[notsodefi.com](https://notsodefi.com)**
 - **[Learn](https://notsodefi.com/learn)** - Beginner guide with an interactive Nakamoto coefficient game
 - **[History](https://notsodefi.com/history)** - Daily snapshots of the public network numbers (`data/history.json`), trend charts on every project page, and an [Atom feed](https://notsodefi.com/feed.xml)
 - **Embeddable badges** - `https://notsodefi.com/badge/<project>.svg`, with copy-paste snippets on every project page
+- **[Calculator](https://notsodefi.com/calculator)** - Rate any coin yourself: tap a band or enter a value, start from the values of a listed project; everything stays in your browser
 - **Finder** - Rank the projects with your own weights for network, control and fair launch (a personal view; the official score stays unchanged)
 - **Filter & Search** - By category, consensus type, or name
 - **[Known Problems](https://notsodefi.com/problems)** - Documented limitations across all blockchain systems
@@ -47,7 +48,7 @@ How few hosting providers would have to fail before half of a network is gone? M
 
 ## Design
 
-Version 2.0 gives the site a measuring-instrument look in the Dreier Labs style: aubergine wall, cream ink, chrome edges, analog gauges for the scores (a hammer-head pointer on a 0 to 10 dial) and segment readouts. IBM Plex Mono (titles, numbers) and IBM Plex Sans (text) are bundled with the app via `@fontsource`, so no third-party font host is contacted. The design tokens live in `src/app/globals.css`; the logo mark and the panel header image are `public/logo-mark.svg` and `public/panel.svg`. Text on the dark ground keeps a contrast of at least 4.5 : 1.
+The look is called "Tresor" (vault): every project is a vault, the score is its dial. Warm black, parchment and brass; Instrument Serif for large headings, Inter for text, JetBrains Mono for numbers and labels. All fonts are bundled via `@fontsource`, so no third-party font host is contacted. The design tokens and the mapping of the utility colours to this palette live in `src/app/globals.css`. One colour scale for every score: green from 7, yellow from 4, red below. Text on the dark ground keeps a contrast of at least 4.5 : 1.
 
 ## The Framework
 
@@ -90,7 +91,7 @@ Some criteria may be N/A depending on the consensus type.
 
 | Chain | Symbol | Consensus | Data Source |
 |-------|--------|-----------|-------------|
-| Bitcoin | BTC | PoW | [Bitnodes](https://bitnodes.io) + [Blockchain.info](https://blockchain.info) |
+| Bitcoin | BTC | PoW | [Bitnodes](https://bitnodes.io) + [mempool.space](https://mempool.space) (mining pools) |
 | Bitcoin Cash | BCH | PoW | [Blockchair](https://blockchair.com) |
 | Dogecoin | DOGE | PoW | [Blockchair](https://blockchair.com) |
 | Ethereum | ETH | PoS | [Beacon API](https://beaconcha.in) |
@@ -118,7 +119,7 @@ npm run dev
 # Build for production
 npm run build
 
-# Run the tests (scoring formula; needs Node >= 22.15)
+# Run the tests (needs Node >= 22.15)
 npm test
 
 # Create a release
@@ -127,7 +128,7 @@ npm test
 
 Releases are created by GitHub itself: raise `VERSION`, add the section to `CHANGELOG.md` and push to `main`. The workflow `.github/workflows/release.yml` then publishes the release (tag `v<VERSION>`) with the changelog text. `scripts/release.sh` remains for a full local release.
 
-Tests live in `tests/` and use the built-in Node test runner (no extra dependencies). They cover the scoring formula in `src/lib/framework` (weights 0.4 / 0.4 / 0.2, the B5 = 0 cap, Bitcoin as the benchmark) and run in CI on every push and pull request.
+Tests live in `tests/` and use the built-in Node test runner (no extra dependencies). They cover the scoring formula, the calculator, the daily data fetchers and history, the Networks pipeline and a server render of every page in both languages, and run in CI on every push and pull request.
 
 ## Project Structure
 
@@ -139,7 +140,7 @@ src/
 │   ├── layout/            # Header, Footer
 │   ├── projects/          # ProjectCard, ProjectTable, Leaderboard
 │   ├── scores/            # Score display components
-│   └── ui/                # Base UI (ScoreRing is the analog gauge)
+│   └── ui/                # Base UI (VaultDial and ScoreRing are the score dials)
 ├── hooks/                  # React hooks (useMetrics)
 └── lib/
     ├── framework/         # Scoring logic & criteria
@@ -149,7 +150,7 @@ src/
     │   └── fetchers/      # API fetcher classes
     └── utils/             # Helper functions
 
-tests/                      # Unit tests for the scoring formula (npm test)
+tests/                      # Tests (npm test)
 
 functions/
 └── api/                    # Cloudflare Pages Functions
@@ -163,7 +164,7 @@ functions/
 - TypeScript
 - Node.js built-in test runner
 - Tailwind CSS 4
-- IBM Plex (self-hosted via @fontsource)
+- Instrument Serif, Inter, JetBrains Mono (self-hosted via @fontsource)
 - Cloudflare Pages + KV
 
 ## Contributing

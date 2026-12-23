@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { Criterion, CriterionScore } from '@/lib/framework';
 import { getScoreTextColor, getScoreBgColor } from '@/lib/utils';
 import { useLang } from '@/components/layout/LangProvider';
@@ -12,52 +11,26 @@ interface CriterionRowProps {
   score?: CriterionScore;
 }
 
+/** One criterion: name and score; opens to the description. Native <details>, so keyboard and screen readers know it. */
 export function CriterionRow({ criterion: base, score }: CriterionRowProps) {
   const lang = useLang();
   const de = lang === 'de';
   const criterion = localizeCriterion(base, lang);
-  const [expanded, setExpanded] = useState(false);
-  const isNA = score?.score === null;
-  const displayScore = score?.score ?? 0;
+  const value = score?.score ?? null;
 
   return (
-    <div
-      className="flex items-start gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
-      onClick={() => setExpanded(!expanded)}
-      title={expanded ? (de ? 'Zum Einklappen klicken' : 'Click to collapse') : (de ? 'Zum Ausklappen der Beschreibung klicken' : 'Click to expand description')}
-    >
-      {/* ID Badge */}
-      <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
-        <span className="text-sm font-mono font-medium text-white/70">
-          {criterion.id}
-        </span>
-      </div>
-
-      {/* Content */}
-      <div className="flex-1 min-w-0">
-        <h4 className="font-medium text-white">{criterion.name}</h4>
-        <p className={`mt-1 text-sm text-white/50 ${expanded ? '' : 'line-clamp-2'}`}>
-          {criterion.description}
-        </p>
-        {!expanded && (
-          <span className="text-xs text-white/30 mt-1 inline-block">{de ? 'Mehr anzeigen' : 'Show more'}</span>
+    <details className="group border-b border-white/10 last:border-0">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-1 py-2.5 hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+        <span className="w-7 flex-none font-mono text-sm text-white/60">{criterion.id}</span>
+        <h3 className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-white">{criterion.name}</h3>
+        {value === null ? (
+          <span className="flex-none rounded-sm bg-white/5 px-2.5 py-0.5 font-mono text-white/60">{de ? 'k. A.' : 'N/A'}</span>
+        ) : (
+          <span className={`flex-none rounded-sm px-2.5 py-0.5 font-mono font-bold ${getScoreBgColor(value)} ${getScoreTextColor(value)}`}>{fmt1(lang, value)}</span>
         )}
-      </div>
-
-      {/* Score */}
-      {isNA ? (
-        <div className="flex-shrink-0 px-3 py-1 rounded-lg bg-white/5">
-          <span className="text-lg font-bold text-white/30">{de ? 'k. A.' : 'N/A'}</span>
-        </div>
-      ) : (
-        <div
-          className={`flex-shrink-0 px-3 py-1 rounded-lg ${getScoreBgColor(displayScore)}`}
-        >
-          <span className={`text-lg font-bold ${getScoreTextColor(displayScore)}`}>
-            {fmt1(lang, displayScore)}
-          </span>
-        </div>
-      )}
-    </div>
+        <span aria-hidden="true" className="w-3 flex-none text-center font-mono text-[#e8b85a] transition-transform group-open:rotate-45">+</span>
+      </summary>
+      <p className="pb-4 pl-11 pr-1 text-sm text-white/70">{criterion.description}</p>
+    </details>
   );
 }

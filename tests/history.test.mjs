@@ -50,8 +50,8 @@ test('series, metrics and day-to-day changes', () => {
 
 test('formatMetricValue', () => {
   assert.equal(formatMetricValue('totalNodes', 22303), '22,303');
-  assert.equal(formatMetricValue('cloudPercentage', 41.26), '41.3 %');
-  assert.equal(formatMetricValue('hashrate24h', 2.352e15), '2.35 PH/s');
-  assert.equal(formatMetricValue('hashrate', 225, 'de', 'kaspa'), '225,00 PH/s');
-  assert.equal(formatMetricValue('difficulty', 695096798700), '695.10 G');
+  assert.equal(formatMetricValue('cloudPercentage', 41.26), '41.3\u00a0%');
+  assert.equal(formatMetricValue('hashrate24h', 2.352e15), '2.35\u00a0PH/s');
+  assert.equal(formatMetricValue('hashrate', 225, 'de', 'kaspa'), '225,00\u00a0PH/s');
+  assert.equal(formatMetricValue('difficulty', 695096798700), '695.10\u00a0G');
 });

@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader } from '@/components/ui';
 import { formatDate } from '@/lib/utils/formatting';
 import { WATCHED } from '@/lib/changes';
-import { formatMetricValue, historyDates, metricsFor, seriesFor } from '@/lib/history';
+import { formatMetricValue, historyDates, metricsFor, seriesFor, sourceChangeNote } from '@/lib/history';
 import { Sparkline } from './Sparkline';
 import { tr } from '@/lib/i18n/de-labels';
 import type { Lang } from '@/lib/i18n';
@@ -13,6 +13,7 @@ export function TrendCard({ projectKey, lang = 'en' }: { projectKey: string; lan
   if (metrics.length === 0) return null;
   const dates = historyDates();
   const first = dates[0];
+  const note = sourceChangeNote(projectKey, lang);
 
   return (
     <Card className="mb-8">
@@ -23,7 +24,7 @@ export function TrendCard({ projectKey, lang = 'en' }: { projectKey: string; lan
         </p>
       </CardHeader>
       <CardContent>
-        <ul className="divide-y divide-white/10">
+        <ul className="divide-y divide-white/10 wide-list">
           {metrics.map((m) => {
             const series = seriesFor(projectKey, m);
             const last = series[series.length - 1];
@@ -36,7 +37,7 @@ export function TrendCard({ projectKey, lang = 'en' }: { projectKey: string; lan
                 </div>
                 {series.length >= 2 ? (
                   <div className="text-right">
-                    <Sparkline points={series} label={`${tr(lang, WATCHED[m].label)}, ${firstPoint.date} ${de ? 'bis' : 'to'} ${last.date}`} />
+                    <Sparkline points={series} label={`${tr(lang, WATCHED[m].label)}, ${formatDate(firstPoint.date, lang)} ${de ? 'bis' : 'to'} ${formatDate(last.date, lang)}`} />
                     <p className="text-xs text-white/40">
                       {formatMetricValue(m, firstPoint.value, lang, projectKey)} → {formatMetricValue(m, last.value, lang, projectKey)}
                     </p>
@@ -48,6 +49,7 @@ export function TrendCard({ projectKey, lang = 'en' }: { projectKey: string; lan
             );
           })}
         </ul>
+        {note && <p className="mt-3 text-xs text-white/60">{note}</p>}
       </CardContent>
     </Card>
   );

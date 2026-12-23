@@ -8,6 +8,7 @@ import { localePath, type Lang } from '@/lib/i18n';
 type Verdict = 'broken' | 'pending' | 'delivered' | 'never_promised' | 'honest';
 
 interface PromiseEntry {
+  id: string;
   project: string;
   symbol: string;
   promise: string;
@@ -22,15 +23,18 @@ const promisesData: PromiseEntry[] = [
   // DELIVERED - Actually decentralized (rare)
   {
     project: 'Bitcoin',
+    id: 'bitcoin',
     symbol: 'BTC',
     de: { promise: 'Elektronisches Bargeld von Teilnehmer zu Teilnehmer', currentState: 'Eingelöst. Satoshi ist verschwunden. Wirklich dezentral.' },
     promise: 'Peer-to-peer electronic cash',
+    source: 'https://bitcoin.org/bitcoin.pdf',
     date: '2009',
     currentState: 'Delivered. Satoshi disappeared. Truly decentralized.',
     verdict: 'delivered',
   },
   {
     project: 'Monero',
+    id: 'monero',
     symbol: 'XMR',
     de: { promise: 'Privates, dezentrales Geld', currentState: 'Eingelöst. Keine Stiftung, von der Community getragen.' },
     promise: 'Private, decentralized money',
@@ -40,6 +44,7 @@ const promisesData: PromiseEntry[] = [
   },
   {
     project: 'Litecoin',
+    id: 'litecoin',
     symbol: 'LTC',
     de: { promise: 'Leichtgewichtige Alternative zu Bitcoin', currentState: 'Fairer Start, kein Premine. Lee verkaufte 2017 seinen Anteil, ist aber weiterhin Direktor der Stiftung.' },
     promise: 'Lightweight Bitcoin alternative',
@@ -49,6 +54,7 @@ const promisesData: PromiseEntry[] = [
   },
   {
     project: 'Dogecoin',
+    id: 'dogecoin',
     symbol: 'DOGE',
     de: { promise: 'Eine unterhaltsame, von der Community getragene Kryptowährung', currentState: 'Meme-Coin mit fairem Start. Keine Kontrolle durch eine Stiftung.' },
     promise: 'Fun, community-driven cryptocurrency',
@@ -58,6 +64,7 @@ const promisesData: PromiseEntry[] = [
   },
   {
     project: 'Bitcoin Cash',
+    id: 'bitcoincash',
     symbol: 'BCH',
     de: { promise: 'Elektronisches Bargeld von Teilnehmer zu Teilnehmer', currentState: 'Der Fork hat das Versprechen größerer Blöcke eingelöst. Von der Community getragen.' },
     promise: 'Peer-to-peer electronic cash',
@@ -67,15 +74,18 @@ const promisesData: PromiseEntry[] = [
   },
   {
     project: 'Kaspa',
+    id: 'kaspa',
     symbol: 'KAS',
     de: { promise: 'Proof-of-Work mit fairem Start', currentState: 'Gründer: „Kaspa is neither attempting nor pretending to be a fair launch coin.“ Das früh von Risikokapital finanzierte Entwicklerteam schürfte beim Start mit Kapitalvorsprung rund 3 %.' },
     promise: 'Fair launch PoW',
+    source: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b',
     date: '2021',
     currentState: 'Founder: “Kaspa is neither attempting nor pretending to be a fair launch coin.” Early VC-backed development team mined ~3% at launch with capital advantage.',
     verdict: 'honest',
   },
   {
     project: 'Ethereum Classic',
+    id: 'etc',
     symbol: 'ETC',
     de: { promise: 'Unveränderliche Fortsetzung von Ethereum', currentState: 'Die ursprüngliche Chain nach dem DAO-Fork weitergeführt. Keine Kontrolle durch eine Stiftung.' },
     promise: 'Immutable Ethereum continuation',
@@ -85,6 +95,7 @@ const promisesData: PromiseEntry[] = [
   },
   {
     project: 'Ethereum',
+    id: 'ethereum',
     symbol: 'ETH',
     de: { promise: 'Weltcomputer', currentState: 'Teilweise eingelöst. Die Gründungsstiftung behält Einfluss, ihre Rolle wird aber kleiner.' },
     promise: 'World computer',
@@ -94,7 +105,7 @@ const promisesData: PromiseEntry[] = [
   },
 ];
 
-const VERDICT_DE: Record<string, string> = { 'TIMELINE PASSED': 'FRIST VERSTRICHEN', 'IN PROGRESS': 'IN ARBEIT', DELIVERED: 'EINGELÖST', 'NO COMMITMENT': 'KEINE ZUSAGE', UNKNOWN: 'UNBEKANNT' };
+const VERDICT_DE: Record<string, string> = { 'Timeline passed': 'Frist verstrichen', 'In progress': 'In Arbeit', Delivered: 'Eingelöst', 'No promise': 'Kein Versprechen', Unknown: 'Unbekannt' };
 
 const getVerdictInfo = (verdict: Verdict, lang: Lang = 'en') => {
   const r = getVerdictInfoEn(verdict);
@@ -104,15 +115,15 @@ const getVerdictInfo = (verdict: Verdict, lang: Lang = 'en') => {
 const getVerdictInfoEn = (verdict: Verdict) => {
   switch (verdict) {
     case 'broken':
-      return { label: 'TIMELINE PASSED', icon: '⏰', color: 'text-red-400', bg: 'bg-red-900/20', border: 'border-red-700/50' };
+      return { label: 'Timeline passed', color: 'text-red-400', bg: 'bg-red-900/20', border: 'border-red-700/50' };
     case 'pending':
-      return { label: 'IN PROGRESS', icon: '📋', color: 'text-yellow-400', bg: 'bg-yellow-900/20', border: 'border-yellow-700/50' };
+      return { label: 'In progress', color: 'text-yellow-400', bg: 'bg-yellow-900/20', border: 'border-yellow-700/50' };
     case 'delivered':
-      return { label: 'DELIVERED', icon: '○', color: 'text-green-400', bg: 'bg-green-900/20', border: 'border-green-700/50' };
+      return { label: 'Delivered', color: 'text-green-400', bg: 'bg-green-900/20', border: 'border-green-700/50' };
     case 'honest':
-      return { label: 'NO COMMITMENT', icon: 'ℹ️', color: 'text-gray-400', bg: 'bg-gray-800/50', border: 'border-gray-700/50' };
+      return { label: 'No promise', color: 'text-gray-400', bg: 'bg-gray-800/50', border: 'border-gray-700/50' };
     default:
-      return { label: 'UNKNOWN', icon: '?', color: 'text-gray-400', bg: 'bg-gray-800/50', border: 'border-gray-700/50' };
+      return { label: 'Unknown', color: 'text-gray-400', bg: 'bg-gray-800/50', border: 'border-gray-700/50' };
   }
 };
 
@@ -137,38 +148,40 @@ export default function BrokenPromisesPage() {
   const delivered = filteredData.filter(p => p.verdict === 'delivered');
   const honest = filteredData.filter(p => p.verdict === 'honest');
 
-  const renderTable = (entries: PromiseEntry[], verdictType: Verdict) => {
+  const renderGroup = (entries: PromiseEntry[], verdictType: Verdict) => {
+    if (entries.length === 0) return null;
     const info = getVerdictInfo(verdictType, lang);
     return (
       <div className={`${info.bg} border ${info.border} rounded-lg p-4 mb-6`}>
-        <h2 className={`text-xl font-bold mb-4 ${info.color}`}>
-          {info.icon} {info.label} ({entries.length})
+        <h2 className={`text-xl font-bold mb-2 ${info.color}`}>
+          {info.label} ({entries.length})
         </h2>
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={de ? 'Tabelle, seitlich scrollbar' : 'Table, scrolls sideways'}>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-gray-700">
-                <th className="text-left py-2 px-2 text-gray-400">{de ? 'Projekt' : 'Project'}</th>
-                <th className="text-left py-2 px-2 text-gray-400">{de ? 'Versprechen' : 'Promise'}</th>
-                <th className="text-left py-2 px-2 text-gray-400">{de ? 'Datum' : 'Date'}</th>
-                <th className="text-left py-2 px-2 text-gray-400">{de ? 'Stand heute' : 'Current Reality'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {entries.map((entry) => (
-                <tr key={entry.symbol} className="border-b border-gray-800/50 hover:bg-white/5">
-                  <td className="py-3 px-2">
-                    <span className="font-medium">{entry.project}</span>
-                    <span className="text-gray-500 ml-1">({entry.symbol})</span>
-                  </td>
-                  <td className="py-3 px-2 text-gray-300 italic">{de ? <>&bdquo;{entry.de?.promise ?? entry.promise}&ldquo;</> : <>&ldquo;{entry.promise}&rdquo;</>}</td>
-                  <td className="py-3 px-2 text-gray-500 font-mono text-xs">{entry.date}</td>
-                  <td className="py-3 px-2 text-gray-300">{de && entry.de ? entry.de.currentState : entry.currentState}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className="divide-y divide-white/10 wide-list">
+          {entries.map((entry) => (
+            <li key={entry.symbol} className="grid gap-x-6 gap-y-1 py-3.5 md:grid-cols-[1fr_1.618fr]">
+              <div>
+                <Link href={localePath(lang, `/projects/${entry.id}`)} className="font-medium text-white hover:text-blue-300">
+                  {entry.project} <span className="text-gray-500">({entry.symbol})</span>
+                </Link>
+                <p className="text-sm text-gray-400">
+                  {de ? <>&bdquo;{entry.de?.promise ?? entry.promise}&ldquo;</> : <>&ldquo;{entry.promise}&rdquo;</>}
+                  <span className="font-mono"> · {entry.date}</span>
+                </p>
+              </div>
+              <p className="text-[15px] text-gray-300">
+                {de && entry.de ? entry.de.currentState : entry.currentState}
+                {entry.source && (
+                  <>
+                    {' '}
+                    <a href={entry.source} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-blue-400 hover:text-blue-300 underline">
+                      {de ? 'Quelle' : 'Source'}
+                    </a>
+                  </>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   };
@@ -213,7 +226,7 @@ export default function BrokenPromisesPage() {
           ) : (
             <>
               <strong>Disclaimer:</strong> This page documents publicly stated roadmaps and their current status based on
-              observable data. &ldquo;Broken&rdquo; indicates a stated timeline has passed without delivery – not accusations of intent.
+              observable data. &ldquo;Timeline passed&rdquo; indicates a stated timeline has passed without delivery – not accusations of intent.
               Project structures evolve. This is educational analysis, not financial advice.{' '}
               <a href="https://github.com/maxim91136/notsodefi" target="_blank" rel="noopener noreferrer" className="underline">
                 Submit corrections with evidence
@@ -226,48 +239,42 @@ export default function BrokenPromisesPage() {
       <div className="flex flex-col sm:flex-row gap-4 mb-6">
         <input
           type="text"
-          placeholder={de ? 'Projekt suchen …' : 'Search project...'}
+          aria-label={de ? 'Projekt suchen' : 'Search project'}
+          placeholder={de ? 'Projekt suchen …' : 'Search project …'}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500"
+          className="flex-1 min-h-11 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-base sm:text-sm focus:outline-none focus:border-blue-500"
         />
         <select
           aria-label={de ? 'Nach Stand filtern' : 'Filter by verdict'}
           value={verdictFilter}
           onChange={(e) => setVerdictFilter(e.target.value as Verdict | 'all')}
-          className="bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500"
+          className="min-h-11 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-base sm:text-sm focus:outline-none focus:border-blue-500"
         >
-          <option value="all">{de ? 'Alle Stände' : 'All Status'}</option>
-          <option value="broken">{de ? 'Frist verstrichen' : 'Timeline Passed'}</option>
-          <option value="pending">{de ? 'In Arbeit' : 'In Progress'}</option>
+          <option value="all">{de ? 'Alle Stände' : 'All'}</option>
+          <option value="broken">{de ? 'Frist verstrichen' : 'Timeline passed'}</option>
+          <option value="pending">{de ? 'In Arbeit' : 'In progress'}</option>
           <option value="delivered">{de ? 'Eingelöst' : 'Delivered'}</option>
-          <option value="honest">{de ? 'Keine Zusage' : 'No Commitment'}</option>
+          <option value="honest">{de ? 'Kein Versprechen' : 'No promise'}</option>
         </select>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="bg-red-900/20 border border-red-700/50 rounded-lg p-4 text-center">
-          <div className="text-3xl font-bold text-red-400">{broken.length}</div>
-          <div className="text-sm text-gray-400">{de ? 'Frist verstrichen' : 'Timeline Passed'}</div>
-        </div>
-        <div className="bg-yellow-900/20 border border-yellow-700/50 rounded-lg p-4 text-center">
-          <div className="text-3xl font-bold text-yellow-400">{pending.length}</div>
-          <div className="text-sm text-gray-400">{de ? 'In Arbeit' : 'In Progress'}</div>
-        </div>
-        <div className="bg-green-900/20 border border-green-700/50 rounded-lg p-4 text-center">
-          <div className="text-3xl font-bold text-green-400">{delivered.length}</div>
-          <div className="text-sm text-gray-400">{de ? 'Eingelöst' : 'Delivered'}</div>
-        </div>
-        <div className="bg-gray-800/50 border border-gray-700/50 rounded-lg p-4 text-center">
-          <div className="text-3xl font-bold text-gray-400">{honest.length}</div>
-          <div className="text-sm text-gray-400">{de ? 'Keine Zusage' : 'No Commitment'}</div>
-        </div>
+      <div className="mb-8 flex gap-3 sm:gap-4">
+        {([['pending', pending], ['delivered', delivered], ['honest', honest], ['broken', broken]] as const).filter(([, list]) => list.length > 0).map(([key, list]) => {
+          const info = getVerdictInfo(key, lang);
+          return (
+            <div key={key} className={`${info.bg} border ${info.border} flex-1 rounded-lg p-3 text-center sm:p-4`}>
+              <div className={`text-3xl font-bold ${info.color}`}>{list.length}</div>
+              <div className="text-sm leading-tight text-gray-400">{info.label}</div>
+            </div>
+          );
+        })}
       </div>
 
-      {renderTable(broken, 'broken')}
-      {renderTable(pending, 'pending')}
-      {renderTable(delivered, 'delivered')}
-      {renderTable(honest, 'honest')}
+      {renderGroup(broken, 'broken')}
+      {renderGroup(pending, 'pending')}
+      {renderGroup(delivered, 'delivered')}
+      {renderGroup(honest, 'honest')}
 
       <div className="mt-12 p-8 bg-gray-800/50 border border-gray-700/50 rounded-lg text-center">
         <p className="text-lg md:text-xl font-medium text-gray-300">

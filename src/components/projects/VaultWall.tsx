@@ -12,7 +12,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
   const de = lang === 'de';
   const ranked = getProjectsByScore('totalScore', 'desc');
   return (
-    <ol className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 [&>li]:max-w-none [&>li+li]:mt-0">
+    <ol className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 wide-list">
       {ranked.map((p, i) => {
         const s = p.scores;
         return (
@@ -59,7 +59,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
           </li>
         );
       })}
-      <li>
+      <li className={ranked.length % 2 === 0 ? 'max-lg:col-span-2' : undefined}>
         <Link
           href={localePath(lang, '/calculator')}
           className="safe safe-mine grid h-full items-center gap-1.5 px-2.5 pt-3.5 pb-2.5 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"

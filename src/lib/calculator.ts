@@ -1,0 +1,71 @@
+/** Helpers of the calculator page: units, band values, completeness. Pure functions, tested. */
+import type { Criterion, ScoreMapping } from '@/lib/framework';
+import type { Lang } from '@/lib/i18n';
+
+export type CalcValues = Record<string, number>;
+
+const UNITS: Record<string, { en: string; de: string }> = {
+  A1: { en: 'parties', de: 'Beteiligte' },
+  A2: { en: '% held by the top 5', de: '% bei den Top 5' },
+  A3: { en: 'independent clients', de: 'unabhängige Clients' },
+  A4: { en: '% in the cloud', de: '% in der Cloud' },
+  A5: { en: 'full nodes', de: 'Full Nodes' },
+  B1: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
+  B2: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
+  B3: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
+  B4: { en: 'independent signers', de: 'unabhängige Unterzeichner' },
+  B5: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
+  B6: { en: 'major rule changes', de: 'große Regeländerungen' },
+  C1: { en: '% allocated in advance', de: '% vorab zugeteilt' },
+  C2: { en: '% held by insiders', de: '% bei Insidern' },
+  C3: { en: '% of votes with insiders', de: '% der Stimmen bei Insidern' },
+};
+
+export function unitOf(id: string, lang: Lang): string {
+  return UNITS[id]?.[lang] ?? '';
+}
+
+/** Value that a tap on a band enters: the middle of the band, or its start when it has no upper end. */
+export function bandValue(m: ScoreMapping): number {
+  return Number.isFinite(m.max) ? Math.floor((m.min + m.max) / 2) : m.min;
+}
+
+/** Is the value inside the band? Values above the last upper bound belong to the last band, as in the scoring. */
+export function inBand(value: number | undefined, m: ScoreMapping, all: ScoreMapping[]): boolean {
+  if (value === undefined) return false;
+  if (value >= m.min && value < m.max) return true;
+  const last = all.reduce((a, b) => (b.min > a.min ? b : a));
+  return m === last && value >= m.max;
+}
+
+/** Sets or clears one value; an emptied field counts as "not rated" and never as 0. */
+export function withValue(values: CalcValues, id: string, value: number | null): CalcValues {
+  const next = { ...values };
+  if (value === null || !Number.isFinite(value) || value < 0) delete next[id];
+  else next[id] = value;
+  return next;
+}
+
+/** A result counts as complete enough when every category has at least half of its criteria (same rule as in the AI prompt). */
+export function completeness(values: CalcValues, criteria: Criterion[]): { rated: number; total: number; enough: boolean } {
+  const cats = new Map<string, { rated: number; total: number }>();
+  for (const c of criteria) {
+    const e = cats.get(c.category) ?? { rated: 0, total: 0 };
+    e.total += 1;
+    if (values[c.id] !== undefined) e.rated += 1;
+    cats.set(c.category, e);
+  }
+  const all = [...cats.values()];
+  return {
+    rated: all.reduce((n, e) => n + e.rated, 0),
+    total: criteria.length,
+    enough: all.every((e) => e.rated * 2 >= e.total),
+  };
+}
+
+/** Raw values of a scored project as a starting point; criteria without a value stay empty. */
+export function valuesFromScores(criterionScores: { criterionId: string; rawValue: number | string | null }[]): CalcValues {
+  const out: CalcValues = {};
+  for (const s of criterionScores) if (typeof s.rawValue === 'number') out[s.criterionId] = s.rawValue;
+  return out;
+}

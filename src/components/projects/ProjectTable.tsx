@@ -100,16 +100,16 @@ export function ProjectTable({ projects }: ProjectTableProps) {
           cmp = a.name.localeCompare(b.name);
           break;
         case 'total':
-          cmp = b.scores.totalScore - a.scores.totalScore;
+          cmp = a.scores.totalScore - b.scores.totalScore;
           break;
         case 'chain':
-          cmp = b.scores.chainScore - a.scores.chainScore;
+          cmp = a.scores.chainScore - b.scores.chainScore;
           break;
         case 'control':
-          cmp = b.scores.controlScore - a.scores.controlScore;
+          cmp = a.scores.controlScore - b.scores.controlScore;
           break;
         case 'fairness':
-          cmp = b.scores.fairnessScore - a.scores.fairnessScore;
+          cmp = a.scores.fairnessScore - b.scores.fairnessScore;
           break;
       }
       return sortDir === 'asc' ? cmp : -cmp;
@@ -153,7 +153,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       setSortDir(sortDir === 'asc' ? 'desc' : 'asc');
     } else {
       setSortField(field);
-      setSortDir(field === 'name' ? 'asc' : 'desc');
+      setSortDir(field === 'name' || field === 'rank' ? 'asc' : 'desc');
     }
   };
 
@@ -197,7 +197,8 @@ export function ProjectTable({ projects }: ProjectTableProps) {
           <div className="flex items-center justify-between sm:justify-start gap-2">
             <input
               type="text"
-              placeholder={de ? 'Suchen …' : 'Search...'}
+              aria-label={de ? 'Projekt suchen' : 'Search projects'}
+              placeholder={de ? 'Suchen …' : 'Search …'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="flex-1 sm:flex-none w-full sm:w-40 px-3 py-2 sm:py-1 text-sm bg-white/5 border border-white/10 rounded text-white placeholder-white/30 focus:outline-none focus:border-white/30"
@@ -217,8 +218,8 @@ export function ProjectTable({ projects }: ProjectTableProps) {
             </div>
           </div>
 
-          {/* Category Filters */}
-          <div className="flex items-center gap-2">
+          {/* Category Filters: only when there is something to choose */}
+          {availableCategories.length > 1 && <div className="flex items-center gap-2">
             <span className="text-xs text-white/40 uppercase tracking-wider w-20 sm:w-auto">{de ? 'Kategorie' : 'Category'}:</span>
             <div className="flex flex-wrap gap-1">
               {availableCategories.map((cat) => {
@@ -239,7 +240,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                 );
               })}
             </div>
-          </div>
+          </div>}
 
           {/* Consensus Filters */}
           <div className="flex items-center gap-2">
@@ -371,16 +372,18 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </span>
             </th>
             <th
-              className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50 w-10 sm:w-12 cursor-pointer hover:text-white/70"
-              onClick={() => toggleSort('rank')}
-            >
-              #<SortIcon field="rank" sortField={sortField} sortDir={sortDir} />
+              className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50 w-10 sm:w-12"
+              aria-sort={sortField === 'rank' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+              <button type="button" onClick={() => toggleSort('rank')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
+                #<SortIcon field="rank" sortField={sortField} sortDir={sortDir} />
+              </button>
             </th>
             <th
-              className="text-left py-3 px-2 sm:px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
-              onClick={() => toggleSort('name')}
-            >
-              {de ? 'Projekt' : 'Project'}<SortIcon field="name" sortField={sortField} sortDir={sortDir} />
+              className="text-left py-3 px-2 sm:px-4 text-sm font-medium text-white/50"
+              aria-sort={sortField === 'name' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+              <button type="button" onClick={() => toggleSort('name')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
+                {de ? 'Projekt' : 'Project'}<SortIcon field="name" sortField={sortField} sortDir={sortDir} />
+              </button>
             </th>
             <th className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50">
               {de ? 'Kategorie' : 'Category'}
@@ -389,32 +392,36 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               {de ? 'Konsens' : 'Consensus'}
             </th>
             <th
-              className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
-              onClick={() => toggleSort('total')}
-              title={de ? 'Dreier-DeFi-Score: Chain 40 % + Control 40 % + Fairness 20 %' : 'Dreier DeFi Score: Chain 40% + Control 40% + Fairness 20%'}
-            >
-              {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
+              className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50"
+              aria-sort={sortField === 'total' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+              title={de ? 'Dreier-DeFi-Score: Chain 40 % + Control 40 % + Fairness 20 %' : 'Dreier DeFi Score: Chain 40% + Control 40% + Fairness 20%'}>
+              <button type="button" onClick={() => toggleSort('total')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
+                {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
+              </button>
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
-              onClick={() => toggleSort('chain')}
-              title={de ? 'Technische Dezentralisierung (40 %): Nakamoto-Koeffizient, Stake-Konzentration, Client-Vielfalt, Infrastruktur' : 'Technical Decentralization (40%): Nakamoto Coefficient, Stake Concentration, Client Diversity, Infrastructure'}
-            >
-              Chain<SortIcon field="chain" sortField={sortField} sortDir={sortDir} />
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50"
+              aria-sort={sortField === 'chain' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+              title={de ? 'Technische Dezentralisierung (40 %): Nakamoto-Koeffizient, Stake-Konzentration, Client-Vielfalt, Infrastruktur' : 'Technical Decentralization (40%): Nakamoto Coefficient, Stake Concentration, Client Diversity, Infrastructure'}>
+              <button type="button" onClick={() => toggleSort('chain')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
+                Chain<SortIcon field="chain" sortField={sortField} sortDir={sortDir} />
+              </button>
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
-              onClick={() => toggleSort('control')}
-              title={de ? 'Dezentralisierung der Kontrolle (40 %): Einfluss von Organisationen, Codekontrolle, Marke, Treasury, Kill-Switch' : 'Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill Switch'}
-            >
-              Control<SortIcon field="control" sortField={sortField} sortDir={sortDir} />
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50"
+              aria-sort={sortField === 'control' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+              title={de ? 'Dezentralisierung der Kontrolle (40 %): Einfluss von Organisationen, Codekontrolle, Marke, Treasury, Kill-Switch' : 'Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill Switch'}>
+              <button type="button" onClick={() => toggleSort('control')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
+                Control<SortIcon field="control" sortField={sortField} sortDir={sortDir} />
+              </button>
             </th>
             <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50 cursor-pointer hover:text-white/70"
-              onClick={() => toggleSort('fairness')}
-              title={de ? 'Fairness der Token-Verteilung (20 %): Insider-Anteile, Zugang zur Governance' : 'Token Distribution Fairness (20%): Insider Allocation, Governance Accessibility'}
-            >
-              Fairness<SortIcon field="fairness" sortField={sortField} sortDir={sortDir} />
+              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50"
+              aria-sort={sortField === 'fairness' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+              title={de ? 'Fairness der Token-Verteilung (20 %): Insider-Anteile, Zugang zur Governance' : 'Token Distribution Fairness (20%): Insider Allocation, Governance Accessibility'}>
+              <button type="button" onClick={() => toggleSort('fairness')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
+                Fairness<SortIcon field="fairness" sortField={sortField} sortDir={sortDir} />
+              </button>
             </th>
             <th className="w-6 sm:w-8"></th>
           </tr>

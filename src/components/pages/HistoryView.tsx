@@ -3,10 +3,10 @@ import { Card, CardContent } from '@/components/ui';
 import { Sparkline } from '@/components/data';
 import { PROJECTS } from '@/lib/config/projects';
 import { projects } from '@/lib/data/projects';
-import { WATCHED, formatDelta } from '@/lib/changes';
+import { WATCHED, formatDelta, headlineChanges } from '@/lib/changes';
 import { tr } from '@/lib/i18n/de-labels';
 import { localePath, type Lang } from '@/lib/i18n';
-import { changesByDay, formatMetricValue, historyDates, metricsFor, seriesFor } from '@/lib/history';
+import { changesByDay, formatMetricValue, historyDates, metricsFor, seriesFor, sourceChangeNote } from '@/lib/history';
 import { formatDate } from '@/lib/utils/formatting';
 
 export function HistoryView({ lang }: { lang: Lang }) {
@@ -48,33 +48,28 @@ export function HistoryView({ lang }: { lang: Lang }) {
             </CardContent>
           </Card>
         ) : (
-          <div className="space-y-4">
+          <ol className="safe divide-y divide-white/10 px-4 sm:px-6 wide-list">
             {days.map((day) => (
-              <Card key={day.date}>
-                <CardContent>
-                  <p className="font-mono text-sm text-white/50 mb-2">{formatDate(day.date, lang)}</p>
-                  <ul className="divide-y divide-white/10">
-                    {day.changes.slice(0, 8).map((c) => {
-                      const cfg = PROJECTS.find((p) => p.kvKey === c.projectKey);
-                      return (
-                        <li key={`${c.projectKey}:${c.metric}`} className="py-1.5 flex justify-between gap-4 text-sm">
-                          <span className="text-white/80">
-                            {cfg && (
-                              <Link href={localePath(lang, `/projects/${cfg.id}`)} className="text-blue-400 hover:text-blue-300 font-mono mr-2">
-                                {cfg.symbol}
-                              </Link>
-                            )}
-                            {tr(lang, c.label)}
-                          </span>
-                          <span className={`font-mono ${c.delta > 0 ? 'text-emerald-400' : 'text-amber-400'}`}>{formatDelta(c, lang)}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </CardContent>
-              </Card>
+              <li key={day.date} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[8rem_1fr]">
+                <span className="font-mono text-sm text-white/60">{formatDate(day.date, lang)}</span>
+                <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm [&>li]:!mt-0">
+                  {headlineChanges(day.changes).map((c) => {
+                    const cfg = PROJECTS.find((p) => p.kvKey === c.projectKey);
+                    return (
+                      <li key={`${c.projectKey}:${c.metric}`} className="text-white/80">
+                        {cfg && (
+                          <Link href={localePath(lang, `/projects/${cfg.id}`)} className="mr-2 font-mono text-blue-400 hover:text-blue-300">
+                            {cfg.symbol}
+                          </Link>
+                        )}
+                        {tr(lang, c.label)} <span className="font-mono text-[#e8c477]">{formatDelta(c, lang)}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
             ))}
-          </div>
+          </ol>
         )}
       </section>
 
@@ -88,7 +83,7 @@ export function HistoryView({ lang }: { lang: Lang }) {
                   <Link href={localePath(lang, `/projects/${cfg.id}`)} className="font-semibold text-white hover:text-blue-300">{name}</Link>
                   <span className="font-mono text-xs text-white/40">{cfg.symbol}</span>
                 </div>
-                <ul className="space-y-2">
+                <ul className="space-y-2 wide-list">
                   {metrics.map((m) => {
                     const series = seriesFor(cfg.kvKey ?? '', m);
                     const last = series[series.length - 1];
@@ -96,7 +91,7 @@ export function HistoryView({ lang }: { lang: Lang }) {
                       <li key={m} className="flex items-center justify-between gap-3 text-sm">
                         <span className="text-white/60">{tr(lang, WATCHED[m].label)}</span>
                         <span className="flex items-center gap-3">
-                          <span className="font-mono">{formatMetricValue(m, last.value, lang, cfg.kvKey ?? '')}</span>
+                          <span className="whitespace-nowrap font-mono">{formatMetricValue(m, last.value, lang, cfg.kvKey ?? '')}</span>
                           {series.length >= 2 ? (
                             <Sparkline points={series} width={90} height={24} label={de ? `${tr(lang, WATCHED[m].label)}, Verlauf` : `${WATCHED[m].label} trend`} />
                           ) : (
@@ -107,6 +102,7 @@ export function HistoryView({ lang }: { lang: Lang }) {
                     );
                   })}
                 </ul>
+                {sourceChangeNote(cfg.kvKey ?? '', lang) && <p className="mt-3 text-xs text-white/60">{sourceChangeNote(cfg.kvKey ?? '', lang)}</p>}
               </CardContent>
             </Card>
           ))}

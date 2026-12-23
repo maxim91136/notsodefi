@@ -25,7 +25,7 @@ src/
 │   │   ├── Card.tsx
 │   │   ├── Badge.tsx
 │   │   ├── ErrorBoundary.tsx
-│   │   └── ScoreRing.tsx         # Analog gauge (0-10)
+│   │   └── ScoreRing.tsx         # Small score dial (0-10)
 │   ├── layout/                   # Layout components
 │   │   ├── Header.tsx
 │   │   └── Footer.tsx
@@ -46,10 +46,10 @@ src/
 │   │   ├── scoring.ts            # Score calculation logic
 │   │   └── criteria/
 │   │       ├── index.ts          # All criteria exports
-│   │       ├── chain.ts          # A1-A4: Chain Score
-│   │       ├── control.ts        # B5-B8: Control Score
-│   │       └── fairness.ts       # C1-C2: Fairness Score
-│   ├── changes.ts history.ts finder.ts badge.ts nakamoto.ts   # Features
+│   │       ├── chain.ts          # A1-A5: Chain Score
+│   │       ├── control.ts        # B1-B6: Control Score
+│   │       └── fairness.ts       # C1-C3: Fairness Score
+│   ├── changes.ts history.ts finder.ts calculator.ts badge.ts nakamoto.ts   # Features
 │   ├── data/                     # Static data
 │   │   ├── projects/             # Individual project files
 │   │   │   ├── bitcoin.ts
@@ -66,11 +66,11 @@ src/
 
 Networks section (formerly NoSinglePoint): `src/networks/` (components, styles scoped under `.nsp`, page bodies), routes in `app/(en)/networks/` and `app/de/networks/`, pipeline in `networks/pipeline/`, build step in `scripts/networks/`, data in `data/networks/`, tests in `tests/networks/`.
 
-Also: `public/` (logo mark, panel image, `_headers`), `data/history.json`, `tests/`, `scripts/`, `functions/api/`.
+Also: `public/` (icons, share images, `_headers`), `data/history.json`, `tests/`, `scripts/`, `functions/api/`.
 
 ## Design
 
-Tokens and palette overrides live in `src/app/globals.css`; fonts come from `@fontsource` (IBM Plex). See "Design" in README.md.
+Tokens and palette overrides live in `src/app/globals.css`; fonts come from `@fontsource` (Instrument Serif, Inter, JetBrains Mono). See "Design" in README.md.
 
 ## Naming Conventions
 

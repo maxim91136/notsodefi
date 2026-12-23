@@ -24,7 +24,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project, lang)) }}
@@ -33,32 +33,21 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       <div className="mb-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_26rem] gap-10 lg:gap-16 items-start">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[#e8b85a]/80 mb-3">
-              {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}
-            </p>
             <div className="flex items-center gap-3">
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">{project.name}</h1>
               {project.symbol && <Badge>{project.symbol}</Badge>}
             </div>
             <p className="mt-4 text-white/60 max-w-2xl">{project.description}</p>
             <p className="mt-3 text-sm text-white/70 max-w-2xl">{answerSentence(project, lang)}</p>
-            <p className="mt-4 text-sm text-white/40">
-              {de ? 'Kriterien zuletzt geprüft' : 'Criteria last reviewed'}: {formatDate(project.lastUpdated, lang)}
-            </p>
-            <p className="mt-1 text-xs text-white/40 max-w-2xl">
-              {de
-                ? 'Die Kriterien werden von Hand anhand öffentlicher Quellen bewertet, Ausnahmen stehen darunter. Die Netzwerkzahlen weiter unten kommen täglich automatisch.'
-                : 'The criteria are rated by hand from public sources, exceptions are noted below. The network figures further down update automatically every day.'}
-            </p>
-            {project.auto && (
-              <p className="mt-1 text-xs text-white/40 max-w-2xl">
-                {de
-                  ? `${project.auto.criteria.join(' und ')} stammen aus den täglichen Pool-Messungen (Stand ${formatDate(project.auto.date, lang)}).`
-                  : `${project.auto.criteria.join(' and ')} come from the daily pool measurements (as of ${formatDate(project.auto.date, lang)}).`}
-              </p>
-            )}
-            <p className="mt-2 text-xs text-white/30 italic">
-              {de ? 'Beobachtung auf Datenbasis, keine Beschuldigung. Korrekturen sind über GitHub willkommen.' : 'Data-driven observation, not an accusation. Corrections welcome via GitHub.'}
+            <p className="mt-4 text-sm text-white/60 max-w-2xl">
+              {de ? 'Kriterien von Hand geprüft am' : 'Criteria reviewed by hand on'} {formatDate(project.lastUpdated, lang)}.{' '}
+              {project.auto && (de
+                ? `${project.auto.criteria.join(' und ')} kommen täglich aus Messungen (Stand ${formatDate(project.auto.date, lang)}). `
+                : `${project.auto.criteria.join(' and ')} come from daily measurements (as of ${formatDate(project.auto.date, lang)}). `)}
+              {de ? 'Beobachtung auf Datenbasis, keine Beschuldigung. ' : 'Data-driven observation, not an accusation. '}
+              <a href="https://github.com/maxim91136/notsodefi/issues" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">
+                {de ? 'Fehler melden' : 'Report an error'}
+              </a>
             </p>
           </div>
           <div className="border-t border-white/15 pt-5">
@@ -90,14 +79,6 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         </div>
       </div>
 
-      {/* Network Data */}
-      <div className="mb-4">
-        <NetworkData projectId={project.id} />
-      </div>
-
-      {/* Daily trend of the tracked numbers */}
-      {PROJECT_ID_TO_KV_KEY[project.id] && <TrendCard projectKey={PROJECT_ID_TO_KV_KEY[project.id]} lang={lang} />}
-
       {/* Notes */}
       {project.notes && project.notes.length > 0 && (
         <Collapse className="mb-8" title={de ? 'Hinweise' : 'Notes'} hint={de ? `${project.notes.length} Anmerkungen zur Wertung` : `${project.notes.length} notes on the score`}>
@@ -113,16 +94,16 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       )}
 
       {/* Detailed Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="mb-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Chain Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-teal-400/70">
-          <CardHeader>
+          <CardHeader className="max-lg:px-1">
             <h2 className="font-semibold text-[#e8b85a]">Chain Score</h2>
             <p className="text-sm text-white/50">
               {de ? 'Technische/wirtschaftliche Dezentralisierung' : 'Technical/economic decentralization'}
             </p>
           </CardHeader>
-          <CardContent className="space-y-2 p-2">
+          <CardContent className="!p-0">
             {chainCriteria.map((criterion) => (
               <CriterionRow
                 key={criterion.id}
@@ -135,11 +116,11 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
 
         {/* Control Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-purple-400/70">
-          <CardHeader>
+          <CardHeader className="max-lg:px-1">
             <h2 className="font-semibold text-purple-400">Control Score</h2>
             <p className="text-sm text-white/50">{de ? 'Macht- und Kontrollstrukturen' : 'Power and control structures'}</p>
           </CardHeader>
-          <CardContent className="space-y-2 p-2">
+          <CardContent className="!p-0">
             {controlCriteria.map((criterion) => (
               <CriterionRow
                 key={criterion.id}
@@ -152,13 +133,13 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
 
         {/* Fairness Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-yellow-400/70">
-          <CardHeader>
+          <CardHeader className="max-lg:px-1">
             <h2 className="font-semibold text-yellow-400">Fairness Score</h2>
             <p className="text-sm text-white/50">
               {de ? 'Fairness bei Start und Verteilung' : 'Launch and distribution fairness'}
             </p>
           </CardHeader>
-          <CardContent className="space-y-2 p-2">
+          <CardContent className="!p-0">
             {fairnessCriteria.map((criterion) => (
               <CriterionRow
                 key={criterion.id}
@@ -169,6 +150,14 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
           </CardContent>
         </Card>
       </div>
+
+      {/* Network Data */}
+      <div className="mb-4">
+        <NetworkData projectId={project.id} />
+      </div>
+
+      {/* Daily trend of the tracked numbers */}
+      {PROJECT_ID_TO_KV_KEY[project.id] && <TrendCard projectKey={PROJECT_ID_TO_KV_KEY[project.id]} lang={lang} />}
 
       {/* Embeddable badge */}
       <Collapse className="mt-12" title={de ? 'Diesen Dreier-DeFi-Score einbetten' : 'Embed this Dreier DeFi Score'} hint={de ? 'Badge für deine Seite oder README' : 'Badge for your site or README'}>
