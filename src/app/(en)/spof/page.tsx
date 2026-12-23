@@ -131,7 +131,7 @@ export default function SPOFPage() {
           </li>
         ))}
       </ul>
-      <div className="hidden sm:block overflow-x-auto" tabIndex={0} role="region" aria-label={de ? 'Einflusspunkte je Projekt, seitlich scrollbar' : 'Points of influence by project, scrolls sideways'}>
+      <div className="hidden sm:block overflow-x-auto" tabIndex={0} role="region" aria-label={`${tierInfo.label}, ${de ? 'Tabelle' : 'table'}`}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-700">
