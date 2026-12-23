@@ -1,4 +1,5 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
+import { ModelV3 } from '@/components/scores';
 import Link from 'next/link';
 import { Cite } from '@/components/missing';
 import { Card, CardContent, CardHeader } from '@/components/ui';
@@ -245,6 +246,7 @@ export default function MethodologyPageDe() {
       {/* Modellversionen */}
       <Collapse title={"Modellversionen"}>
         <div className="space-y-4 text-white/80">
+          <ModelV3 lang="de" />
           <p>
             <strong>Version 0.2, 10. Dezember 2026.</strong> Zwei Kriterien kommen jetzt aus den täglichen Messungen statt aus einem
             von Hand gepflegten Wert: A1 (Nakamoto-Koeffizient der Mining-Pools) und A2 (Anteil der fünf größten Pools). Beide werden
@@ -280,7 +282,7 @@ export default function MethodologyPageDe() {
             <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
               <h3 className="text-lg font-semibold text-blue-400 mb-3">Chain Score (A1–A5)</h3>
               <p className="text-sm text-white/60 mb-3">
-                Netzwerkzahlen, die täglich über Schnittstellen der jeweiligen Chain abgerufen werden.
+                Zählungen und Anteile aus veröffentlichten Messungen, jeweils mit Datum und Quelle. Wo es tägliche Daten gibt, erneuert sich der Wert jeden Tag.
               </p>
               <ul className="list-disc list-inside space-y-1 text-sm">
                 <li><strong>A1</strong> – Nakamoto-Koeffizient</li>
@@ -342,14 +344,13 @@ export default function MethodologyPageDe() {
             <li>Bekannte Grenzen und Vorbehalte</li>
             <li>Die vollständige Dokumentation in den{' '}
               <a
-                href="https://github.com/maxim91136/notsodefi/tree/main/src/lib/data/projects"
+                href="https://github.com/maxim91136/notsodefi/tree/main/src/lib/data/evidence"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-400 hover:text-blue-300 underline"
               >
                 Quelldateien der Projekte
               </a>
-              {' '}(auf Englisch)
             </li>
           </ul>
 

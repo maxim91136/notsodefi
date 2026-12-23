@@ -4,7 +4,17 @@
  "values": {
   "bitcoin": {
    "A1": 3,
-   "A2": 79
+   "A2": 79,
+   "A5": 23235
+  },
+  "litecoin": {
+   "A5": 843
+  },
+  "dogecoin": {
+   "A5": 423
+  },
+  "bitcoincash": {
+   "A5": 592
   }
  }
 }

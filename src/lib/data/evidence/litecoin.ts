@@ -1,0 +1,143 @@
+// Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
+import { noTreasury, noTokenVotes, powNoHalt, type ProjectEvidence } from './types';
+
+export const litecoinEvidence: ProjectEvidence = {
+  A1: {
+    value: 2,
+    kind: 'measured',
+    asOf: '2026-12-22',
+    why: {
+      en: 'Two mining pools found more than half of the blocks of the last seven days: F2Pool 37.6%, AntPool 23.1%.',
+      de: 'Zwei Mining-Pools fanden mehr als die Hälfte der Blöcke der letzten sieben Tage: F2Pool 37,6 %, AntPool 23,1 %.',
+    },
+    sources: [
+      { label: 'ASIC Profit, LTC blocks per pool', url: 'https://asicprofit.com/pools/LTC' },
+      { label: 'litecoinpool.org, cross-check', url: 'https://www.litecoinpool.org/pools' },
+    ],
+  },
+  A2: {
+    value: 89,
+    kind: 'measured',
+    asOf: '2026-12-22',
+    why: {
+      en: 'Share of the five largest pools in 3,998 blocks. 3.2% of the blocks have no known pool.',
+      de: 'Anteil der fünf größten Pools an 3.998 Blöcken. 3,2 % der Blöcke haben keinen bekannten Pool.',
+    },
+    sources: [
+      { label: 'ASIC Profit, LTC blocks per pool', url: 'https://asicprofit.com/pools/LTC' },
+      { label: 'litecoinpool.org, cross-check', url: 'https://www.litecoinpool.org/pools' },
+    ],
+  },
+  A3: {
+    value: 1,
+    kind: 'assessed',
+    asOf: '2025-12-24',
+    why: {
+      en: 'Practically all nodes run Litecoin Core. An independent client with a share worth mentioning is not known.',
+      de: 'Praktisch alle Nodes laufen mit Litecoin Core. Ein eigenständiger Client mit nennenswertem Anteil ist nicht bekannt.',
+    },
+    sources: [
+      { label: 'Blockchair, litecoin nodes', url: 'https://blockchair.com/litecoin/nodes' },
+      { label: 'Litecoin Core repository', url: 'https://github.com/litecoin-project/litecoin' },
+    ],
+  },
+  A4: {
+    value: 75,
+    kind: 'measured',
+    asOf: '2025-11',
+    why: {
+      en: 'Share of reachable nodes that run at hosting companies, from network crawls in 2025.',
+      de: 'Anteil der erreichbaren Nodes bei Hosting-Firmen, aus Messungen des Netzes im Jahr 2025.',
+    },
+    sources: [
+      { label: 'arXiv 2511.15388, node crawls 2025', url: 'https://arxiv.org/abs/2511.15388' },
+    ],
+  },
+  A5: {
+    value: 843,
+    kind: 'measured',
+    asOf: '2026-12-22',
+    why: {
+      en: 'Reachable full nodes, measured every day.',
+      de: 'Erreichbare Full Nodes, täglich gemessen.',
+    },
+    sources: [
+      { label: 'Blockchair, litecoin nodes', url: 'https://blockchair.com/litecoin/nodes' },
+    ],
+  },
+  B1: {
+    value: 9,
+    kind: 'assessed',
+    asOf: '2025-12-24',
+    why: {
+      en: 'No company owns the network. The Litecoin Foundation supports it but has no power over the protocol.',
+      de: 'Keine Firma ist Eigentümer des Netzes. Die Litecoin Foundation unterstützt es, hat aber keine Macht über das Protokoll.',
+    },
+    sources: [
+      { label: 'Blockworks, Litecoin disclosures', url: 'https://app.blockworks.com/projects/litecoin/disclosures' },
+    ],
+  },
+  B2: {
+    value: 4,
+    kind: 'assessed',
+    asOf: '2025-12-24',
+    why: {
+      en: 'A small group maintains the one program that almost everybody uses.',
+      de: 'Eine kleine Gruppe pflegt das eine Programm, das fast alle benutzen.',
+    },
+    sources: [
+      { label: 'Litecoin Core repository', url: 'https://github.com/litecoin-project/litecoin' },
+    ],
+  },
+  B3: {
+    value: 7,
+    kind: 'assessed',
+    asOf: '2026-12-22',
+    why: {
+      en: 'The Litecoin Foundation holds the trademark. Wallets and services come from many independent providers.',
+      de: 'Die Litecoin Foundation hält die Marke. Wallets und Dienste kommen von vielen unabhängigen Anbietern.',
+    },
+    sources: [
+      { label: 'Blockworks, Litecoin disclosures', url: 'https://app.blockworks.com/projects/litecoin/disclosures' },
+    ],
+  },
+  B4: noTreasury('2025-12-24'),
+  B5: powNoHalt('2025-12-24'),
+  B6: {
+    value: 1,
+    kind: 'assessed',
+    asOf: '2026-12-22',
+    why: {
+      en: 'No change to supply or mining. The largest extension so far, optional confidential transactions (MWEB), came in May 2022 as a soft fork.',
+      de: 'Keine Änderung an Geldmenge oder Mining. Die bisher größte Erweiterung, freiwillige vertrauliche Zahlungen (MWEB), kam im Mai 2022 als Soft Fork.',
+    },
+    sources: [
+      { label: 'litecoin.com, MWEB activated', url: 'https://litecoin.com/news/mweb-has-officially-activated' },
+    ],
+  },
+  C1: {
+    value: 0,
+    kind: 'assessed',
+    asOf: '2026-12-22',
+    why: {
+      en: 'No premine and no sale before the start in 2011.',
+      de: 'Kein Premine und kein Verkauf vor dem Start im Jahr 2011.',
+    },
+    sources: [
+      { label: 'Blockworks, Litecoin disclosures', url: 'https://app.blockworks.com/projects/litecoin/disclosures' },
+    ],
+  },
+  C2: {
+    value: 0,
+    kind: 'assessed',
+    asOf: '2026-12-22',
+    why: {
+      en: 'No share was set aside for a team, investors or the foundation.',
+      de: 'Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert.',
+    },
+    sources: [
+      { label: 'Blockworks, Litecoin disclosures', url: 'https://app.blockworks.com/projects/litecoin/disclosures' },
+    ],
+  },
+  C3: noTokenVotes('2025-12-24'),
+};

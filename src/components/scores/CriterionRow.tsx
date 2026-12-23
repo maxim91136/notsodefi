@@ -1,36 +1,73 @@
-'use client';
-
 import { Criterion, CriterionScore } from '@/lib/framework';
+import type { Evidence } from '@/lib/data/evidence';
 import { getScoreTextColor, getScoreBgColor } from '@/lib/utils';
-import { useLang } from '@/components/layout/LangProvider';
+import { formatDate } from '@/lib/utils/formatting';
 import { localizeCriterion } from '@/lib/i18n/de-framework';
-import { fmt1 } from '@/lib/i18n';
+import { unitOf } from '@/lib/calculator';
+import { fmt1, type Lang } from '@/lib/i18n';
+import { KIND } from './EvidenceBar';
 
 interface CriterionRowProps {
   criterion: Criterion;
   score?: CriterionScore;
+  evidence?: Evidence;
+  lang: Lang;
 }
 
-/** One criterion: name and score; opens to the description. Native <details>, so keyboard and screen readers know it. */
-export function CriterionRow({ criterion: base, score }: CriterionRowProps) {
-  const lang = useLang();
+/** The measured value in words, e.g. "79 % held by the top 5"; judgements say so instead of showing their input points. */
+function valueLine(id: string, e: Evidence, lang: Lang): string {
+  if (e.value === null) return KIND.na[lang];
+  if (e.kind === 'assessed' && !id.startsWith('A') && (id.startsWith('B') || e.value > 0)) return KIND.assessed[lang];
+  let unit = unitOf(id, lang);
+  if (id === 'A3' && e.value === 1) unit = lang === 'de' ? 'unabhängiger Client' : 'independent client';
+  if (id === 'A1' && e.value === 1) unit = lang === 'de' ? 'Beteiligter' : 'party';
+  return `${e.value.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')}${unit.startsWith('%') ? (lang === 'de' ? '\u00a0' : '') : ' '}${unit}`;
+}
+
+/** One criterion: name, value and score; opens to reason, sources and date. Native <details>, so it works without JavaScript. */
+export function CriterionRow({ criterion: base, score, evidence, lang }: CriterionRowProps) {
   const de = lang === 'de';
   const criterion = localizeCriterion(base, lang);
   const value = score?.score ?? null;
 
   return (
     <details className="group border-b border-white/10 last:border-0">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-1 py-2.5 hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-1 py-2.5 lg:px-6 hover:bg-white/5 [&::-webkit-details-marker]:hidden">
         <span className="w-7 flex-none font-mono text-sm text-white/60">{criterion.id}</span>
-        <h3 className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-white">{criterion.name}</h3>
+        <span className="min-w-0 flex-1">
+          <h4 className="text-[15px] font-medium leading-snug text-white">{criterion.name}</h4>
+          {evidence && <span className="block text-sm leading-snug text-white/70">{valueLine(criterion.id, evidence, lang)}</span>}
+        </span>
         {value === null ? (
-          <span className="flex-none rounded-sm bg-white/5 px-2.5 py-0.5 font-mono text-white/60">{de ? 'k. A.' : 'N/A'}</span>
+          <span className="flex-none rounded-sm bg-white/5 px-2.5 py-0.5 font-mono text-white/60">{de ? 'k.\u00a0A.' : 'N/A'}</span>
         ) : (
           <span className={`flex-none rounded-sm px-2.5 py-0.5 font-mono font-bold ${getScoreBgColor(value)} ${getScoreTextColor(value)}`}>{fmt1(lang, value)}</span>
         )}
         <span aria-hidden="true" className="w-3 flex-none text-center font-mono text-[#e8b85a] transition-transform group-open:rotate-45">+</span>
       </summary>
-      <p className="pb-4 pl-11 pr-1 text-sm text-white/70">{criterion.description}</p>
+      <div className="space-y-2.5 pb-5 pl-11 pr-1 text-sm lg:px-6">
+        {evidence && (
+          <>
+            <p className="text-[15px] leading-relaxed text-white/90">{evidence.why[lang]}</p>
+            <p className="text-white/70">
+              {KIND[evidence.kind][lang]}, {de ? 'Stand' : 'as of'} {formatDate(evidence.asOf, lang)}
+              {evidence.sources.length > 0 && (
+                <>
+                  {'. '}
+                  {evidence.sources.length > 1 ? (de ? 'Quellen: ' : 'Sources: ') : de ? 'Quelle: ' : 'Source: '}
+                  {evidence.sources.map((s, i) => (
+                    <span key={s.url}>
+                      {i > 0 && ', '}
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">{s.label}</a>
+                    </span>
+                  ))}
+                </>
+              )}
+            </p>
+          </>
+        )}
+        <p className="border-l-2 border-white/20 pl-3 text-white/60">{criterion.description}</p>
+      </div>
     </details>
   );
 }

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import { Card, CardContent, CardHeader, Badge, Collapse, VaultDial } from '@/components/ui';
-import { CriterionRow } from '@/components/scores';
+import { CriterionRow, EvidenceBar } from '@/components/scores';
+import { evidenceFor } from '@/lib/data/evidence';
 import { NetworkData, TrendCard } from '@/components/data';
 import { PROJECT_ID_TO_KV_KEY } from '@/lib/config/projects';
 import { getCriteriaByCategory } from '@/lib/framework';
@@ -11,9 +12,13 @@ import { answerSentence, projectJsonLd } from '@/lib/answer';
 import { localePath, fmt1, type Lang } from '@/lib/i18n';
 import { localizeProject } from '@/lib/i18n/de-projects';
 
+const joinList = (items: string[], and: string) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`;
+
 export function ProjectView({ project: base, lang }: { project: Project; lang: Lang }) {
   const de = lang === 'de';
   const project = localizeProject(base, lang);
+  const evidence = evidenceFor(project.id);
 
   const chainCriteria = getCriteriaByCategory('chain');
   const controlCriteria = getCriteriaByCategory('control');
@@ -40,15 +45,15 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
             <p className="mt-4 text-white/60 max-w-2xl">{project.description}</p>
             <p className="mt-3 text-sm text-white/70 max-w-2xl">{answerSentence(project, lang)}</p>
             <p className="mt-4 text-sm text-white/60 max-w-2xl">
-              {de ? 'Kriterien von Hand geprüft am' : 'Criteria reviewed by hand on'} {formatDate(project.lastUpdated, lang)}.{' '}
               {project.auto && (de
-                ? `${project.auto.criteria.join(' und ')} kommen täglich aus Messungen (Stand ${formatDate(project.auto.date, lang)}). `
-                : `${project.auto.criteria.join(' and ')} come from daily measurements (as of ${formatDate(project.auto.date, lang)}). `)}
+                ? `${joinList(project.auto.criteria, 'und')} ${project.auto.criteria.length > 1 ? 'kommen' : 'kommt'} täglich aus Messungen (Stand ${formatDate(project.auto.date, lang)}). `
+                : `${joinList(project.auto.criteria, 'and')} ${project.auto.criteria.length > 1 ? 'come' : 'comes'} from daily measurements (as of ${formatDate(project.auto.date, lang)}). `)}
               {de ? 'Beobachtung auf Datenbasis, keine Beschuldigung. ' : 'Data-driven observation, not an accusation. '}
               <a href="https://github.com/maxim91136/notsodefi/issues" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">
                 {de ? 'Fehler melden' : 'Report an error'}
               </a>
             </p>
+            <EvidenceBar evidence={evidence} lang={lang} />
           </div>
           <div className="border-t border-white/15 pt-5">
             <p className="font-mono text-xs uppercase tracking-widest text-white/50">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</p>
@@ -94,11 +99,13 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       )}
 
       {/* Detailed Breakdown */}
+      <h2 className="mb-1 text-[clamp(1.9rem,3.2vw,2.8rem)] leading-none">{de ? 'Alle 14 Kriterien mit Beleg' : 'All 14 criteria with evidence'}</h2>
+      <p className="mb-6 text-white/70">{de ? 'Antippen zeigt Grund, Datum und Quelle.' : 'Tap a line for reason, date and source.'}</p>
       <div className="mb-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Chain Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-teal-400/70">
           <CardHeader className="max-lg:px-1">
-            <h2 className="font-semibold text-[#e8b85a]">Chain Score</h2>
+            <h3 className="font-semibold text-[#e8b85a]">Chain Score</h3>
             <p className="text-sm text-white/50">
               {de ? 'Technische/wirtschaftliche Dezentralisierung' : 'Technical/economic decentralization'}
             </p>
@@ -109,6 +116,8 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
                 key={criterion.id}
                 criterion={criterion}
                 score={getScoreForCriterion(criterion.id)}
+                evidence={evidence[criterion.id]}
+                lang={lang}
               />
             ))}
           </CardContent>
@@ -117,7 +126,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         {/* Control Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-purple-400/70">
           <CardHeader className="max-lg:px-1">
-            <h2 className="font-semibold text-purple-400">Control Score</h2>
+            <h3 className="font-semibold text-purple-400">Control Score</h3>
             <p className="text-sm text-white/50">{de ? 'Macht- und Kontrollstrukturen' : 'Power and control structures'}</p>
           </CardHeader>
           <CardContent className="!p-0">
@@ -126,6 +135,8 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
                 key={criterion.id}
                 criterion={criterion}
                 score={getScoreForCriterion(criterion.id)}
+                evidence={evidence[criterion.id]}
+                lang={lang}
               />
             ))}
           </CardContent>
@@ -134,7 +145,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
         {/* Fairness Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-yellow-400/70">
           <CardHeader className="max-lg:px-1">
-            <h2 className="font-semibold text-yellow-400">Fairness Score</h2>
+            <h3 className="font-semibold text-yellow-400">Fairness Score</h3>
             <p className="text-sm text-white/50">
               {de ? 'Fairness bei Start und Verteilung' : 'Launch and distribution fairness'}
             </p>
@@ -145,6 +156,8 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
                 key={criterion.id}
                 criterion={criterion}
                 score={getScoreForCriterion(criterion.id)}
+                evidence={evidence[criterion.id]}
+                lang={lang}
               />
             ))}
           </CardContent>

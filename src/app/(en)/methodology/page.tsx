@@ -1,4 +1,5 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
+import { ModelV3 } from '@/components/scores';
 import Link from 'next/link';
 import { Cite } from '@/components/missing';
 import { Card, CardContent, CardHeader } from '@/components/ui';
@@ -248,6 +249,7 @@ export default function MethodologyPage() {
       {/* Model versions */}
       <Collapse title={"Model versions"}>
         <div className="space-y-4 text-white/80">
+          <ModelV3 lang="en" />
           <p>
             <strong>Version 0.2, 10 December 2026.</strong> Two criteria are now taken from the daily measurements instead of a
             hand-kept value: A1 (Nakamoto coefficient of mining pools) and A2 (share of the top 5 pools). Both are computed from the
@@ -283,7 +285,7 @@ export default function MethodologyPage() {
             <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
               <h3 className="text-lg font-semibold text-blue-400 mb-3">Chain Score (A1-A5)</h3>
               <p className="text-sm text-white/60 mb-3">
-                Network metrics fetched daily via chain-specific APIs.
+                Counts and shares from published measurements, each with date and source. Where a daily feed exists, the value updates every day.
               </p>
               <ul className="list-disc list-inside space-y-1 text-sm">
                 <li><strong>A1</strong> – Nakamoto Coefficient</li>
@@ -345,7 +347,7 @@ export default function MethodologyPage() {
             <li>Known limitations or caveats</li>
             <li>Full documentation in the{' '}
               <a
-                href="https://github.com/maxim91136/notsodefi/tree/main/src/lib/data/projects"
+                href="https://github.com/maxim91136/notsodefi/tree/main/src/lib/data/evidence"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-400 hover:text-blue-300 underline"

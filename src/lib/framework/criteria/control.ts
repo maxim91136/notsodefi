@@ -15,7 +15,7 @@ export const controlCriteria: Criterion[] = [
       'Is there a dominant company/foundation controlling roadmap, marketing, and hiring? Can the project survive without them?',
     category: 'control',
     mappings: [
-      { min: 9, max: 11, score: [9, 10], label: 'No corporate owner (Bitcoin-style)' },
+      { min: 9, max: 10, score: [9, 10], label: 'No corporate owner (Bitcoin-style)' },
       { min: 6, max: 9, score: [6, 8], label: 'Multiple orgs, none dominant' },
       { min: 2, max: 6, score: [2, 5], label: 'One entity controls de facto' },
       { min: 0, max: 2, score: [0, 2], label: 'Full "CEO chain"' },
@@ -32,7 +32,7 @@ export const controlCriteria: Criterion[] = [
       'Distribution of merge rights in core repositories (clients, specs). More distributed is better.',
     category: 'control',
     mappings: [
-      { min: 8, max: 11, score: [8, 10], label: 'Many maintainers from different orgs' },
+      { min: 8, max: 10, score: [8, 10], label: 'Many maintainers from different orgs' },
       { min: 5, max: 8, score: [5, 7], label: 'Mix of company + community' },
       { min: 0, max: 5, score: [1, 4], label: 'Almost only one company team' },
     ],
@@ -45,7 +45,7 @@ export const controlCriteria: Criterion[] = [
       'Who owns brand, domains, main frontends, official wallets/apps? Decentralized ownership is better.',
     category: 'control',
     mappings: [
-      { min: 8, max: 11, score: [8, 10], label: 'Brand in DAO/community + multiple frontends' },
+      { min: 8, max: 10, score: [8, 10], label: 'Brand in DAO/community + multiple frontends' },
       { min: 3, max: 8, score: [3, 7], label: 'Foundation holds brand & main frontend' },
       { min: 0, max: 3, score: [1, 3], label: 'Single corporate frontend, no alternatives' },
     ],
@@ -93,9 +93,9 @@ export const controlCriteria: Criterion[] = [
     category: 'control',
     mappings: [
       { min: 0, max: 1, score: 10, label: 'No fundamental changes - immutable rules (Bitcoin)' },
-      { min: 1, max: 2, score: [7, 8], label: 'Minor changes, no consensus/monetary changes' },
-      { min: 2, max: 4, score: [4, 6], label: '1-2 major changes (fork or consensus change)' },
-      { min: 4, max: Infinity, score: [1, 3], label: 'Multiple major changes, "move fast" culture' },
+      { min: 1, max: 2, score: [8, 7], label: 'Minor changes, no consensus/monetary changes' },
+      { min: 2, max: 4, score: [6, 4], label: '1-2 major changes (fork or consensus change)' },
+      { min: 4, max: 10, score: [3, 1], label: 'Multiple major changes, "move fast" culture' },
     ],
     sources: [
       'https://ethereum.org/en/history/',

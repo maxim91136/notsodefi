@@ -38,14 +38,14 @@ test('fresh measured value is used, old one is not', () => {
   assert.equal(pickAuto(file, 'monero', new Date('2026-12-12T00:00:00Z')), null);
 });
 
-test('daily snapshot writes the auto values for Bitcoin only, and only what was measured', () => {
-  const api = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49, nakamotoCoefficient: 4, totalNodes: 1, poolUnknownShare: 3 } }, monero: { metrics: { hashrate24h: 1 } } } };
-  assert.deepEqual(autoValues('2026-12-10', api).values, { bitcoin: { A1: 4, A2: 49 } });
+test('daily snapshot writes pool values for Bitcoin and node counts where they are measured', () => {
+  const api = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49, nakamotoCoefficient: 4, totalNodes: 23000, poolUnknownShare: 3 } }, litecoin: { metrics: { nodes: 843 } }, dogecoin: { metrics: { nodes: 400, nodesStaleSince: '2026-12-01' } }, monero: { metrics: { hashrate24h: 1 } } } };
+  assert.deepEqual(autoValues('2026-12-10', api).values, { bitcoin: { A1: 4, A2: 49, A5: 23000 }, litecoin: { A5: 843 } });
   const partial = { metrics: { bitcoin: { metrics: { top5PoolConcentration: 49, poolUnknownShare: 3 } } } };
   assert.deepEqual(autoValues('2026-12-10', partial).values, { bitcoin: { A2: 49 } });
   assert.deepEqual(autoValues('2026-12-10', { metrics: {} }).values, {});
   assert.ok(KEYS.includes('nakamotoCoefficient'));
-  assert.deepEqual(Object.keys(AUTO_CRITERIA), ['bitcoin']);
+  assert.deepEqual(Object.keys(AUTO_CRITERIA), ['bitcoin', 'litecoin', 'dogecoin', 'bitcoincash']);
 });
 
 test('unknown share counts blocks without a known pool', () => {

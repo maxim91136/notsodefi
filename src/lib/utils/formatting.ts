@@ -12,12 +12,14 @@ export function formatPercent(value: number): string {
   return `${Math.round(value)}%`;
 }
 
-/** Format date to locale string */
+/** Format date to locale string; a month without a day ("2026-07") stays a month. */
 export function formatDate(isoDate: string, lang: 'en' | 'de' = 'en'): string {
+  const monthOnly = /^\d{4}-\d{2}$/.test(isoDate);
   return new Date(isoDate).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
     year: 'numeric',
     month: 'short',
-    day: 'numeric',
+    ...(monthOnly ? {} : { day: 'numeric' as const }),
+    timeZone: 'UTC',
   });
 }
 
