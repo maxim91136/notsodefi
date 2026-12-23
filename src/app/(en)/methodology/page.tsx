@@ -254,7 +254,7 @@ export default function MethodologyPage() {
             <strong>Version 0.2, 10 December 2026.</strong> Two criteria are now taken from the daily measurements instead of a
             hand-kept value: A1 (Nakamoto coefficient of mining pools) and A2 (share of the top 5 pools). Both are computed from the
             block counts per pool of the last seven days (mempool.space; until 11 December 2026 Blockchain.info, which left too many blocks without a pool). A1 is the smallest number of pools whose combined share
-            of all blocks is above 50 %. Blocks without a known pool count in the total.
+            of all blocks is above 50%. Blocks without a known pool count in the total.
           </p>
           <p>
             <strong>Why.</strong> Pool shares change from week to week. A value that is entered by hand is out of date within
@@ -262,7 +262,7 @@ export default function MethodologyPage() {
           </p>
           <p>
             <strong>Scope.</strong> For now this applies to Bitcoin only, because the daily data contains a full pool breakdown
-            only for Bitcoin. All other criteria and all other projects stay hand-rated. A measured day counts only if at most 10 % of the blocks have no known pool (otherwise the shares come out too low),
+            only for Bitcoin. All other criteria and all other projects stay hand-rated. A measured day counts only if at most 10% of the blocks have no known pool (otherwise the shares come out too low),
             and a measured value counts for at most 14 days; if the daily data stops, the hand-kept value is used again. The mapping from value to score (the rubric above)
             is unchanged.
           </p>

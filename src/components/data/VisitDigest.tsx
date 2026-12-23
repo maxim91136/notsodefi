@@ -62,7 +62,8 @@ function describeProject(projectKey: string) {
 
 function formatValue(c: Change, lang: Lang): string {
   const dec = (n: number) => (lang === 'de' ? String(n).replace('.', ',') : String(n));
-  if (c.kind === 'percent') return `${dec(Math.round(c.from * 10) / 10)} % → ${dec(Math.round(c.to * 10) / 10)} %`;
+  const pct = lang === 'de' ? '\u00a0%' : '%';
+  if (c.kind === 'percent') return `${dec(Math.round(c.from * 10) / 10)}${pct} → ${dec(Math.round(c.to * 10) / 10)}${pct}`;
   if (c.kind === 'count') return `${Math.round(c.from).toLocaleString(LOCALE_TAG[lang])} → ${Math.round(c.to).toLocaleString(LOCALE_TAG[lang])}`;
   return '';
 }

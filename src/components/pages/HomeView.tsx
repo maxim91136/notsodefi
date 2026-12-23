@@ -67,7 +67,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
         <VaultDial
           value={fmt1(lang, bitcoin.scores.totalScore)}
-          caption={`Bitcoin · /10`}
+          caption="Bitcoin /10"
           label={t(`Bitcoin, the top project: Dreier DeFi Score ${fmt1(lang, bitcoin.scores.totalScore)} out of 10`, `Bitcoin, Spitzenreiter: Dreier-DeFi-Score ${fmt1(lang, bitcoin.scores.totalScore)} von 10`)}
           arc={bitcoin.scores.totalScore / 10}
           arcColor={scoreGlow(bitcoin.scores.totalScore)}

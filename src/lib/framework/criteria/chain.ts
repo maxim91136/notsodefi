@@ -15,12 +15,12 @@ export const chainCriteria: Criterion[] = [
       'Number of independent entities that would need to collude to compromise the system. Higher is better.',
     category: 'chain',
     mappings: [
-      { min: 40, max: Infinity, score: 10, label: 'Excellent (>= 40)' },
+      { min: 40, max: Infinity, score: 10, label: 'Excellent (≥ 40)' },
       { min: 30, max: 40, score: 9, label: 'Very Good (30-39)' },
       { min: 20, max: 30, score: [7, 8], label: 'Good (20-29)' },
       { min: 10, max: 20, score: [5, 6], label: 'Moderate (10-19)' },
       { min: 4, max: 10, score: [3, 4], label: 'Low (4-9)' },
-      { min: 0, max: 4, score: [1, 2], label: 'Critical (<= 3)' },
+      { min: 0, max: 4, score: [1, 2], label: 'Critical (≤ 3)' },
     ],
     sources: [
       'https://nakaflow.io',
@@ -49,7 +49,7 @@ export const chainCriteria: Criterion[] = [
       'Number of independently developed full-node implementations. Measures resilience against single-codebase bugs and single-entity control.',
     category: 'chain',
     mappings: [
-      { min: 3, max: Infinity, score: [9, 10], label: 'Excellent (>= 3 clients, none > 70%)' },
+      { min: 3, max: Infinity, score: [9, 10], label: 'Excellent (≥ 3 clients, none > 70%)' },
       { min: 2, max: 3, score: [6, 8], label: 'Good (2 clients)' },
       { min: 0, max: 2, score: [2, 4], label: 'Critical (1 dominant client)' },
     ],
@@ -76,7 +76,7 @@ export const chainCriteria: Criterion[] = [
       'Number of independent full nodes validating the chain. More nodes = harder to attack, better censorship resistance. For PoW chains, this is separate from miners. For PoS, validators often = nodes.',
     category: 'chain',
     mappings: [
-      { min: 10000, max: Infinity, score: 10, label: 'Excellent (>= 10,000 nodes)' },
+      { min: 10000, max: Infinity, score: 10, label: 'Excellent (≥ 10,000 nodes)' },
       { min: 5000, max: 10000, score: [8, 9], label: 'Very Good (5,000-10,000)' },
       { min: 1000, max: 5000, score: [6, 7], label: 'Good (1,000-5,000)' },
       { min: 500, max: 1000, score: [4, 5], label: 'Moderate (500-1,000)' },

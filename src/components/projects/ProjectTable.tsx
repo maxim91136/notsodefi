@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Project, ConsensusType, ProjectCategory } from '@/lib/framework';
@@ -284,7 +285,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       </div>
 
       {/* Mobile Card View */}
-      <div className={`sm:hidden px-4 pb-4 space-y-2 ${compareIds.size > 0 ? 'pb-32' : ''}`}>
+      <div className={`sm:hidden px-4 pb-4 space-y-2 ${compareIds.size > 0 ? 'pb-56' : ''}`}>
         {filteredAndSortedProjects.map((project) => {
           const consensus = CONSENSUS_LABELS[project.consensusType];
           const category = CATEGORY_LABELS[project.category];
@@ -359,7 +360,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       </div>
 
       {/* Desktop Table View */}
-      <div className={`hidden sm:block overflow-x-auto relative z-0 ${compareIds.size > 0 ? 'pb-32' : ''}`}>
+      <div className={`hidden sm:block overflow-x-auto relative z-0 ${compareIds.size > 0 ? 'pb-56' : ''}`}>
       <table className="w-full">
         <thead className="sticky top-0 bg-[#15100b] z-10 font-mono [&_th]:text-[11px] [&_th]:uppercase [&_th]:tracking-[0.08em] [&_th]:whitespace-nowrap">
           <tr className="border-b border-white/10">
@@ -521,47 +522,48 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       </table>
       </div>
 
-      {/* Comparison Panel */}
-      {compareProjects.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 bg-[#15100b] border-t border-[#e8b85a]/30 p-4 z-50">
+      {/* Comparison panel. Rendered into <body>: the card around the table has a backdrop filter, and inside it "fixed" would stick to the card, not to the screen. */}
+      {compareProjects.length > 0 && createPortal(
+        <div role="region" aria-label={de ? 'Vergleich' : 'Comparison'} className="fixed bottom-0 left-0 right-0 bg-[#15100b] border-t border-[#e8b85a]/30 px-4 py-3 sm:p-4 z-50">
           <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm text-white/50">{de ? 'Vergleich' : 'Compare'} ({compareProjects.length}/3)</span>
+            <div className="flex items-center justify-between mb-2 sm:mb-3">
+              <span className="text-sm text-white/70">{de ? 'Vergleich' : 'Compare'} ({compareProjects.length}/3)</span>
               <button
                 onClick={() => setCompareIds(new Set())}
-                className="text-xs text-red-400 hover:text-red-300"
+                className="-my-1 px-2 py-2 text-sm text-red-400 hover:text-red-300"
               >
                 {de ? 'Alle entfernen' : 'Clear all'}
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
               {compareProjects.map((p) => (
-                <div key={p.id} className="bg-white/5 rounded-lg p-3 border border-white/10">
-                  <div className="flex items-center justify-between mb-2">
+                <div key={p.id} className="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2 border border-white/10 sm:block sm:p-3">
+                  <div className="flex flex-1 items-center justify-between sm:mb-2">
                     <span className="font-medium text-white">{p.name}</span>
                     <span style={{ color: scoreGlow(p.scores.totalScore) }} className="font-display text-2xl leading-none">
                       {fmt1(lang, p.scores.totalScore)}
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 text-xs">
+                  <div className="grid grid-cols-3 gap-3 text-xs sm:gap-2">
                     <div className="text-center">
                       <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.chainScore)}</div>
-                      <div className="text-white/30">Chain</div>
+                      <div className="text-white/60">Chain</div>
                     </div>
                     <div className="text-center">
                       <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.controlScore)}</div>
-                      <div className="text-white/30">Control</div>
+                      <div className="text-white/60">Control</div>
                     </div>
                     <div className="text-center">
                       <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.fairnessScore)}</div>
-                      <div className="text-white/30">Fairness</div>
+                      <div className="text-white/60">Fairness</div>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

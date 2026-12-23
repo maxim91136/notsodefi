@@ -32,7 +32,7 @@ export function CriterionRow({ criterion: base, score, evidence, lang }: Criteri
 
   return (
     <details className="group border-b border-white/10 last:border-0">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-1 py-2.5 lg:px-6 hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-2.5 lg:px-6 hover:bg-white/5 [&::-webkit-details-marker]:hidden">
         <span className="w-7 flex-none font-mono text-sm text-white/60">{criterion.id}</span>
         <span className="min-w-0 flex-1">
           <h4 className="text-[15px] font-medium leading-snug text-white">{criterion.name}</h4>
@@ -45,7 +45,7 @@ export function CriterionRow({ criterion: base, score, evidence, lang }: Criteri
         )}
         <span aria-hidden="true" className="w-3 flex-none text-center font-mono text-[#e8b85a] transition-transform group-open:rotate-45">+</span>
       </summary>
-      <div className="space-y-2.5 pb-5 pl-11 pr-1 text-sm lg:px-6">
+      <div className="space-y-2.5 pb-5 pl-14 pr-4 text-sm lg:px-6">
         {evidence && (
           <>
             <p className="text-[15px] leading-relaxed text-white/90">{evidence.why[lang]}</p>

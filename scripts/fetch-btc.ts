@@ -17,6 +17,7 @@ import { bitcoin } from '../src/lib/data/projects/bitcoin';
 
 interface BitcoinData {
   lastUpdated: string;
+  source: string;
   totalScore: number;
   metrics: {
     // Node metrics (Bitnodes)
@@ -41,6 +42,7 @@ async function main() {
 
   const data: BitcoinData = {
     lastUpdated: new Date().toISOString(),
+    source: 'bitnodes.io, mempool.space',
     totalScore: bitcoin.scores.totalScore,
     metrics: {
       totalNodes: null,

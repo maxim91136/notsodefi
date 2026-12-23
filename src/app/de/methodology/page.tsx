@@ -100,7 +100,7 @@ export default function MethodologyPageDe() {
       <Collapse title={"Warum diese 14 Kriterien?"}>
         <div className="space-y-6 text-white/80">
           <p>
-            Die Kriterien wurden ausgewählt, weil sie <strong>messbar</strong>, <strong>aussagekräftig</strong>
+            Die Kriterien wurden ausgewählt, weil sie <strong>messbar</strong>, <strong>aussagekräftig</strong>{' '}
             und <strong>schwer zu manipulieren</strong> sind. Jedes Kriterium erfasst einen eigenen Aspekt von
             Dezentralisierung, der sich nicht leicht vortäuschen lässt.
           </p>

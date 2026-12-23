@@ -291,6 +291,10 @@
   white-space: nowrap;
   text-shadow: 0 0 6px var(--ink), 0 0 2px var(--ink);
 }
+/* Schmal rücken Name und Zahl sonst in die Kugel */
+@media (max-width: 560px) {
+  .nsp .cluster-label { transform: translateY(-40%); }
+}
 .nsp .cluster-name {
   font-size: 15px;
   font-weight: 600;

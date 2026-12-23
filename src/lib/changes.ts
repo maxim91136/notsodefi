@@ -117,7 +117,7 @@ export function formatDelta(c: Change, lang: 'en' | 'de' = 'en'): string {
     return typo(`${lang === 'de' ? t.replace('.', ',') : t} ${lang === 'de' ? 'Pkt.' : 'pp'}`);
   }
   const pct = Math.round(c.delta * 100);
-  return typo(`${pct > 0 ? '+' : ''}${pct} %`);
+  return typo(`${pct > 0 ? '+' : ''}${pct}${lang === 'de' ? ' ' : ''}%`);
 }
 
 /** True when the saved snapshot is old enough to be replaced (a reload must not wipe the baseline). */

@@ -104,7 +104,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
       <div className="mb-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Chain Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-teal-400/70">
-          <CardHeader className="max-lg:px-1">
+          <CardHeader className="max-lg:px-4">
             <h3 className="font-semibold text-[#e8b85a]">Chain Score</h3>
             <p className="text-sm text-white/50">
               {de ? 'Technische/wirtschaftliche Dezentralisierung' : 'Technical/economic decentralization'}
@@ -125,7 +125,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
 
         {/* Control Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-purple-400/70">
-          <CardHeader className="max-lg:px-1">
+          <CardHeader className="max-lg:px-4">
             <h3 className="font-semibold text-purple-400">Control Score</h3>
             <p className="text-sm text-white/50">{de ? 'Macht- und Kontrollstrukturen' : 'Power and control structures'}</p>
           </CardHeader>
@@ -144,7 +144,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
 
         {/* Fairness Score */}
         <Card className="!rounded-none !border-0 !border-t-2 !bg-transparent !shadow-none border-yellow-400/70">
-          <CardHeader className="max-lg:px-1">
+          <CardHeader className="max-lg:px-4">
             <h3 className="font-semibold text-yellow-400">Fairness Score</h3>
             <p className="text-sm text-white/50">
               {de ? 'Fairness bei Start und Verteilung' : 'Launch and distribution fairness'}

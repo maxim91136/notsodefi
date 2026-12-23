@@ -7,8 +7,8 @@ export const litecoinEvidence: ProjectEvidence = {
     kind: 'measured',
     asOf: '2026-12-23',
     why: {
-      en: 'Two mining pools found more than half of the blocks of the last seven days: F2Pool 37.7%, AntPool 23.3%. Read from the Litecoin blockchain.',
-      de: 'Zwei Mining-Pools fanden mehr als die Hälfte der Blöcke der letzten sieben Tage: F2Pool 37,7 %, AntPool 23,3 %. Ausgelesen aus der Litecoin-Blockchain.',
+      en: 'Fewest mining pools that together found more than half of the blocks of the last seven days. Read from the Litecoin blockchain every day. In December 2026 the two largest were F2Pool and AntPool.',
+      de: 'So wenige Mining-Pools fanden zusammen mehr als die Hälfte der Blöcke der letzten sieben Tage. Täglich aus der Litecoin-Blockchain ausgelesen. Im Dezember 2026 waren F2Pool und AntPool die beiden größten.',
     },
     sources: [
       { label: 'litecoinspace.org, blocks per pool, 7 days', url: 'https://litecoinspace.org/api/v1/mining/pools/1w' },
@@ -20,8 +20,8 @@ export const litecoinEvidence: ProjectEvidence = {
     kind: 'measured',
     asOf: '2026-12-23',
     why: {
-      en: 'Share of the five largest pools in 4,000 blocks. 4.2% of the blocks have no known pool.',
-      de: 'Anteil der fünf größten Pools an 4.000 Blöcken. 4,2 % der Blöcke haben keinen bekannten Pool.',
+      en: 'Share of the five largest mining pools in the blocks of the last seven days. Blocks without a known pool (about 4% in December 2026) count in the total. Measured every day.',
+      de: 'Anteil der fünf größten Mining-Pools an den Blöcken der letzten sieben Tage. Blöcke ohne bekannten Pool (im Dezember 2026 rund 4 %) zählen in der Gesamtzahl mit. Täglich gemessen.',
     },
     sources: [
       { label: 'litecoinspace.org, blocks per pool, 7 days', url: 'https://litecoinspace.org/api/v1/mining/pools/1w' },
