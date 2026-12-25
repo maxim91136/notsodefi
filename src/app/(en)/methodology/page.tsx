@@ -90,7 +90,7 @@ export default function MethodologyPage() {
             <ul className="list-disc pl-6 mt-2 space-y-1">
               <li>Bug-crashes (unintentional outages)</li>
               <li>Coordinated restarts after crashes</li>
-              <li>Low validator concentration (assessed separately in B1 and B3)</li>
+              <li>Low validator concentration (assessed separately in A1 and A2)</li>
             </ul>
           </div>
           <p className="text-white/60 italic">
