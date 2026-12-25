@@ -86,7 +86,7 @@ export default function MethodologyPageDe() {
             <ul className="list-disc pl-6 mt-2 space-y-1">
               <li>Abstürze durch Fehler (ungewollte Ausfälle)</li>
               <li>Abgestimmte Neustarts nach Abstürzen</li>
-              <li>Geringe Vielfalt bei den Validatoren (wird getrennt in B1 und B3 bewertet)</li>
+              <li>Geringe Vielfalt bei den Validatoren (wird getrennt in A1 und A2 bewertet)</li>
             </ul>
           </div>
           <p className="text-white/60 italic">
