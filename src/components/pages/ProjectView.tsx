@@ -71,7 +71,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
               arcColor={scoreGlow(mid(range))}
               className="mt-3 max-w-[300px] mx-auto"
             />
-            <ModelStatus lang={lang} className="mt-3 text-center" />
+            <ModelStatus lang={lang} className="mt-3" />
             <p className="mt-3 font-mono text-xs text-white/50">
               {de ? 'Spanne aus 20.000 Durchläufen mit festem Startwert. ' : 'Range from 20,000 runs with a fixed start value. '}
               <a href={localePath(lang, '/methodology')} className="text-blue-400 hover:text-blue-300 underline">{de ? 'Rechenweg' : 'How it is calculated'}</a>

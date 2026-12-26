@@ -128,8 +128,8 @@ export const kaspaEvidence: ProjectEvidence = {
     basis: 'judgement',
     asOf: '2026-12-26',
     why: {
-      en: 'No premine. DAGlabs, funded by investors, mined about 3% after the start with more computing power than others had. This head start is rated like an allocation in advance; by the plain share it would be 3. The founder said himself that Kaspa does not claim to be a fair launch.',
-      de: 'Kein Premine. Die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start rund 3 %, mit mehr Rechenleistung als andere. Dieser Vorsprung wird wie eine Vorab-Zuteilung bewertet; nach dem reinen Anteil wären es 3. Der Gründer schrieb selbst, dass Kaspa keinen fairen Start beansprucht.',
+      en: 'No premine. DAGlabs, funded by investors, mined about 3% after the start with more computing power than others had. This head start is rated like an allocation in advance; by the plain share it would be 3. The founder said himself that Kaspa does not claim to be a fair launch. The same post announced a sale of rights to future coins before the start; whether it took place is open and does not enter the score.',
+      de: 'Kein Premine. Die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start rund 3 %, mit mehr Rechenleistung als andere. Dieser Vorsprung wird wie eine Vorab-Zuteilung bewertet; nach dem reinen Anteil wären es 3. Der Gründer schrieb selbst, dass Kaspa keinen fairen Start beansprucht. Derselbe Beitrag kündigte vor dem Start einen Verkauf von Rechten auf künftige Coins an; ob er stattfand, ist offen und geht nicht in die Note ein.',
     },
     sources: [
       { label: 'Yonatan Sompolinsky on the launch, Dec 2021', url: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b' },

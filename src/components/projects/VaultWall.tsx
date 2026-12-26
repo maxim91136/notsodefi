@@ -61,10 +61,8 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
           </li>
         );
       })}
-      </ul>
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
-      <div className="col-span-2 lg:col-span-1">
-        <Link
+        <li className="col-span-2 lg:col-span-1">
+          <Link
           href={localePath(lang, '/calculator')}
           className="safe safe-mine grid h-full items-center gap-1.5 px-2.5 pt-3.5 pb-2.5 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
         >
@@ -78,8 +76,8 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
             <span className="hidden sm:block mt-2.5 text-[13px] text-[#d9c9a8]">{de ? '14 Kriterien, dieselbe Formel, Ergebnis sofort.' : '14 criteria, the same formula, result right away.'}</span>
           </span>
         </Link>
-      </div>
-      </div>
+        </li>
+      </ul>
     </div>
   );
 }
