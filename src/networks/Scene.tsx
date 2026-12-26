@@ -9,6 +9,7 @@ import type { Object3D, PerspectiveCamera } from "three";
 import { COLOR_BITCOIN, COLOR_TOR, COLOR_LINK, COLOR_LIGHTNING, COLOR_NOSTR } from "./colors";
 import type { NetworkData, NetworkNode, SceneLink } from "./networkData";
 import { fmtInt, fmtDec, useLang, type Lang } from "./lang";
+import { net as netPath } from "./paths";
 
 /** The four networks drawn in the scene, laid out as a 2 x 2 square seen from the front. */
 type Net = "bitcoin" | "tor" | "lightning" | "nostr";
@@ -664,7 +665,7 @@ function DetailPanel({
           ))}
       </div>
       {hasPage && (
-        <a href={`/hosts/${node.asn.toLowerCase()}`} style={{ display: "inline-block", marginTop: "0.6rem", fontSize: "0.78rem" }}>
+        <a href={netPath(lang, `/hosts/${node.asn.toLowerCase()}`)} style={{ display: "inline-block", marginTop: "0.6rem", fontSize: "0.78rem" }}>
           {lang === "de" ? "Seite des Hosters" : "Provider page"}
         </a>
       )}

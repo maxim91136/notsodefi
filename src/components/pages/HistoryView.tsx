@@ -25,8 +25,8 @@ export function HistoryView({ lang }: { lang: Lang }) {
       <h1 className="text-4xl font-bold mb-4">{de ? 'Verlauf' : 'History'}</h1>
       <p className="text-white/60 max-w-2xl mb-2">
         {de
-          ? 'Neben den von Hand geprüften Kriterien des Dreier-DeFi-Scores misst diese Seite öffentliche Netzwerkzahlen. Einmal am Tag speichert sie die Werte, damit du siehst, in welche Richtung sich ein Netz bewegt: mehr oder weniger Nodes, mehr oder weniger Mining-Macht in wenigen Pools, mehr oder weniger Cloud-Hosting.'
-          : 'Next to the hand-reviewed criteria of the Dreier DeFi Score, this site measures public network numbers. Once a day it saves them, so you can see which way a network is moving: more or fewer nodes, more or less mining power in a few pools, more or less cloud hosting.'}
+          ? 'Neben den von Hand geprüften Kriterien des Dreier-DeFi-Scores misst diese Seite öffentliche Netzwerkzahlen. Einmal am Tag speichert sie die Werte, damit du siehst, in welche Richtung sich ein Netz bewegt: mehr oder weniger Nodes, mehr oder weniger Mining-Macht in wenigen Pools.'
+          : 'Next to the hand-reviewed criteria of the Dreier DeFi Score, this site measures public network numbers. Once a day it saves them, so you can see which way a network is moving: more or fewer nodes, more or less mining power in a few pools.'}
       </p>
       <p className="max-w-2xl border-l-2 border-[#e8b85a] pl-3 mb-3 text-sm text-white/70">
         {de

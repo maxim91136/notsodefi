@@ -68,9 +68,9 @@ export function scorePrompt(lang: Lang, coin = ''): string {
     lines.push(
       'Rechnung:',
       '- Chain = Mittelwert der Chain-Kriterien, Control = Mittelwert der Control-Kriterien, Fairness = Mittelwert der Fairness-Kriterien (N/A zählt nicht mit).',
-      `- Dreier-DeFi-Score = ${weight(w.chain, lang)} × Chain + ${weight(w.control, lang)} × Control + ${weight(w.fairness, lang)} × Fairness, auf eine Nachkommastelle. Das ist nur der Mittelpunkt: NotSoDeFi gibt eine Spanne an.`,
+      `- Dreier-DeFi-Score = ${weight(w.chain, lang)} × Chain + ${weight(w.control, lang)} × Control + ${weight(w.fairness, lang)} × Fairness, auf eine Nachkommastelle. Das ist eine einzelne Rechnung: NotSoDeFi gibt eine Spanne aus vielen Varianten an.`,
       '- Spanne: Gib zusätzlich an, wie weit der Wert sich bewegt, wenn du die Gewichte (Chain 0,3–0,5, Control 0,3–0,5, Fairness 0,1–0,3, auf Summe 1) und deine Einschätzungen B1–B3 um je ±1 änderst. Die genaue Spanne (20.000 Durchläufe, fester Startwert) rechnet der Rechner auf notsodefi.com/de/calculator aus deinen Rohwerten.',
-      '- B5: 10 kein belegter Eingriff; 6 kleiner Kreis, nur Fehler- oder Angreifer-Coins, oder ein breiter Hard Fork auf gültige Guthaben; 3 kleiner Kreis macht gültige Zahlungen rückgängig; 0 eine Stelle allein kann anhalten oder einfrieren.',
+      '- B5: 10 kein belegter Eingriff; 6 kleiner Kreis, nur Fehler- oder Angreifer-Coins, oder ein breiter Hard Fork auf gültige Guthaben; 3 kleiner Kreis macht gültige Zahlungen rückgängig oder hält die ganze laufende Kette bewusst an (ein Neustart, der alle Guthaben erhält, zählt 6); 0 eine Stelle allein kann anhalten oder einfrieren.',
       '- B6: Zähle (1) Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit) und (2) geplante Hard Forks je fünf Jahre. Beides läuft durch die Skala 0 → 10, 1 → 8, 2 → 6, 3 → 5, 4 → 3, fallend bis 1 bei 10. Der Wert ist der Mittelwert.',
       '- Kill-Switch: Hat B5 den Wert 0 (eine Stelle kann die Chain anhalten), ist der Dreier-DeFi-Score höchstens 1,0.',
       '- Nenne je Kategorie, wie viele Kriterien belegt sind (z. B. Fairness 1 von 3). Sind es weniger als die Hälfte, kennzeichne diesen Kategoriewert deutlich als unsicher.',
@@ -85,9 +85,9 @@ export function scorePrompt(lang: Lang, coin = ''): string {
     lines.push(
       'Calculation:',
       '- Chain = average of the Chain criteria, Control = average of the Control criteria, Fairness = average of the Fairness criteria (N/A is left out).',
-      `- Dreier DeFi Score = ${w.chain} × Chain + ${w.control} × Control + ${w.fairness} × Fairness, to one decimal. This is only the middle: NotSoDeFi states a range.`,
+      `- Dreier DeFi Score = ${w.chain} × Chain + ${w.control} × Control + ${w.fairness} × Fairness, to one decimal. This is a single calculation: NotSoDeFi states a range from many variations.`,
       '- Range: also state how far the value moves when you vary the weights (Chain 0.3–0.5, Control 0.3–0.5, Fairness 0.1–0.3, scaled to 1) and your judgements B1–B3 by ±1. The exact range (20,000 runs, fixed start value) is calculated from your raw values by the calculator on notsodefi.com/calculator.',
-      '- B5: 10 no documented intervention; 6 small circle with only bug or attacker coins, or a broad hard fork on valid balances; 3 small circle reverses valid payments; 0 one party alone can halt or freeze.',
+      '- B5: 10 no documented intervention; 6 small circle with only bug or attacker coins, or a broad hard fork on valid balances; 3 small circle reverses valid payments or deliberately stops the whole running chain (a restart that keeps all balances counts 6); 0 one party alone can halt or freeze.',
       '- B6: count (1) interventions since launch (consensus or proof of work changed, money schedule changed or burn introduced, split in dispute) and (2) planned hard forks per five years. Both go through the scale 0 → 10, 1 → 8, 2 → 6, 3 → 5, 4 → 3, falling to 1 at 10. The value is their average.',
       '- Kill switch: if B5 scores 0 (one party can halt the chain), the Dreier DeFi Score is capped at 1.0.',
       '- For each category, state how many criteria are backed by sources (e.g. Fairness 1 of 3). If fewer than half are, clearly mark that category score as uncertain.',

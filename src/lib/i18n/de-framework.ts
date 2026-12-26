@@ -104,12 +104,12 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   },
   B5: {
     name: 'Eingriffe in Guthaben und Kette',
-    description: 'Haben Menschen bewusst Guthaben gesperrt oder verschoben, gültige Zahlungen rückgängig gemacht, eine Kette verworfen oder neu gestartet? Angriffe von außen zählen nicht. 0, wenn eine Stelle allein anhalten oder einfrieren kann.',
-    labels: ['Kein dokumentierter Eingriff', 'Kleiner Kreis, nur Fehler- oder Angreifer-Coins, oder breiter Hard Fork auf gültige Guthaben', 'Kleiner Kreis macht gültige Zahlungen rückgängig', 'Eine Stelle allein kann anhalten oder einfrieren'],
+    description: 'Haben Menschen bewusst Guthaben gesperrt oder verschoben, gültige Zahlungen rückgängig gemacht, die laufende Kette bewusst angehalten, eine Kette verworfen oder neu gestartet? Ein Neustart, bei dem alle Guthaben erhalten bleiben, zählt nicht als Stopp. Angriffe von außen zählen nicht. 0, wenn eine Stelle allein anhalten oder einfrieren kann.',
+    labels: ['Kein dokumentierter Eingriff', 'Kleiner Kreis, nur Fehler- oder Angreifer-Coins, oder breiter Hard Fork auf gültige Guthaben', 'Kleiner Kreis macht gültige Zahlungen rückgängig oder hält die ganze Kette an', 'Eine Stelle allein kann anhalten oder einfrieren'],
   },
   B6: {
     name: 'Erzwungene Umstiege',
-    description: 'Wie oft haben die Regeln alle zum Umstieg gezwungen? Zur Hälfte Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit), zur Hälfte geplante Hard Forks je fünf Jahre. 0 Änderungen = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, fallend bis 1 bei 10.',
+    description: 'Wie oft haben die Regeln alle zum Umstieg gezwungen? Zur Hälfte Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit), zur Hälfte geplante Hard Forks je fünf Jahre. 0 Änderungen = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, fallend bis 1 bei 10. Ein Wert unter einer Änderung je fünf Jahre zählt als 0. Gesperrte oder verschobene Guthaben zählen nur in B5.',
     labels: ['Fast nie zum Umstieg gezwungen', 'Selten', 'Mehrfach', 'Immer wieder'],
   },
   C1: {

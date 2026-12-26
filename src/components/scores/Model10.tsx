@@ -16,6 +16,8 @@ export function Model10({ lang }: { lang: Lang }) {
   const de = lang === 'de';
   const t = (en: string, d: string) => (de ? d : en);
   const chain = [...projects].sort((a, b) => b.scores.chainScore - a.scores.chainScore).slice(0, 2);
+  const btc = projects.find((p) => p.id === 'bitcoin')!.scores;
+  const eth = projects.find((p) => p.id === 'ethereum')!.scores;
   const n = (x: number) => x.toLocaleString(de ? 'de-DE' : 'en-US');
   return (
     <section aria-labelledby="model10" className="mb-10 space-y-5 text-white/80">
@@ -53,11 +55,11 @@ export function Model10({ lang }: { lang: Lang }) {
         <a className={link} href="/scores.json">scores.json</a>.
       </p>
 
-      <h3 className="pt-2 text-xl text-white">{t('On measured figures alone, Bitcoin is not first', 'Nur nach Messwerten liegt Bitcoin nicht vorn')}</h3>
+      <h3 className="pt-2 text-xl text-white">{t('On the chain criteria alone, Bitcoin is not first', 'Nur nach den Chain-Kriterien liegt Bitcoin nicht vorn')}</h3>
       <p>
         {t(
-          `Only the five chain criteria are counts or shares. On these alone ${chain[0].name} (${fmt1(lang, chain[0].scores.chainScore)}) is ahead of ${chain[1].name} (${fmt1(lang, chain[1].scores.chainScore)}). The main reason is A3: Ethereum has several independent client programs, Bitcoin practically one. Bitcoin's lead comes from control and launch, and there judgements and the weighting of past events play a part.`,
-          `Zählbar sind nur die fünf Chain-Kriterien. Allein danach liegt ${chain[0].name} (${fmt1(lang, chain[0].scores.chainScore)}) vor ${chain[1].name} (${fmt1(lang, chain[1].scores.chainScore)}). Hauptgrund ist A3: Ethereum hat mehrere unabhängige Client-Programme, Bitcoin praktisch eines. Bitcoins Vorsprung entsteht bei Kontrolle und Start, und dort spielen Einschätzungen und die Gewichtung früherer Ereignisse mit.`,
+          `The five chain criteria rest on counts and shares of the running network. On these alone ${chain[0].name} (${fmt1(lang, chain[0].scores.chainScore)}) is ahead of ${chain[1].name} (${fmt1(lang, chain[1].scores.chainScore)}). The main reason is A3: Ethereum has several independent client programs, Bitcoin practically one. Bitcoin stays ahead of Ethereum overall through control (${fmt1(lang, btc.controlScore)} to ${fmt1(lang, eth.controlScore)}) and fairness (${fmt1(lang, btc.fairnessScore)} to ${fmt1(lang, eth.fairnessScore)}). Monero, Litecoin, Dogecoin and Bitcoin Cash have the same fairness score as Bitcoin; against them its lead is not due to the launch. Judgements and the weighting of past events play a part in the control score.`,
+          `Die fünf Chain-Kriterien beruhen auf Zahlen und Anteilen aus dem laufenden Netz. Allein danach liegt ${chain[0].name} (${fmt1(lang, chain[0].scores.chainScore)}) vor ${chain[1].name} (${fmt1(lang, chain[1].scores.chainScore)}). Hauptgrund ist A3: Ethereum hat mehrere unabhängige Client-Programme, Bitcoin praktisch eines. Insgesamt bleibt Bitcoin vor Ethereum durch Control (${fmt1(lang, btc.controlScore)} zu ${fmt1(lang, eth.controlScore)}) und Fairness (${fmt1(lang, btc.fairnessScore)} zu ${fmt1(lang, eth.fairnessScore)}). Monero, Litecoin, Dogecoin und Bitcoin Cash haben bei Fairness denselben Wert wie Bitcoin; ihnen gegenüber kommt sein Vorsprung nicht vom Start. Beim Control Score spielen Einschätzungen und die Gewichtung früherer Ereignisse mit.`,
         )}
       </p>
       <p>{t('Every value is marked: measured (counts and shares), documented (dated events and allocations with a source) or judgement.', 'Jeder Wert ist gekennzeichnet: gemessen (Zahlen und Anteile), belegt (datierte Ereignisse und Zuteilungen mit Quelle) oder Einschätzung.')}</p>

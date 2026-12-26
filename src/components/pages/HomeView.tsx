@@ -105,8 +105,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           </h2>
           <p className="mt-2 max-w-2xl text-[16px] text-[#b9a684]">
             {t(
-              `The higher the Dreier DeFi Score, the more keys it would take to seize control. A range instead of one number, because reasonable settings give different results. None of the ${projects.length} projects comes near 10: the highest upper end is ${fmt1(lang, best)}.`,
-              `Je höher der Dreier-DeFi-Score, desto mehr Schlüssel bräuchte es, um die Kontrolle zu übernehmen. Eine Spanne statt einer Zahl, weil vertretbare Einstellungen verschiedene Ergebnisse geben. Keins der ${projects.length} Projekte kommt an 10 heran: Das höchste obere Ende ist ${fmt1(lang, best)}.`,
+              `The higher the Dreier DeFi Score, the more decentralized a project is by the criteria of the model. A range instead of one number, because reasonable settings give different results. None of the ${projects.length} projects comes near 10: the highest upper end is ${fmt1(lang, best)}.`,
+              `Je höher der Dreier-DeFi-Score, desto dezentraler ist ein Projekt nach den Kriterien des Modells. Eine Spanne statt einer Zahl, weil vertretbare Einstellungen verschiedene Ergebnisse geben. Keins der ${projects.length} Projekte kommt an 10 heran: Das höchste obere Ende ist ${fmt1(lang, best)}.`,
             )}
           </p>
           <VaultWall lang={lang} />

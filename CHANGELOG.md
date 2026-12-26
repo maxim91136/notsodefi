@@ -4,6 +4,12 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Critical read of all pages: provider links, outdated or unsupported sentences, leftover ranking wording, EN/DE mismatches. No score changes.
+
+### Changed
+- B5: a deliberate stop of the whole running chain counts 3. A restart that keeps all balances counts 6. No score of the eight networks changes.
+
 ### Changed
 - notsodefi.pages.dev forwards to notsodefi.com.
 

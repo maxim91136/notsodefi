@@ -41,7 +41,7 @@ export function evidenceFor(projectId: string): ProjectEvidence {
   return out;
 }
 
-/** Score, review date, sources and measured criteria of a project, all taken from its evidence. */
+/** Score, date of the last criterion review, sources and measured criteria of a project, all taken from its evidence. */
 export function projectFields(projectId: string): Pick<Project, 'scores' | 'lastUpdated' | 'auto' | 'sources'> {
   const evidence = evidenceFor(projectId);
   const auto = autoValues(projectId);

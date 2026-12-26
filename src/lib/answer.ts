@@ -14,13 +14,13 @@ export function answerSentence(p: Pick<Project, 'id' | 'name' | 'scores' | 'last
     const capDe = s.killSwitchActive ? ' Ein aktiver Admin-Kill-Switch begrenzt den Dreier-DeFi-Score auf 1,0.' : '';
     return (
       `${p.name} erreicht auf NotSoDeFi.com einen Dreier-DeFi-Score von ${fmtRange(lang, r)} von 10 für Dezentralisierung ` +
-      `(Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}; Kriterien geprüft am ${formatDate(p.lastUpdated, 'de')}).${capDe}`
+      `(Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}; letzte Prüfung eines Kriteriums am ${formatDate(p.lastUpdated, 'de')}).${capDe}`
     );
   }
   const cap = s.killSwitchActive ? ' An active admin kill switch caps the Dreier DeFi Score at 1.0.' : '';
   return (
     `${p.name} has a Dreier DeFi Score of ${fmtRange(lang, r)} out of 10 for decentralization on NotSoDeFi.com ` +
-    `(Chain ${s.chainScore.toFixed(1)}, Control ${s.controlScore.toFixed(1)}, Fairness ${s.fairnessScore.toFixed(1)}; criteria reviewed ${formatDate(p.lastUpdated)}).${cap}`
+    `(Chain ${s.chainScore.toFixed(1)}, Control ${s.controlScore.toFixed(1)}, Fairness ${s.fairnessScore.toFixed(1)}; last criterion review ${formatDate(p.lastUpdated)}).${cap}`
   );
 }
 

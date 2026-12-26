@@ -78,8 +78,8 @@ export const ethereumEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-22',
     why: {
-      en: 'The Ethereum Foundation funds research and coordinates upgrades. By its own account it is neither owner nor ruler and cannot force protocol changes. In practice it funds and coordinates the upgrades that every client then ships; the value 4 is a judgement on that weight.',
-      de: 'Die Ethereum Foundation finanziert Forschung und stimmt Upgrades ab. Nach eigener Aussage ist sie weder Eigentümer noch Herrscher und kann Protokolländerungen nicht erzwingen; im Juni 2026 baute sie rund 20 % ihrer Stellen ab.',
+      en: 'The Ethereum Foundation funds research and coordinates upgrades. By its own account it is neither owner nor ruler and cannot force protocol changes. In practice it funds and coordinates the upgrades that every client then ships; the rating is a judgement on that weight. In June 2026 it cut about 20% of its staff.',
+      de: 'Die Ethereum Foundation finanziert Forschung und stimmt Upgrades ab. Nach eigener Aussage ist sie weder Eigentümer noch Herrscher und kann Protokolländerungen nicht erzwingen. In der Praxis finanziert und koordiniert sie die Upgrades, die dann jeder Client ausliefert; die Note ist eine Einschätzung dieses Gewichts. Im Juni 2026 baute sie rund 20 % ihrer Stellen ab.',
     },
     sources: [
       { label: 'Ethereum Foundation, mandate', url: 'https://ethereum.org/foundation/mandate/' },

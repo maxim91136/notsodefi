@@ -29,7 +29,7 @@ function fmt(n: number, lang: Lang, digits = 0): string {
 }
 
 function day(iso: string, lang: Lang): string {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  return new Date(iso + "T00:00:00Z").toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", { day: "numeric", month: lang === "de" ? "long" : "short", timeZone: "UTC" });
 }
 
 /** Server-rendered line for one metric over the month. */
@@ -195,14 +195,14 @@ export default function ReportPage({ lang, month }: { lang: Lang; month: string 
             {r.days} Tagesstände, {day(r.from, lang)} bis {day(r.to, lang)}
             {missing > 0 ? ` (${missing} ${missing === 1 ? "Tag" : "Tage"} ohne Tagesstand)` : ""}.
             {r.staleDays > 0 &&
-              ` An ${r.staleDays} ${r.staleDays === 1 ? "Tag" : "Tagen"} ließen sich die Bitcoin-Knotendaten nicht abrufen; diese Tage fehlen in den Bitcoin-Hosting-Zahlen.`}
+              ` An ${r.staleDays} ${r.staleDays === 1 ? "Tag" : "Tagen"} ließen sich die Bitcoin-Knotendaten nicht abrufen; ${r.staleDays === 1 ? "dieser Tag fehlt" : "diese Tage fehlen"} in den Bitcoin-Hosting-Zahlen.`}
           </p>
         ) : (
           <p className="report-meta">
             {r.days} daily snapshots, {day(r.from, lang)} to {day(r.to, lang)}
             {missing > 0 ? ` (${missing} ${missing === 1 ? "day" : "days"} without a snapshot)` : ""}.
             {r.staleDays > 0 &&
-              ` On ${r.staleDays} ${r.staleDays === 1 ? "day" : "days"} the Bitcoin node data could not be fetched; those days are left out of the Bitcoin hosting numbers.`}
+              ` On ${r.staleDays} ${r.staleDays === 1 ? "day" : "days"} the Bitcoin node data could not be fetched; ${r.staleDays === 1 ? "that day is" : "those days are"} left out of the Bitcoin hosting numbers.`}
           </p>
         )}
         <ul className="report-summary">

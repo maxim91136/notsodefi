@@ -229,8 +229,8 @@ export default function ProblemsPage() {
           <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
             <h4 className="font-semibold text-red-400 mb-2">Problem</h4>
             <p className="text-sm">
-              Liquid staking protocols concentrate stake. The largest liquid staking protocol on Ethereum
-              accounts for roughly 30% of staked ETH. Users delegate for convenience, creating new
+              Liquid staking protocols concentrate stake. Lido, the largest liquid staking protocol on Ethereum,
+              holds 21.8% of the stake that can be attributed to an operator (Dune data, as of 6 November 2026). Users delegate for convenience, creating new
               centralization vectors in PoS systems.
             </p>
           </div>

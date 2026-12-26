@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLang } from '@/components/layout/LangProvider';
 import { localePath, type Lang } from '@/lib/i18n';
 
-type Verdict = 'broken' | 'pending' | 'delivered' | 'never_promised' | 'honest';
+type Verdict = 'broken' | 'pending' | 'delivered' | 'unrated';
 
 interface PromiseEntry {
   id: string;
@@ -20,92 +20,92 @@ interface PromiseEntry {
 }
 
 const promisesData: PromiseEntry[] = [
-  // DELIVERED - Actually decentralized (rare)
+  // Wording follows the source of an entry or src/lib/data/evidence
   {
     project: 'Bitcoin',
     id: 'bitcoin',
     symbol: 'BTC',
-    de: { promise: 'Elektronisches Bargeld von Teilnehmer zu Teilnehmer', currentState: 'Eingelöst. Satoshi ist verschwunden. Wirklich dezentral.' },
+    de: { promise: 'Elektronisches Bargeld von Teilnehmer zu Teilnehmer', currentState: 'Eingelöst. Keine Firma und keine Stiftung ist Eigentümer; der Gründer zog sich um 2010 zurück.' },
     promise: 'Peer-to-peer electronic cash',
     source: 'https://bitcoin.org/bitcoin.pdf',
     date: '2009',
-    currentState: 'Delivered. Satoshi disappeared. Truly decentralized.',
+    currentState: 'Delivered. No company and no foundation owns the project; the founder left around 2010.',
     verdict: 'delivered',
   },
   {
     project: 'Monero',
     id: 'monero',
     symbol: 'XMR',
-    de: { promise: 'Privates, dezentrales Geld', currentState: 'Eingelöst. Keine Stiftung, von der Community getragen.' },
+    de: { promise: 'Privates, dezentrales Geld', currentState: 'Eingelöst. Keine Firma und keine Stiftung; bezahlt wird die Arbeit aus öffentlichen Spenden.' },
     promise: 'Private, decentralized money',
     date: '2014',
-    currentState: 'Delivered. No foundation, community-driven.',
+    currentState: 'Delivered. No company and no foundation; work is paid through public donations.',
     verdict: 'delivered',
   },
   {
     project: 'Litecoin',
     id: 'litecoin',
     symbol: 'LTC',
-    de: { promise: 'Leichtgewichtige Alternative zu Bitcoin', currentState: 'Fairer Start, kein Premine. Lee verkaufte 2017 seinen Anteil, ist aber weiterhin Direktor der Stiftung.' },
+    de: { promise: 'Leichtgewichtige Alternative zu Bitcoin', currentState: 'Kein Premine. Keine Firma ist Eigentümer des Netzes; die Litecoin Foundation unterstützt es, hat aber keine Macht über das Protokoll.' },
     promise: 'Lightweight Bitcoin alternative',
     date: '2011',
-    currentState: 'Fair launch, no premine. Lee sold stake 2017 but still Foundation Director.',
+    currentState: 'No premine. No company owns the network; the Litecoin Foundation supports it but has no power over the protocol.',
     verdict: 'delivered',
   },
   {
     project: 'Dogecoin',
     id: 'dogecoin',
     symbol: 'DOGE',
-    de: { promise: 'Eine unterhaltsame, von der Community getragene Kryptowährung', currentState: 'Meme-Coin mit fairem Start. Keine Kontrolle durch eine Stiftung.' },
+    de: { promise: 'Eine unterhaltsame, von der Community getragene Kryptowährung', currentState: 'Kein Premine. Die Gründer gingen früh, keine Firma ist Eigentümer des Netzes; die Dogecoin Foundation unterstützt es, betreibt es aber nicht.' },
     promise: 'Fun, community-driven cryptocurrency',
     date: '2013',
-    currentState: 'Fair launch meme coin. No foundation control.',
+    currentState: 'No premine. The founders left early and no company owns the network; the Dogecoin Foundation supports it but does not run it.',
     verdict: 'delivered',
   },
   {
     project: 'Bitcoin Cash',
     id: 'bitcoincash',
     symbol: 'BCH',
-    de: { promise: 'Elektronisches Bargeld von Teilnehmer zu Teilnehmer', currentState: 'Der Fork hat das Versprechen größerer Blöcke eingelöst. Von der Community getragen.' },
+    de: { promise: 'Elektronisches Bargeld von Teilnehmer zu Teilnehmer', currentState: 'Übernahm 2017 den Kontostand von Bitcoin. Mehrere unabhängige Teams, keines hat das Sagen.' },
     promise: 'Peer-to-peer electronic cash',
     date: '2017',
-    currentState: 'Fork delivered on bigger blocks promise. Community-driven.',
+    currentState: 'Took over Bitcoin’s ledger in 2017. Several independent teams, none in charge.',
     verdict: 'delivered',
   },
   {
     project: 'Kaspa',
     id: 'kaspa',
     symbol: 'KAS',
-    de: { promise: 'Proof-of-Work mit fairem Start', currentState: 'Gründer: „Kaspa is neither attempting nor pretending to be a fair launch coin.“ Das früh von Risikokapital finanzierte Entwicklerteam schürfte beim Start mit Kapitalvorsprung rund 3 %.' },
+    de: { promise: 'Proof-of-Work mit fairem Start', currentState: 'Die Quellen widersprechen sich: Ein Beitrag unter dem Namen Kaspa nennt den Start fair, der Gründer schrieb im Dezember 2021: „Kaspa is neither attempting nor pretending to be a fair launch coin.“ Kein Premine; die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start rund 3 %.' },
     promise: 'Fair launch PoW',
     source: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b',
     date: '2021',
-    currentState: 'Founder: “Kaspa is neither attempting nor pretending to be a fair launch coin.” Early VC-backed development team mined ~3% at launch with capital advantage.',
-    verdict: 'honest',
+    currentState: 'Sources differ: an article published under Kaspa’s name calls the launch fair, while the founder wrote in December 2021: “Kaspa is neither attempting nor pretending to be a fair launch coin.” No premine; DAGlabs, funded by investors, mined about 3% after the start.',
+    verdict: 'unrated',
   },
   {
     project: 'Ethereum Classic',
     id: 'etc',
     symbol: 'ETC',
-    de: { promise: 'Unveränderliche Fortsetzung von Ethereum', currentState: 'Die ursprüngliche Chain nach dem DAO-Fork weitergeführt. Keine Kontrolle durch eine Stiftung.' },
+    de: { promise: 'Unveränderliche Fortsetzung von Ethereum', currentState: 'Führt die ursprüngliche Chain nach dem DAO-Fork weiter. Mehrere kleine Organisationen unterstützen das Netz, keine hat das Sagen.' },
     promise: 'Immutable Ethereum continuation',
     date: '2016',
-    currentState: 'Maintained original chain after DAO fork. No foundation control.',
+    currentState: 'Continues the original chain after the DAO fork. Several small organizations support the network, none of them is in charge.',
     verdict: 'delivered',
   },
   {
     project: 'Ethereum',
     id: 'ethereum',
     symbol: 'ETH',
-    de: { promise: 'Weltcomputer', currentState: 'Teilweise eingelöst. Die Gründungsstiftung behält Einfluss, ihre Rolle wird aber kleiner.' },
+    de: { promise: 'Weltcomputer', currentState: 'Nicht bewertet. Die Ethereum Foundation finanziert Forschung und stimmt Upgrades ab; nach eigener Aussage ist sie weder Eigentümer noch Herrscher und kann Protokolländerungen nicht erzwingen.' },
     promise: 'World computer',
     date: '2015',
-    currentState: 'Partially delivered. Founding foundation retains influence, but its role is diminishing.',
-    verdict: 'pending',
+    currentState: 'Not rated. The Ethereum Foundation funds research and coordinates upgrades; by its own account it is neither owner nor ruler and cannot force protocol changes.',
+    verdict: 'unrated',
   },
 ];
 
-const VERDICT_DE: Record<string, string> = { 'Timeline passed': 'Frist verstrichen', 'In progress': 'In Arbeit', Delivered: 'Eingelöst', 'No promise': 'Kein Versprechen', Unknown: 'Unbekannt' };
+const VERDICT_DE: Record<string, string> = { 'Timeline passed': 'Frist verstrichen', 'In progress': 'In Arbeit', Delivered: 'Eingelöst', 'Not rated': 'Nicht bewertet' };
 
 const getVerdictInfo = (verdict: Verdict, lang: Lang = 'en') => {
   const r = getVerdictInfoEn(verdict);
@@ -120,10 +120,8 @@ const getVerdictInfoEn = (verdict: Verdict) => {
       return { label: 'In progress', color: 'text-yellow-400', bg: 'bg-yellow-900/20', border: 'border-yellow-700/50' };
     case 'delivered':
       return { label: 'Delivered', color: 'text-green-400', bg: 'bg-green-900/20', border: 'border-green-700/50' };
-    case 'honest':
-      return { label: 'No promise', color: 'text-gray-400', bg: 'bg-gray-800/50', border: 'border-gray-700/50' };
     default:
-      return { label: 'Unknown', color: 'text-gray-400', bg: 'bg-gray-800/50', border: 'border-gray-700/50' };
+      return { label: 'Not rated', color: 'text-gray-400', bg: 'bg-gray-800/50', border: 'border-gray-700/50' };
   }
 };
 
@@ -146,7 +144,7 @@ export default function BrokenPromisesPage() {
   const broken = filteredData.filter(p => p.verdict === 'broken');
   const pending = filteredData.filter(p => p.verdict === 'pending');
   const delivered = filteredData.filter(p => p.verdict === 'delivered');
-  const honest = filteredData.filter(p => p.verdict === 'honest');
+  const unrated = filteredData.filter(p => p.verdict === 'unrated');
 
   const renderGroup = (entries: PromiseEntry[], verdictType: Verdict) => {
     if (entries.length === 0) return null;
@@ -255,12 +253,12 @@ export default function BrokenPromisesPage() {
           <option value="broken">{de ? 'Frist verstrichen' : 'Timeline passed'}</option>
           <option value="pending">{de ? 'In Arbeit' : 'In progress'}</option>
           <option value="delivered">{de ? 'Eingelöst' : 'Delivered'}</option>
-          <option value="honest">{de ? 'Kein Versprechen' : 'No promise'}</option>
+          <option value="unrated">{de ? 'Nicht bewertet' : 'Not rated'}</option>
         </select>
       </div>
 
       <div className="mb-8 flex gap-3 sm:gap-4">
-        {([['pending', pending], ['delivered', delivered], ['honest', honest], ['broken', broken]] as const).filter(([, list]) => list.length > 0).map(([key, list]) => {
+        {([['pending', pending], ['delivered', delivered], ['unrated', unrated], ['broken', broken]] as const).filter(([, list]) => list.length > 0).map(([key, list]) => {
           const info = getVerdictInfo(key, lang);
           return (
             <div key={key} className={`${info.bg} border ${info.border} flex-1 rounded-lg p-3 text-center sm:p-4`}>
@@ -274,7 +272,7 @@ export default function BrokenPromisesPage() {
       {renderGroup(broken, 'broken')}
       {renderGroup(pending, 'pending')}
       {renderGroup(delivered, 'delivered')}
-      {renderGroup(honest, 'honest')}
+      {renderGroup(unrated, 'unrated')}
 
       <div className="mt-12 p-8 bg-gray-800/50 border border-gray-700/50 rounded-lg text-center">
         <p className="text-lg md:text-xl font-medium text-gray-300">
@@ -299,7 +297,7 @@ export default function BrokenPromisesPage() {
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">4.</span>
-            <span>{de ? <><strong>Stand einordnen</strong> – eingelöst, in Arbeit oder Frist verstrichen</> : <><strong>Categorize status</strong> – Delivered, In Progress, or Timeline Passed</>}</span>
+            <span>{de ? <><strong>Stand einordnen</strong> – eingelöst, in Arbeit, Frist verstrichen oder nicht bewertet</> : <><strong>Categorize status</strong> – Delivered, In Progress, Timeline Passed, or Not Rated</>}</span>
           </li>
         </ul>
       </div>

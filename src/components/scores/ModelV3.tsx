@@ -97,8 +97,8 @@ export function ModelV3({ lang }: { lang: Lang }) {
       </table>
       <p>
         {de
-          ? 'Ethereum und Dogecoin liegen praktisch gleichauf: 5,93 zu 5,92 Punkte. Ihre Reihenfolge kann sich mit jeder neuen Messung drehen.'
-          : 'Ethereum and Dogecoin are practically level: 5.93 to 5.92 points. Their order can turn with every new measurement.'}
+          ? 'Ethereum und Dogecoin lagen am 23. Dezember praktisch gleichauf: 5,93 zu 5,92 Punkte. Ihre Reihenfolge konnte sich mit jeder neuen Messung drehen.'
+          : 'Ethereum and Dogecoin were practically level on 23 December: 5.93 to 5.92 points. Their order could turn with every new measurement.'}
       </p>
     </div>
   );

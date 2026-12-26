@@ -12,8 +12,8 @@ export const etcEvidence: ProjectEvidence = {
       de: 'Zwei Mining-Pools fanden mehr als die Hälfte der Blöcke einer Woche: F2Pool 45,0 %, 2Miners 38,4 %.',
     },
     secondHand: {
-      en: 'The site counts blocks from the explorer of ETC Desktop. A second list names the same two pools first, in reverse order.',
-      de: 'Die Seite zählt Blöcke aus dem Explorer von ETC Desktop. Eine zweite Liste nennt dieselben zwei Pools zuerst, in umgekehrter Reihenfolge.',
+      en: 'The cited page counts blocks from the explorer of ETC Desktop. A second list names the same two pools first, in reverse order.',
+      de: 'Die genannte Seite zählt Blöcke aus dem Explorer von ETC Desktop. Eine zweite Liste nennt dieselben zwei Pools zuerst, in umgekehrter Reihenfolge.',
     },
     sources: [
       { label: 'ASIC Profit, ETC blocks per pool', url: 'https://asicprofit.com/pools/ETC' },
@@ -29,8 +29,8 @@ export const etcEvidence: ProjectEvidence = {
       de: 'Anteil der fünf größten Pools an 44.780 Blöcken. Nur 0,4 % der Blöcke haben keinen bekannten Pool.',
     },
     secondHand: {
-      en: 'The site counts blocks from the explorer of ETC Desktop. A second list names the same two pools first, in reverse order.',
-      de: 'Die Seite zählt Blöcke aus dem Explorer von ETC Desktop. Eine zweite Liste nennt dieselben zwei Pools zuerst, in umgekehrter Reihenfolge.',
+      en: 'The cited page counts blocks from the explorer of ETC Desktop. A second list names the same two pools first, in reverse order.',
+      de: 'Die genannte Seite zählt Blöcke aus dem Explorer von ETC Desktop. Eine zweite Liste nennt dieselben zwei Pools zuerst, in umgekehrter Reihenfolge.',
     },
     sources: [
       { label: 'ASIC Profit, ETC blocks per pool', url: 'https://asicprofit.com/pools/ETC' },
