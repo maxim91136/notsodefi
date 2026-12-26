@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Sources for three more judgements; Bitcoin Cash B2 states the node share as published (about two thirds). No score changes.
+
 ### Added
 - Calculator: a field for the coin's name. The result and the AI prompt carry it; it stays in the browser and is not part of the share link.
 

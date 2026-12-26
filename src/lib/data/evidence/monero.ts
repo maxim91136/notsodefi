@@ -98,12 +98,13 @@ export const moneroEvidence: ProjectEvidence = {
   B3: {
     value: 9,
     kind: 'assessed',
-    asOf: '2026-01-09',
+    asOf: '2026-12-26',
     why: {
       en: 'The brand is treated as common property. Wallets come from many independent providers.',
       de: 'Die Marke gilt als Gemeingut. Wallets kommen von vielen unabhängigen Anbietern.',
     },
     sources: [
+      { label: 'getmonero.org, downloads', url: 'https://web.getmonero.org/downloads' },
       { label: 'getmonero.org', url: 'https://www.getmonero.org' },
     ],
   },
