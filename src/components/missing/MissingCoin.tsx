@@ -32,8 +32,8 @@ export function MissingCoin({ lang = 'en', compact = false }: { lang?: Lang; com
         <div className="mt-3 space-y-3">
           <p className="text-sm text-white/70 max-w-2xl">
             {t(
-              'Copy this prompt into an AI assistant of your choice and replace the placeholder with the coin. It asks for honest research with sources and N/A instead of guesses. Check every value in the calculator afterwards and correct it where needed. The result is an AI estimate, not a NotSoDeFi rating.',
-              'Kopier diesen Prompt in eine KI deiner Wahl und setz den Coin ein. Er verlangt ehrliche Recherche mit Quellen und „N/A“ statt Raten. Prüf danach jeden Wert im Rechner und korrigier ihn, wo nötig. Das Ergebnis ist eine KI-Schätzung, keine Bewertung von NotSoDeFi.',
+              'Copy this prompt into an AI assistant of your choice and replace the placeholder with the coin. It asks for a web search with sources and marks every value as backed, unsure or assessment. Check every value in the calculator afterwards and correct it where needed. The result is an AI estimate, not a NotSoDeFi rating.',
+              'Kopier diesen Prompt in eine KI deiner Wahl und setz den Coin ein. Er verlangt eine Websuche mit Quellen und kennzeichnet jeden Wert als belegt, unsicher oder Einschätzung. Prüf danach jeden Wert im Rechner und korrigier ihn, wo nötig. Das Ergebnis ist eine KI-Schätzung, keine Bewertung von NotSoDeFi.',
             )}
           </p>
           <p className="text-xs text-white/55 max-w-2xl">
