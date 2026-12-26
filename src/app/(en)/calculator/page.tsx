@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useDeferredValue, useMemo } from 'react';
 import { CopyButton } from '@/components/missing/CopyButton';
 import { Card, CardContent, CardHeader, VaultDial } from '@/components/ui';
 import { scoreGlow } from '@/components/ui/ScoreRing';
@@ -13,6 +13,8 @@ import {
 } from '@/lib/framework';
 import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, type CalcValues } from '@/lib/calculator';
 import { getProjectsByScore } from '@/lib/data';
+import { rangeOfValues } from '@/lib/data/ranges';
+import { fmtRange, mid } from '@/lib/range-format';
 import { getScoreTextColor } from '@/lib/utils';
 import { useLang } from '@/components/layout/LangProvider';
 import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
@@ -41,6 +43,8 @@ export default function CalculatorPage() {
   const projects = getProjectsByScore();
 
   const scores = calculateProjectScores(values);
+  const deferred = useDeferredValue(values);
+  const range = useMemo(() => rangeOfValues(deferred), [deferred]);
   const { rated, total, enough } = completeness(values, getAllCriteria());
   const hasAnyValue = rated > 0;
 
@@ -127,7 +131,7 @@ export default function CalculatorPage() {
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="font-mono text-white/70">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</span>
               <span className="text-xs text-white/50">{rated} / {total}</span>
-              <span className={`font-mono text-xl font-semibold ${getScoreTextColor(scores.totalScore)}`}>{fmt1(lang, scores.totalScore)}</span>
+              <span className={`font-mono text-xl font-semibold ${getScoreTextColor(mid(range))}`}>{fmtRange(lang, range)}</span>
             </div>
           </div>
         )}
@@ -144,11 +148,12 @@ export default function CalculatorPage() {
                   <>
                     <div>
                       <VaultDial
-                        value={fmt1(lang, scores.totalScore)}
+                        value={fmtRange(lang, range)}
                         caption={de ? 'von 10' : 'out of 10'}
-                        label={`${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}: ${fmt1(lang, scores.totalScore)} ${de ? 'von' : 'out of'} 10`}
-                        arc={scores.totalScore / 10}
-                        arcColor={scoreGlow(scores.totalScore)}
+                        label={`${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}: ${fmtRange(lang, range)} ${de ? 'von' : 'out of'} 10`}
+                        arc={range.low / 10}
+                        arcTo={range.high / 10}
+                        arcColor={scoreGlow(mid(range))}
                         detail="small"
                         className="max-w-[220px] mx-auto"
                       />

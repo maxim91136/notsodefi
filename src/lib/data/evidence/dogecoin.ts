@@ -1,5 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
-import { noTreasury, noTokenVotes, powNoHalt, type ProjectEvidence } from './types';
+import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
+import { b5Evidence, b6Evidence } from './events';
 
 export const dogecoinEvidence: ProjectEvidence = {
   A1: {
@@ -74,7 +75,7 @@ export const dogecoinEvidence: ProjectEvidence = {
   B1: {
     value: 9,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'The founders left early and no company owns the network. The Dogecoin Foundation supports it but does not run it.',
       de: 'Die Gründer gingen früh, keine Firma ist Eigentümer des Netzes. Die Dogecoin Foundation unterstützt es, betreibt es aber nicht.',
@@ -108,19 +109,8 @@ export const dogecoinEvidence: ProjectEvidence = {
     ],
   },
   B4: noTreasury('2025-12-24'),
-  B5: powNoHalt('2025-12-24'),
-  B6: {
-    value: 2,
-    kind: 'assessed',
-    asOf: '2026-12-22',
-    why: {
-      en: 'One major change: a hard fork in 2014 (block 371,337) made mining together with Litecoin possible. Before, this was missing here.',
-      de: 'Eine große Änderung: Ein Hard Fork im Jahr 2014 (Block 371.337) machte das gemeinsame Mining mit Litecoin möglich. Das fehlte hier bisher.',
-    },
-    sources: [
-      { label: 'CoinDesk, merged mining begins', url: 'https://www.coindesk.com/dogecoin-celebrates-litecoin-merge-mining' },
-    ],
-  },
+  B5: b5Evidence('dogecoin'),
+  B6: b6Evidence('dogecoin'),
   C1: {
     value: 0,
     kind: 'assessed',

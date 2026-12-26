@@ -1,3 +1,4 @@
+import { Model10 } from '@/components/scores/Model10';
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { ModelV3 } from '@/components/scores';
 import Link from 'next/link';
@@ -32,7 +33,7 @@ export default function MethodologyPageDe() {
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formel:</strong> Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness</p>
           <p><strong>Kill-Switch-Deckel:</strong> B5 = 0 begrenzt den Dreier-DeFi-Score auf 1,0</p>
-          <p><strong>Derzeit Platz 1:</strong> Bitcoin hat den höchsten Dreier-DeFi-Score</p>
+          <p><strong>Ergebnis seit Modell 1.0:</strong> eine Spanne je Netz statt Kommazahl und Platz, siehe unten</p>
         </CardContent>
       </Card>
 
@@ -41,6 +42,8 @@ export default function MethodologyPageDe() {
       </div>
 
       {/* Why 40/40/20 */}
+      <Model10 lang="de" />
+
       <Collapse title={"Warum 40/40/20?"}>
         <div className="space-y-4 text-white/80">
           <p>
@@ -207,12 +210,12 @@ export default function MethodologyPageDe() {
       <Collapse title={"Das Projekt mit dem h\u00f6chsten Dreier-DeFi-Score"}>
         <div className="space-y-4 text-white/80">
           <p>
-            Bitcoin hat derzeit den höchsten Dreier-DeFi-Score. Das ist ein Ergebnis der Kriterien,
+            Bitcoin liegt derzeit als einziges Netz klar vor allen anderen. Das ist ein Ergebnis der Kriterien,
             keine vorab getroffene Entscheidung. Diese Eigenschaften tragen dazu bei:
           </p>
           <ul className="list-disc space-y-1 pl-6">
             <li>Kein Premine, keine Zuteilung an Risikokapital, keine Stiftungskasse (C1, C2)</li>
-            <li>Keine dokumentierte Möglichkeit zum Anhalten oder Zensieren (B5)</li>
+            <li>Keine Stelle kann das Netz allein anhalten; die Eingriffe von 2010 und 2013 zählen in B5</li>
             <li>Wenige Änderungen am Protokoll seit dem Start (B6)</li>
             <li>Das Projekt lief nach dem Ausscheiden des Gründers weiter</li>
           </ul>
@@ -305,8 +308,8 @@ export default function MethodologyPageDe() {
                 <li><strong>B2</strong> – Eigentum am Repository – Analyse der GitHub-Beitragenden, Verteilung der Merge-Rechte</li>
                 <li><strong>B3</strong> – Kontrolle über Marke und Frontend – Domain-Eigentum, offizielle Apps, Alternativen</li>
                 <li><strong>B4</strong> – Treasury- und Upgrade-Schlüssel – Zusammensetzung der Multisig, Unabhängigkeit der Unterzeichner</li>
-                <li><strong>B5</strong> – Möglichkeit, das Netz anzuhalten – Kann jemand die Chain pausieren oder einfrieren?</li>
-                <li><strong>B6</strong> – Änderungen am Protokoll – Grundlegende Regeländerungen seit dem Start</li>
+                <li><strong>B5</strong> – Eingriffe in Guthaben und Kette – Wurde bewusst eingegriffen, und kann eine Stelle allein anhalten?</li>
+                <li><strong>B6</strong> – Erzwungene Umstiege – Eingriffe seit dem Start und geplante Hard Forks je fünf Jahre</li>
               </ul>
             </div>
 

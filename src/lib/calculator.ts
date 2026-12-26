@@ -15,7 +15,7 @@ const UNITS: Record<string, { en: string; de: string }> = {
   B3: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
   B4: { en: 'independent signers', de: 'unabhängige Unterzeichner' },
   B5: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
-  B6: { en: 'level, 0 = no change', de: 'Stufe, 0 = keine Änderung' },
+  B6: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
   C1: { en: '% allocated in advance', de: '% vorab zugeteilt' },
   C2: { en: '% held by insiders', de: '% bei Insidern' },
   C3: { en: '% of votes with insiders', de: '% der Stimmen bei Insidern' },
@@ -65,7 +65,10 @@ export function completeness(values: CalcValues, criteria: Criterion[]): { rated
 
 /** The values as the part behind the # of a link. It never reaches a server; nothing is stored. */
 export function toHash(values: CalcValues, criteria: Criterion[]): string {
-  return criteria.filter((c) => values[c.id] !== undefined).map((c) => `${c.id}=${values[c.id]}`).join('&');
+  const list = criteria.filter((c) => values[c.id] !== undefined).map((c) => `${c.id}=${values[c.id]}`);
+  // Since model 1.0 B6 is a score, before it was a count: the marker keeps old links from being misread.
+  if (values.B6 !== undefined) list.push('m=1');
+  return list.join('&');
 }
 
 /** Reads such a link defensively: unknown criteria and anything but plain non-negative numbers are ignored. */
@@ -73,6 +76,7 @@ export function fromHash(hash: string, criteria: Criterion[]): CalcValues {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   let out: CalcValues = {};
   for (const c of criteria) {
+    if (c.id === 'B6' && params.get('m') !== '1') continue;
     const v = params.get(c.id);
     if (v !== null && /^\d{1,9}(\.\d{1,4})?$/.test(v)) out = withValue(out, c.id, Number(v));
   }

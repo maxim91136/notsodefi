@@ -1,5 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
-import { noTokenVotes, powNoHalt, type ProjectEvidence } from './types';
+import { noTokenVotes, type ProjectEvidence } from './types';
+import { b5Evidence, b6Evidence } from './events';
 
 export const etcEvidence: ProjectEvidence = {
   A1: {
@@ -73,7 +74,7 @@ export const etcEvidence: ProjectEvidence = {
   B1: {
     value: 7,
     kind: 'assessed',
-    asOf: '2025-12-28',
+    asOf: '2026-12-26',
     why: {
       en: 'Several small organizations support the network, none of them is in charge.',
       de: 'Mehrere kleine Organisationen unterstützen das Netz, keine davon führt.',
@@ -97,7 +98,7 @@ export const etcEvidence: ProjectEvidence = {
   B3: {
     value: 8,
     kind: 'assessed',
-    asOf: '2025-12-28',
+    asOf: '2026-12-26',
     why: {
       en: 'No single owner of the brand is known, websites and wallets are independent.',
       de: 'Ein einzelner Eigentümer der Marke ist nicht bekannt, Webseiten und Wallets sind unabhängig.',
@@ -118,19 +119,8 @@ export const etcEvidence: ProjectEvidence = {
       { label: 'Olympia upgrade', url: 'https://olympiatreasury.org/upgrade' },
     ],
   },
-  B5: powNoHalt('2025-12-28'),
-  B6: {
-    value: 2,
-    kind: 'assessed',
-    asOf: '2026-12-22',
-    why: {
-      en: 'Refused the DAO fork in 2016. One major change since: a cap on the money supply (ECIP-1017). Until model 0.2 the value was entered on the wrong scale and cost Ethereum Classic points.',
-      de: 'Lehnte 2016 den DAO-Fork ab. Seither eine große Änderung: eine Obergrenze der Geldmenge (ECIP-1017). Bis Modell 0.2 stand der Wert auf der falschen Skala und kostete Ethereum Classic Punkte.',
-    },
-    sources: [
-      { label: 'ECIP-1017, monetary policy', url: 'https://ecips.ethereumclassic.org/ECIPs/ecip-1017' },
-    ],
-  },
+  B5: b5Evidence('etc'),
+  B6: b6Evidence('etc'),
   C1: {
     value: 16.7,
     kind: 'measured',

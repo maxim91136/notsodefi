@@ -1,5 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
-import { noTreasury, noTokenVotes, powNoHalt, type ProjectEvidence } from './types';
+import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
+import { b5Evidence, b6Evidence } from './events';
 
 export const litecoinEvidence: ProjectEvidence = {
   A1: {
@@ -68,7 +69,7 @@ export const litecoinEvidence: ProjectEvidence = {
   B1: {
     value: 9,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'No company owns the network. The Litecoin Foundation supports it but has no power over the protocol.',
       de: 'Keine Firma ist Eigentümer des Netzes. Die Litecoin Foundation unterstützt es, hat aber keine Macht über das Protokoll.',
@@ -102,28 +103,8 @@ export const litecoinEvidence: ProjectEvidence = {
     ],
   },
   B4: noTreasury('2025-12-24'),
-  B5: {
-    ...powNoHalt('2026-12-26'),
-    why: {
-      en: 'Proof of work without admin keys or a pause function; no single party can stop the network. In March 2026, after a flaw in MWEB had been used to create about 85,000 LTC, developers and mining pools froze the attacker’s coins. One output remains frozen for good. The effect of this on the score is under review.',
-      de: 'Proof of Work ohne Admin-Schlüssel und ohne Pausenfunktion; niemand kann das Netz allein anhalten. Im März 2026, nachdem durch einen Fehler in MWEB rund 85.000 LTC erzeugt worden waren, sperrten Entwickler und Mining-Pools die Coins des Angreifers. Ein Ausgang bleibt dauerhaft gesperrt. Wie sich das auf die Note auswirkt, wird geprüft.',
-    },
-    sources: [
-      { label: 'litecoin.com, MWEB incident report', url: 'https://litecoin.com/news/litecoin-mweb-security-incident-postmortem' },
-    ],
-  },
-  B6: {
-    value: 1,
-    kind: 'assessed',
-    asOf: '2026-12-22',
-    why: {
-      en: 'No change to supply or mining. The largest extension so far, optional confidential transactions (MWEB), came in May 2022 as a soft fork.',
-      de: 'Keine Änderung an Geldmenge oder Mining. Die bisher größte Erweiterung, freiwillige vertrauliche Zahlungen (MWEB), kam im Mai 2022 als Soft Fork.',
-    },
-    sources: [
-      { label: 'litecoin.com, MWEB activated', url: 'https://litecoin.com/news/mweb-has-officially-activated' },
-    ],
-  },
+  B5: b5Evidence('litecoin'),
+  B6: b6Evidence('litecoin'),
   C1: {
     value: 0,
     kind: 'assessed',

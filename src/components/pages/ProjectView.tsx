@@ -10,6 +10,10 @@ import type { Project } from '@/lib/framework';
 import { formatDate } from '@/lib/utils';
 import { answerSentence, projectJsonLd } from '@/lib/answer';
 import { localePath, fmt1, type Lang } from '@/lib/i18n';
+import { ratings } from '@/lib/data/ranges';
+import { fmtRange, mid } from '@/lib/range-format';
+import { ModelStatus } from '@/components/scores/ModelStatus';
+import { RangeChart } from '@/components/scores/RangeChart';
 import { localizeProject } from '@/lib/i18n/de-projects';
 
 const joinList = (items: string[], and: string) =>
@@ -19,6 +23,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
   const de = lang === 'de';
   const project = localizeProject(base, lang);
   const evidence = evidenceFor(project.id);
+  const range = ratings()[project.id];
 
   const chainCriteria = getCriteriaByCategory('chain');
   const controlCriteria = getCriteriaByCategory('control');
@@ -58,15 +63,18 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
           <div className="border-t border-white/15 pt-5">
             <p className="font-mono text-xs uppercase tracking-widest text-white/50">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</p>
             <VaultDial
-              value={fmt1(lang, project.scores.totalScore)}
+              value={fmtRange(lang, range)}
               caption={de ? 'von 10' : 'out of 10'}
-              label={`${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'} ${project.name}: ${fmt1(lang, project.scores.totalScore)} ${de ? 'von' : 'out of'} 10`}
-              arc={project.scores.totalScore / 10}
-              arcColor={scoreGlow(project.scores.totalScore)}
+              label={`${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'} ${project.name}: ${fmtRange(lang, range)} ${de ? 'von' : 'out of'} 10`}
+              arc={range.low / 10}
+              arcTo={range.high / 10}
+              arcColor={scoreGlow(mid(range))}
               className="mt-3 max-w-[300px] mx-auto"
             />
+            <ModelStatus lang={lang} className="mt-3" />
             <p className="mt-3 font-mono text-xs text-white/50">
-              {de ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'}
+              {de ? 'Spanne aus 20.000 Durchläufen mit festem Startwert. ' : 'Range from 20,000 runs with a fixed start value. '}
+              <a href={localePath(lang, '/methodology')} className="text-blue-400 hover:text-blue-300 underline">{de ? 'Rechenweg' : 'How it is calculated'}</a>
             </p>
             <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-white/10 pt-4">
               {([
@@ -83,6 +91,11 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
           </div>
         </div>
       </div>
+
+      <section className="mb-10 max-w-3xl" aria-labelledby="compare-ranges">
+        <h2 id="compare-ranges" className="mb-3 text-xl">{de ? 'Alle Spannen im Vergleich' : 'All ranges compared'}</h2>
+        <RangeChart lang={lang} highlight={project.id} />
+      </section>
 
       {/* Notes */}
       {project.notes && project.notes.length > 0 && (

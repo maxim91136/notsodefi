@@ -1,5 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
+import { b5Evidence, b6Evidence } from './events';
 
 export const ethereumEvidence: ProjectEvidence = {
   A1: {
@@ -77,7 +78,7 @@ export const ethereumEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-22',
     why: {
-      en: 'The Ethereum Foundation funds research and coordinates upgrades. By its own account it is neither owner nor ruler and cannot force protocol changes; in June 2026 it cut about 20% of its staff.',
+      en: 'The Ethereum Foundation funds research and coordinates upgrades. By its own account it is neither owner nor ruler and cannot force protocol changes. In practice it funds and coordinates the upgrades that every client then ships; the value 4 is a judgement on that weight.',
       de: 'Die Ethereum Foundation finanziert Forschung und stimmt Upgrades ab. Nach eigener Aussage ist sie weder Eigentümer noch Herrscher und kann Protokolländerungen nicht erzwingen; im Juni 2026 baute sie rund 20 % ihrer Stellen ab.',
     },
     sources: [
@@ -110,30 +111,8 @@ export const ethereumEvidence: ProjectEvidence = {
     ],
   },
   B4: noTreasury('2025-12-24'),
-  B5: {
-    value: 10,
-    kind: 'assessed',
-    asOf: '2025-12-24',
-    why: {
-      en: 'No admin key and no pause function. Validators that together hold a third of the stake could delay finality; how concentrated they are is measured in A1 and A2.',
-      de: 'Kein Admin-Schlüssel und keine Pausenfunktion. Validatoren mit zusammen einem Drittel des Stakes könnten die Endgültigkeit von Blöcken verzögern; wie konzentriert sie sind, messen A1 und A2.',
-    },
-    sources: [
-      { label: 'ethereum.org, proof of stake', url: 'https://ethereum.org/developers/docs/consensus-mechanisms/pos/' },
-    ],
-  },
-  B6: {
-    value: 5,
-    kind: 'assessed',
-    asOf: '2026-12-22',
-    why: {
-      en: 'Several major changes: the DAO fork (2016), two cuts of the block reward (2017 and 2019), a new fee model (2021) and the switch to proof of stake (2022).',
-      de: 'Mehrere große Änderungen: der DAO-Fork (2016), zwei Senkungen der Blockbelohnung (2017 und 2019), ein neues Gebührenmodell (2021) und der Wechsel zu Proof of Stake (2022).',
-    },
-    sources: [
-      { label: 'ethereum.org, history of upgrades', url: 'https://ethereum.org/ethereum-forks/' },
-    ],
-  },
+  B5: b5Evidence('ethereum'),
+  B6: b6Evidence('ethereum'),
   C1: {
     value: 16.7,
     kind: 'measured',

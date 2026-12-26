@@ -12,10 +12,11 @@ import { moneroEvidence } from './monero';
 import { kaspaEvidence } from './kaspa';
 import { etcEvidence } from './etc';
 
-export type { Evidence, EvidenceKind, EvidenceSource, ProjectEvidence } from './types';
+export { basisOf } from './types';
+export type { Basis, Evidence, EvidenceKind, EvidenceSource, ProjectEvidence } from './types';
 
 /** Version of the scoring model; its rules and changes are listed under "Model versions" on the methodology page. */
-export const MODEL_VERSION = '0.3';
+export const MODEL_VERSION = '1.0';
 
 const BASE: Record<string, ProjectEvidence> = {
   bitcoin: bitcoinEvidence,

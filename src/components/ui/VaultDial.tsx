@@ -11,6 +11,7 @@ export function VaultDial({
   caption,
   label,
   arc,
+  arcTo,
   arcColor = '#7fd99a',
   turning = false,
   detail = 'full',
@@ -21,6 +22,8 @@ export function VaultDial({
   label: string;
   /** 0..1 share of the inner ring to light up; omit for none */
   arc?: number;
+  /** end of a range: the ring from arc to arcTo is lit faintly */
+  arcTo?: number;
   arcColor?: string;
   /** dial ring turns slowly (use for one big vault per page) */
   turning?: boolean;
@@ -85,6 +88,12 @@ export function VaultDial({
         {arc !== undefined && (
           <>
             <circle cx="320" cy="320" r="150" fill="none" stroke="#2a2014" strokeWidth="16" />
+            {arcTo !== undefined && (
+              <circle
+                cx="320" cy="320" r="150" fill="none" stroke={arcColor} strokeWidth="16" opacity="0.38"
+                strokeDasharray={`${Math.max(0, Math.min(1, arcTo)) * circ} ${circ}`} transform="rotate(-90 320 320)"
+              />
+            )}
             <circle
               cx="320" cy="320" r="150" fill="none" stroke={arcColor} strokeWidth="16" strokeLinecap="round"
               strokeDasharray={`${Math.max(0, Math.min(1, arc)) * circ} ${circ}`} transform="rotate(-90 320 320)"
@@ -94,7 +103,7 @@ export function VaultDial({
         )}
       </svg>
       <div aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-        <div className="font-display leading-none tracking-[-0.02em] text-[#f6ead2] text-[23cqw]">{value}</div>
+        <div className={`font-display leading-none tracking-[-0.02em] text-[#f6ead2] ${value.length > 4 ? 'text-[13cqw] whitespace-nowrap' : 'text-[23cqw]'}`}>{value}</div>
         {caption && <div className="mt-[1.5cqw] font-mono text-[max(3cqw,9px)] tracking-[0.06em] sm:tracking-[0.18em] text-[#b9a684] uppercase whitespace-nowrap">{caption}</div>}
       </div>
     </div>

@@ -71,15 +71,15 @@ export const controlCriteria: Criterion[] = [
   },
   {
     id: 'B5',
-    name: 'Admin Halt Capability',
+    name: 'Interventions in Balances and Chain',
     description:
-      'Can a single entity or small group unilaterally halt, freeze, or censor the chain? This is a critical centralization risk.',
+      'Have people deliberately frozen or moved balances, reversed valid payments, or discarded or restarted a chain? Attacks from outside do not count. 0 if one single party can halt or freeze.',
     category: 'control',
     mappings: [
-      { min: 9, max: 11, score: 10, label: 'No halt capability - truly unstoppable' },
-      { min: 5, max: 9, score: [5, 8], label: 'Emergency halt requires broad consensus' },
-      { min: 1, max: 5, score: [1, 4], label: 'Foundation/team can coordinate halt' },
-      { min: 0, max: 1, score: 0, label: 'Single entity can halt/freeze chain' },
+      { min: 10, max: 11, score: 10, label: 'No documented intervention' },
+      { min: 6, max: 10, score: [6, 10], label: 'Small circle with only bug or attacker coins, or a broad hard fork on valid balances' },
+      { min: 1, max: 6, score: [1, 6], label: 'Small circle reverses valid payments' },
+      { min: 0, max: 1, score: [0, 1], label: 'Single party can halt or freeze' },
     ],
     sources: [
       'https://arxiv.org/html/2407.10302v1',
@@ -87,15 +87,15 @@ export const controlCriteria: Criterion[] = [
   },
   {
     id: 'B6',
-    name: 'Protocol Immutability',
+    name: 'Forced Upgrades',
     description:
-      'Has the protocol made fundamental rule changes (consensus mechanism, monetary policy, contentious forks)? Immutable rules are a core property of decentralization.',
+      'How often did the rules force everyone to move? Half: interventions since launch (consensus or proof of work changed, money schedule changed or burn introduced, split in dispute). Half: planned hard forks per five years. 0 changes = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, falling to 1 at 10.',
     category: 'control',
     mappings: [
-      { min: 0, max: 1, score: 10, label: 'No fundamental changes - immutable rules (Bitcoin)' },
-      { min: 1, max: 2, score: [8, 7], label: 'Minor changes, no consensus/monetary changes' },
-      { min: 2, max: 4, score: [6, 4], label: '1-2 major changes (fork or consensus change)' },
-      { min: 4, max: 10, score: [3, 1], label: 'Multiple major changes, "move fast" culture' },
+      { min: 8, max: 10, score: [8, 10], label: 'Hardly ever forced to switch' },
+      { min: 6, max: 8, score: [6, 8], label: 'Rarely' },
+      { min: 3, max: 6, score: [3, 6], label: 'Several times' },
+      { min: 0, max: 3, score: [0, 3], label: 'Again and again' },
     ],
     sources: [
       'https://ethereum.org/en/history/',

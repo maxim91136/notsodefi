@@ -1,3 +1,4 @@
+import { Model10 } from '@/components/scores/Model10';
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { ModelV3 } from '@/components/scores';
 import Link from 'next/link';
@@ -35,7 +36,7 @@ export default function MethodologyPage() {
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formula:</strong> Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness</p>
           <p><strong>Kill Switch Cap:</strong> B5 = 0 caps the Dreier DeFi Score at 1.0</p>
-          <p><strong>Current #1:</strong> Bitcoin has the highest Dreier DeFi Score</p>
+          <p><strong>Result since model 1.0:</strong> a range per network instead of a number and a place, see below</p>
         </CardContent>
       </Card>
 
@@ -44,6 +45,8 @@ export default function MethodologyPage() {
       </div>
 
       {/* Why 40/40/20 */}
+      <Model10 lang="en" />
+
       <Collapse title={"Why 40/40/20?"}>
         <div className="space-y-4 text-white/80">
           <p>
@@ -211,12 +214,12 @@ export default function MethodologyPage() {
       <Collapse title={"The Project with the Highest Dreier DeFi Score"}>
         <div className="space-y-4 text-white/80">
           <p>
-            Bitcoin currently has the highest Dreier DeFi Score. This is an outcome of the criteria,
+            Bitcoin is currently the only network clearly ahead of all others. This is an outcome of the criteria,
             not a predetermined choice. Key characteristics that contribute to its Dreier DeFi Score:
           </p>
           <ul className="list-disc space-y-1 pl-6">
             <li>No premine, no VC allocation, no foundation treasury (C1, C2)</li>
-            <li>No documented halt or censorship capability (B5)</li>
+            <li>No single party can halt the network; the interventions of 2010 and 2013 count in B5</li>
             <li>Limited protocol changes since launch (B6)</li>
             <li>Project continuity after founder departure</li>
           </ul>
@@ -308,8 +311,8 @@ export default function MethodologyPage() {
                 <li><strong>B2</strong> – Repo ownership – GitHub contributor analysis, merge rights distribution</li>
                 <li><strong>B3</strong> – Brand &amp; frontend control – Domain ownership, official apps, alternatives</li>
                 <li><strong>B4</strong> – Treasury/upgrade keys – Multisig composition, signer independence</li>
-                <li><strong>B5</strong> – Admin halt capability – Can anyone pause/freeze the chain?</li>
-                <li><strong>B6</strong> – Protocol change history – Fundamental rule changes since launch</li>
+                <li><strong>B5</strong> – Interventions in balances and chain – Were there deliberate ones, and can one party halt alone?</li>
+                <li><strong>B6</strong> – Forced upgrades – Interventions since launch and planned hard forks per five years</li>
               </ul>
             </div>
 

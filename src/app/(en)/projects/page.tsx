@@ -5,6 +5,7 @@ import { VaultWall } from '@/components/projects/VaultWall';
 import { MissingCoin } from '@/components/missing';
 import { ApiStatusCard } from '@/components/data';
 import { getProjectsByScore } from '@/lib/data';
+import { ratings } from '@/lib/data/ranges';
 import { alternates } from '@/lib/i18n/meta';
 
 export const metadata = {
@@ -36,7 +37,7 @@ export default function ProjectsPage() {
       <h2 className="mt-14 mb-4 text-[clamp(1.9rem,3.2vw,2.8rem)] leading-none">Compare and filter</h2>
       <Card>
         <CardContent className="!p-0">
-          <ProjectTable projects={projects} />
+          <ProjectTable projects={projects} ratings={ratings()} />
         </CardContent>
       </Card>
 

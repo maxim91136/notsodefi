@@ -1,12 +1,15 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui';
 import { projects } from '@/lib/data/projects';
 import { useLang } from '@/components/layout/LangProvider';
-import { fmt1, localePath } from '@/lib/i18n';
-import { DEFAULT_WEIGHTS, PRESETS, normalizeWeights, rankProjects, type Weights } from '@/lib/finder';
+import { localePath } from '@/lib/i18n';
+import { rangesForWeights, ratings } from '@/lib/data/ranges';
+import { fmtRange, mid } from '@/lib/range-format';
+import { ModelStatus } from '@/components/scores/ModelStatus';
+import { DEFAULT_WEIGHTS, PRESETS, normalizeWeights, isOfficial, type Weights } from '@/lib/finder';
 
 const SLIDERS: { key: keyof Weights; label: string; hint: string; labelDe: string; hintDe: string; color: string }[] = [
   { key: 'chain', label: 'Network', hint: 'Nodes, miners or validators, client diversity', labelDe: 'Netzwerk', hintDe: 'Nodes, Miner oder Validatoren, Client-Vielfalt', color: 'accent-[#e8b85a]' },
@@ -19,7 +22,15 @@ export default function FinderPage() {
   const de = lang === 'de';
   const [weights, setWeights] = useState<Weights>(DEFAULT_WEIGHTS);
   const normalized = normalizeWeights(weights);
-  const ranked = useMemo(() => rankProjects(projects, weights), [weights]);
+  const deferred = useDeferredValue(weights);
+  const ranked = useMemo(() => {
+    const w = normalizeWeights(deferred);
+    // The official mix shows exactly the published ranges; own weights replace the varied weights.
+    const ranges = isOfficial(w) ? ratings() : rangesForWeights(w);
+    return projects
+      .map((project) => ({ project, range: ranges[project.id] }))
+      .sort((a, b) => mid(b.range) - mid(a.range) || a.project.name.localeCompare(b.project.name));
+  }, [deferred]);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -27,9 +38,11 @@ export default function FinderPage() {
       <h1 className="text-4xl font-bold mb-4">Finder</h1>
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Welches Projekt passt zu dem, was dir wichtig ist? Bewege die Regler, und die Rangliste ändert sich. Das ist deine persönliche Sicht auf dieselben Kriterien. Der offizielle Dreier-DeFi-Score und seine Gewichte bleiben auf den Projektseiten unverändert. Keine Anlageberatung.'
-          : 'Which project fits what you care about? Move the sliders and the ranking changes. This is your personal view of the same criteria. The official Dreier DeFi Score and its weights stay as they are on the project pages. Not financial advice.'}
+          ? 'Welches Projekt passt zu dem, was dir wichtig ist? Bewege die Regler, und die Spannen verschieben sich. Das ist deine persönliche Sicht auf dieselben Kriterien. Der offizielle Dreier-DeFi-Score und seine Gewichte bleiben auf den Projektseiten unverändert. Keine Anlageberatung.'
+          : 'Which project fits what you care about? Move the sliders and the ranges shift. This is your personal view of the same criteria. The official Dreier DeFi Score and its weights stay as they are on the project pages. Not financial advice.'}
       </p>
+
+      <ModelStatus lang={lang} className="mb-6" />
 
       <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label={de ? 'Voreinstellungen' : 'Presets'}>
         {PRESETS.map((p) => (
@@ -71,33 +84,25 @@ export default function FinderPage() {
         </CardContent>
       </Card>
 
-      <ol className="space-y-2 wide-list" aria-label={de ? 'Rangliste' : 'Ranking'}>
-        {ranked.map((r) => {
-          const move = r.officialRank - r.rank;
-          return (
-            <li key={r.project.id} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-              <div className="flex items-center gap-3">
-                <span className="w-6 text-right font-mono text-white/40">{r.rank}</span>
-                <Link href={localePath(lang, `/projects/${r.project.id}`)} className="flex-1 font-medium text-white hover:text-blue-300">
-                  {r.project.name} <span className="text-white/40 text-sm font-mono">{r.project.symbol}</span>
-                </Link>
-                {move !== 0 && (
-                  <span className={`text-xs font-mono ${move > 0 ? 'text-emerald-400' : 'text-amber-400'}`} title={de ? 'Plätze im Vergleich zur offiziellen Rangliste' : 'Places compared with the official ranking'}>
-                    {move > 0 ? '▲' : '▼'} {Math.abs(move)}
-                  </span>
-                )}
-                <span className="w-12 text-right font-mono text-lg">{fmt1(lang, r.score)}</span>
-              </div>
-              <div className="mt-2 h-1.5 rounded bg-white/10" aria-hidden="true">
-                <div className="h-1.5 rounded bg-gradient-to-r from-[#f0c56c] to-[#b07a2c]" style={{ width: `${Math.min(100, r.score * 10)}%` }} />
-              </div>
-              {r.project.scores.killSwitchActive && (
-                <p className="mt-1 text-xs text-amber-400/80">{de ? 'Admin-Kill-Switch: auf 1,0 begrenzt, egal welche Gewichte.' : 'Admin kill switch: capped at 1.0 whatever the weights.'}</p>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      <ul className="space-y-2 wide-list" aria-label={de ? 'Spannen nach deinen Gewichten' : 'Ranges by your weights'}>
+        {ranked.map((r) => (
+          <li key={r.project.id} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+            <div className="flex items-center gap-3">
+              <Link href={localePath(lang, `/projects/${r.project.id}`)} className="flex-1 font-medium text-white hover:text-blue-300">
+                {r.project.name} <span className="text-white/40 text-sm font-mono">{r.project.symbol}</span>
+              </Link>
+              <span className="font-mono text-lg whitespace-nowrap">{fmtRange(lang, r.range)}</span>
+            </div>
+            <div className="relative mt-2 h-1.5 rounded bg-white/10" aria-hidden="true">
+              <div className="absolute inset-y-0 rounded bg-gradient-to-r from-[#f0c56c] to-[#b07a2c]" style={{ left: `${r.range.low * 10}%`, width: `${(r.range.high - r.range.low) * 10}%` }} />
+            </div>
+            {r.project.scores.killSwitchActive && (
+              <p className="mt-1 text-xs text-amber-400/80">{de ? 'Admin-Kill-Switch: auf 1,0 begrenzt, egal welche Gewichte.' : 'Admin kill switch: capped at 1.0 whatever the weights.'}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-xs text-white/50">{de ? 'Geordnet nach der Mitte der Spanne. Bei eigenen Gewichten 4.000 Durchläufe.' : 'Ordered by the middle of the range. With own weights 4,000 runs.'}</p>
     </div>
   );
 }

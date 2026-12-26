@@ -1,5 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
-import { noTreasury, noTokenVotes, powNoHalt, type ProjectEvidence } from './types';
+import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
+import { b5Evidence, b6Evidence } from './events';
 
 export const bitcoincashEvidence: ProjectEvidence = {
   A1: {
@@ -107,19 +108,8 @@ export const bitcoincashEvidence: ProjectEvidence = {
     ],
   },
   B4: noTreasury('2025-12-24'),
-  B5: powNoHalt('2025-12-24'),
-  B6: {
-    value: 3,
-    kind: 'assessed',
-    asOf: '2026-12-22',
-    why: {
-      en: 'Started in 2017 as a split from Bitcoin with larger blocks, and split twice more itself, in November 2018 and November 2020.',
-      de: '2017 als Abspaltung von Bitcoin mit größeren Blöcken gestartet und selbst noch zweimal gespalten, im November 2018 und im November 2020.',
-    },
-    sources: [
-      { label: 'Nasdaq, split of November 2020', url: 'https://www.nasdaq.com/articles/bitcoin-cash-has-split-into-two-new-blockchains-again-2020-11-15' },
-    ],
-  },
+  B5: b5Evidence('bitcoincash'),
+  B6: b6Evidence('bitcoincash'),
   C1: {
     value: 0,
     kind: 'assessed',

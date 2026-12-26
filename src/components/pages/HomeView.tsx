@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { getAllCriteria } from '@/lib/framework';
-import { bitcoin } from '@/lib/data/projects/bitcoin';
 import { VisitDigest, WhatsNew } from '@/components/data';
 import { VaultWall } from '@/components/projects/VaultWall';
 import { MissingCoin } from '@/components/missing';
@@ -8,6 +7,8 @@ import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
 import { CATEGORIES } from '@/lib/framework';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils';
+import { ratings } from '@/lib/data/ranges';
+import { fmtRange, mid } from '@/lib/range-format';
 import { loadHero } from '@/networks/heroData';
 import { projects } from '@/lib/data/projects';
 import { autoValues } from '@/lib/data/auto-values';
@@ -38,7 +39,9 @@ export function HomeView({ lang }: { lang: Lang }) {
   const top5 = auto?.values.A2 ?? null;
   const autoDate = auto?.date ?? null;
 
-  const best = projects.reduce((m, p) => Math.max(m, p.scores.totalScore), 0);
+  const all = ratings();
+  const btc = all.bitcoin;
+  const best = projects.reduce((m, p) => Math.max(m, all[p.id].high), 0);
 
   return (
     <>
@@ -66,11 +69,12 @@ export function HomeView({ lang }: { lang: Lang }) {
           </div>
         </div>
         <VaultDial
-          value={fmt1(lang, bitcoin.scores.totalScore)}
+          value={fmtRange(lang, btc)}
           caption="Bitcoin /10"
-          label={t(`Bitcoin, the top project: Dreier DeFi Score ${fmt1(lang, bitcoin.scores.totalScore)} out of 10`, `Bitcoin, Spitzenreiter: Dreier-DeFi-Score ${fmt1(lang, bitcoin.scores.totalScore)} von 10`)}
-          arc={bitcoin.scores.totalScore / 10}
-          arcColor={scoreGlow(bitcoin.scores.totalScore)}
+          label={t(`Bitcoin: Dreier DeFi Score ${fmtRange(lang, btc)} out of 10`, `Bitcoin: Dreier-DeFi-Score ${fmtRange(lang, btc)} von 10`)}
+          arc={btc.low / 10}
+          arcTo={btc.high / 10}
+          arcColor={scoreGlow(mid(btc))}
           turning
           className="order-first md:order-none max-w-[220px] sm:max-w-[380px] mx-auto"
         />
@@ -101,8 +105,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           </h2>
           <p className="mt-2 max-w-2xl text-[16px] text-[#b9a684]">
             {t(
-              `The higher the Dreier DeFi Score, the more keys it would take to seize control. None of the ${projects.length} projects reaches 10 out of 10; the best is at ${fmt1(lang, best)}.`,
-              `Je höher der Dreier-DeFi-Score, desto mehr Schlüssel bräuchte es, um die Kontrolle zu übernehmen. Keins der ${projects.length} Projekte erreicht 10 von 10, das beste steht bei ${fmt1(lang, best)}.`,
+              `The higher the Dreier DeFi Score, the more keys it would take to seize control. A range instead of one number, because reasonable settings give different results. None of the ${projects.length} projects comes near 10: the highest upper end is ${fmt1(lang, best)}.`,
+              `Je höher der Dreier-DeFi-Score, desto mehr Schlüssel bräuchte es, um die Kontrolle zu übernehmen. Eine Spanne statt einer Zahl, weil vertretbare Einstellungen verschiedene Ergebnisse geben. Keins der ${projects.length} Projekte kommt an 10 heran: Das höchste obere Ende ist ${fmt1(lang, best)}.`,
             )}
           </p>
           <VaultWall lang={lang} />
@@ -134,7 +138,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               <ol className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-3 wide-list">
                 {[
                   [t('Rate 14 criteria', '14 Kriterien einschätzen'), t('One value per criterion, from public sources.', 'Für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
-                  [t('See the score at once', 'Score sofort sehen'), t('Same formula as the vault wall: 0.4 × Chain + 0.4 × Control + 0.2 × Fairness.', 'Dieselbe Formel wie die Tresorwand: 0,4 × Chain + 0,4 × Control + 0,2 × Fairness.')],
+                  [t('See the score at once', 'Score sofort sehen'), t('Same calculation as the vault wall, given as a range.', 'Dieselbe Rechnung wie die Tresorwand, als Spanne.')],
                   [t('Or let an AI draft it', 'Oder KI vorarbeiten lassen'), t('A ready-made prompt collects sources. Checking stays your job.', 'Ein fertiger Prompt sammelt Quellen. Prüfen bleibt deine Aufgabe.')],
                 ].map(([h, p], i) => (
                   <li key={h} className="border-t border-[#e8b85a]/25 pt-3">

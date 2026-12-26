@@ -72,7 +72,7 @@ export default function LearnPageDe() {
       <section aria-labelledby="next-heading">
         <h2 id="next-heading" className="text-2xl font-semibold mb-3">Wie es weitergeht</h2>
         <div className="flex flex-wrap gap-3">
-          <Link href="/de/projects" className="px-5 py-2.5 bg-white text-black font-medium rounded-lg hover:bg-white/90">Zur Rangliste</Link>
+          <Link href="/de/projects" className="px-5 py-2.5 bg-white text-black font-medium rounded-lg hover:bg-white/90">Zu den Projekten</Link>
           <Link href="/de/finder" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">Ordnen nach dem, was dir wichtig ist</Link>
           <Link href="/de/methodology" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">So entsteht der Dreier-DeFi-Score</Link>
         </div>

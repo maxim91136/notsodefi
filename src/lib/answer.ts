@@ -2,21 +2,24 @@
 import type { Project } from '@/lib/framework';
 import { fmt1, type Lang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils/formatting';
+import { ratings } from '@/lib/data/ranges';
+import { fmtRange } from '@/lib/range-format';
 
 const BASE = 'https://notsodefi.com';
 
-export function answerSentence(p: Pick<Project, 'name' | 'scores' | 'lastUpdated'>, lang: Lang = 'en'): string {
+export function answerSentence(p: Pick<Project, 'id' | 'name' | 'scores' | 'lastUpdated'>, lang: Lang = 'en'): string {
   const s = p.scores;
+  const r = ratings()[p.id];
   if (lang === 'de') {
     const capDe = s.killSwitchActive ? ' Ein aktiver Admin-Kill-Switch begrenzt den Dreier-DeFi-Score auf 1,0.' : '';
     return (
-      `${p.name} erreicht auf NotSoDeFi.com einen Dreier-DeFi-Score von ${fmt1(lang, s.totalScore)} von 10 für Dezentralisierung ` +
+      `${p.name} erreicht auf NotSoDeFi.com einen Dreier-DeFi-Score von ${fmtRange(lang, r)} von 10 für Dezentralisierung ` +
       `(Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}; Kriterien geprüft am ${formatDate(p.lastUpdated, 'de')}).${capDe}`
     );
   }
   const cap = s.killSwitchActive ? ' An active admin kill switch caps the Dreier DeFi Score at 1.0.' : '';
   return (
-    `${p.name} has a Dreier DeFi Score of ${s.totalScore.toFixed(1)} out of 10 for decentralization on NotSoDeFi.com ` +
+    `${p.name} has a Dreier DeFi Score of ${fmtRange(lang, r)} out of 10 for decentralization on NotSoDeFi.com ` +
     `(Chain ${s.chainScore.toFixed(1)}, Control ${s.controlScore.toFixed(1)}, Fairness ${s.fairnessScore.toFixed(1)}; criteria reviewed ${formatDate(p.lastUpdated)}).${cap}`
   );
 }
@@ -52,7 +55,7 @@ export function projectJsonLd(p: Pick<Project, 'id' | 'name' | 'scores' | 'lastU
         license: 'https://creativecommons.org/licenses/by/4.0/',
         measurementTechnique: de ? 'Dreier-DeFi-Score (Steve Dreier, Dreier Labs)' : 'Dreier DeFi Score (Steve Dreier, Dreier Labs)',
         variableMeasured: [
-          { '@type': 'PropertyValue', name: de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score', value: s.totalScore, minValue: 0, maxValue: 10 },
+          { '@type': 'PropertyValue', name: de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score', minValue: ratings()[p.id].low, maxValue: ratings()[p.id].high },
           { '@type': 'PropertyValue', name: 'Chain Score', value: s.chainScore, minValue: 0, maxValue: 10 },
           { '@type': 'PropertyValue', name: 'Control Score', value: s.controlScore, minValue: 0, maxValue: 10 },
           { '@type': 'PropertyValue', name: 'Fairness Score', value: s.fairnessScore, minValue: 0, maxValue: 10 },
