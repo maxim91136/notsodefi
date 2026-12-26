@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Ethereum B6: the 2016 DAO fork moved balances, which count in B5 only. It no longer counts a second time as an intervention (it stays in the tally of hard forks). Ethereum 5.0–6.0 → 5.1–6.0; all other ranges unchanged.
+
 ### Changed
 - B6: the launch of a network is not a rule change. The 2017 split that created Bitcoin Cash no longer counts (B6 3.5 → 4.0).
 
