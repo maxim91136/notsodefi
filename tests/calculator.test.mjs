@@ -70,3 +70,15 @@ test('coin name: one short line of plain text, used in the AI prompt, never in t
   assert.match(scorePrompt('en'), /Project: \[NAME OF THE COIN\]/);
   assert.equal(toHash({ A1: 3 }, [{ id: 'A1' }]), 'A1=3');
 });
+
+test('coin list: names and symbols only, alphabetical, searchable by either', async () => {
+  const { COIN_NAMES, matchCoins } = await import('../src/lib/data/coin-names.ts');
+  const names = COIN_NAMES.map(([n]) => n);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'en')));
+  assert.equal(new Set(COIN_NAMES.map(([, s]) => s)).size, COIN_NAMES.length);
+  assert.ok(COIN_NAMES.every((e) => e.length === 2));
+  for (const p of projects) assert.ok(names.includes(p.name), p.name);
+  assert.deepEqual(matchCoins('xmr').map(([n]) => n), ['Monero']);
+  assert.equal(matchCoins('Bitcoin').length, COIN_NAMES.length);
+  assert.equal(matchCoins('nichtdabei').length, 0);
+});

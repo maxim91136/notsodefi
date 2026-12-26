@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- Calculator: pick the coin from a searchable list of well-known names (no values) or type your own.
+
 ### Fixed
 - Sources for three more judgements; Bitcoin Cash B2 states the node share as published (about two thirds). No score changes.
 
