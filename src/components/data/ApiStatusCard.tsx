@@ -87,14 +87,14 @@ export function ApiStatusCard() {
             {issues.map((api) => (
               <div
                 key={api.chain}
-                className="flex items-center justify-between p-2 rounded bg-red-500/10 border border-red-500/20"
+                className="flex items-center justify-between gap-2 p-2 rounded bg-red-500/10 border border-red-500/20"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   <StatusDot status={api.status} />
-                  <span className="font-medium text-white">{api.chain}</span>
-                  <span className="text-xs text-white/40">{api.source}</span>
+                  <span className="shrink-0 font-medium text-white">{api.chain}</span>
+                  <span className="text-xs text-white/40 min-w-0 [overflow-wrap:anywhere]">{api.source}</span>
                 </div>
-                <span className="text-xs text-red-400">
+                <span className="shrink-0 whitespace-nowrap text-xs text-red-400">
                   {formatTimeAgo(api.lastUpdated, lang)}
                 </span>
               </div>
@@ -127,14 +127,14 @@ export function ApiStatusCard() {
             {statuses.map((api) => (
               <div
                 key={api.chain}
-                className="flex items-center justify-between p-2 rounded bg-white/5"
+                className="flex items-center justify-between gap-2 min-w-0 p-2 rounded bg-white/5"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   <StatusDot status={api.status} />
-                  <span className="font-medium text-white text-sm">{api.chain}</span>
-                  <span className="text-xs text-white/40 truncate">{api.source}</span>
+                  <span className="shrink-0 font-medium text-white text-sm">{api.chain}</span>
+                  <span className="text-xs text-white/40 min-w-0 [overflow-wrap:anywhere]">{api.source}</span>
                 </div>
-                <span className="text-xs text-white/40">
+                <span className="shrink-0 whitespace-nowrap text-xs text-white/40">
                   {formatTimeAgo(api.lastUpdated, lang)}
                 </span>
               </div>
@@ -162,7 +162,7 @@ function StatusDot({ status }: { status: 'success' | 'partial' | 'failed' }) {
 
   return (
     <span
-      className={`w-2 h-2 rounded-full ${colors[status]}`}
+      className={`shrink-0 w-2 h-2 rounded-full ${colors[status]}`}
       role="status"
       aria-label={labels[status]}
       title={labels[status]}

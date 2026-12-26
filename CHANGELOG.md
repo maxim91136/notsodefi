@@ -6,6 +6,7 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ### Fixed
 - Methodology: validator concentration is assessed in A1 and A2, not in B1 and B3.
+- Data pipeline details on phones: long source names wrap, the time stays inside the card.
 
 ## [3.5.3] - 2026-12-23
 
