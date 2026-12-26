@@ -32,7 +32,7 @@ export const litecoinEvidence: ProjectEvidence = {
   A3: {
     value: 1,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'Practically all nodes run Litecoin Core. An independent client with a share worth mentioning is not known.',
       de: 'Praktisch alle Nodes laufen mit Litecoin Core. Ein eigenständiger Client mit nennenswertem Anteil ist nicht bekannt.',
@@ -81,12 +81,15 @@ export const litecoinEvidence: ProjectEvidence = {
   B2: {
     value: 4,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
-      en: 'A small group maintains the one program that almost everybody uses.',
-      de: 'Eine kleine Gruppe pflegt das eine Programm, das fast alle benutzen.',
+      en: 'Almost all nodes run one program, Litecoin Core. The release notes of three recent versions each name at most three people, apart from the Bitcoin Core developers.',
+      de: 'Fast alle Nodes nutzen ein Programm, Litecoin Core. Die Versionshinweise dreier jüngerer Versionen nennen jeweils höchstens drei Personen, abgesehen von den Entwicklern von Bitcoin Core.',
     },
     sources: [
+      { label: 'Release notes 0.21.5.8', url: 'https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.5.8' },
+      { label: 'Release notes 0.21.5.6', url: 'https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.5.6' },
+      { label: 'Release notes 0.21.4', url: 'https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.4' },
       { label: 'Litecoin Core repository', url: 'https://github.com/litecoin-project/litecoin' },
     ],
   },

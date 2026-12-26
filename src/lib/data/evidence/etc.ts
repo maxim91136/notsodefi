@@ -92,7 +92,8 @@ export const etcEvidence: ProjectEvidence = {
       de: 'Wenige Personen pflegen das Programm, das fast alle benutzen.',
     },
     sources: [
-      { label: 'core-geth repository', url: 'https://github.com/etclabscore/core-geth' },
+      { label: 'ethereumclassic.com, clients', url: 'https://ethereumclassic.com/build/clients' },
+      { label: 'core-geth, earlier repository', url: 'https://github.com/etclabscore/core-geth' },
     ],
   },
   B3: {

@@ -38,12 +38,13 @@ export const dogecoinEvidence: ProjectEvidence = {
   A3: {
     value: 1,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'Practically all nodes run Dogecoin Core. An independent client with a share worth mentioning is not known.',
       de: 'Praktisch alle Nodes laufen mit Dogecoin Core. Ein eigenständiger Client mit nennenswertem Anteil ist nicht bekannt.',
     },
     sources: [
+      { label: 'Dogecoin Core, user agent name', url: 'https://github.com/dogecoin/dogecoin/blob/master/src/clientversion.cpp' },
       { label: 'Blockchair, dogecoin nodes', url: 'https://blockchair.com/dogecoin/nodes' },
       { label: 'Dogecoin Core repository', url: 'https://github.com/dogecoin/dogecoin' },
     ],
@@ -87,12 +88,13 @@ export const dogecoinEvidence: ProjectEvidence = {
   B2: {
     value: 4,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
-      en: 'A small group maintains the one program that almost everybody uses.',
-      de: 'Eine kleine Gruppe pflegt das eine Programm, das fast alle benutzen.',
+      en: 'Almost everybody uses one program. In 2022 a post in the project’s discussions said that two people had done about 95% of the review work of the past year.',
+      de: 'Fast alle nutzen ein Programm. 2022 hieß es in einem Beitrag in den Diskussionen des Projekts, zwei Personen hätten rund 95 % der Prüfarbeit des vergangenen Jahres erledigt.',
     },
     sources: [
+      { label: 'Dogecoin discussions, Feb 2022', url: 'https://github.com/dogecoin/dogecoin/discussions/2861' },
       { label: 'Dogecoin Core repository', url: 'https://github.com/dogecoin/dogecoin' },
     ],
   },

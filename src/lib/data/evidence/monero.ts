@@ -86,12 +86,14 @@ export const moneroEvidence: ProjectEvidence = {
   B2: {
     value: 3,
     kind: 'assessed',
-    asOf: '2026-01-09',
+    asOf: '2026-12-26',
     why: {
-      en: 'A small core team holds the rights to repository, website and releases; new members join by invitation. The community has discussed this openly.',
-      de: 'Ein kleines Kernteam hält die Rechte an Repository, Webseite und Veröffentlichungen; neue Mitglieder kommen auf Einladung dazu. Die Community hat das offen diskutiert.',
+      en: 'A core team manages the domains, website and code repositories and signs releases. It is a closed group that can only be joined by invitation. The community has discussed this openly.',
+      de: 'Ein Kernteam verwaltet Domains, Webseite und Code-Repositorys und signiert Veröffentlichungen. Es ist eine geschlossene Gruppe, in die man nur auf Einladung kommt. Die Community hat das offen diskutiert.',
     },
     sources: [
+      { label: 'getmonero.org, workgroups', url: 'https://web.getmonero.org/community/workgroups/' },
+      { label: 'Core Team announcement, 2018', url: 'https://www.getmonero.org/2018/03/01/core-team-announcement.html' },
       { label: 'Monero meta, issue 921', url: 'https://github.com/monero-project/meta/issues/921' },
     ],
   },
