@@ -33,7 +33,8 @@ test('prompt ends with the CC BY 4.0 credit line', async () => {
   const { citation } = await import('../src/lib/framework/citation.ts');
   for (const lang of ['de', 'en']) {
     const p = scorePrompt(lang);
-    assert.ok(p.trimEnd().endsWith(`${citation(lang)}“`) || p.trimEnd().endsWith(`${citation(lang)}"`), lang);
+    const credit = p.trimEnd().split('\n').at(-3);
+    assert.ok(credit.endsWith(`${citation(lang)}“`) || credit.endsWith(`${citation(lang)}"`), lang);
     assert.ok(p.includes('CC BY 4.0'));
   }
 });
@@ -63,17 +64,18 @@ test('prompt demands primary sources and excludes AI summaries', () => {
   assert.match(scorePrompt('en'), /Primary sources only.*No AI-generated/);
 });
 
-test('prompt demands a search for every criterion before N/A', () => {
-  const de = scorePrompt('de');
-  const en = scorePrompt('en');
-  assert.match(de, /im Web suchen kannst/);
-  assert.match(en, /whether you can search the web/);
+test('prompt starts with the search and ends the escape hatch', () => {
+  const de = scorePrompt('de', 'Testcoin');
+  const en = scorePrompt('en', 'Testcoin');
+  assert.match(de, /^Suche jetzt im Web nach aktuellen Daten zu Testcoin/);
+  assert.match(en, /^Search the web now for current data on Testcoin/);
+  assert.match(en, /- Testcoin Nakamoto coefficient\n/);
   assert.match(de, /erst nach erfolgloser Suche/);
   assert.match(en, /only after a search came up empty/);
-  assert.match(de, /„gesucht:“/);
-  assert.match(en, /"searched:"/);
+  assert.match(de, /nichts aus dem Gedächtnis/);
+  assert.match(en, /nothing from memory/);
   assert.match(de, /Modell 1\.0 regelt diesen Fall nicht/);
   assert.match(en, /model 1\.0 does not cover this case/);
-  assert.match(de, /wirklich geöffnet.*keine Startseite.*aus dem Gedächtnis/);
-  assert.match(en, /actually opened.*not a home page.*from memory/);
+  assert.match(de, /überhaupt nicht im Web suchen kannst.*gib keine Werte an\.$/);
+  assert.match(en, /cannot search the web at all.*give no values\.$/);
 });
