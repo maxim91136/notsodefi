@@ -4,6 +4,9 @@
 export type Side = "bitcoin" | "tor";
 
 export interface NetworkNode {
+  /** ASN that stands for the company this ASN belongs to, and the company name. */
+  company?: string;
+  companyName?: string;
   asn: string;
   category: string;
   providerName: string | null;
@@ -27,6 +30,23 @@ export interface SceneLink {
   asn: string;
   networks: number;
   weight: number;
+}
+
+/** One entry per company: a company with several ASNs counts once, under the ASN that stands for it. */
+export function byCompany(nodes: NetworkNode[]): NetworkNode[] {
+  const out = new Map<string, NetworkNode>();
+  for (const n of nodes) {
+    const asn = n.company ?? n.asn;
+    const have = out.get(asn);
+    if (!have) {
+      out.set(asn, { ...n, asn, providerName: n.companyName ?? n.providerName });
+      continue;
+    }
+    have.bitcoinCount += n.bitcoinCount;
+    have.torCount += n.torCount;
+    if (n.asn === asn) Object.assign(have, { country: n.country, category: n.category, asName: n.asName });
+  }
+  return [...out.values()];
 }
 
 export interface Connection {

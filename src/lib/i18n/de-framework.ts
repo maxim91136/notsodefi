@@ -109,7 +109,7 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   },
   B6: {
     name: 'Erzwungene Umstiege',
-    description: 'Wie oft haben die Regeln alle zum Umstieg gezwungen? Zur Hälfte Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit), zur Hälfte geplante Hard Forks je fünf Jahre. 0 Änderungen = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, fallend bis 1 bei 10. Ein Wert unter einer Änderung je fünf Jahre zählt als 0. Gesperrte oder verschobene Guthaben zählen nur in B5.',
+    description: 'Wie oft haben die Regeln alle zum Umstieg gezwungen? Zur Hälfte Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit), zur Hälfte geplante Hard Forks je fünf Jahre. 0 Änderungen = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, fallend bis 1 bei 10. Ein Wert unter einer Änderung je fünf Jahre zählt als 0. Gesperrte oder verschobene Guthaben zählen nur in B5. Der Start eines Netzes ist keine Regeländerung, auch wenn es als Abspaltung von einer anderen Kette begann.',
     labels: ['Fast nie zum Umstieg gezwungen', 'Selten', 'Mehrfach', 'Immer wieder'],
   },
   C1: {

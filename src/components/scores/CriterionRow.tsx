@@ -18,8 +18,8 @@ interface CriterionRowProps {
 /** The measured value in words, e.g. "79 % held by the top 5"; judgements say so instead of showing their input points. */
 function valueLine(id: string, e: Evidence, lang: Lang): string {
   if (e.value === null) return KIND.na[lang];
-  if (e.kind === 'assessed' && !id.startsWith('A') && (id.startsWith('B') || e.value > 0)) return KIND.assessed[lang];
-  if (id === 'B5' || id === 'B6') return KIND.documented[lang];
+  if (e.kind === 'assessed' && !id.startsWith('A') && id.startsWith('B')) return `${e.value.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')} ${lang === 'de' ? 'von 10 Punkten' : 'of 10 points'}`;
+  if (id === 'B5' || id === 'B6') return `${KIND.documented[lang]}: ${lang === 'de' ? 'Wert' : 'value'} ${e.value.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')}`;
   let unit = unitOf(id, lang);
   if (id === 'A3' && e.value === 1) unit = lang === 'de' ? 'unabhängiger Client' : 'independent client';
   if (id === 'A1' && e.value === 1) unit = lang === 'de' ? 'Beteiligter' : 'party';

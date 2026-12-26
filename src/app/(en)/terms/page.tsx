@@ -51,7 +51,7 @@ export default function TermsPage() {
             <li>Use the Website for lawful purposes only</li>
             <li>Not misrepresent information from this Website</li>
             <li>Conduct your own research before making financial decisions</li>
-            <li>Not use automated systems to scrape or overload the Website</li>
+            <li>Not overload the Website, for example with automated systems</li>
           </ul>
         </section>
 

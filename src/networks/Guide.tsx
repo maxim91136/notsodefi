@@ -161,7 +161,7 @@ const T = {
         h: "Where those computers live",
         p: [
           "Most nodes and relays do not run in someone’s living room. They run on rented servers at hosting companies such as Hetzner, OVH or Amazon.",
-          "On the internet, each of these companies has its own network number, an ASN (Autonomous System Number). From a computer’s IP address we can look up which ASN, and so which company, it belongs to.",
+          "On the internet, each of these companies has its own network number, an ASN (Autonomous System Number). From a computer’s IP address we can look up which ASN, and so which company, it belongs to. Some companies hold several of these numbers. The figures count them as one company.",
         ],
         figure: "shared",
       },
@@ -242,7 +242,7 @@ const T = {
         h: "Wo diese Rechner stehen",
         p: [
           "Die meisten Knoten und Relays laufen nicht im Wohnzimmer, sondern auf gemieteten Servern bei Hostern wie Hetzner, OVH oder Amazon.",
-          "Im Internet hat jede dieser Firmen eine eigene Netznummer, die ASN (Autonomous System Number). Über die IP-Adresse eines Rechners lässt sich nachschlagen, zu welcher ASN und damit zu welcher Firma er gehört.",
+          "Im Internet hat jede dieser Firmen eine eigene Netznummer, die ASN (Autonomous System Number). Über die IP-Adresse eines Rechners lässt sich nachschlagen, zu welcher ASN und damit zu welcher Firma er gehört. Manche Firmen haben mehrere solche Nummern. In den Zahlen zählen sie als eine Firma.",
         ],
         figure: "shared",
       },

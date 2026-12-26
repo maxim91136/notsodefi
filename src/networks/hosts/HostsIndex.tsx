@@ -10,7 +10,7 @@ const T = {
   en: {
     title: "Hosting providers behind Bitcoin and Tor",
     description:
-      "The 40 hosting providers (ASNs) that matter most to Bitcoin nodes and Tor relays together: share of each network, rank and history.",
+      "The 40 hosting providers that matter most to Bitcoin nodes and Tor relays together: share of each network, rank and history.",
     h1: "The hosting providers behind Bitcoin and Tor",
     lead: (n: number) =>
       `The ${n} providers that matter most to both networks together, ranked by their combined share of Bitcoin nodes with a visible host and of Tor relays. Each has its own page with its history since August 2026.`,
@@ -22,7 +22,7 @@ const T = {
   de: {
     title: "Hoster hinter Bitcoin und Tor",
     description:
-      "Die 40 Hosting-Anbieter (ASNs), die für Bitcoin-Knoten und Tor-Relays zusammen am meisten zählen: Anteil an jedem Netz, Rang und Verlauf.",
+      "Die 40 Hosting-Anbieter, die für Bitcoin-Knoten und Tor-Relays zusammen am meisten zählen: Anteil an jedem Netz, Rang und Verlauf.",
     h1: "Die Hoster hinter Bitcoin und Tor",
     lead: (n: number) =>
       `Die ${n} Anbieter, die für beide Netze zusammen am meisten zählen, geordnet nach ihrem gemeinsamen Anteil an Bitcoin-Knoten mit erkennbarem Hoster und an Tor-Relays. Jeder hat eine eigene Seite mit Verlauf seit August 2026.`,

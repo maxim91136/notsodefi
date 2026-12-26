@@ -1,6 +1,6 @@
 // Läuft nach "next build": schreibt out/_redirects. Für jede Seite X.html, neben der ein Ordner X/ liegt (z. B. /de, /projects),
 // wird /X/ auf /X umgeleitet. Ohne diese Regel hat /X/ keine index.html und liefert einen Fehler.
-import { readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = new URL("../out", import.meta.url).pathname;
@@ -16,6 +16,9 @@ function regeln(ordner, pfad) {
   });
 }
 
-const zeilen = regeln(OUT, "");
+// Feste Regeln aus public/_redirects (beim Build nach out/ kopiert) bleiben oben stehen.
+const fest = join(OUT, "_redirects");
+const vorher = existsSync(fest) ? readFileSync(fest, "utf-8").split("\n").filter(Boolean) : [];
+const zeilen = [...vorher, ...regeln(OUT, "").filter((z) => !vorher.includes(z))];
 writeFileSync(join(OUT, "_redirects"), zeilen.join("\n") + "\n");
 console.log(`Weiterleitungen: ${zeilen.length} Regeln in out/_redirects`);

@@ -59,7 +59,7 @@ export default function TermsPageDe() {
             <li>die Website nur für rechtmäßige Zwecke zu nutzen</li>
             <li>Informationen von dieser Website nicht verfälscht wiederzugeben</li>
             <li>selbst zu recherchieren, bevor du finanzielle Entscheidungen triffst</li>
-            <li>keine automatisierten Systeme zum Auslesen oder Überlasten der Website einzusetzen</li>
+            <li>die Website nicht zu überlasten, etwa durch automatisierte Systeme</li>
           </ul>
         </section>
 

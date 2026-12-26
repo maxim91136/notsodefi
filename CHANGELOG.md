@@ -4,6 +4,19 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- B6: the launch of a network is not a rule change. The 2017 split that created Bitcoin Cash no longer counts (B6 3.5 → 4.0).
+
+### Changed
+- Single points of failure: unsourced tiers and scenarios removed; the page now shows the sourced reasons of B5, B1 and B2.
+- Terms: automated access is allowed, only overloading the site is not.
+- Roadmap tracking: every promise has a source.
+- Networks: a company with several network numbers (ASNs) now counts once, for the whole history. Bitcoin hosting Nakamoto moves from 33 to 21, Nostr from 5 to 4; Tor stays 14 and Lightning 4. Three wrong provider names are corrected. Project scores are not affected.
+- Ethereum Classic B2: reason and sources brought up to date (points unchanged).
+
+### Added
+- Recalculate every score: the points for every value on the methodology page, all settings in scores.json, and recompute.mjs, which rebuilds every range without any code of the site.
+
 ### Fixed
 - Critical read of all pages: provider links, outdated or unsupported sentences, leftover ranking wording, EN/DE mismatches. No score changes.
 

@@ -89,7 +89,7 @@ export const controlCriteria: Criterion[] = [
     id: 'B6',
     name: 'Forced Upgrades',
     description:
-      'How often did the rules force everyone to move? Half: interventions since launch (consensus or proof of work changed, money schedule changed or burn introduced, split in dispute). Half: planned hard forks per five years. 0 changes = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, falling to 1 at 10. A value below one change per five years counts as 0. Frozen or moved balances count in B5 only.',
+      'How often did the rules force everyone to move? Half: interventions since launch (consensus or proof of work changed, money schedule changed or burn introduced, split in dispute). Half: planned hard forks per five years. 0 changes = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, falling to 1 at 10. A value below one change per five years counts as 0. Frozen or moved balances count in B5 only. The launch of a network is not a rule change, even if it started as a split from another chain.',
     category: 'control',
     mappings: [
       { min: 8, max: 10, score: [8, 10], label: 'Hardly ever forced to switch' },

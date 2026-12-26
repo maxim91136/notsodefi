@@ -1,4 +1,5 @@
 import { Model10 } from '@/components/scores/Model10';
+import { Recalculate } from '@/components/scores/Recalculate';
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { ModelV3 } from '@/components/scores';
 import Link from 'next/link';
@@ -46,6 +47,8 @@ export default function MethodologyPage() {
 
       {/* Why 40/40/20 */}
       <Model10 lang="en" />
+
+      <Recalculate lang="en" />
 
       <Collapse title={"Why 40/40/20?"}>
         <div className="space-y-4 text-white/80">
