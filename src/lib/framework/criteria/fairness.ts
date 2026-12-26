@@ -48,14 +48,14 @@ export const fairnessCriteria: Criterion[] = [
     id: 'C3',
     name: 'Governance Control',
     description:
-      'Share of governance voting power held by insiders. 100% = no token governance (team decides everything). Less insider control is better.',
+      'Share of governance voting power held by insiders. 100% if one company or foundation decides alone. N/A if there is no vote and nobody can change the rules alone, because every operator has to adopt a change. Less insider control is better.',
     category: 'fairness',
     // NOTE: Scores are [high, low] because lower insider control % = higher score
     mappings: [
       { min: 0, max: 20, score: [10, 8], label: 'Insider < 20% voting power' },
       { min: 20, max: 40, score: [7, 5], label: 'Insider 20-40%' },
       { min: 40, max: 60, score: [4, 2], label: 'Insider 40-60%' },
-      { min: 60, max: 101, score: [2, 0], label: 'Insider > 60% or no governance' },
+      { min: 60, max: 101, score: [2, 0], label: 'Insider > 60% or one party decides alone' },
     ],
     sources: [
       'https://cryptobriefing.com/top-defi-projects-the-6-most-decentralized-protocols/',
