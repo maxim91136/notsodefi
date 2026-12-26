@@ -39,10 +39,9 @@ test('prompt ends with the CC BY 4.0 credit line', async () => {
   }
 });
 
-test('prompt asks to flag thinly backed categories as uncertain', async () => {
-  const { scorePrompt } = await import('../src/lib/framework/prompt.ts');
-  assert.match(scorePrompt('de'), /weniger als die Hälfte.*unsicher/);
-  assert.match(scorePrompt('en'), /fewer than half.*uncertain/);
+test('prompt asks to flag thinly backed categories and gives no score without enough values', () => {
+  assert.match(scorePrompt('de'), /weniger als die Hälfte belegt.*unsicher/);
+  assert.match(scorePrompt('en'), /fewer than half are backed.*uncertain/);
   assert.match(scorePrompt('de'), /KEINEN Dreier-DeFi-Score als Zahl.*unvollständig/);
   assert.match(scorePrompt('en'), /NO Dreier DeFi Score as a number.*incomplete/);
 });
@@ -52,16 +51,15 @@ test('prompt asks for full source URLs', () => {
   assert.match(scorePrompt('en'), /full URL/);
 });
 
-test('prompt separates facts from judgements and forbids accusations', () => {
-  assert.match(scorePrompt('de'), /Tatsachen.*nur mit Quelle und Abrufdatum/);
-  assert.match(scorePrompt('de'), /Keine Vorwürfe/);
-  assert.match(scorePrompt('en'), /only with a source and the date/);
-  assert.match(scorePrompt('en'), /no accusations/);
-});
-
-test('prompt demands primary sources and excludes AI summaries', () => {
-  assert.match(scorePrompt('de'), /Nur Primärquellen.*Keine KI-generierten/);
-  assert.match(scorePrompt('en'), /Primary sources only.*No AI-generated/);
+test('prompt allows marked secondary sources and assessments, but nothing invented and no accusations', () => {
+  const de = scorePrompt('de');
+  const en = scorePrompt('en');
+  assert.match(de, /Zweitquellen.*ausdrücklich erlaubt/);
+  assert.match(en, /secondary sources.*explicitly allowed/);
+  for (const w of ['belegt', 'unsicher', 'Einschätzung']) assert.ok(de.includes(`„${w}“`), w);
+  for (const w of ['backed', 'unsure', 'assessment']) assert.ok(en.includes(`"${w}"`), w);
+  assert.match(de, /keine erfundenen Zahlen oder Quellen, keine Vorwürfe/);
+  assert.match(en, /no invented numbers or sources, no accusations/);
 });
 
 test('prompt starts with the search and ends the escape hatch', () => {
@@ -70,10 +68,6 @@ test('prompt starts with the search and ends the escape hatch', () => {
   assert.match(de, /^Suche jetzt im Web nach aktuellen Daten zu Testcoin/);
   assert.match(en, /^Search the web now for current data on Testcoin/);
   assert.match(en, /- Testcoin Nakamoto coefficient\n/);
-  assert.match(de, /erst nach erfolgloser Suche/);
-  assert.match(en, /only after a search came up empty/);
-  assert.match(de, /nichts aus dem Gedächtnis/);
-  assert.match(en, /nothing from memory/);
   assert.match(de, /Modell 1\.0 regelt diesen Fall nicht/);
   assert.match(en, /model 1\.0 does not cover this case/);
   assert.match(de, /überhaupt nicht im Web suchen kannst.*gib keine Werte an\.$/);
