@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getProjectById, projects } from '@/lib/data';
+import { ratings } from '@/lib/data/ranges';
 
 // Own share card per project (1200x630): name, total score and the three scores, drawn from the published numbers.
 // No third-party images or logos. Built once at export time.
@@ -28,6 +29,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     readFile(join(dir, 'inter-latin-800-normal.woff')),
   ]);
   const s = p?.scores;
+  const range = p ? ratings()[p.id] : undefined;
   const parts = s
     ? [
         ['Chain', s.chainScore],
@@ -36,7 +38,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       ]
     : [];
   const circ = 2 * Math.PI * 150;
-  const col = s ? glow(s.totalScore) : GOLD;
+  const col = s ? glow((range!.low + range!.high) / 2) : GOLD;
   return new ImageResponse(
     (
       <div
@@ -93,12 +95,12 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             {s && (
               <circle
                 cx="320" cy="320" r="150" fill="none" stroke={col} strokeWidth="16" strokeLinecap="round"
-                strokeDasharray={`${(s.totalScore / 10) * circ} ${circ}`} transform="rotate(-90 320 320)"
+                strokeDasharray={`${((range!.low + range!.high) / 20) * circ} ${circ}`} transform="rotate(-90 320 320)"
               />
             )}
           </svg>
           <div style={{ position: 'absolute', left: 0, top: 0, width: 420, height: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ display: 'flex', fontSize: 96, fontWeight: 800 }}>{s ? s.totalScore.toFixed(1) : '?'}</div>
+            <div style={{ display: 'flex', fontSize: 56, fontWeight: 800 }}>{range ? `${range.low.toFixed(1)}–${range.high.toFixed(1)}` : '?'}</div>
             <div style={{ display: 'flex', fontSize: 22, color: MUTED, letterSpacing: 3 }}>/ 10</div>
           </div>
         </div>

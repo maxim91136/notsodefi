@@ -6,9 +6,12 @@ import { useRouter } from 'next/navigation';
 import { Project, ConsensusType, ProjectCategory } from '@/lib/framework';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import { useLang } from '@/components/layout/LangProvider';
+import { GROUP_NAME, fmtRange, mid } from '@/lib/range-format';
+import type { Rated } from '@/lib/framework/range';
 import { fmt1, localePath } from '@/lib/i18n';
 
 interface ProjectTableProps {
+  ratings: Record<string, Rated>;
   projects: Project[];
 }
 
@@ -49,7 +52,7 @@ function getAvailableFilters(projects: Project[]) {
   };
 }
 
-type SortField = 'rank' | 'name' | 'total' | 'chain' | 'control' | 'fairness';
+type SortField = 'rank' | 'name' | 'chain' | 'control' | 'fairness';
 type SortDir = 'asc' | 'desc';
 
 function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: SortField; sortDir: SortDir }) {
@@ -57,7 +60,7 @@ function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: 
   return <span className="ml-1">{sortDir === 'asc' ? '↑' : '↓'}</span>;
 }
 
-export function ProjectTable({ projects }: ProjectTableProps) {
+export function ProjectTable({ ratings, projects }: ProjectTableProps) {
   const router = useRouter();
   const lang = useLang();
   const de = lang === 'de';
@@ -74,11 +77,11 @@ export function ProjectTable({ projects }: ProjectTableProps) {
   );
 
   // Pre-compute global ranks (before any filtering)
-  const globalRanks = useMemo(() => {
-    const ranks = new Map<string, number>();
-    projects.forEach((p, idx) => ranks.set(p.id, idx + 1));
-    return ranks;
-  }, [projects]);
+  /** Position of the group, not of the project: inside a group there is no ranking. */
+  const globalRanks = useMemo(
+    () => new Map(projects.map((p) => [p.id, ['front', 'middle', 'behind'].indexOf(ratings[p.id].group)])),
+    [projects, ratings],
+  );
 
   const filteredAndSortedProjects = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
@@ -95,13 +98,10 @@ export function ProjectTable({ projects }: ProjectTableProps) {
       let cmp = 0;
       switch (sortField) {
         case 'rank':
-          cmp = (globalRanks.get(a.id) || 0) - (globalRanks.get(b.id) || 0);
+          cmp = (globalRanks.get(a.id) || 0) - (globalRanks.get(b.id) || 0) || a.name.localeCompare(b.name);
           break;
         case 'name':
           cmp = a.name.localeCompare(b.name);
-          break;
-        case 'total':
-          cmp = a.scores.totalScore - b.scores.totalScore;
           break;
         case 'chain':
           cmp = a.scores.chainScore - b.scores.chainScore;
@@ -289,8 +289,8 @@ export function ProjectTable({ projects }: ProjectTableProps) {
         {filteredAndSortedProjects.map((project) => {
           const consensus = CONSENSUS_LABELS[project.consensusType];
           const category = CATEGORY_LABELS[project.category];
-          const globalRank = globalRanks.get(project.id) || 0;
-          const isFirst = globalRank === 1;
+          const group = ratings[project.id].group;
+          const isFirst = group === 'front';
           const isComparing = compareIds.has(project.id);
           return (
             <div
@@ -318,7 +318,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                   <span
                     className={`font-mono text-sm ${isFirst ? 'text-[#e8b85a] font-bold' : 'text-white/40'}`}
                   >
-                    #{globalRank}
+                    {GROUP_NAME[group][lang]}
                   </span>
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -333,9 +333,9 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                   </div>
                 </div>
                 <span
-                  style={{ color: scoreGlow(project.scores.totalScore) }} className="font-display text-[26px] leading-none"
+                  style={{ color: scoreGlow(mid(ratings[project.id])) }} className="font-display text-[24px] leading-none whitespace-nowrap"
                 >
-                  {fmt1(lang, project.scores.totalScore)}
+                  {fmtRange(lang, ratings[project.id])}
                 </span>
               </div>
               <div className="flex items-center gap-2 mt-2">
@@ -376,7 +376,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50 w-10 sm:w-12"
               aria-sort={sortField === 'rank' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}>
               <button type="button" onClick={() => toggleSort('rank')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
-                #<SortIcon field="rank" sortField={sortField} sortDir={sortDir} />
+                {de ? 'Gruppe' : 'Group'}<SortIcon field="rank" sortField={sortField} sortDir={sortDir} />
               </button>
             </th>
             <th
@@ -394,11 +394,8 @@ export function ProjectTable({ projects }: ProjectTableProps) {
             </th>
             <th
               className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50"
-              aria-sort={sortField === 'total' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-              title={de ? 'Dreier-DeFi-Score: Chain 40 % + Control 40 % + Fairness 20 %' : 'Dreier DeFi Score: Chain 40% + Control 40% + Fairness 20%'}>
-              <button type="button" onClick={() => toggleSort('total')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
-                {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}<SortIcon field="total" sortField={sortField} sortDir={sortDir} />
-              </button>
+              title={de ? 'Spanne des Dreier-DeFi-Score, 5. bis 95. Perzentil' : 'Range of the Dreier DeFi Score, 5th to 95th percentile'}>
+              {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}
             </th>
             <th
               className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50"
@@ -431,8 +428,8 @@ export function ProjectTable({ projects }: ProjectTableProps) {
           {filteredAndSortedProjects.map((project) => {
             const consensus = CONSENSUS_LABELS[project.consensusType];
             const category = CATEGORY_LABELS[project.category];
-            const globalRank = globalRanks.get(project.id) || 0;
-            const isFirst = globalRank === 1;
+            const group = ratings[project.id].group;
+            const isFirst = group === 'front';
             return (
             <tr
               key={project.id}
@@ -453,7 +450,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </td>
               <td className="py-3 sm:py-4 px-2 sm:px-4 text-center">
                 <span className={`font-mono ${isFirst ? 'text-[#e8b85a] font-bold' : 'text-white/45'}`}>
-                  {globalRank}
+                  {GROUP_NAME[group][lang]}
                 </span>
               </td>
               <td className="py-3 sm:py-4 px-2 sm:px-4">
@@ -479,11 +476,11 @@ export function ProjectTable({ projects }: ProjectTableProps) {
               </td>
               <td className="py-3 sm:py-4 px-2 sm:px-4 text-center">
                 <span
-                  style={{ color: scoreGlow(project.scores.totalScore) }}
-                  className="font-display cursor-help text-[24px] sm:text-[30px] leading-none"
+                  style={{ color: scoreGlow(mid(ratings[project.id])) }}
+                  className="font-display cursor-help text-[20px] sm:text-[26px] leading-none whitespace-nowrap"
                   title={`${fmt1(lang, project.scores.chainScore)}×40% + ${fmt1(lang, project.scores.controlScore)}×40% + ${fmt1(lang, project.scores.fairnessScore)}×20%${project.scores.killSwitchActive ? (de ? ' (auf 1,0 begrenzt)' : ' (capped at 1.0)') : ''}`}
                 >
-                  {fmt1(lang, project.scores.totalScore)}
+                  {fmtRange(lang, ratings[project.id])}
                 </span>
               </td>
               <td className="hidden lg:table-cell py-4 px-4 text-center">
@@ -540,8 +537,8 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                 <div key={p.id} className="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2 border border-white/10 sm:block sm:p-3">
                   <div className="flex flex-1 items-center justify-between sm:mb-2">
                     <span className="font-medium text-white">{p.name}</span>
-                    <span style={{ color: scoreGlow(p.scores.totalScore) }} className="font-display text-2xl leading-none">
-                      {fmt1(lang, p.scores.totalScore)}
+                    <span style={{ color: scoreGlow(mid(ratings[p.id])) }} className="font-display text-2xl leading-none whitespace-nowrap">
+                      {fmtRange(lang, ratings[p.id])}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-3 text-xs sm:gap-2">

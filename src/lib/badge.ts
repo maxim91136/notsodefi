@@ -14,9 +14,10 @@ function esc(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-export function badgeSvg(name: string, score: number): string {
+export function badgeSvg(name: string, range: { low: number; high: number }): string {
+  const score = (range.low + range.high) / 2;
   const label = 'Dreier DeFi Score';
-  const value = `${name} ${score.toFixed(1)}/10`;
+  const value = `${name} ${range.low.toFixed(1)}–${range.high.toFixed(1)}/10`;
   const lw = Math.round(label.length * CHAR_WIDTH + PAD * 2);
   const vw = Math.round(value.length * CHAR_WIDTH + PAD * 2);
   const w = lw + vw;

@@ -1,3 +1,5 @@
+import { ratings } from '@/lib/data/ranges';
+import { fmtRange } from '@/lib/range-format';
 import { notFound } from 'next/navigation';
 import { ProjectView } from '@/components/pages/ProjectView';
 import { getProjectById, projects } from '@/lib/data';
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 
   return {
     title: `${project.name} – NotSoDeFi.com`,
-    description: `Analyse der Dezentralisierung von ${project.name}. Dreier-DeFi-Score: ${String(project.scores.totalScore).replace('.', ',')}/10`,
+    description: `Analyse der Dezentralisierung von ${project.name}. Dreier-DeFi-Score: ${fmtRange('de', ratings()[project.id])}/10`,
     alternates: alternates(`/projects/${project.id}`, 'de'),
     openGraph: {
       title: `${project.name} – NotSoDeFi.com`,

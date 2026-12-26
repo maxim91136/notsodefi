@@ -1,15 +1,19 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 /**
- * Evidence behind every criterion (model v0.3): the raw value, why it is what it is, how sure it is,
+ * Evidence behind every criterion (model 1.0): the raw value, why it is what it is, how sure it is,
  * the date of the data and the sources. The score is calculated from `value`, so a number on the site
  * and its reason can never drift apart.
  */
 
 /**
  * measured: a published count or share; assessed: a documented judgement;
+ * documented: dated events or allocations with a source (yes or no, counted);
  * dated: a real figure, but older than a year or without a date of its own; na: does not apply or no reliable source.
  */
-export type EvidenceKind = 'measured' | 'assessed' | 'dated' | 'na';
+export type EvidenceKind = 'measured' | 'documented' | 'assessed' | 'dated' | 'na';
+
+/** What a value rests on, as shown to readers. */
+export type Basis = 'measured' | 'documented' | 'judgement' | 'na';
 
 export interface EvidenceSource {
   label: string;
@@ -19,6 +23,8 @@ export interface EvidenceSource {
 export interface Evidence {
   value: number | null;
   kind: EvidenceKind;
+  /** Overrides the basis that follows from criterion and kind. */
+  basis?: 'judgement';
   /** ISO date of the data or, for judgements, of the last review. */
   asOf: string;
   why: { en: string; de: string };
@@ -64,13 +70,10 @@ export const noTokenVotes = (asOf: string): Evidence => ({
   sources: [],
 });
 
-export const powNoHalt = (asOf: string): Evidence => ({
-  value: 10,
-  kind: 'assessed',
-  asOf,
-  why: {
-    en: 'Proof of work without admin keys or a pause function. No single party can stop the network; how concentrated mining is, is measured in A1 and A2.',
-    de: 'Proof of Work ohne Admin-Schlüssel und ohne Pausenfunktion. Niemand kann das Netz allein anhalten. Wie konzentriert das Mining ist, messen A1 und A2.',
-  },
-  sources: [],
-});
+/** Measured (chain figures), documented (dated events and allocations) or judgement. */
+export function basisOf(id: string, e: Evidence): Basis {
+  if (e.value === null) return 'na';
+  if (e.basis) return e.basis;
+  if (id.startsWith('A')) return e.kind === 'assessed' ? 'judgement' : 'measured';
+  return id === 'B5' || id === 'B6' || id === 'C1' ? 'documented' : 'judgement';
+}

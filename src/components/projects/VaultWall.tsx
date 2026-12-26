@@ -1,19 +1,29 @@
 import Link from 'next/link';
-import { getProjectsByScore } from '@/lib/data';
+import { GROUPS, inGroup } from '@/lib/data/ranges';
+import { GROUP_NAME, GROUP_RULE, fmtRange, mid } from '@/lib/range-format';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import { VaultDial } from '@/components/ui/VaultDial';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
 /**
- * The vault wall: every project is a vault, best Dreier DeFi Score first.
+ * The vault wall: every project is a vault, in three groups, by name within a group.
  * Each card links to the project page; the last card invites visitors to check their own coin.
  */
 export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
   const de = lang === 'de';
-  const ranked = getProjectsByScore('totalScore', 'desc');
   return (
-    <ol className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 wide-list">
-      {ranked.map((p, i) => {
+    <div className="mt-8 space-y-7">
+      {GROUPS.map((group) => {
+        const members = inGroup(group);
+        if (members.length === 0) return null;
+        return (
+          <section key={group} aria-labelledby={`group-${group}`}>
+            <div className="mb-2.5 flex flex-wrap items-baseline gap-x-3 border-b border-[#e8b85a]/30 pb-1.5">
+              <h3 id={`group-${group}`} className="font-display text-[26px] leading-none text-[#e8b85a]">{GROUP_NAME[group][lang]}</h3>
+              <span className="text-[13px] text-[#b9a684]">{GROUP_RULE[group][lang]}</span>
+            </div>
+            <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 wide-list">
+      {members.map((p) => {
         const s = p.scores;
         return (
           <li key={p.id}>
@@ -21,19 +31,18 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
               href={localePath(lang, `/projects/${p.id}`)}
               className="safe group grid h-full items-center gap-1.5 px-2.5 pt-3.5 pb-2.5 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
             >
-              <span className="absolute top-1.5 right-2 sm:top-2.5 sm:right-3.5 font-mono text-[10px] sm:text-xs text-[#a08a60]">
-                {de ? 'Nr.' : 'No.'} {i + 1}
-              </span>
               <VaultDial
-                value={fmt1(lang, s.totalScore)}
-                label={`${p.name}: ${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'} ${fmt1(lang, s.totalScore)} ${de ? 'von' : 'out of'} 10`}
-                arc={s.totalScore / 10}
-                arcColor={scoreGlow(s.totalScore)}
+                value=""
+                label={`${p.name}: ${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'} ${fmtRange(lang, p.range)} ${de ? 'von' : 'out of'} 10`}
+                arc={p.range.low / 10}
+                arcTo={p.range.high / 10}
+                arcColor={scoreGlow(mid(p.range))}
                 detail="small"
                 className="max-w-[84px] mx-auto sm:max-w-none"
               />
               <span className="block">
-                <span className="block font-display text-[20px] sm:text-[27px] leading-none text-[#f6ead2] sm:pr-8">{p.name}</span>
+                <span className="block font-mono text-[17px] sm:text-[20px] leading-tight text-[#f0c56c]">{fmtRange(lang, p.range)}</span>
+                <span className="block font-display text-[20px] sm:text-[27px] leading-none text-[#f6ead2] ">{p.name}</span>
                 <span className="block mt-0.5 font-mono text-[11px] text-[#b9a684]">
                   {p.symbol}
                   <span className="hidden sm:inline"> · {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</span>
@@ -59,7 +68,12 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
           </li>
         );
       })}
-      <li className={ranked.length % 2 === 0 ? 'max-lg:col-span-2' : undefined}>
+            </ul>
+          </section>
+        );
+      })}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+      <div className="col-span-2 lg:col-span-1">
         <Link
           href={localePath(lang, '/calculator')}
           className="safe safe-mine grid h-full items-center gap-1.5 px-2.5 pt-3.5 pb-2.5 text-center sm:grid-cols-[118px_1fr] sm:gap-4 sm:p-[18px] sm:text-left"
@@ -74,7 +88,8 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
             <span className="hidden sm:block mt-2.5 text-[13px] text-[#d9c9a8]">{de ? '14 Kriterien, dieselbe Formel, Ergebnis sofort.' : '14 criteria, the same formula, result right away.'}</span>
           </span>
         </Link>
-      </li>
-    </ol>
+      </div>
+      </div>
+    </div>
   );
 }

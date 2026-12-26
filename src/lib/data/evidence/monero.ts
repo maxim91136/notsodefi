@@ -1,5 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
-import { noTreasury, noTokenVotes, powNoHalt, type ProjectEvidence } from './types';
+import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
+import { b5Evidence, b6Evidence } from './events';
 
 export const moneroEvidence: ProjectEvidence = {
   A1: {
@@ -107,19 +108,8 @@ export const moneroEvidence: ProjectEvidence = {
     ],
   },
   B4: noTreasury('2026-01-09'),
-  B5: powNoHalt('2026-01-09'),
-  B6: {
-    value: 2,
-    kind: 'assessed',
-    asOf: '2026-12-22',
-    why: {
-      en: 'Proof of work stayed, but the mining algorithm was changed on purpose, last in November 2019 to RandomX. The privacy rules were tightened in planned upgrades.',
-      de: 'Proof of Work blieb, der Mining-Algorithmus wurde aber gezielt gewechselt, zuletzt im November 2019 zu RandomX. Die Regeln für Privatsphäre wurden in geplanten Upgrades verschärft.',
-    },
-    sources: [
-      { label: 'getmonero.org, upgrade to RandomX', url: 'https://www.getmonero.org/2019/10/01/announcement-release-0-15.html' },
-    ],
-  },
+  B5: b5Evidence('monero'),
+  B6: b6Evidence('monero'),
   C1: {
     value: 0,
     kind: 'assessed',

@@ -1,6 +1,6 @@
 # NotSoDeFi.com
 
-> How decentralized is DeFi, really? In the projects and in the networks underneath. Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combined into the Dreier DeFi Score (0.4 × Chain + 0.4 × Control + 0.2 × Fairness, capped at 1.0 when one party can halt the chain), combining verifiable data with documented editorial assessment. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
+> How decentralized is DeFi, really? In the projects and in the networks underneath. Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combined into the Dreier DeFi Score (0.4 × Chain + 0.4 × Control + 0.2 × Fairness, capped at 1.0 when one party can halt the chain), combining verifiable data with documented editorial assessment. Since model 1.0 the score of a listed network is given as a range, with three groups instead of a ranking. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
 
 ## Core pages
 

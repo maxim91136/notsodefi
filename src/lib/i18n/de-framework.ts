@@ -103,26 +103,14 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
     ],
   },
   B5: {
-    name: 'Möglichkeit, das Netz anzuhalten',
-    description:
-      'Kann eine einzelne Stelle oder eine kleine Gruppe die Chain im Alleingang anhalten, einfrieren oder zensieren? Das ist ein kritisches Zentralisierungsrisiko.',
-    labels: [
-      'Keine Möglichkeit zum Anhalten, wirklich nicht aufzuhalten',
-      'Notstopp braucht breiten Konsens',
-      'Stiftung oder Team kann einen Stopp abstimmen',
-      'Eine einzelne Stelle kann die Chain anhalten oder einfrieren',
-    ],
+    name: 'Eingriffe in Guthaben und Kette',
+    description: 'Haben Menschen bewusst Guthaben gesperrt oder verschoben, gültige Zahlungen rückgängig gemacht, eine Kette verworfen oder neu gestartet? Angriffe von außen zählen nicht. 0, wenn eine Stelle allein anhalten oder einfrieren kann.',
+    labels: ['Kein dokumentierter Eingriff', 'Kleiner Kreis, nur Fehler- oder Angreifer-Coins, oder breiter Hard Fork auf gültige Guthaben', 'Kleiner Kreis macht gültige Zahlungen rückgängig', 'Eine Stelle allein kann anhalten oder einfrieren'],
   },
   B6: {
-    name: 'Unveränderlichkeit des Protokolls',
-    description:
-      'Hat das Protokoll grundlegende Regeln geändert (Konsensverfahren, Geldpolitik, umstrittene Forks)? Unveränderliche Regeln sind eine Kerneigenschaft von Dezentralisierung.',
-    labels: [
-      'Keine grundlegenden Änderungen, unveränderliche Regeln (Bitcoin)',
-      'Kleine Änderungen, nichts an Konsens oder Geldpolitik',
-      '1–2 große Änderungen (Fork oder Konsensänderung)',
-      'Mehrere große Änderungen, „move fast“-Kultur',
-    ],
+    name: 'Erzwungene Umstiege',
+    description: 'Wie oft haben die Regeln alle zum Umstieg gezwungen? Zur Hälfte Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit), zur Hälfte geplante Hard Forks je fünf Jahre. 0 Änderungen = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, fallend bis 1 bei 10.',
+    labels: ['Fast nie zum Umstieg gezwungen', 'Selten', 'Mehrfach', 'Immer wieder'],
   },
   C1: {
     name: 'Fairness des Starts / Premine',

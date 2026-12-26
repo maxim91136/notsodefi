@@ -28,13 +28,14 @@ test('feed.xml is Atom with escaped entries', async () => {
   assert.doesNotMatch(xml, /&(?!amp;|lt;|gt;|quot;|apos;|#)/, 'ampersands escaped');
 });
 
-test('scores.json lists every project with score and kill switch', async () => {
+test('scores.json lists every project with range, group and kill switch', async () => {
   const { GET } = await import('../src/app/scores.json/route.ts');
   const body = JSON.parse(await GET().text());
   assert.ok(body.projects.length >= 8, 'all tracked projects');
   for (const p of body.projects) {
-    assert.ok(p.totalScore >= 0 && p.totalScore <= 10, p.id);
-    if (p.killSwitchActive) assert.ok(p.totalScore <= 1, `${p.id}: kill switch caps at 1.0`);
+    assert.ok(p.range.low >= 0 && p.range.low <= p.range.high && p.range.high <= 10, p.id);
+    assert.ok(['front', 'middle', 'behind'].includes(p.group), p.id);
+    if (p.killSwitchActive) assert.ok(p.range.high <= 1, `${p.id}: kill switch caps at 1.0`);
     assert.equal(p.url, `https://notsodefi.com/projects/${p.id}`);
   }
 });

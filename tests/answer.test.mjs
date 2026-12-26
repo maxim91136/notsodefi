@@ -6,11 +6,12 @@ import { readFileSync } from 'node:fs';
 const { answerSentence, projectJsonLd } = await import('../src/lib/answer.ts');
 const { formatDate } = await import('../src/lib/utils/formatting.ts');
 const { projects } = await import('../src/lib/data/projects/index.ts');
+const { ratings } = await import('../src/lib/data/ranges.ts');
 
-test('answer sentence contains name, total and date', () => {
+test('answer sentence contains name, range and date', () => {
   for (const p of projects) {
     const a = answerSentence(p);
-    assert.ok(a.includes(p.name) && a.includes(p.scores.totalScore.toFixed(1)) && a.includes(formatDate(p.lastUpdated)));
+    assert.ok(a.includes(p.name) && a.includes(`${ratings()[p.id].low.toFixed(1)}–${ratings()[p.id].high.toFixed(1)}`) && a.includes(formatDate(p.lastUpdated)));
   }
 });
 

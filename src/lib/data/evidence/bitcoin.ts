@@ -1,5 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
-import { noTreasury, noTokenVotes, powNoHalt, type ProjectEvidence } from './types';
+import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
+import { b5Evidence, b6Evidence } from './events';
 
 export const bitcoinEvidence: ProjectEvidence = {
   A1: {
@@ -100,19 +101,8 @@ export const bitcoinEvidence: ProjectEvidence = {
     ],
   },
   B4: noTreasury('2026-01-09'),
-  B5: powNoHalt('2026-01-09'),
-  B6: {
-    value: 0,
-    kind: 'assessed',
-    asOf: '2026-12-22',
-    why: {
-      en: 'The core rules (21 million cap, proof of work, halving) have not changed since 2009. The latest attempt to push through a rule change, BIP-110 in August 2026, failed with 2.5% support.',
-      de: 'Die Grundregeln (höchstens 21 Millionen, Proof of Work, Halbierung) gelten unverändert seit 2009. Der letzte Versuch, eine Regeländerung durchzusetzen, BIP-110 im August 2026, scheiterte mit 2,5 % Zustimmung.',
-    },
-    sources: [
-      { label: 'Simple Mining, BIP-110 result', url: 'https://www.simplemining.io/insights/post/bip-110' },
-    ],
-  },
+  B5: b5Evidence('bitcoin'),
+  B6: b6Evidence('bitcoin'),
   C1: {
     value: 0,
     kind: 'assessed',

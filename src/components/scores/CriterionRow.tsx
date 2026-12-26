@@ -5,7 +5,8 @@ import { formatDate } from '@/lib/utils/formatting';
 import { localizeCriterion } from '@/lib/i18n/de-framework';
 import { unitOf } from '@/lib/calculator';
 import { fmt1, type Lang } from '@/lib/i18n';
-import { KIND } from './EvidenceBar';
+import { KIND, BASIS } from './EvidenceBar';
+import { basisOf } from '@/lib/data/evidence/types';
 
 interface CriterionRowProps {
   criterion: Criterion;
@@ -18,6 +19,7 @@ interface CriterionRowProps {
 function valueLine(id: string, e: Evidence, lang: Lang): string {
   if (e.value === null) return KIND.na[lang];
   if (e.kind === 'assessed' && !id.startsWith('A') && (id.startsWith('B') || e.value > 0)) return KIND.assessed[lang];
+  if (id === 'B5' || id === 'B6') return KIND.documented[lang];
   let unit = unitOf(id, lang);
   if (id === 'A3' && e.value === 1) unit = lang === 'de' ? 'unabhängiger Client' : 'independent client';
   if (id === 'A1' && e.value === 1) unit = lang === 'de' ? 'Beteiligter' : 'party';
@@ -36,7 +38,13 @@ export function CriterionRow({ criterion: base, score, evidence, lang }: Criteri
         <span className="w-7 flex-none font-mono text-sm text-white/60">{criterion.id}</span>
         <span className="min-w-0 flex-1">
           <h4 className="text-[15px] font-medium leading-snug text-white">{criterion.name}</h4>
-          {evidence && <span className="block text-sm leading-snug text-white/70">{valueLine(criterion.id, evidence, lang)}{evidence.secondHand && (de ? ', Sekundärquelle' : ', secondary source')}</span>}
+          {evidence && <span className="block text-sm leading-snug text-white/70">{valueLine(criterion.id, evidence, lang) !== BASIS[basisOf(criterion.id, evidence)][lang] && valueLine(criterion.id, evidence, lang)}{evidence.secondHand && (de ? ', Sekundärquelle' : ', secondary source')}</span>}
+          {evidence && evidence.value !== null && (
+            <span className="mt-0.5 flex items-center gap-1.5 text-xs text-white/55">
+              <span aria-hidden="true" className={`h-2 w-2 rounded-[1px] ${BASIS[basisOf(criterion.id, evidence)].dot}`} />
+              {BASIS[basisOf(criterion.id, evidence)][lang]}
+            </span>
+          )}
         </span>
         {value === null ? (
           <span className="flex-none rounded-sm bg-white/5 px-2.5 py-0.5 font-mono text-white/60">{de ? 'k.\u00a0A.' : 'N/A'}</span>
@@ -55,7 +63,7 @@ export function CriterionRow({ criterion: base, score, evidence, lang }: Criteri
               </p>
             )}
             <p className="text-white/70">
-              {KIND[evidence.kind][lang]}, {de ? 'Stand' : 'as of'} {formatDate(evidence.asOf, lang)}
+              {BASIS[basisOf(criterion.id, evidence)][lang]}{evidence.kind === 'dated' && ` (${KIND.dated[lang]})`}, {de ? 'Stand' : 'as of'} {formatDate(evidence.asOf, lang)}
               {evidence.sources.length > 0 && (
                 <>
                   {'. '}
