@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useState, useDeferredValue, useMemo } from 'react';
+import Link from 'next/link';
+import { CoinPicker } from '@/components/calculator/CoinPicker';
+import { COIN_NAMES } from '@/lib/data/coin-names';
 import { CopyButton } from '@/components/missing/CopyButton';
 import { Card, CardContent, CardHeader, VaultDial } from '@/components/ui';
 import { scoreGlow } from '@/components/ui/ScoreRing';
@@ -11,7 +14,7 @@ import {
   getScoreFromMapping,
   CATEGORIES,
 } from '@/lib/framework';
-import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, NAME_MAX, type CalcValues } from '@/lib/calculator';
+import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, type CalcValues } from '@/lib/calculator';
 import { getProjectsByScore } from '@/lib/data';
 import { rangeOfValues } from '@/lib/data/ranges';
 import { fmtRange, mid } from '@/lib/range-format';
@@ -19,7 +22,7 @@ import { getScoreTextColor } from '@/lib/utils';
 import { useLang } from '@/components/layout/LangProvider';
 import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
 import { scorePrompt } from '@/lib/framework/prompt';
-import { fmt1, type Lang } from '@/lib/i18n';
+import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
 export default function CalculatorPage() {
   const lang = useLang();
@@ -46,6 +49,9 @@ export default function CalculatorPage() {
 
   const handleChange = (id: string, value: number | null) => setValues((prev) => withValue(prev, id, value));
   const projects = getProjectsByScore();
+
+  const ratedProject = projects.find((p) => p.name.toLowerCase() === coin.toLowerCase());
+  const symbol = COIN_NAMES.find(([n]) => n.toLowerCase() === coin.toLowerCase())?.[1];
 
   const scores = calculateProjectScores(values);
   const deferred = useDeferredValue(values);
@@ -75,20 +81,17 @@ export default function CalculatorPage() {
         <label htmlFor="calc-name" className="block text-lg font-semibold text-white">
           {de ? 'Welchen Coin prüfst du?' : 'Which coin are you checking?'}
         </label>
-        <input
-          id="calc-name"
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={NAME_MAX}
-          autoComplete="off"
-          placeholder={de ? 'Name eingeben' : 'Type its name'}
-          aria-describedby="calc-name-note"
-          className="mt-3 min-h-12 w-full max-w-md rounded-sm border border-[#e8b85a]/70 bg-[#1b140d] px-4 text-lg text-white"
-        />
+        <CoinPicker value={name} onChange={setName} de={de} />
         <p id="calc-name-note" className="mt-2 text-xs text-white/60">
-          {de ? 'Freiwillig. Der Name bleibt in deinem Browser und steht nicht im Teilen-Link.' : 'Optional. The name stays in your browser and is not part of the share link.'}
+          {de ? 'Freiwillig. Die Liste ist nur eine Eingabehilfe und keine Bewertung. Der Name bleibt in deinem Browser und steht nicht im Teilen-Link.' : 'Optional. The list is only an input aid and not a rating. The name stays in your browser and is not part of the share link.'}
         </p>
+        {ratedProject && (
+          <p className="mt-2 text-sm">
+            <Link href={localePath(lang, `/projects/${ratedProject.id}`)} className="text-[#e8b85a] underline hover:text-[#ffe2a0]">
+              {de ? `${ratedProject.name}: zur Bewertung von NotSoDeFi` : `${ratedProject.name}: see the NotSoDeFi rating`} →
+            </Link>
+          </p>
+        )}
       </div>
 
       <div className="safe mb-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -120,7 +123,7 @@ export default function CalculatorPage() {
 
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <CopyButton
-          text={scorePrompt(lang, coin)}
+          text={scorePrompt(lang, symbol && symbol !== coin ? `${coin} (${symbol})` : coin)}
           label={de ? 'KI-Prompt kopieren' : 'Copy AI prompt'}
           done={de ? 'Kopiert' : 'Copied'}
         />
