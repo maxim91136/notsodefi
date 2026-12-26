@@ -19,6 +19,7 @@ import { getProjectsByScore } from '@/lib/data';
 import { rangeOfValues } from '@/lib/data/ranges';
 import { fmtRange, mid } from '@/lib/range-format';
 import { getScoreTextColor } from '@/lib/utils';
+import { ModelStatus } from '@/components/scores/ModelStatus';
 import { useLang } from '@/components/layout/LangProvider';
 import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
 import { scorePrompt } from '@/lib/framework/prompt';
@@ -63,6 +64,7 @@ export default function CalculatorPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
       <h1 className="text-4xl font-bold mb-4">{de ? 'Rechner für den Dreier-DeFi-Score' : 'Dreier DeFi Score Calculator'}</h1>
+      <ModelStatus lang={lang} className="mb-4" />
       <p className="text-white/60 max-w-2xl mb-8">
         {de
           ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sich sofort mit. Trifft ein Kriterium nicht zu oder fehlt dir die Quelle, lass es leer. Dann zählt es nicht.'
