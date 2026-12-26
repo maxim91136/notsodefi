@@ -82,7 +82,7 @@ export const B6_RECORD: Record<string, Upgrades> = {
   },
   ethereum: {
     since: '2015-07-30', hardForks: 19,
-    interventions: [iv('DAO split 2016', 'DAO-Spaltung 2016'), iv('block reward cut 2017', 'Belohnung gesenkt 2017'), iv('block reward cut 2019', 'Belohnung gesenkt 2019'), iv('fee burn 2021', 'Gebührenverbrennung 2021'), iv('proof of stake 2022', 'Proof of Stake 2022'), iv('blob fee burn 2024', 'Blob-Verbrennung 2024')],
+    interventions: [iv('block reward cut 2017', 'Belohnung gesenkt 2017'), iv('block reward cut 2019', 'Belohnung gesenkt 2019'), iv('fee burn 2021', 'Gebührenverbrennung 2021'), iv('proof of stake 2022', 'Proof of Stake 2022'), iv('blob fee burn 2024', 'Blob-Verbrennung 2024')],
     sources: [src('go-ethereum, mainnet settings', 'https://github.com/ethereum/go-ethereum/blob/master/params/chainspecs/mainnet.json'), src('ethereum.org, history', 'https://ethereum.org/history')],
   },
   litecoin: {
