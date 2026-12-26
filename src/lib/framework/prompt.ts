@@ -77,7 +77,7 @@ export function scorePrompt(lang: Lang, coin = ''): string {
       '- Ist auch nur eine Kategorie zu weniger als der Hälfte belegt, gib KEINEN Dreier-DeFi-Score als Zahl an, auch keine Rechnung dazu. Schreib stattdessen „Dreier-DeFi-Score: unvollständig (zu wenige belegte Kriterien)“ und nenne, welche Daten fehlen.',
       '',
       'Ausgabe: eine Tabelle (Kriterium, Rohwert, Wert, Quelle), die drei Kategoriewerte, den Dreier-DeFi-Score (oder „unvollständig“) und die drei schwächsten Punkte.',
-      'Schreib jede Quelle als vollständige, nackte URL in die Tabelle (https://…), jede nur einmal, mehrere durch ein Leerzeichen getrennt. Kein Markdown-Link, kein HTML (auch kein <br>).',
+      'Schreib jede Quelle als vollständige URL in die Tabelle (https://…), nackt und jede nur einmal, mehrere durch ein Leerzeichen getrennt. Kein Markdown-Link, kein HTML (auch kein <br>).',
       'Schreib dazu: „Eigene Einschätzung mit dem Dreier-DeFi-Score von Steve Dreier (Dreier Labs): KI-Schätzung aus öffentlichen Quellen, keine Bewertung von NotSoDeFi.“',
       `Setz ganz unten diese Quellenangabe (Formel und Kriterien stehen unter CC BY 4.0, die Namensnennung ist Pflicht): „${citation('de')}“`,
     );
@@ -94,7 +94,7 @@ export function scorePrompt(lang: Lang, coin = ''): string {
       '- If even one category has fewer than half of its criteria backed, give NO Dreier DeFi Score as a number and no calculation for it. Write "Dreier DeFi Score: incomplete (too few backed criteria)" instead and name the missing data.',
       '',
       'Output: a table (criterion, raw value, score, source), the three category scores, the Dreier DeFi Score (or "incomplete") and the three weakest points.',
-      'Write every source as a full, bare URL in the table (https://…), each only once, several separated by a space. No Markdown link, no HTML (no <br> either).',
+      'Write every source as a full URL in the table (https://…), bare and each only once, several separated by a space. No Markdown link, no HTML (no <br> either).',
       'Add: "Own assessment using the Dreier DeFi Score by Steve Dreier (Dreier Labs): an AI estimate from public sources, not a NotSoDeFi rating."',
       `At the very end, add this credit line (formula and criteria are licensed CC BY 4.0, attribution is required): "${citation('en')}"`,
     );
