@@ -5,6 +5,9 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Fixed
+- Dropdowns share one arrow with even spacing; clearer wording for starting with a rated network's values.
+
+### Fixed
 - Nine more judgements checked; sentences narrowed to what their sources show. No score changes.
 
 ### Changed

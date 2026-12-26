@@ -18,7 +18,7 @@ export const controlCriteria: Criterion[] = [
       { min: 9, max: 10, score: [9, 10], label: 'No corporate owner (Bitcoin-style)' },
       { min: 6, max: 9, score: [6, 8], label: 'Multiple orgs, none dominant' },
       { min: 2, max: 6, score: [2, 5], label: 'One entity controls de facto' },
-      { min: 0, max: 2, score: [0, 2], label: 'Full "CEO chain"' },
+      { min: 0, max: 2, score: [0, 2], label: 'Run like a company with a boss' },
     ],
     sources: [
       'https://fintechmagazine.com/articles/top-10-layer-1-blockchain-networks',
