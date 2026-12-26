@@ -5,6 +5,7 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Changed
+- The EN switch on the German start page now works on every phone browser: it opens `/?lang=en`, and a visit coming from the site itself is never redirected by browser language.
 - AI prompt (EN and DE): the assistant has to search for every criterion before writing N/A, say where it searched, cite only pages it actually opened (exact subpage, access date), say first if it cannot search, and flag projects without a chain of their own. No rule or score changes.
 - AI prompt again: the web search comes first; good secondary sources and reasoned assessments are allowed, each value marked backed, unsure or assessment. Formula, criteria and bands unchanged.
 
