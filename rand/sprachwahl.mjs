@@ -3,7 +3,7 @@
 // Suchtreffer, Link von einer anderen Seite). Der Browser nennt seine Sprachen (Accept-Language):
 // Steht Deutsch vor Englisch, gibt es die deutsche Fassung, sonst die englische.
 // Unberührt bleiben: Klicks innerhalb der Seite (Sec-Fetch-Site: same-origin, z. B. der Sprachschalter),
-// direkte Links auf Unterseiten, Aufrufe mit ?lang=… und Suchmaschinen (sie senden kein Sec-Fetch-*).
+// Aufrufe mit Verweis (Referer) von derselben Adresse, direkte Links auf Unterseiten, Aufrufe mit ?lang=… und Suchmaschinen (sie senden kein Sec-Fetch-*).
 // Kein Cookie, kein Speicher im Browser: die Sprache steckt in der Adresse.
 
 /** "de" oder "en" aus einem Accept-Language-Kopf. Ohne Deutsch oder Englisch: "en". */
@@ -30,6 +30,8 @@ export function sprachziel(request, pfade) {
   if (h.get("Sec-Fetch-Mode") !== "navigate" || h.get("Sec-Fetch-Dest") === "iframe") return null;
   const site = h.get("Sec-Fetch-Site");
   if (site !== "none" && site !== "cross-site" && site !== "same-site") return null;
+  // Manche Browser melden den Klick nicht als same-origin; der Verweis (Referer) zeigt es trotzdem.
+  if ((h.get("Referer") || "").startsWith(url.origin + "/")) return null;
   const ziel = pfade[bevorzugt(h.get("Accept-Language"))];
   return ziel && ziel !== "/" ? ziel + url.search : null;
 }

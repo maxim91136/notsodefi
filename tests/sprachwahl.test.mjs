@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bevorzugt, sprachziel, eingang } from "../rand/sprachwahl.mjs";
+import { switchPath } from "../src/lib/i18n/index.ts";
 
 const BROWSER = { "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document", "Sec-Fetch-Site": "none" };
 const req = (pfad, kopf = {}, method = "GET") => new Request("https://beispiel.test" + pfad, { method, headers: kopf });
@@ -35,6 +36,16 @@ test("sprachziel: von außen (Suche, Link) ja, innerhalb der Seite nie", () => {
   assert.equal(sprachziel(req("/", { ...en, "Sec-Fetch-Site": "cross-site" }), p), "/en/");
   assert.equal(sprachziel(req("/", { ...en, "Sec-Fetch-Site": "same-site" }), p), "/en/");
   assert.equal(sprachziel(req("/", { ...en, "Sec-Fetch-Site": "same-origin" }), p), null);
+});
+
+test("Sprachschalter: EN auf der deutschen Startseite bleibt englisch, egal was der Browser meldet", () => {
+  const de = { ...BROWSER, "Accept-Language": "de-DE,de", "Sec-Fetch-Site": "cross-site" };
+  const p = { en: "/", de: "/de" };
+  assert.equal(switchPath("de", "/de"), "/?lang=en");
+  assert.equal(sprachziel(req(switchPath("de", "/de"), de), p), null);
+  // Klick innerhalb der Seite ohne "same-origin" (z. B. In-App-Browser): am Referer erkannt.
+  assert.equal(sprachziel(req("/", { ...de, Referer: "https://beispiel.test/de/learn" }), p), null);
+  assert.equal(sprachziel(req("/", { ...de, Referer: "https://beispiel.test.example/" }), p), "/de");
 });
 
 test("sprachziel: Suchmaschinen, Skripte, Unterseiten, ?lang und POST bleiben unberührt", () => {

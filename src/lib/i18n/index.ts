@@ -12,11 +12,14 @@ export function localePath(lang: Lang, path: string): string {
   return path === '/' ? '/de' : `/de${path}`;
 }
 
-/** Gleiche Seite in der anderen Sprache. */
+/**
+ * Gleiche Seite in der anderen Sprache. Zur englischen Startseite mit "?lang=en": Sie ist der Eingang,
+ * an dem sonst nach der Browsersprache umgeleitet wird; nicht jeder Browser meldet den Klick als intern.
+ */
 export function switchPath(lang: Lang, pathname: string): string {
   if (lang === 'de') {
     const rest = pathname.replace(/^\/de(?=\/|$)/, '');
-    return rest === '' ? '/' : rest;
+    return rest === '' ? '/?lang=en' : rest;
   }
   return pathname === '/' ? '/de' : `/de${pathname}`;
 }

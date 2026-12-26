@@ -29,7 +29,7 @@ test('paths and number format', () => {
   assert.equal(localePath('en', '/projects'), '/projects');
   assert.equal(switchPath('en', '/learn'), '/de/learn');
   assert.equal(switchPath('de', '/de/learn'), '/learn');
-  assert.equal(switchPath('de', '/de'), '/');
+  assert.equal(switchPath('de', '/de'), '/?lang=en');
   assert.equal(fmt1('de', 7.8), '7,8');
   assert.equal(fmt1('en', 7.8), '7.8');
 });
