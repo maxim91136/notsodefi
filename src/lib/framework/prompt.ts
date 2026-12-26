@@ -39,6 +39,8 @@ export function scorePrompt(lang: Lang, coin = ''): string {
       '- Tatsachen (Zahlen, Anteile, Rechte, Ereignisse) nur mit Quelle und Abrufdatum. Wertungen klar als Einschätzung formulieren.',
       '- Keine Vorwürfe gegen Personen oder Firmen (etwa Betrug, Scam, Absicht). Der Score misst Dezentralisierung, nicht Redlichkeit.',
       '',
+      'Stand der Regeln: Modell 1.0, fest seit dem 26. Dezember 2026.',
+      '',
       'Kriterien:',
     );
   } else {
@@ -55,6 +57,8 @@ export function scorePrompt(lang: Lang, coin = ''): string {
       '- Score each of the 14 criteria from 0 to 10 using the bands below.',
       '- State facts (numbers, shares, powers, events) only with a source and the date you accessed it. Phrase judgements clearly as an assessment.',
       '- Make no accusations against people or companies (such as fraud, scam, intent). The score measures decentralization, not honesty.',
+      '',
+      'State of the rules: model 1.0, frozen since 26 December 2026.',
       '',
       'Criteria:',
     );

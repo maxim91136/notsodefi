@@ -255,6 +255,10 @@ export default function MethodologyPage() {
       {/* Model versions */}
       <Collapse title={"Model versions"}>
         <div className="space-y-4 text-white/80">
+          <p>
+            <strong>Version 1.0, frozen on 26 December 2026.</strong> A range per network instead of a single number; B5 and B6
+            are calculated from dated events. Findings are collected and will come as version 1.1 with a date and a reason.
+          </p>
           <ModelV3 lang="en" />
           <p>
             <strong>Version 0.2, 10 December 2026.</strong> Two criteria are now taken from the daily measurements instead of a

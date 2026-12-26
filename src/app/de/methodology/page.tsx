@@ -252,6 +252,10 @@ export default function MethodologyPageDe() {
       {/* Modellversionen */}
       <Collapse title={"Modellversionen"}>
         <div className="space-y-4 text-white/80">
+          <p>
+            <strong>Version 1.0, eingefroren am 26. Dezember 2026.</strong> Eine Spanne je Netz statt einer Zahl; B5 und B6
+            werden aus datierten Ereignissen gerechnet. Funde werden gesammelt und kommen als Version 1.1 mit Datum und Begründung.
+          </p>
           <ModelV3 lang="de" />
           <p>
             <strong>Version 0.2, 10. Dezember 2026.</strong> Zwei Kriterien kommen jetzt aus den täglichen Messungen statt aus einem

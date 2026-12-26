@@ -4,6 +4,11 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-26
+
+### Changed
+- Model 1.0 is frozen as of 26 December 2026. Findings are collected and will come as version 1.1 with a date and a reason. The notice "model in progress" is replaced everywhere.
+
 ### Fixed
 - Ethereum B6: the 2016 DAO fork moved balances, which count in B5 only. It no longer counts a second time as an intervention (it stays in the tally of hard forks). Ethereum 5.0–6.0 → 5.1–6.0; all other ranges unchanged.
 

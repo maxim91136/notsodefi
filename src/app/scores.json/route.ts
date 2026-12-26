@@ -1,4 +1,5 @@
 import { projects } from '@/lib/data/projects';
+import { FROZEN_SINCE } from '@/components/scores/ModelStatus';
 import { basisOf, evidenceFor, MODEL_VERSION } from '@/lib/data/evidence';
 import { inputOf, ratings } from '@/lib/data/ranges';
 import { ALTERNATIVES, RUNS, SEED, SETTINGS } from '@/lib/framework/range';
@@ -19,6 +20,7 @@ export function GET() {
     source: 'https://notsodefi.com',
     note: 'Educational data, not financial advice. Scores are 0-10 and given as a range (5th to 95th percentile); a project with an active admin kill switch is capped at 1.0. Method: https://notsodefi.com/methodology',
     modelVersion: MODEL_VERSION,
+    frozenSince: FROZEN_SINCE,
     range: { runs: RUNS, seed: SEED },
     recalculate: 'https://notsodefi.com/recompute.mjs',
     // Everything needed to get the ranges below from the criterion values: points per value, then the settings of the runs.

@@ -202,7 +202,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       {/* Small print in one row: corrections welcome, sister projects */}
       <p className="mt-10 text-sm text-white/60 flex flex-wrap gap-x-6 gap-y-2">
         <span>
-          <b className="font-mono text-xs tracking-[0.18em] text-[#e8b85a] mr-2">{t('WORK IN PROGRESS', 'IN ARBEIT')}</b>
+          <b className="font-mono text-xs tracking-[0.18em] text-[#e8b85a] mr-2">{t('CORRECTIONS', 'KORREKTUREN')}</b>
           {t('Spot an error? ', 'Fehler entdeckt? ')}
           <a href="https://github.com/maxim91136/notsodefi/issues" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">
             {t('Open an issue', 'Issue öffnen')}
