@@ -132,12 +132,12 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   C3: {
     name: 'Kontrolle über die Governance',
     description:
-      'Anteil der Stimmrechte in der Governance, der bei Insidern liegt. 100 % bedeutet: keine Token-Governance, das Team entscheidet alles. Weniger Insider-Kontrolle ist besser.',
+      'Anteil der Stimmrechte in der Governance, der bei Insidern liegt. 100 %, wenn eine Firma oder Stiftung allein entscheidet. „k. A.“, wenn es keine Abstimmung gibt und niemand die Regeln allein ändern kann, weil jeder Betreiber eine Änderung selbst übernehmen muss. Weniger Insider-Kontrolle ist besser.',
     labels: [
       'Insider < 20 % der Stimmrechte',
       'Insider 20–40 %',
       'Insider 40–60 %',
-      'Insider > 60 % oder keine Governance',
+      'Insider > 60 % oder eine Stelle entscheidet allein',
     ],
   },
 };
