@@ -11,13 +11,14 @@ import {
   getScoreFromMapping,
   CATEGORIES,
 } from '@/lib/framework';
-import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, type CalcValues } from '@/lib/calculator';
+import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, NAME_MAX, type CalcValues } from '@/lib/calculator';
 import { getProjectsByScore } from '@/lib/data';
 import { rangeOfValues } from '@/lib/data/ranges';
 import { fmtRange, mid } from '@/lib/range-format';
 import { getScoreTextColor } from '@/lib/utils';
 import { useLang } from '@/components/layout/LangProvider';
 import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
+import { scorePrompt } from '@/lib/framework/prompt';
 import { fmt1, type Lang } from '@/lib/i18n';
 
 export default function CalculatorPage() {
@@ -25,6 +26,10 @@ export default function CalculatorPage() {
   const de = lang === 'de';
   const CAT = de ? CATEGORIES_DE : CATEGORIES;
   const [values, setValues] = useState<CalcValues>({});
+
+  const [name, setName] = useState('');
+  const coin = cleanName(name);
+  const shownName = coin || (de ? 'Dein Coin' : 'Your coin');
 
   const chainCriteria = getCriteriaByCategory('chain');
   const controlCriteria = getCriteriaByCategory('control');
@@ -66,6 +71,26 @@ export default function CalculatorPage() {
         </p>
       )}
 
+      <div className="safe mb-4 p-4 sm:p-5">
+        <label htmlFor="calc-name" className="block text-lg font-semibold text-white">
+          {de ? 'Welchen Coin prüfst du?' : 'Which coin are you checking?'}
+        </label>
+        <input
+          id="calc-name"
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={NAME_MAX}
+          autoComplete="off"
+          placeholder={de ? 'Name eingeben' : 'Type its name'}
+          aria-describedby="calc-name-note"
+          className="mt-3 min-h-12 w-full max-w-md rounded-sm border border-[#e8b85a]/70 bg-[#1b140d] px-4 text-lg text-white"
+        />
+        <p id="calc-name-note" className="mt-2 text-xs text-white/60">
+          {de ? 'Freiwillig. Der Name bleibt in deinem Browser und steht nicht im Teilen-Link.' : 'Optional. The name stays in your browser and is not part of the share link.'}
+        </p>
+      </div>
+
       <div className="safe mb-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
         <label className="flex flex-col gap-1.5 text-sm text-white/80 sm:flex-row sm:items-center sm:gap-3">
           {de ? 'Zum Vergleich mit Werten starten von' : 'Start from the values of'}
@@ -85,12 +110,25 @@ export default function CalculatorPage() {
         </label>
         <button
           type="button"
-          onClick={() => setValues({})}
-          disabled={!hasAnyValue}
+          onClick={() => { setValues({}); setName(''); }}
+          disabled={!hasAnyValue && !name}
           className="btn-ghost min-h-11 rounded-sm px-4 text-sm font-semibold disabled:opacity-40"
         >
           {de ? 'Alles leeren' : 'Clear all'}
         </button>
+      </div>
+
+      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+        <CopyButton
+          text={scorePrompt(lang, coin)}
+          label={de ? 'KI-Prompt kopieren' : 'Copy AI prompt'}
+          done={de ? 'Kopiert' : 'Copied'}
+        />
+        <p className="text-xs text-white/60">
+          {de
+            ? `Für eine KI deiner Wahl, ${coin ? `schon mit „${coin}“` : 'mit Platzhalter für den Namen'}. Das Ergebnis ist eine KI-Schätzung: jeden Wert prüfen.`
+            : `For an AI of your choice, ${coin ? `already naming “${coin}”` : 'with a placeholder for the name'}. The result is an AI estimate: check every value.`}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
@@ -129,7 +167,7 @@ export default function CalculatorPage() {
         {hasAnyValue && (
           <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-black/90 backdrop-blur px-4 py-3" aria-live="polite">
             <div className="flex items-center justify-between gap-3 text-sm">
-              <span className="font-mono text-white/70">{de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</span>
+              <span className="min-w-0 truncate font-mono text-white/70">{shownName}</span>
               <span className="text-xs text-white/50">{rated} / {total}</span>
               <span className={`font-mono text-xl font-semibold ${getScoreTextColor(mid(range))}`}>{fmtRange(lang, range)}</span>
             </div>
@@ -147,10 +185,11 @@ export default function CalculatorPage() {
                 {hasAnyValue ? (
                   <>
                     <div>
+                      <p className="mb-3 break-words text-center text-2xl font-semibold text-white">{shownName}</p>
                       <VaultDial
                         value={fmtRange(lang, range)}
                         caption={de ? 'von 10' : 'out of 10'}
-                        label={`${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}: ${fmtRange(lang, range)} ${de ? 'von' : 'out of'} 10`}
+                        label={`${shownName}, ${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}: ${fmtRange(lang, range)} ${de ? 'von' : 'out of'} 10`}
                         arc={range.low / 10}
                         arcTo={range.high / 10}
                         arcColor={scoreGlow(mid(range))}
@@ -159,8 +198,8 @@ export default function CalculatorPage() {
                       />
                       <p className="mt-3 text-center text-xs text-white/60">
                         {de
-                          ? 'Eigene Einschätzung mit dem NotSoDeFi-Baukasten, keine Bewertung von NotSoDeFi.'
-                          : 'Your own estimate with the NotSoDeFi toolkit, not a NotSoDeFi rating.'}
+                          ? 'Deine Einschätzung mit dem NotSoDeFi-Baukasten, keine Bewertung von NotSoDeFi.'
+                          : 'Your estimate with the NotSoDeFi toolkit, not a NotSoDeFi rating.'}
                       </p>
                     </div>
                     <p className="text-center text-sm text-white/70">

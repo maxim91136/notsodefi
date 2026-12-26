@@ -89,3 +89,10 @@ export function valuesFromScores(criterionScores: { criterionId: string; rawValu
   for (const s of criterionScores) if (typeof s.rawValue === 'number') out[s.criterionId] = s.rawValue;
   return out;
 }
+
+export const NAME_MAX = 40;
+
+/** The coin name the reader types: one short line of plain text. It stays in the browser and is never part of a link. */
+export function cleanName(raw: string): string {
+  return raw.replace(/[\p{Cc}\p{Cf}\[\]<>]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+}

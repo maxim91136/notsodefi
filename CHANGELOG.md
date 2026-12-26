@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Added
+- Calculator: a field for the coin's name. The result and the AI prompt carry it; it stays in the browser and is not part of the share link.
+
 ### Fixed
 - Sources and review dates for eight judgements; Kaspa C1 now says that no pre-sale is reported. No score changes.
 

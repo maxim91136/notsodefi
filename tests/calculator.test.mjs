@@ -60,3 +60,13 @@ test('a shared link carries the values and nothing else', () => {
   assert.deepEqual(fromHash('#A1=-3&A2=1e9&A3=<b>&X1=4&A4=', all), {});
   assert.deepEqual(fromHash('', all), {});
 });
+
+test('coin name: one short line of plain text, used in the AI prompt, never in the link', async () => {
+  const { cleanName, NAME_MAX, toHash } = await import('../src/lib/calculator.ts');
+  const { scorePrompt } = await import('../src/lib/framework/prompt.ts');
+  assert.equal(cleanName('  My\nCoin [x] <b> '), 'My Coin x b');
+  assert.equal(cleanName('a'.repeat(99)).length, NAME_MAX);
+  assert.match(scorePrompt('de', 'Testcoin'), /Projekt: Testcoin\n/);
+  assert.match(scorePrompt('en'), /Project: \[NAME OF THE COIN\]/);
+  assert.equal(toHash({ A1: 3 }, [{ id: 'A1' }]), 'A1=3');
+});
