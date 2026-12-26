@@ -74,12 +74,14 @@ export const bitcoincashEvidence: ProjectEvidence = {
   B1: {
     value: 7,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
-      en: 'Several independent groups, none in charge. Compared with Bitcoin, fewer people and sponsors carry the project.',
-      de: 'Mehrere unabhängige Gruppen, keine führt. Im Vergleich zu Bitcoin tragen weniger Menschen und Geldgeber das Projekt.',
+      en: 'Several independent teams, none in charge; funding comes mainly from voluntary donations. Assessment: a smaller base than Bitcoin’s.',
+      de: 'Mehrere unabhängige Teams, keines führt; das Geld kommt vor allem aus freiwilligen Spenden. Einschätzung: eine kleinere Basis als bei Bitcoin.',
     },
     sources: [
+      { label: 'Blockworks, Bitcoin Cash', url: 'https://blockworks.com/token-transparency/filing/bitcoin-cash' },
+      { label: 'Bitcoin Cash FAQ (community)', url: 'https://bchfaq.com/what-is-the-difference-between-bitcoin-and-bitcoin-cash-part-2/' },
       { label: 'bitcoincash.org', url: 'https://bitcoincash.org' },
     ],
   },
@@ -99,12 +101,13 @@ export const bitcoincashEvidence: ProjectEvidence = {
   B3: {
     value: 7,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
-      en: 'No clear owner of the brand. After the splits several groups use similar names and websites.',
-      de: 'Kein klarer Eigentümer der Marke. Nach den Abspaltungen nutzen mehrere Gruppen ähnliche Namen und Webseiten.',
+      en: 'The project website calls Bitcoin Cash a network without a single owner. No owner of the name is known; it has been disputed since the 2017 split.',
+      de: 'Die Projektseite nennt Bitcoin Cash ein Netz ohne einzelnen Eigentümer. Ein Eigentümer des Namens ist nicht bekannt; umstritten war er schon beim Split 2017.',
     },
     sources: [
+      { label: 'Bitcoin Magazine on the name, 2017', url: 'https://bitcoinmagazine.com/culture/bitcoin-cash-or-bcash-whats-name' },
       { label: 'bitcoincash.org', url: 'https://bitcoincash.org' },
     ],
   },

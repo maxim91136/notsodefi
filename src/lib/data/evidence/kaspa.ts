@@ -87,12 +87,14 @@ export const kaspaEvidence: ProjectEvidence = {
   B2: {
     value: 5,
     kind: 'assessed',
-    asOf: '2026-01-06',
+    asOf: '2026-12-26',
     why: {
-      en: 'A small team, largely from the founding years, does most of the development. The code is open.',
-      de: 'Ein kleines Team, großenteils aus der Gründungszeit, leistet den Hauptteil der Entwicklung. Der Code ist offen.',
+      en: 'The code is open and dozens have contributed. Assessment, not measured: a small core does most of the work.',
+      de: 'Der Code ist offen, mitgewirkt haben Dutzende. Einschätzung, nicht gemessen: Ein kleiner Kern macht den Großteil der Arbeit.',
     },
     sources: [
+      { label: 'kaspa.org, about', url: 'https://kaspa.org/about-kaspa/' },
+      { label: 'Blockworks, Kaspa', url: 'https://blockworks.com/token-transparency/filing/kaspa' },
       { label: 'rusty-kaspa repository', url: 'https://github.com/kaspanet/rusty-kaspa' },
     ],
   },
@@ -141,12 +143,13 @@ export const kaspaEvidence: ProjectEvidence = {
   C2: {
     value: 25,
     kind: 'assessed',
-    asOf: '2026-01-06',
+    asOf: '2026-12-26',
     why: {
-      en: 'The holdings of early insiders are not published. Rated with caution because of the head start in mining at the beginning.',
-      de: 'Die Bestände früher Beteiligter sind nicht veröffentlicht. Vorsichtig bewertet wegen des Vorsprungs beim Mining am Anfang.',
+      en: 'No share was reserved for insiders. The sources cited give no figures on what early insiders hold. Rated with caution because the founding company announced a head start in mining.',
+      de: 'Für Insider wurde kein Anteil reserviert. Die genannten Quellen nennen keine Zahlen zu den Beständen früher Beteiligter. Vorsichtig bewertet, weil die Gründungsfirma einen Vorsprung beim Mining angekündigt hatte.',
     },
     sources: [
+      { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },
       { label: 'Yonatan Sompolinsky on the launch, Dec 2021', url: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b' },
     ],
   },

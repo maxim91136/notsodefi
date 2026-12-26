@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Nine more judgements checked; sentences narrowed to what their sources show. No score changes.
+
 ### Changed
 - Calculator: pick the coin from a searchable list of well-known names (no values) or type your own.
 
