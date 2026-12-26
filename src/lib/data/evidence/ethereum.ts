@@ -89,24 +89,26 @@ export const ethereumEvidence: ProjectEvidence = {
   B2: {
     value: 5,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'Several teams from different organizations maintain their own clients. Geth, the largest one, is maintained by a small team close to the foundation.',
       de: 'Mehrere Teams aus verschiedenen Organisationen pflegen eigene Clients. Geth, der größte, wird von einem kleinen Team im Umfeld der Stiftung gepflegt.',
     },
     sources: [
+      { label: 'geth.ethereum.org', url: 'https://geth.ethereum.org/' },
       { label: 'go-ethereum repository', url: 'https://github.com/ethereum/go-ethereum' },
     ],
   },
   B3: {
     value: 6,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'The foundation runs ethereum.org. Next to it there are many independent wallets, explorers and interfaces.',
       de: 'Die Stiftung betreibt ethereum.org. Daneben gibt es viele unabhängige Wallets, Explorer und Oberflächen.',
     },
     sources: [
+      { label: 'ethereum.org, about', url: 'https://ethereum.org/content/about/index.md' },
       { label: 'ethereum.org', url: 'https://ethereum.org' },
     ],
   },

@@ -91,12 +91,13 @@ export const bitcoinEvidence: ProjectEvidence = {
   B3: {
     value: 9,
     kind: 'assessed',
-    asOf: '2026-01-09',
+    asOf: '2026-12-26',
     why: {
       en: 'Nobody owns the brand, and there are many independent wallets and websites. There is no official app.',
       de: 'Niemandem gehört die Marke, es gibt viele unabhängige Wallets und Webseiten. Eine offizielle App gibt es nicht.',
     },
     sources: [
+      { label: 'bitcoin.org, about', url: 'https://bitcoin.org/en/about-us' },
       { label: 'bitcoin.org, who owns Bitcoin?', url: 'https://bitcoin.org/en/faq' },
     ],
   },

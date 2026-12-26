@@ -113,24 +113,26 @@ export const moneroEvidence: ProjectEvidence = {
   C1: {
     value: 0,
     kind: 'assessed',
-    asOf: '2026-01-09',
+    asOf: '2026-12-26',
     why: {
       en: 'No premine and no sale before the start in 2014.',
       de: 'Kein Premine und kein Verkauf vor dem Start im Jahr 2014.',
     },
     sources: [
+      { label: 'getmonero.org, about', url: 'https://web.getmonero.org/resources/about/' },
       { label: 'getmonero.org', url: 'https://www.getmonero.org' },
     ],
   },
   C2: {
     value: 0,
     kind: 'assessed',
-    asOf: '2026-01-09',
+    asOf: '2026-12-26',
     why: {
       en: 'No share was set aside. Holdings cannot be seen on the blockchain, so concentration today cannot be measured.',
       de: 'Es wurde kein Anteil reserviert. Bestände sind auf der Blockchain nicht sichtbar, die heutige Konzentration lässt sich deshalb nicht messen.',
     },
     sources: [
+      { label: 'getmonero.org, about', url: 'https://web.getmonero.org/resources/about/' },
       { label: 'getmonero.org', url: 'https://www.getmonero.org' },
     ],
   },

@@ -113,24 +113,26 @@ export const bitcoincashEvidence: ProjectEvidence = {
   C1: {
     value: 0,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'Took over Bitcoin\'s ledger: whoever held Bitcoin in August 2017 got the same amount. No extra coins for a team.',
       de: 'Übernahm den Bestand von Bitcoin: Wer im August 2017 Bitcoin hielt, bekam gleich viel. Keine zusätzlichen Coins für ein Team.',
     },
     sources: [
+      { label: 'Fortune, the 2017 split', url: 'https://fortune.com/2017/07/30/bitcoin-cash-fork/' },
       { label: 'bitcoincash.org', url: 'https://bitcoincash.org' },
     ],
   },
   C2: {
     value: 0,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'No share was set aside for a team, investors or a foundation.',
       de: 'Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert.',
     },
     sources: [
+      { label: 'Fortune, the 2017 split', url: 'https://fortune.com/2017/07/30/bitcoin-cash-fork/' },
       { label: 'bitcoincash.org', url: 'https://bitcoincash.org' },
     ],
   },
