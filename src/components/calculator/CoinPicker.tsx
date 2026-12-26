@@ -1,15 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { matchCoins } from '@/lib/data/coin-names';
+import { exactCoin, matchCoins } from '@/lib/data/coin-names';
 import { NAME_MAX } from '@/lib/calculator';
 
 /** Combobox: pick a coin from the list or type any other name (WAI-ARIA combobox pattern). */
 export function CoinPicker({ value, onChange, de }: { value: string; onChange: (v: string) => void; de: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  // Only typed text filters the list. Opened by the arrow, or after a pick, it shows every coin.
+  const [typing, setTyping] = useState(false);
   const list = useRef<HTMLUListElement>(null);
-  const hits = matchCoins(value);
+  const hits = matchCoins(typing ? value : '');
   const shown = open && hits.length > 0;
 
   useEffect(() => {
@@ -17,7 +19,13 @@ export function CoinPicker({ value, onChange, de }: { value: string; onChange: (
   }, [active]);
 
   const close = () => { setOpen(false); setActive(-1); };
-  const pick = (name: string) => { onChange(name); close(); };
+  const pick = (name: string) => { onChange(name); setTyping(false); close(); };
+  /** A fully typed name or symbol becomes the listed spelling; any other name stays as typed. */
+  const settle = () => {
+    const exact = exactCoin(value);
+    if (typing && exact) pick(exact[0]);
+    else close();
+  };
 
   return (
     <div className="relative mt-3 w-full max-w-md">
@@ -34,9 +42,9 @@ export function CoinPicker({ value, onChange, de }: { value: string; onChange: (
         maxLength={NAME_MAX}
         autoComplete="off"
         placeholder={de ? 'Wählen oder eintippen' : 'Choose or type a name'}
-        onChange={(e) => { onChange(e.target.value); setOpen(true); setActive(-1); }}
+        onChange={(e) => { onChange(e.target.value); setTyping(true); setOpen(true); setActive(-1); }}
         onClick={() => setOpen(true)}
-        onBlur={close}
+        onBlur={settle}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault();
@@ -45,7 +53,7 @@ export function CoinPicker({ value, onChange, de }: { value: string; onChange: (
             setActive(shown && hits.length ? (active < 0 && step < 0 ? hits.length - 1 : (active + step + hits.length) % hits.length) : 0);
           } else if (e.key === 'Enter') {
             if (shown && active >= 0) pick(hits[active][0]);
-            else close();
+            else settle();
           } else if (e.key === 'Escape') close();
         }}
         className="min-h-12 w-full rounded-sm border border-[#e8b85a]/70 bg-[#1b140d] pl-4 pr-14 text-lg text-white"
@@ -55,7 +63,7 @@ export function CoinPicker({ value, onChange, de }: { value: string; onChange: (
         tabIndex={-1}
         aria-label={de ? 'Liste zeigen' : 'Show the list'}
         onMouseDown={(e) => e.preventDefault()}
-        onClick={() => { if (open) close(); else setOpen(true); }}
+        onClick={() => { if (open) close(); else { setTyping(false); setOpen(true); } }}
         className="arrow-down absolute inset-y-0 right-0 w-12"
       />
       <ul

@@ -79,6 +79,17 @@ test('coin list: names and symbols only, alphabetical, searchable by either', as
   assert.ok(COIN_NAMES.every((e) => e.length === 2));
   for (const p of projects) assert.ok(names.includes(p.name), p.name);
   assert.deepEqual(matchCoins('xmr').map(([n]) => n), ['Monero']);
-  assert.equal(matchCoins('Bitcoin').length, COIN_NAMES.length);
+  assert.equal(matchCoins('').length, COIN_NAMES.length);
+  assert.deepEqual(matchCoins('Bitcoin').map(([n]) => n), ['Bitcoin', 'Bitcoin Cash']);
+  // A fully typed name must never bring the whole list back.
+  for (const [name, symbol] of COIN_NAMES) {
+    for (const typed of [name, name.toUpperCase(), name.toLowerCase(), symbol]) {
+      const hits = matchCoins(typed);
+      assert.ok(hits.length < COIN_NAMES.length, typed);
+      assert.equal(hits[0][0].toLowerCase(), typed === symbol && name !== symbol ? hits[0][0].toLowerCase() : name.toLowerCase(), typed);
+    }
+  }
+  assert.deepEqual(matchCoins('Solana').map(([n]) => n), ['Solana']);
+  assert.deepEqual(matchCoins('sol').map(([n]) => n), ['Solana']);
   assert.equal(matchCoins('nichtdabei').length, 0);
 });
