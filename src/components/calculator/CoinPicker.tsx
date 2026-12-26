@@ -56,10 +56,8 @@ export function CoinPicker({ value, onChange, de }: { value: string; onChange: (
         aria-label={de ? 'Liste zeigen' : 'Show the list'}
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => { if (open) close(); else setOpen(true); }}
-        className="absolute inset-y-0 right-0 w-12 text-[#e8b85a]"
-      >
-        ▾
-      </button>
+        className="arrow-down absolute inset-y-0 right-0 w-12"
+      />
       <ul
         id="calc-name-list"
         ref={list}

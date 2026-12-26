@@ -65,8 +65,8 @@ export default function CalculatorPage() {
       <h1 className="text-4xl font-bold mb-4">{de ? 'Rechner für den Dreier-DeFi-Score' : 'Dreier DeFi Score Calculator'}</h1>
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sofort mit. Was nicht zutrifft oder keine Quelle hat, bleibt leer und zählt nicht.'
-          : 'Tap the band that fits each criterion, or enter the exact value. The result updates right away. Leave empty what does not apply or has no source; it does not count.'}
+          ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sich sofort mit. Trifft ein Kriterium nicht zu oder fehlt dir die Quelle, lass es leer. Dann zählt es nicht.'
+          : 'Tap the band that fits each criterion, or enter the exact value. The result updates right away. If a criterion does not apply or you have no source, leave it empty. It then does not count.'}
       </p>
 
       {shared && (
@@ -83,7 +83,7 @@ export default function CalculatorPage() {
         </label>
         <CoinPicker value={name} onChange={setName} de={de} />
         <p id="calc-name-note" className="mt-2 text-xs text-white/60">
-          {de ? 'Freiwillig. Die Liste ist nur eine Eingabehilfe und keine Bewertung. Der Name bleibt in deinem Browser und steht nicht im Teilen-Link.' : 'Optional. The list is only an input aid and not a rating. The name stays in your browser and is not part of the share link.'}
+          {de ? 'Freiwillig. Die Liste ist nur eine Eingabehilfe und keine Bewertung. Der Name bleibt in deinem Browser und steht nicht im Link zum Teilen.' : 'Optional. The list is only an input aid and not a rating. The name stays in your browser and is not part of the share link.'}
         </p>
         {ratedProject && (
           <p className="mt-2 text-sm">
@@ -94,18 +94,21 @@ export default function CalculatorPage() {
         )}
       </div>
 
-      <div className="safe mb-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <label className="flex flex-col gap-1.5 text-sm text-white/80 sm:flex-row sm:items-center sm:gap-3">
-          {de ? 'Zum Vergleich mit Werten starten von' : 'Start from the values of'}
+      <div className="mb-6 flex flex-col gap-3 rounded-sm border border-white/15 p-4 sm:flex-row sm:items-end sm:justify-between">
+        <label className="flex flex-col gap-2 text-sm text-white/80">
+          <span>
+            {de ? 'Oder mit den Werten eines bewerteten Netzes beginnen' : 'Or start with the values of a rated network'}
+            <span className="block text-xs text-white/55">{de ? 'Füllt die Kriterien unten aus, damit du vergleichen kannst.' : 'Fills in the criteria below so you can compare.'}</span>
+          </span>
           <select
             value=""
             onChange={(e) => {
               const p = projects.find((x) => x.id === e.target.value);
               if (p) setValues(valuesFromScores(p.scores.criterionScores));
             }}
-            className="min-h-11 rounded-sm border border-white/20 bg-[#1b140d] px-3 text-base text-white sm:text-sm"
+            className="min-h-11 w-full rounded-sm border border-white/20 bg-[#1b140d] text-base text-white sm:w-72 sm:text-sm"
           >
-            <option value="">{de ? 'Projekt wählen …' : 'Choose a project …'}</option>
+            <option value="">{de ? 'Netz wählen …' : 'Choose a network …'}</option>
             {projects.map((p) => (
               <option key={p.id} value={p.id}>{p.name}</option>
             ))}
@@ -129,8 +132,8 @@ export default function CalculatorPage() {
         />
         <p className="text-xs text-white/60">
           {de
-            ? `Für eine KI deiner Wahl, ${coin ? `schon mit „${coin}“` : 'mit Platzhalter für den Namen'}. Das Ergebnis ist eine KI-Schätzung: jeden Wert prüfen.`
-            : `For an AI of your choice, ${coin ? `already naming “${coin}”` : 'with a placeholder for the name'}. The result is an AI estimate: check every value.`}
+            ? `In die KI deiner Wahl einfügen, sie sammelt die Werte zu ${coin || 'deinem Coin, den du dort noch einträgst'}. Prüf sie danach selbst, eine KI kann sich irren.`
+            : `Paste it into the AI of your choice and it collects the values for ${coin || 'your coin, which you add there'}. Check them yourself afterwards, an AI can be wrong.`}
         </p>
       </div>
 
@@ -246,7 +249,7 @@ export default function CalculatorPage() {
                   </>
                 ) : (
                   <p className="text-sm text-white/40 text-center py-8">
-                    {de ? 'Noch leer. Tippe eine Stufe an, und dein Tresor erscheint hier' : 'Still empty. Tap a band and your vault appears here'}
+                    {de ? 'Noch leer. Tippe eine Stufe an, dann erscheint hier dein Tresor.' : 'Still empty. Tap a band and your vault appears here.'}
                   </p>
                 )}
               </CardContent>

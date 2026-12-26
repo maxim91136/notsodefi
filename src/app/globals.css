@@ -215,3 +215,18 @@ a.safe:hover { border-color: #8a6a35; transform: translateY(-2px); }
 .border-teal-400\/70 { border-color: rgb(232 184 90 / 0.7); }
 .bg-purple-500\/10 { background-color: rgb(232 160 122 / 0.1); }
 .border-purple-500\/30 { border-color: rgb(232 160 122 / 0.32); }
+
+/* One look for every dropdown: our own arrow with the same distance to the edge as the text on the left (1rem).
+   The browser's arrow sits at a different place in each browser. */
+select,
+.arrow-down {
+  background-image: linear-gradient(45deg, transparent 50%, #e8b85a 50%), linear-gradient(135deg, #e8b85a 50%, transparent 50%);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  background-position: right calc(1rem + 6px) center, right 1rem center;
+}
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline: 1rem 2.75rem !important;
+}

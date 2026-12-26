@@ -68,8 +68,8 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
     labels: [
       'Kein Unternehmen als Eigentümer (wie Bitcoin)',
       'Mehrere Organisationen, keine dominant',
-      'Eine Stelle kontrolliert faktisch',
-      'Volle „CEO-Kette“',
+      'Faktisch hat eine Stelle die Kontrolle',
+      'Geführt wie eine Firma mit Chef',
     ],
   },
   B2: {
