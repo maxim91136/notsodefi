@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Sources and review dates for eight judgements; Kaspa C1 now says that no pre-sale is reported. No score changes.
+
 ## [3.6.0] - 2026-12-26
 
 ### Changed
