@@ -10,9 +10,17 @@ export const COIN_NAMES: readonly [name: string, symbol: string][] = ([
   ['XRP', 'XRP'], ['Zcash', 'ZEC'],
 ] as [string, string][]).sort((a, b) => a[0].localeCompare(b[0], 'en'));
 
-/** Entries whose name or symbol contains the typed text; an empty field or an exact name shows all. */
-export function matchCoins(typed: string): readonly [string, string][] {
+/** The listed coin whose name or symbol is exactly the typed text, ignoring case. A name wins over a symbol. */
+export function exactCoin(typed: string): readonly [string, string] | undefined {
   const q = typed.trim().toLowerCase();
-  if (!q || COIN_NAMES.some(([n]) => n.toLowerCase() === q)) return COIN_NAMES;
-  return COIN_NAMES.filter(([n, s]) => n.toLowerCase().includes(q) || s.toLowerCase().includes(q));
+  return COIN_NAMES.find(([n]) => n.toLowerCase() === q) ?? COIN_NAMES.find(([, s]) => s.toLowerCase() === q);
+}
+
+/** Entries whose name or symbol contains the typed text, an exact hit first. An empty field shows all. */
+export function matchCoins(typed: string): readonly (readonly [string, string])[] {
+  const q = typed.trim().toLowerCase();
+  if (!q) return COIN_NAMES;
+  const exact = exactCoin(q);
+  const hits = COIN_NAMES.filter(([n, s]) => n.toLowerCase().includes(q) || s.toLowerCase().includes(q));
+  return exact ? [exact, ...hits.filter((h) => h !== exact)] : hits;
 }
