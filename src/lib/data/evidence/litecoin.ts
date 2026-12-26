@@ -69,7 +69,7 @@ export const litecoinEvidence: ProjectEvidence = {
   B1: {
     value: 9,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'No company owns the network. The Litecoin Foundation supports it but has no power over the protocol.',
       de: 'Keine Firma ist Eigentümer des Netzes. Die Litecoin Foundation unterstützt es, hat aber keine Macht über das Protokoll.',

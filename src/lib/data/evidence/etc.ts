@@ -74,7 +74,7 @@ export const etcEvidence: ProjectEvidence = {
   B1: {
     value: 7,
     kind: 'assessed',
-    asOf: '2025-12-28',
+    asOf: '2026-12-26',
     why: {
       en: 'Several small organizations support the network, none of them is in charge.',
       de: 'Mehrere kleine Organisationen unterstützen das Netz, keine davon führt.',
@@ -98,7 +98,7 @@ export const etcEvidence: ProjectEvidence = {
   B3: {
     value: 8,
     kind: 'assessed',
-    asOf: '2025-12-28',
+    asOf: '2026-12-26',
     why: {
       en: 'No single owner of the brand is known, websites and wallets are independent.',
       de: 'Ein einzelner Eigentümer der Marke ist nicht bekannt, Webseiten und Wallets sind unabhängig.',

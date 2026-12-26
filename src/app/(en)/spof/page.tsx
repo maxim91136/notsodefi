@@ -4,7 +4,10 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { projects } from '@/lib/data/projects';
 import { useLang } from '@/components/layout/LangProvider';
-import { fmt1, localePath, type Lang } from '@/lib/i18n';
+import { localePath, type Lang } from '@/lib/i18n';
+import { ratings } from '@/lib/data/ranges';
+import { fmtRange, mid } from '@/lib/range-format';
+import type { Rated } from '@/lib/framework/range';
 
 const DE: Record<string, string> = {
   'No single party can stop it': 'Niemand kann es allein anhalten',
@@ -28,7 +31,7 @@ interface SPOFData {
 interface SPOFEntry extends SPOFData {
   id: string;
   project: string;
-  score: number;
+  range: Rated;
 }
 
 const NO_SPOF = 'No single party can stop it';
@@ -60,7 +63,7 @@ const spofData: SPOFEntry[] = spofDataRaw
       ...data,
       id: project.id,
       project: project.name,
-      score: project.scores.totalScore,
+      range: ratings()[project.id],
     };
   })
   .filter((entry): entry is SPOFEntry => entry !== null);
@@ -98,7 +101,7 @@ export default function SPOFPage() {
     });
   }, [search, typeFilter]);
 
-  const byScoreDesc = (a: SPOFEntry, b: SPOFEntry) => b.score - a.score;
+  const byScoreDesc = (a: SPOFEntry, b: SPOFEntry) => mid(b.range) - mid(a.range);
   const independent = filteredData.filter(e => getTierInfo(e, lang).tier === 'none').sort(byScoreDesc);
   const limited = filteredData.filter(e => getTierInfo(e, lang).tier === 'limited').sort(byScoreDesc);
 
@@ -114,7 +117,7 @@ export default function SPOFPage() {
               <Link href={localePath(lang, `/projects/${entry.id}`)} className="font-medium hover:text-blue-400">
                 {entry.project} <span className="text-gray-500">({entry.symbol})</span>
               </Link>
-              <span className="font-mono">{fmt1(lang, entry.score)}</span>
+              <span className="font-mono">{fmtRange(lang, entry.range)}</span>
             </div>
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="text-gray-500">{de ? 'Ausfallpunkt' : 'SPOF type'}</dt>
@@ -151,7 +154,7 @@ export default function SPOFPage() {
                     <span className="text-gray-500 ml-1">({entry.symbol})</span>
                   </Link>
                 </td>
-                <td className="py-2 px-2 font-mono">{fmt1(lang, entry.score)}</td>
+                <td className="py-2 px-2 font-mono">{fmtRange(lang, entry.range)}</td>
                 <td className="py-2 px-2">
                   <span className={`px-2 py-0.5 rounded text-xs ${
                     entry.spofType === 'none' ? 'bg-green-900/50 text-green-400' :

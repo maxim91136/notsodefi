@@ -74,7 +74,7 @@ export const moneroEvidence: ProjectEvidence = {
   B1: {
     value: 10,
     kind: 'assessed',
-    asOf: '2026-01-09',
+    asOf: '2026-12-26',
     why: {
       en: 'No company and no foundation. Work is paid through public donations.',
       de: 'Keine Firma und keine Stiftung. Bezahlt wird die Arbeit aus öffentlichen Spenden.',

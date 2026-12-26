@@ -36,7 +36,7 @@ export default function MethodologyPage() {
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formula:</strong> Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness</p>
           <p><strong>Kill Switch Cap:</strong> B5 = 0 caps the Dreier DeFi Score at 1.0</p>
-          <p><strong>Result since model 1.0:</strong> a range per network and three groups, see below</p>
+          <p><strong>Result since model 1.0:</strong> a range per network instead of a number and a place, see below</p>
         </CardContent>
       </Card>
 
@@ -214,7 +214,7 @@ export default function MethodologyPage() {
       <Collapse title={"The Project with the Highest Dreier DeFi Score"}>
         <div className="space-y-4 text-white/80">
           <p>
-            Bitcoin is currently the only network in the front group. This is an outcome of the criteria,
+            Bitcoin is currently the only network clearly ahead of all others. This is an outcome of the criteria,
             not a predetermined choice. Key characteristics that contribute to its Dreier DeFi Score:
           </p>
           <ul className="list-disc space-y-1 pl-6">

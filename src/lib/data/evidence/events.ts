@@ -25,6 +25,7 @@ export interface Intervention {
   en: string;
   de: string;
   source: EvidenceSource;
+  more?: EvidenceSource[];
 }
 
 const src = (label: string, url: string): EvidenceSource => ({ label, url });
@@ -48,7 +49,7 @@ export const B5_EVENTS: Record<string, Intervention[]> = {
     { date: '2014-09-04', cls: 6, en: 'after an attack on the network, one side of the split chain was discarded (a borderline case)', de: 'nach einem Angriff auf das Netz wurde eine Seite der gespaltenen Kette verworfen (Grenzfall)', source: src('Monero Research Lab, MRL-0002', 'https://beta.getmonero.org/resources/research-lab/pubs/MRL-0002.pdf') },
   ],
   kaspa: [
-    { date: '2021-11-22', cls: 6, en: 'the developers restarted the chain shortly after launch, keeping balances (a borderline case, unofficial source)', de: 'die Entwickler starteten die Kette kurz nach dem Start neu, die Guthaben blieben erhalten (Grenzfall, inoffizielle Quelle)', source: src('PoW Protocol University, Kaspa genesis', 'https://pow-protocol-university.web.app/kaspa-genesis-v3') },
+    { date: '2021-11-22', cls: 6, en: 'the chain was restarted shortly after launch, keeping balances (a borderline case and weakly documented: date and cause only from an unofficial source; the code shows that today’s first block already carries balances)', de: 'die Kette wurde kurz nach dem Start neu gestartet, die Guthaben blieben erhalten (Grenzfall und schwach belegt: Datum und Anlass nur aus inoffizieller Quelle; der Code zeigt, dass der heutige erste Block schon Guthaben mitbringt)', source: src('PoW Protocol University, Kaspa genesis', 'https://pow-protocol-university.web.app/kaspa-genesis-v3'), more: [src('rusty-kaspa, first block', 'https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/core/src/config/genesis.rs')] },
   ],
   etc: [],
 };
@@ -148,7 +149,7 @@ export function b5Evidence(id: string): Evidence {
     why: events.length
       ? { en: `No admin key and no pause function. Documented interventions: ${list('en')}.`, de: `Kein Admin-Schlüssel und keine Pausenfunktion. Belegte Eingriffe: ${list('de')}.` }
       : { en: 'No admin key and no pause function. No deliberate intervention in balances or in the chain was found; only English sources were searched.', de: 'Kein Admin-Schlüssel und keine Pausenfunktion. Ein bewusster Eingriff in Guthaben oder Kette wurde nicht gefunden; gesucht wurde nur in englischen Quellen.' },
-    sources: events.length ? events.map((e) => e.source) : NONE_SOURCES[id],
+    sources: events.length ? events.flatMap((e) => [e.source, ...(e.more ?? [])]) : NONE_SOURCES[id],
   };
 }
 

@@ -69,7 +69,7 @@ export default function LearnPage() {
       <section aria-labelledby="next-heading">
         <h2 id="next-heading" className="text-2xl font-semibold mb-3">Where to go next</h2>
         <div className="flex flex-wrap gap-3">
-          <Link href="/projects" className="px-5 py-2.5 bg-white text-black font-medium rounded-lg hover:bg-white/90">See the ranking</Link>
+          <Link href="/projects" className="px-5 py-2.5 bg-white text-black font-medium rounded-lg hover:bg-white/90">See the projects</Link>
           <Link href="/finder" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">Rank by what you care about</Link>
           <Link href="/methodology" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">How the Dreier DeFi Score works</Link>
         </div>

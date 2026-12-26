@@ -11,7 +11,8 @@ import { formatDate } from '@/lib/utils';
 import { answerSentence, projectJsonLd } from '@/lib/answer';
 import { localePath, fmt1, type Lang } from '@/lib/i18n';
 import { ratings } from '@/lib/data/ranges';
-import { fmtRange, mid, GROUP_NAME, GROUP_RULE } from '@/lib/range-format';
+import { fmtRange, mid } from '@/lib/range-format';
+import { RangeChart } from '@/components/scores/RangeChart';
 import { localizeProject } from '@/lib/i18n/de-projects';
 
 const joinList = (items: string[], and: string) =>
@@ -69,10 +70,6 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
               arcColor={scoreGlow(mid(range))}
               className="mt-3 max-w-[300px] mx-auto"
             />
-            <p className="mt-3 text-center">
-              <strong className="font-display text-2xl font-normal text-[#e8b85a]">{GROUP_NAME[range.group][lang]}</strong>
-              <span className="block text-sm text-white/65">{GROUP_RULE[range.group][lang]}</span>
-            </p>
             <p className="mt-3 font-mono text-xs text-white/50">
               {de ? 'Spanne aus 20.000 Durchläufen mit festem Startwert. ' : 'Range from 20,000 runs with a fixed start value. '}
               <a href={localePath(lang, '/methodology')} className="text-blue-400 hover:text-blue-300 underline">{de ? 'Rechenweg' : 'How it is calculated'}</a>
@@ -92,6 +89,11 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
           </div>
         </div>
       </div>
+
+      <section className="mb-10 max-w-3xl" aria-labelledby="compare-ranges">
+        <h2 id="compare-ranges" className="mb-3 text-xl">{de ? 'Alle Spannen im Vergleich' : 'All ranges compared'}</h2>
+        <RangeChart lang={lang} highlight={project.id} />
+      </section>
 
       {/* Notes */}
       {project.notes && project.notes.length > 0 && (

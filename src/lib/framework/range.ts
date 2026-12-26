@@ -1,6 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 /**
- * Model 1.0: a range instead of one number, and three groups instead of a ranking.
+ * Model 1.0: a range instead of one number, and no places.
  *
  * A single number depends on settings that reasonable people would make differently. So the score is
  * calculated RUNS times while these settings are varied, with a fixed start value (SEED), so that anyone
@@ -12,11 +12,12 @@
  *   - disputed inputs: the alternatives listed in ALTERNATIVES
  *   - B5: with all events since launch, or only those of the last ten years
  *
- * The range is the 5th to the 95th percentile.
+ * The range is the 5th to the 95th percentile. A is clearly ahead of B if A scores higher than B in at
+ * least 95% of the runs.
  *
- * Group rule, fixed before the first calculation: A is clearly ahead of B if A scores higher than B
- * in at least 95% of the runs. "Front": no network is clearly ahead. "Middle": clearly behind networks
- * of the front group only. "Behind": at least one network of the middle group is clearly ahead.
+ * Dropped: the first draft also sorted the networks into three groups. The rule was fixed before the
+ * first calculation and dropped after its result was seen: it put Litecoin behind although its range
+ * almost matched that of Dogecoin, one group higher, and it could not be explained in plain words.
  */
 import { getAllCriteria, getScoreFromMapping } from './scoring';
 
@@ -37,8 +38,6 @@ export interface RangeInput {
   /** B5 if only events since WINDOW_START counted. */
   b5Recent?: number;
 }
-
-export type Group = 'front' | 'middle' | 'behind';
 
 export interface Range {
   low: number;
@@ -68,7 +67,7 @@ const JITTER = ['B1', 'B2', 'B3'];
 const CATEGORY = ['chain', 'control', 'fairness'] as const;
 
 /** All totals of one network, one per run (not rounded). */
-export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS): Float64Array {
+export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS, weights?: Record<(typeof CATEGORY)[number], number>): Float64Array {
   const criteria = getAllCriteria();
   const shared = rng(SEED);
   const own = rng(SEED ^ hash(id));
@@ -81,7 +80,8 @@ export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS): Flo
   });
 
   for (let r = 0; r < runs; r++) {
-    const w = { chain: 0.3 + 0.2 * shared(), control: 0.3 + 0.2 * shared(), fairness: 0.1 + 0.2 * shared() };
+    const drawn = { chain: 0.3 + 0.2 * shared(), control: 0.3 + 0.2 * shared(), fairness: 0.1 + 0.2 * shared() };
+    const w = weights ?? drawn;
     const k = criteria.map(() => 0.7 + 0.7 * shared());
     const recent = shared() < 0.5;
 
@@ -133,20 +133,21 @@ export function share(a: Float64Array, b: Float64Array): number {
 
 export interface Rated extends Range {
   id: string;
-  group: Group;
 }
 
-/** Ranges and groups of a set of networks, by the rule above. */
-export function rate(inputs: RangeInput[]): Record<string, Rated> {
+export interface Lead {
+  id: string;
+  /** Share of runs in which this network is ahead of all others at once. */
+  first: number;
+}
+
+/** Ranges of a set of networks, and the one that is clearly ahead of every other, if there is one. */
+export function rate(inputs: RangeInput[]): { ranges: Record<string, Rated>; lead: Lead | null } {
   const runs = inputs.map((i) => ({ id: i.id, t: simulate(i) }));
-  const ahead = new Map(runs.map((b) => [b.id, runs.filter((a) => a.id !== b.id && share(a.t, b.t) >= CLEAR).map((a) => a.id)]));
-  const front = new Set(runs.filter((x) => ahead.get(x.id)!.length === 0).map((x) => x.id));
-  const middle = new Set(runs.filter((x) => !front.has(x.id) && ahead.get(x.id)!.every((a) => front.has(a))).map((x) => x.id));
-  return Object.fromEntries(
-    runs.map((x) => {
-      const group: Group = front.has(x.id) ? 'front' : middle.has(x.id) ? 'middle' : 'behind';
-      return [x.id, { id: x.id, group, ...rangeOfRuns(x.t) }];
-    }),
-  );
+  const ranges = Object.fromEntries(runs.map((x) => [x.id, { id: x.id, ...rangeOfRuns(x.t) }]));
+  const top = runs.find((a) => runs.every((b) => a === b || share(a.t, b.t) >= CLEAR));
+  if (!top || runs.length < 2) return { ranges, lead: null };
+  let first = 0;
+  for (let r = 0; r < top.t.length; r++) if (runs.every((b) => b === top || top.t[r] > b.t[r])) first++;
+  return { ranges, lead: { id: top.id, first: first / top.t.length } };
 }
-

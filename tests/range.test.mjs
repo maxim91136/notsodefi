@@ -1,31 +1,27 @@
-// Model 1.0: ranges and groups are reproducible and follow the published rule.
+// Model 1.0: ranges are reproducible and the lead follows the published rule.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 const { rate, simulate, share, CLEAR } = await import('../src/lib/framework/range.ts');
-const { ratings, inputOf, rangeOfValues } = await import('../src/lib/data/ranges.ts');
+const { ratings, lead, byRange, rangeOfValues, inputOf } = await import('../src/lib/data/ranges.ts');
 const { projects } = await import('../src/lib/data/projects/index.ts');
 const { b5Value, b6Parts, changeScale } = await import('../src/lib/data/evidence/events.ts');
 
 test('the same inputs give the same ranges, whatever else is rated with them', () => {
   const [a, b] = projects.map(inputOf);
-  assert.deepEqual(rate([a])[a.id].low, rate([a, b])[a.id].low);
+  assert.deepEqual(rate([a]).ranges[a.id].low, rate([a, b]).ranges[a.id].low);
   assert.deepEqual(Array.from(simulate(a, 500)), Array.from(simulate(a, 500)));
 });
 
-test('a range contains the single score and groups follow the rule', () => {
-  const all = ratings();
+test('the named leader is clearly ahead of every other network', () => {
   const runs = new Map(projects.map((p) => [p.id, simulate(inputOf(p))]));
-  const aheadOf = (id) => projects.filter((p) => p.id !== id && share(runs.get(p.id), runs.get(id)) >= CLEAR).map((p) => p.id);
-  for (const p of projects) {
-    const r = all[p.id];
-    assert.ok(r.low < r.high, p.id);
-    const ahead = aheadOf(p.id);
-    if (r.group === 'front') assert.equal(ahead.length, 0, p.id);
-    else assert.ok(ahead.length > 0, p.id);
-    if (r.group === 'middle') assert.ok(ahead.every((a) => all[a].group === 'front'), p.id);
-    if (r.group === 'behind') assert.ok(ahead.some((a) => all[a].group !== 'front'), p.id);
-  }
+  const l = lead();
+  for (const p of projects) assert.ok(ratings()[p.id].low < ratings()[p.id].high, p.id);
+  const leaders = projects.filter((a) => projects.every((b) => a === b || share(runs.get(a.id), runs.get(b.id)) >= CLEAR));
+  assert.equal(l?.id, leaders[0]?.id);
+  if (l) assert.ok(l.first >= 0.95 - (projects.length - 2) * 0.05 && l.first <= 1);
+  const mids = byRange().map((p) => p.range.low + p.range.high);
+  assert.ok(mids.every((m, i) => i === 0 || m <= mids[i - 1] + 1e-9));
 });
 
 test('the calculator gives a listed network exactly its range', () => {

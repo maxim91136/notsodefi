@@ -1,29 +1,22 @@
 import Link from 'next/link';
-import { GROUPS, inGroup } from '@/lib/data/ranges';
-import { GROUP_NAME, GROUP_RULE, fmtRange, mid } from '@/lib/range-format';
+import { byRange } from '@/lib/data/ranges';
+import { RangeChart } from '@/components/scores/RangeChart';
+import { fmtRange, mid } from '@/lib/range-format';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import { VaultDial } from '@/components/ui/VaultDial';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
 /**
- * The vault wall: every project is a vault, in three groups, by name within a group.
+ * The vault wall: every project is a vault, ordered by the middle of its range; above them all ranges on one scale.
  * Each card links to the project page; the last card invites visitors to check their own coin.
  */
 export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
   const de = lang === 'de';
   return (
-    <div className="mt-8 space-y-7">
-      {GROUPS.map((group) => {
-        const members = inGroup(group);
-        if (members.length === 0) return null;
-        return (
-          <section key={group} aria-labelledby={`group-${group}`}>
-            <div className="mb-2.5 flex flex-wrap items-baseline gap-x-3 border-b border-[#e8b85a]/30 pb-1.5">
-              <h3 id={`group-${group}`} className="font-display text-[26px] leading-none text-[#e8b85a]">{GROUP_NAME[group][lang]}</h3>
-              <span className="text-[13px] text-[#b9a684]">{GROUP_RULE[group][lang]}</span>
-            </div>
-            <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 wide-list">
-      {members.map((p) => {
+    <div className="mt-6 space-y-6">
+      <RangeChart lang={lang} />
+      <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 wide-list">
+      {byRange().map((p) => {
         const s = p.scores;
         return (
           <li key={p.id}>
@@ -68,10 +61,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
           </li>
         );
       })}
-            </ul>
-          </section>
-        );
-      })}
+      </ul>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
       <div className="col-span-2 lg:col-span-1">
         <Link

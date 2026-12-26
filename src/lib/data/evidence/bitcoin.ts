@@ -106,7 +106,7 @@ export const bitcoinEvidence: ProjectEvidence = {
   C1: {
     value: 0,
     kind: 'assessed',
-    asOf: '2026-01-09',
+    asOf: '2026-12-26',
     why: {
       en: 'No coins were created or sold before the start. The early coins of the founder were mined under the same rules as everyone else\'s.',
       de: 'Vor dem Start wurden keine Coins erzeugt oder verkauft. Die frühen Coins des Gründers entstanden durch Mining nach denselben Regeln wie bei allen anderen.',
@@ -118,7 +118,7 @@ export const bitcoinEvidence: ProjectEvidence = {
   C2: {
     value: 0,
     kind: 'assessed',
-    asOf: '2026-01-09',
+    asOf: '2026-12-26',
     why: {
       en: 'No team, investor or foundation was given a share. Large holdings exist, but they were mined or bought on the market.',
       de: 'Weder Team noch Geldgeber noch Stiftung bekamen einen Anteil. Große Bestände gibt es, sie wurden aber geschürft oder am Markt gekauft.',

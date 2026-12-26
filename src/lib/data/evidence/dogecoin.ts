@@ -75,7 +75,7 @@ export const dogecoinEvidence: ProjectEvidence = {
   B1: {
     value: 9,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
       en: 'The founders left early and no company owns the network. The Dogecoin Foundation supports it but does not run it.',
       de: 'Die Gründer gingen früh, keine Firma ist Eigentümer des Netzes. Die Dogecoin Foundation unterstützt es, betreibt es aber nicht.',

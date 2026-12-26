@@ -33,7 +33,7 @@ export default function MethodologyPageDe() {
         <CardContent className="space-y-2 text-white/80">
           <p><strong>Formel:</strong> Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness</p>
           <p><strong>Kill-Switch-Deckel:</strong> B5 = 0 begrenzt den Dreier-DeFi-Score auf 1,0</p>
-          <p><strong>Ergebnis seit Modell 1.0:</strong> eine Spanne je Netz und drei Gruppen, siehe unten</p>
+          <p><strong>Ergebnis seit Modell 1.0:</strong> eine Spanne je Netz statt Kommazahl und Platz, siehe unten</p>
         </CardContent>
       </Card>
 
@@ -210,7 +210,7 @@ export default function MethodologyPageDe() {
       <Collapse title={"Das Projekt mit dem h\u00f6chsten Dreier-DeFi-Score"}>
         <div className="space-y-4 text-white/80">
           <p>
-            Bitcoin steht derzeit als einziges Netz in der vorderen Gruppe. Das ist ein Ergebnis der Kriterien,
+            Bitcoin liegt derzeit als einziges Netz klar vor allen anderen. Das ist ein Ergebnis der Kriterien,
             keine vorab getroffene Entscheidung. Diese Eigenschaften tragen dazu bei:
           </p>
           <ul className="list-disc space-y-1 pl-6">

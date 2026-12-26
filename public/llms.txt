@@ -1,13 +1,13 @@
 # NotSoDeFi.com
 
-> How decentralized is DeFi, really? In the projects and in the networks underneath. Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combined into the Dreier DeFi Score (0.4 × Chain + 0.4 × Control + 0.2 × Fairness, capped at 1.0 when one party can halt the chain), combining verifiable data with documented editorial assessment. Since model 1.0 the score of a listed network is given as a range, with three groups instead of a ranking. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
+> How decentralized is DeFi, really? In the projects and in the networks underneath. Two sections. Projects: open decentralization metrics for blockchain networks and protocols, three scores (Chain, Control, Fairness) from fourteen criteria, combined into the Dreier DeFi Score (0.4 × Chain + 0.4 × Control + 0.2 × Fairness, capped at 1.0 when one party can halt the chain), combining verifiable data with documented editorial assessment. Since model 1.0 the score of a listed network is given as a range, without places in a ranking. Networks: daily, open data on how few hosting providers (ASNs) and countries run Bitcoin nodes, Tor relays, Lightning and Nostr. A project of Dreier Labs (Steve Dreier). Not investment advice.
 
 ## Core pages
 
-- [Home](https://notsodefi.com/): overview and ranking
+- [Home](https://notsodefi.com/): overview with all ranges
 - [Projects](https://notsodefi.com/projects): all assessed networks (Bitcoin, Ethereum, Litecoin, Monero, Dogecoin, Bitcoin Cash, Kaspa, Ethereum Classic) with their Dreier DeFi Score
 - [Learn](https://notsodefi.com/learn): beginner guide with an interactive Nakamoto coefficient game
-- [Finder](https://notsodefi.com/finder): rank projects with your own weights
+- [Finder](https://notsodefi.com/finder): see the ranges under your own weights
 - [History](https://notsodefi.com/history): daily snapshots and trend charts (Atom feed at /feed.xml)
 - [Scores as JSON](https://notsodefi.com/scores.json): current Dreier DeFi Score of all projects, with value, reason, date and sources for each of the 14 criteria, CORS open
 - [Methodology](https://notsodefi.com/methodology): the framework, criteria and weights
@@ -53,7 +53,7 @@ Each project page opens with one citable sentence (scores and date) and carries 
 
 Alle Seiten gibt es auch auf Deutsch unter /de (gleiche Zahlen, gleiche Quellen). Die Quelldateien der Projekte sind englisch.
 
-- [Startseite](https://notsodefi.com/de): Überblick und Rangliste
+- [Startseite](https://notsodefi.com/de): Überblick mit allen Spannen
 - [Projekte](https://notsodefi.com/de/projects): alle bewerteten Netze mit ihrem Dreier-DeFi-Score
 - [Netze](https://notsodefi.com/de/networks): tägliche Hosting- und Länderbündelung von Bitcoin, Tor, Lightning und Nostr, mit [Einführung](https://notsodefi.com/de/networks/guide), [Monatsberichten](https://notsodefi.com/de/networks/reports) und [Hostern](https://notsodefi.com/de/networks/hosts)
 - [Lernen](https://notsodefi.com/de/learn): Einstieg mit Spiel zum Nakamoto-Koeffizienten

@@ -17,7 +17,6 @@ export function GET() {
       name: p.name,
       symbol: p.symbol,
       range: { low: ratings()[p.id].low, high: ratings()[p.id].high },
-      group: ratings()[p.id].group,
       chainScore: p.scores.chainScore,
       controlScore: p.scores.controlScore,
       fairnessScore: p.scores.fairnessScore,

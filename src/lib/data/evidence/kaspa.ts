@@ -126,7 +126,7 @@ export const kaspaEvidence: ProjectEvidence = {
     value: 30,
     kind: 'assessed',
     basis: 'judgement',
-    asOf: '2026-01-06',
+    asOf: '2026-12-26',
     why: {
       en: 'No premine. DAGlabs, funded by investors, mined about 3% after the start with more computing power than others had. This head start is rated like an allocation in advance; by the plain share it would be 3. The founder said himself that Kaspa does not claim to be a fair launch.',
       de: 'Kein Premine. Die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start rund 3 %, mit mehr Rechenleistung als andere. Dieser Vorsprung wird wie eine Vorab-Zuteilung bewertet; nach dem reinen Anteil wären es 3. Der Gründer schrieb selbst, dass Kaspa keinen fairen Start beansprucht.',

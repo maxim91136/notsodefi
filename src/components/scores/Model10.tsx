@@ -1,9 +1,7 @@
-import Link from 'next/link';
 import { projects } from '@/lib/data/projects';
-import { ratings, inGroup, GROUPS } from '@/lib/data/ranges';
+import { RangeChart } from './RangeChart';
 import { ALTERNATIVES, CLEAR, RUNS, SEED, WINDOW_START } from '@/lib/framework/range';
-import { GROUP_NAME, GROUP_RULE, fmtRange } from '@/lib/range-format';
-import { fmt1, localePath, type Lang } from '@/lib/i18n';
+import { fmt1, type Lang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils/formatting';
 
 /** Final single scores of model 0.3, as they stood on 26 December 2026. They stay readable. */
@@ -17,38 +15,21 @@ const link = 'text-blue-400 hover:text-blue-300 underline';
 export function Model10({ lang }: { lang: Lang }) {
   const de = lang === 'de';
   const t = (en: string, d: string) => (de ? d : en);
-  const all = ratings();
   const chain = [...projects].sort((a, b) => b.scores.chainScore - a.scores.chainScore).slice(0, 2);
   const n = (x: number) => x.toLocaleString(de ? 'de-DE' : 'en-US');
   return (
     <section aria-labelledby="model10" className="mb-10 space-y-5 text-white/80">
       <div>
-        <h2 id="model10" className="text-[clamp(1.9rem,3.2vw,2.8rem)] leading-tight text-white">{t('Model 1.0: a range and three groups', 'Modell 1.0: eine Spanne und drei Gruppen')}</h2>
+        <h2 id="model10" className="text-[clamp(1.9rem,3.2vw,2.8rem)] leading-tight text-white">{t('Model 1.0: a range instead of one number', 'Modell 1.0: eine Spanne statt einer Zahl')}</h2>
         <p className="mt-1 text-sm text-white/55">{t('Draft as of 26 December 2026, not yet frozen.', 'Entwurf, Stand 26. Dezember 2026, noch nicht eingefroren.')}</p>
       </div>
       <p>
         {t(
-          'A single number with a decimal looks more exact than it is. Weights, scales and several judgements could reasonably be set differently. So every network gets the range its score moves in, and a group instead of a place.',
-          'Eine einzelne Kommazahl sieht genauer aus, als sie ist. Gewichte, Stufen und mehrere Einschätzungen ließen sich vertretbar auch anders setzen. Deshalb bekommt jedes Netz die Spanne, in der sich sein Score bewegt, und eine Gruppe statt eines Platzes.',
+          'A single number with a decimal looks more exact than it is. Weights, scales and several judgements could reasonably be set differently. So every network gets the range its score moves in, and no place in a ranking.',
+          'Eine einzelne Kommazahl sieht genauer aus, als sie ist. Gewichte, Stufen und mehrere Einschätzungen ließen sich vertretbar auch anders setzen. Deshalb bekommt jedes Netz die Spanne, in der sich sein Score bewegt, und keinen Platz in einer Rangliste.',
         )}
       </p>
-      <dl className="space-y-3">
-        {GROUPS.map((g) => (
-          <div key={g} className="border-t border-[#e8b85a]/30 pt-2">
-            <dt><span className="font-display text-xl text-[#e8b85a]">{GROUP_NAME[g][lang]}</span> <span className="text-sm text-white/60">{GROUP_RULE[g][lang]}</span></dt>
-            <dd>
-              <ul className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
-                {inGroup(g).map((p) => (
-                  <li key={p.id} className="!mt-0">
-                    <Link href={localePath(lang, `/projects/${p.id}`)} className="text-white hover:text-blue-300">{p.name}</Link>{' '}
-                    <span className="font-mono text-sm">{fmtRange(lang, all[p.id])}</span>
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <RangeChart lang={lang} />
 
       <h3 className="pt-2 text-xl text-white">{t('How the range is calculated', 'So wird die Spanne gerechnet')}</h3>
       <p>{t(`The score is calculated ${n(RUNS)} times with a fixed start value (${SEED}), so that a second person gets the same numbers. In every run:`, `Der Score wird ${n(RUNS)}-mal mit festem Startwert (${SEED}) gerechnet, damit ein Zweiter auf dieselben Zahlen kommt. In jedem Durchlauf:`)}</p>
@@ -62,7 +43,8 @@ export function Model10({ lang }: { lang: Lang }) {
         </li>
         <li>{t(`B5: in half of the runs only events since ${formatDate(WINDOW_START, lang)} count.`, `B5: In der Hälfte der Durchläufe zählen nur Ereignisse seit dem ${formatDate(WINDOW_START, lang)}.`)}</li>
       </ul>
-      <p>{t(`The range runs from the 5th to the 95th percentile. A is clearly ahead of B if it scores higher in at least ${CLEAR * 100}% of the runs. The groups follow from this rule alone, which was fixed before the first calculation. Two ranges can overlap and one network can still be clearly ahead, because both move together with the weights.`, `Die Spanne reicht vom 5. bis zum 95. Perzentil. A liegt klar vor B, wenn A in mindestens ${CLEAR * 100} % der Durchläufe höher liegt. Die Gruppen folgen allein aus dieser Regel, die vor der ersten Rechnung feststand. Zwei Spannen können sich überlappen und ein Netz trotzdem klar vorn liegen, weil sich beide mit den Gewichten gemeinsam bewegen.`)}</p>
+      <p>{t(`The range runs from the 5th to the 95th percentile. A is clearly ahead of B if it scores higher in at least ${CLEAR * 100}% of the runs. Two ranges can overlap and one network can still be clearly ahead, because both move together with the weights.`, `Die Spanne reicht vom 5. bis zum 95. Perzentil. A liegt klar vor B, wenn A in mindestens ${CLEAR * 100} % der Durchläufe höher liegt. Zwei Spannen können sich überlappen und ein Netz trotzdem klar vorn liegen, weil sich beide mit den Gewichten gemeinsam bewegen.`)}</p>
+      <p className="text-white/65">{t('Dropped: the first draft also sorted the networks into three groups. The rule was fixed before the first calculation and dropped after its result was seen. It put Litecoin behind although its range almost matched that of Dogecoin, one group higher, and it could not be explained in plain words.', 'Verworfen: Der erste Entwurf sortierte die Netze zusätzlich in drei Gruppen. Die Regel stand vor der ersten Rechnung fest und wurde verworfen, nachdem das Ergebnis zu sehen war. Sie stellte Litecoin nach hinten, obwohl sich seine Spanne fast mit der von Dogecoin eine Gruppe höher deckte, und sie ließ sich nicht verständlich erklären.')}</p>
       <p>
         {t('Code: ', 'Code: ')}
         <a className={link} href="https://github.com/maxim91136/notsodefi/blob/main/src/lib/framework/range.ts" target="_blank" rel="noopener noreferrer">range.ts</a>

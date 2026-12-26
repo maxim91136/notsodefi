@@ -8,7 +8,7 @@ import { CATEGORIES } from '@/lib/framework';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils';
 import { ratings } from '@/lib/data/ranges';
-import { fmtRange, mid, GROUP_NAME } from '@/lib/range-format';
+import { fmtRange, mid } from '@/lib/range-format';
 import { loadHero } from '@/networks/heroData';
 import { projects } from '@/lib/data/projects';
 import { autoValues } from '@/lib/data/auto-values';
@@ -70,8 +70,8 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
         <VaultDial
           value={fmtRange(lang, btc)}
-          caption={`Bitcoin · ${GROUP_NAME[btc.group][lang]}`}
-          label={t(`Bitcoin: Dreier DeFi Score ${fmtRange(lang, btc)} out of 10, group ${GROUP_NAME[btc.group].en}`, `Bitcoin: Dreier-DeFi-Score ${fmtRange(lang, btc)} von 10, Gruppe ${GROUP_NAME[btc.group].de}`)}
+          caption="Bitcoin /10"
+          label={t(`Bitcoin: Dreier DeFi Score ${fmtRange(lang, btc)} out of 10`, `Bitcoin: Dreier-DeFi-Score ${fmtRange(lang, btc)} von 10`)}
           arc={btc.low / 10}
           arcTo={btc.high / 10}
           arcColor={scoreGlow(mid(btc))}
@@ -122,8 +122,8 @@ export function HomeView({ lang }: { lang: Lang }) {
             <b className="font-mono text-xs tracking-[0.2em] text-[#e8b85a] whitespace-nowrap pt-1">{t('GOOD TO KNOW', 'GUT ZU WISSEN')}</b>
             <span>
               {t(
-                `Even in the front group, Bitcoin: ${pools} mining pools currently build more than half of the blocks, the five largest ${top5} percent (mempool.space, as of ${formatDate(autoDate, lang)}). Miners can switch pools at any time, so this is one of 14 criteria and not a knockout.`,
-                `Auch bei Bitcoin in der Spitze bauen derzeit ${pools} Mining-Pools mehr als die Hälfte der Blöcke, die fünf größten ${top5} Prozent (mempool.space, Stand ${formatDate(autoDate, lang)}). Miner können den Pool jederzeit wechseln, deshalb ist das eines von 14 Kriterien und kein K.-o.`,
+                `Even at the top, Bitcoin: ${pools} mining pools currently build more than half of the blocks, the five largest ${top5} percent (mempool.space, as of ${formatDate(autoDate, lang)}). Miners can switch pools at any time, so this is one of 14 criteria and not a knockout.`,
+                `Auch beim Spitzenreiter Bitcoin bauen derzeit ${pools} Mining-Pools mehr als die Hälfte der Blöcke, die fünf größten ${top5} Prozent (mempool.space, Stand ${formatDate(autoDate, lang)}). Miner können den Pool jederzeit wechseln, deshalb ist das eines von 14 Kriterien und kein K.-o.`,
               )}
             </span>
           </aside>

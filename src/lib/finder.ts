@@ -41,7 +41,7 @@ export function normalizeWeights(w: Weights): Weights {
 type ScoresLike = Pick<Project['scores'], 'chainScore' | 'controlScore' | 'fairnessScore' | 'killSwitchActive'> &
   Partial<Pick<Project['scores'], 'totalScore'>>;
 
-const isOfficial = (w: Weights) =>
+export const isOfficial = (w: Weights) =>
   (Object.keys(DEFAULT_WEIGHTS) as (keyof Weights)[]).every((k) => Math.abs(w[k] - DEFAULT_WEIGHTS[k]) < 1e-9);
 
 /** Personal score (0-10, one decimal). A project with an active kill switch stays capped at 1.0, as in the official score. */
