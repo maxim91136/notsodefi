@@ -5,6 +5,9 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Changed
+- notsodefi.pages.dev forwards to notsodefi.com.
+
+### Changed
 - Wording only, no score changes: C3 separates "no one can change the rules alone" (N/A) from "one party decides alone" (100%); the AI prompt says that A1 and A2 count operators, that explorer labels are no proof of ownership, and asks for plain source URLs.
 
 ### Fixed
