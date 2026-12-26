@@ -62,3 +62,18 @@ test('prompt demands primary sources and excludes AI summaries', () => {
   assert.match(scorePrompt('de'), /Nur Primärquellen.*Keine KI-generierten/);
   assert.match(scorePrompt('en'), /Primary sources only.*No AI-generated/);
 });
+
+test('prompt demands a search for every criterion before N/A', () => {
+  const de = scorePrompt('de');
+  const en = scorePrompt('en');
+  assert.match(de, /im Web suchen kannst/);
+  assert.match(en, /whether you can search the web/);
+  assert.match(de, /erst nach erfolgloser Suche/);
+  assert.match(en, /only after a search came up empty/);
+  assert.match(de, /„gesucht:“/);
+  assert.match(en, /"searched:"/);
+  assert.match(de, /Modell 1\.0 regelt diesen Fall nicht/);
+  assert.match(en, /model 1\.0 does not cover this case/);
+  assert.match(de, /wirklich geöffnet.*keine Startseite.*aus dem Gedächtnis/);
+  assert.match(en, /actually opened.*not a home page.*from memory/);
+});
