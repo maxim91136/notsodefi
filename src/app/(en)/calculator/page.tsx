@@ -96,6 +96,19 @@ export default function CalculatorPage() {
         )}
       </div>
 
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+        <CopyButton
+          text={scorePrompt(lang, symbol && symbol !== coin ? `${coin} (${symbol})` : coin)}
+          label={de ? 'KI-Prompt kopieren' : 'Copy AI prompt'}
+          done={de ? 'Kopiert' : 'Copied'}
+        />
+        <p className="text-xs text-white/60">
+          {de
+            ? `In die KI deiner Wahl einfügen, sie sammelt die Werte zu ${coin || 'deinem Coin, den du dort noch einträgst'}. Prüf sie danach selbst, eine KI kann sich irren.`
+            : `Paste it into the AI of your choice and it collects the values for ${coin || 'your coin, which you add there'}. Check them yourself afterwards, an AI can be wrong.`}
+        </p>
+      </div>
+
       <div className="mb-6 flex flex-col gap-3 rounded-sm border border-white/15 p-4 sm:flex-row sm:items-end sm:justify-between">
         <label className="flex flex-col gap-2 text-sm text-white/80">
           <span>
@@ -124,19 +137,6 @@ export default function CalculatorPage() {
         >
           {de ? 'Alles leeren' : 'Clear all'}
         </button>
-      </div>
-
-      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-        <CopyButton
-          text={scorePrompt(lang, symbol && symbol !== coin ? `${coin} (${symbol})` : coin)}
-          label={de ? 'KI-Prompt kopieren' : 'Copy AI prompt'}
-          done={de ? 'Kopiert' : 'Copied'}
-        />
-        <p className="text-xs text-white/60">
-          {de
-            ? `In die KI deiner Wahl einfügen, sie sammelt die Werte zu ${coin || 'deinem Coin, den du dort noch einträgst'}. Prüf sie danach selbst, eine KI kann sich irren.`
-            : `Paste it into the AI of your choice and it collects the values for ${coin || 'your coin, which you add there'}. Check them yourself afterwards, an AI can be wrong.`}
-        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
