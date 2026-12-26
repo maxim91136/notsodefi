@@ -18,8 +18,8 @@ function weight(n: number, lang: Lang): string {
   return lang === 'de' ? String(n).replace('.', ',') : String(n);
 }
 
-/** The full prompt text in one language. The coin's name is left as a placeholder for the reader. */
-export function scorePrompt(lang: Lang): string {
+/** The full prompt text in one language. Without a name the reader fills in the placeholder. */
+export function scorePrompt(lang: Lang, coin = ''): string {
   const de = lang === 'de';
   const crit = getAllCriteria().map((c) => localizeCriterion(c, lang));
   const lines: string[] = [];
@@ -28,7 +28,7 @@ export function scorePrompt(lang: Lang): string {
     lines.push(
       'Schätze die Dezentralisierung eines Krypto-Projekts mit dem Dreier-DeFi-Score, der Methode von NotSoDeFi.com (Steve Dreier, Dreier Labs, notsodefi.com/de/methodology, CC BY 4.0).',
       '',
-      'Projekt: [NAME DES COINS]',
+      `Projekt: ${coin || '[NAME DES COINS]'}`,
       '',
       'Regeln:',
       '- Recherchiere ehrlich und aktuell, mit überprüfbaren Quellen (zu jedem Wert ein Link). Keine Werbeaussagen übernehmen, nichts schönreden.',
@@ -45,7 +45,7 @@ export function scorePrompt(lang: Lang): string {
     lines.push(
       'Estimate the decentralization of one crypto project with the Dreier DeFi Score, the method of NotSoDeFi.com (Steve Dreier, Dreier Labs, notsodefi.com/methodology, CC BY 4.0).',
       '',
-      'Project: [NAME OF THE COIN]',
+      `Project: ${coin || '[NAME OF THE COIN]'}`,
       '',
       'Rules:',
       '- Research honestly and with current, verifiable sources (one link per value). Do not repeat marketing claims, do not talk anything up.',
