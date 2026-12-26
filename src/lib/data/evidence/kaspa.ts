@@ -99,12 +99,13 @@ export const kaspaEvidence: ProjectEvidence = {
   B3: {
     value: 8,
     kind: 'assessed',
-    asOf: '2026-01-06',
+    asOf: '2026-12-26',
     why: {
       en: 'No company owns the brand. There are several independent wallets.',
       de: 'Keine Firma besitzt die Marke. Es gibt mehrere unabhängige Wallets.',
     },
     sources: [
+      { label: 'Kaspa, wallets', url: 'https://medium.com/kaspa-currency/kaspa-wallets-non-custodial-options-for-kas-798702bfbc74' },
       { label: 'kaspa.org', url: 'https://kaspa.org' },
     ],
   },

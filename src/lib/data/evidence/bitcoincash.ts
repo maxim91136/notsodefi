@@ -86,12 +86,13 @@ export const bitcoincashEvidence: ProjectEvidence = {
   B2: {
     value: 4,
     kind: 'assessed',
-    asOf: '2025-12-24',
+    asOf: '2026-12-26',
     why: {
-      en: 'A small group maintains the program that almost everybody uses.',
-      de: 'Eine kleine Gruppe pflegt das Programm, das fast alle benutzen.',
+      en: 'A small group maintains the program that about two thirds of public nodes run.',
+      de: 'Eine kleine Gruppe pflegt das Programm, das rund zwei Drittel der öffentlichen Nodes nutzen.',
     },
     sources: [
+      { label: 'coin.dance, BCH nodes', url: 'https://cash.coin.dance/nodes' },
       { label: 'BCHN repository', url: 'https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node' },
     ],
   },
