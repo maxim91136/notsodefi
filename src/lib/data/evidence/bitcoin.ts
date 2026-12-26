@@ -9,7 +9,7 @@ export const bitcoinEvidence: ProjectEvidence = {
     asOf: '2026-12-22',
     why: {
       en: 'Fewest mining pools that together found more than half of all blocks of the last seven days. Measured every day. Miners can switch pools at any time.',
-      de: 'So wenige Mining-Pools fanden zusammen mehr als die Hälfte aller Blöcke der letzten sieben Tage. Täglich gemessen. Miner können den Pool jederzeit wechseln.',
+      de: 'Die kleinste Zahl von Mining-Pools, die zusammen mehr als die Hälfte aller Blöcke der letzten sieben Tage fanden. Täglich gemessen. Miner können den Pool jederzeit wechseln.',
     },
     sources: [
       { label: 'mempool.space, blocks per pool, 7 days', url: 'https://mempool.space/mining' },

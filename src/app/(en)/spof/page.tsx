@@ -20,7 +20,7 @@ const DE: Record<string, string> = {
   'Keeps running, coordination gets harder': 'Läuft weiter, Abstimmung wird schwieriger',
 };
 
-type SPOFType = 'none' | 'influence';
+type SPOFType = 'none' | 'dependency' | 'influence';
 
 interface SPOFData {
   symbol: string;
@@ -45,10 +45,10 @@ const spofDataRaw: SPOFData[] = [
   { symbol: 'DOGE', spofType: 'none', element: '–', scenario: NO_SPOF },
   { symbol: 'BCH', spofType: 'none', element: '–', scenario: NO_SPOF },
   { symbol: 'LTC', spofType: 'none', element: '–', scenario: NO_SPOF },
-  { symbol: 'KAS', spofType: 'none', element: 'Small developer team', scenario: 'Open source: others can continue the code' },
-  { symbol: 'ETC', spofType: 'none', element: 'Small community', scenario: 'Keeps running, with less development' },
 
   // Limited dependency
+  { symbol: 'KAS', spofType: 'dependency', element: 'Small developer team', scenario: 'Open source: others can continue the code' },
+  { symbol: 'ETC', spofType: 'dependency', element: 'Small community', scenario: 'Keeps running, with less development' },
   { symbol: 'ETH', spofType: 'influence', element: 'Foundation and founder (informal influence)', scenario: 'Keeps running, coordination gets harder' },
 ];
 
@@ -71,7 +71,7 @@ const spofData: SPOFEntry[] = spofDataRaw
 
 const getTierInfo = (entry: SPOFEntry, lang: Lang = 'en') => {
   const de = lang === 'de';
-  if (entry.spofType === 'none' && entry.scenario === NO_SPOF) {
+  if (entry.spofType === 'none') {
     return { tier: 'none', label: de ? 'Kein einzelner Ausfallpunkt erkannt' : 'No SPOF Identified', color: 'text-green-400', bg: 'bg-green-900/20', border: 'border-green-700/50', icon: '○' };
   }
   return { tier: 'limited', label: de ? 'Begrenzte Abhängigkeit' : 'Limited Dependency', color: 'text-yellow-400', bg: 'bg-yellow-900/20', border: 'border-yellow-700/50', icon: '△' };
@@ -80,6 +80,7 @@ const getTierInfo = (entry: SPOFEntry, lang: Lang = 'en') => {
 const getSpofTypeLabel = (type: SPOFType, lang: Lang = 'en') => {
   switch (type) {
     case 'none': return lang === 'de' ? 'Keiner erkannt' : 'None identified';
+    case 'dependency': return lang === 'de' ? 'Abhängigkeit' : 'Dependency';
     case 'influence': return lang === 'de' ? 'Einfluss' : 'Influence';
     default: return type;
   }
@@ -220,6 +221,7 @@ export default function SPOFPage() {
         >
           <option value="all">{de ? 'Alle Arten' : 'All Types'}</option>
           <option value="none">{de ? 'Keiner' : 'None'}</option>
+          <option value="dependency">{de ? 'Abhängigkeit' : 'Dependency'}</option>
           <option value="influence">{de ? 'Einfluss' : 'Influence'}</option>
         </select>
       </div>

@@ -5,7 +5,7 @@ const LEVELS = [
   { title: 'Nobody', text: 'No key, no switch, no admin. The rules can only change if almost everybody agrees.' },
   { title: 'Many', text: 'A large, independent group has to agree before anything can be paused or changed.' },
   { title: 'A few', text: 'A small group of key holders (a multisig) can pause, upgrade or move funds.' },
-  { title: 'One', text: 'A single company or person can stop or rewrite the system. That is the kill switch the framework caps at 1.0.' },
+  { title: 'One', text: 'A single company or person can halt or freeze the system. That is the kill switch the framework caps at 1.0.' },
 ];
 
 export default function LearnPage() {
@@ -70,7 +70,7 @@ export default function LearnPage() {
         <h2 id="next-heading" className="text-2xl font-semibold mb-3">Where to go next</h2>
         <div className="flex flex-wrap gap-3">
           <Link href="/projects" className="px-5 py-2.5 bg-white text-black font-medium rounded-lg hover:bg-white/90">See the projects</Link>
-          <Link href="/finder" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">Rank by what you care about</Link>
+          <Link href="/finder" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">Set your own weights</Link>
           <Link href="/methodology" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">How the Dreier DeFi Score works</Link>
         </div>
         <p className="mt-6 text-xs text-white/40">Educational content, not financial advice.</p>

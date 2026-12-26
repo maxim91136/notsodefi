@@ -94,7 +94,7 @@ export default function MethodologyPageDe() {
           </div>
           <p className="text-white/60 italic">
             Ein Absturz durch einen Fehler ist technische Unreife. Ein Kill-Switch ist zentralisierte Architektur.
-            Andere Probleme, andere Einordnung. Der Wert ohne Deckel wird zur Transparenz mit angezeigt.
+            Andere Probleme, andere Einordnung.
           </p>
         </div>
       </Collapse>
@@ -192,7 +192,7 @@ export default function MethodologyPageDe() {
               <li><strong>Fairness Score:</strong> C1–C3 gleich gewichtet (je rund 33,3 % des Fairness Score)</li>
             </ul>
             <p className="text-white/60 italic">
-              Werte mit „k. A.“ (Kriterien, die für ein Konsensverfahren nicht gelten) fließen nicht in den Durchschnitt ein.
+              Werte mit „k. A.“ (das Kriterium gilt nicht, oder es gibt keine verlässliche Quelle) fließen nicht in den Durchschnitt ein.
             </p>
           </div>
 
@@ -206,8 +206,8 @@ export default function MethodologyPageDe() {
         </div>
       </Collapse>
 
-      {/* Highest Scoring Project */}
-      <Collapse title={"Das Projekt mit dem h\u00f6chsten Dreier-DeFi-Score"}>
+      {/* Why Bitcoin is ahead */}
+      <Collapse title={"Warum Bitcoin klar vorn liegt"}>
         <div className="space-y-4 text-white/80">
           <p>
             Bitcoin liegt derzeit als einziges Netz klar vor allen anderen. Das ist ein Ergebnis der Kriterien,
@@ -220,7 +220,7 @@ export default function MethodologyPageDe() {
             <li>Das Projekt lief nach dem Ausscheiden des Gründers weiter</li>
           </ul>
           <p className="text-white/60 italic">
-            Andere Projekte können höher bewertet werden, wenn sie sich weiterentwickeln oder die Kriterien des Modells verfeinert werden.
+            Das kann sich ändern, wenn sich Netze weiterentwickeln oder die Kriterien des Modells verfeinert werden.
           </p>
         </div>
       </Collapse>
@@ -277,7 +277,7 @@ export default function MethodologyPageDe() {
         <div className="space-y-4 text-white/80">
           <p>
             Gemessen wird nur, was sich messen lässt. Wo ein Urteil nötig ist, wird es offen dokumentiert.
-            Jedes Kriterium gehört zu einer von zwei Gruppen:
+            Jedes Kriterium gehört zu einer von drei Gruppen:
           </p>
 
           <div className="space-y-6 mt-6">
@@ -298,14 +298,14 @@ export default function MethodologyPageDe() {
 
             {/* Control Score - Expert Assessment */}
             <div className="p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1–B6) – Einschätzung</h3>
+              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1–B6) – Einschätzung und Belege</h3>
               <p className="text-sm text-white/60 mb-3">
-                Dafür braucht es menschliches Urteil. Keine Schnittstelle kann sagen, ob eine Stiftung eine Chain anhalten kann.
-                Jede Einschätzung ist mit Quellen und Begründung dokumentiert.
+                B1 bis B4 brauchen menschliches Urteil. Jede Einschätzung ist mit Quellen und Begründung dokumentiert.
+                B5 und B6 sind belegt: Sie werden aus datierten Ereignissen mit Quellen berechnet.
               </p>
               <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>B1</strong> – Zugriff durch Unternehmen oder Stiftung – Wer steuert Roadmap, Einstellungen, Marketing?</li>
-                <li><strong>B2</strong> – Eigentum am Repository – Analyse der GitHub-Beitragenden, Verteilung der Merge-Rechte</li>
+                <li><strong>B2</strong> – Eigentum am Repository – Wer pflegt den Code, wer darf Änderungen übernehmen?</li>
                 <li><strong>B3</strong> – Kontrolle über Marke und Frontend – Domain-Eigentum, offizielle Apps, Alternativen</li>
                 <li><strong>B4</strong> – Treasury- und Upgrade-Schlüssel – Zusammensetzung der Multisig, Unabhängigkeit der Unterzeichner</li>
                 <li><strong>B5</strong> – Eingriffe in Guthaben und Kette – Wurde bewusst eingegriffen, und kann eine Stelle allein anhalten?</li>
@@ -320,9 +320,9 @@ export default function MethodologyPageDe() {
                 Historische und aktuelle Verteilungsdaten. Überprüfbar anhand von Tokenomics-Quellen.
               </p>
               <ul className="list-disc pl-6 space-y-1 text-sm">
-                <li><strong>C1</strong> – Premine in % – historisch, überprüfbar (Messari, Dokumentation, Blockchain-Explorer)</li>
-                <li><strong>C2</strong> – Token-Konzentration – aktuelle Bestände der Insider (On-Chain-Daten, Etherscan usw.)</li>
-                <li><strong>C3</strong> – Kontrolle über die Governance – Verteilung der Stimmrechte (Snapshot, Governance-Dashboards)</li>
+                <li><strong>C1</strong> – Premine in % – historisch, überprüfbar</li>
+                <li><strong>C2</strong> – Token-Konzentration – aktuelle Bestände der Insider</li>
+                <li><strong>C3</strong> – Kontrolle über die Governance – Verteilung der Stimmrechte</li>
               </ul>
             </div>
 
@@ -330,10 +330,10 @@ export default function MethodologyPageDe() {
             <div className="p-4 rounded-lg bg-white/5 border border-white/10">
               <h3 className="text-lg font-semibold text-white/80 mb-3">Werte mit „k. A.“</h3>
               <p className="text-sm text-white/60">
-                „k. A.“ steht dafür, dass es einen Zentralisierungshebel gar nicht gibt (Bitcoin hat zum Beispiel
-                keine Kasse, weil es keine Stiftung gibt). Ein Projekt kann bei Kriterien, die für es nicht gelten,
+                „k. A.“ heißt, dass es einen Zentralisierungshebel gar nicht gibt (Bitcoin hat zum Beispiel
+                keine Kasse, weil es keine Stiftung gibt) oder dass es keine verlässliche Quelle gibt. Ein Projekt kann bei Kriterien, die für es nicht gelten,
                 nicht schlecht abschneiden. Das ist Absicht, denn fehlende Kontrollstrukturen sind
-                selbst eine Form von Dezentralisierung. „k. A.“ steht auch dort, wo es keine verlässliche Quelle gibt.
+                selbst eine Form von Dezentralisierung.
                 Welcher Fall vorliegt, steht beim Kriterium auf der Projektseite.
               </p>
             </div>

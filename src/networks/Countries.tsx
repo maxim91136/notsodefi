@@ -86,11 +86,11 @@ export default function Countries({ data }: { data: NetworkData }) {
             <p>
               {de
                 ? same
-                  ? `${listNames(btcHalf, lang)} beherbergen allein mehr als die Hälfte beider Netze.`
-                  : `Mehr als die Hälfte von Bitcoin liegt bei Hostern in diesen Ländern: ${listNames(btcHalf, lang)}. Bei Tor sind es: ${listNames(torHalf, lang)}.`
+                  ? `${listNames(btcHalf, lang)} beherbergen allein mehr als die Hälfte beider Netze, gezählt werden die Knoten und Relays mit sichtbarem Hoster.`
+                  : `Mehr als die Hälfte von Bitcoin liegt bei Hostern in diesen Ländern: ${listNames(btcHalf, lang)}. Bei Tor sind es: ${listNames(torHalf, lang)}. Gezählt werden die Knoten und Relays mit sichtbarem Hoster.`
                 : same
-                  ? `${listNames(btcHalf, lang).replace(/^the /, "The ")} alone host more than half of both networks.`
-                  : `More than half of Bitcoin sits in ${listNames(btcHalf, lang)}; more than half of Tor in ${listNames(torHalf, lang)}.`}{" "}
+                  ? `${listNames(btcHalf, lang).replace(/^the /, "The ")} alone host more than half of both networks, counting the nodes and relays with a visible host.`
+                  : `More than half of Bitcoin sits in ${listNames(btcHalf, lang)}; more than half of Tor in ${listNames(torHalf, lang)}, counting the nodes and relays with a visible host.`}{" "}
               {de
                 ? "Eine Regierung, ein Gerichtsbeschluss oder ein Gesetz kann alles erreichen, was dort gehostet wird."
                 : "One government, one court order or one law can reach everything hosted there."}

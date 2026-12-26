@@ -98,7 +98,7 @@ export default function MethodologyPage() {
           </div>
           <p className="text-white/60 italic">
             A bug-crash is technical immaturity. A kill switch is architectural centralization.
-            Different problems, different scores. The uncapped score is shown for transparency.
+            Different problems, different scores.
           </p>
         </div>
       </Collapse>
@@ -196,7 +196,7 @@ export default function MethodologyPage() {
               <li><strong>Fairness Score:</strong> C1-C3 equally weighted (each ~33.3% of Fairness Score)</li>
             </ul>
             <p className="text-white/60 italic">
-              N/A values (criteria that do not apply to a consensus type) are excluded from the average.
+              N/A values (the criterion does not apply, or there is no reliable source) are excluded from the average.
             </p>
           </div>
 
@@ -210,12 +210,12 @@ export default function MethodologyPage() {
         </div>
       </Collapse>
 
-      {/* Highest Scoring Project */}
-      <Collapse title={"The Project with the Highest Dreier DeFi Score"}>
+      {/* Why Bitcoin is ahead */}
+      <Collapse title={"Why Bitcoin Is Clearly Ahead"}>
         <div className="space-y-4 text-white/80">
           <p>
             Bitcoin is currently the only network clearly ahead of all others. This is an outcome of the criteria,
-            not a predetermined choice. Key characteristics that contribute to its Dreier DeFi Score:
+            not a predetermined choice. Key characteristics that contribute to this:
           </p>
           <ul className="list-disc space-y-1 pl-6">
             <li>No premine, no VC allocation, no foundation treasury (C1, C2)</li>
@@ -224,7 +224,7 @@ export default function MethodologyPage() {
             <li>Project continuity after founder departure</li>
           </ul>
           <p className="text-white/60 italic">
-            Other projects may score higher as they evolve or as framework criteria are refined.
+            This can change as networks evolve or as framework criteria are refined.
           </p>
         </div>
       </Collapse>
@@ -280,7 +280,7 @@ export default function MethodologyPage() {
         <div className="space-y-4 text-white/80">
           <p>
             Only what is measurable is measured, and where judgment is required, it is documented transparently.
-            Each criterion falls into one of two categories:
+            Each criterion belongs to one of three categories:
           </p>
 
           <div className="space-y-6 mt-6">
@@ -301,14 +301,14 @@ export default function MethodologyPage() {
 
             {/* Control Score - Expert Assessment */}
             <div className="p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1-B6) - Assessment</h3>
+              <h3 className="text-lg font-semibold text-yellow-400 mb-3">Control Score (B1-B6) - Assessed and documented</h3>
               <p className="text-sm text-white/60 mb-3">
-                Requires human judgment. No API can determine if a foundation can halt a chain.
-                Each assessment is documented with sources and reasoning.
+                B1 to B4 require human judgment. Each assessment is documented with sources and reasoning.
+                B5 and B6 are documented: they are calculated from dated events with sources.
               </p>
               <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>B1</strong> – Corporate/Foundation capture – Who controls roadmap, hiring, marketing?</li>
-                <li><strong>B2</strong> – Repo ownership – GitHub contributor analysis, merge rights distribution</li>
+                <li><strong>B2</strong> – Repo ownership – Who maintains the code, who can merge?</li>
                 <li><strong>B3</strong> – Brand &amp; frontend control – Domain ownership, official apps, alternatives</li>
                 <li><strong>B4</strong> – Treasury/upgrade keys – Multisig composition, signer independence</li>
                 <li><strong>B5</strong> – Interventions in balances and chain – Were there deliberate ones, and can one party halt alone?</li>
@@ -323,9 +323,9 @@ export default function MethodologyPage() {
                 Historical and current distribution data. Verifiable from tokenomics sources.
               </p>
               <ul className="list-disc pl-6 space-y-1 text-sm">
-                <li><strong>C1</strong> – Premine % – Historical, verifiable (Messari, docs, blockchain explorers)</li>
-                <li><strong>C2</strong> – Token concentration – Current insider holdings (on-chain data, Etherscan, etc.)</li>
-                <li><strong>C3</strong> – Governance control – Voting power distribution (Snapshot, governance dashboards)</li>
+                <li><strong>C1</strong> – Premine % – Historical, verifiable</li>
+                <li><strong>C2</strong> – Token concentration – Current insider holdings</li>
+                <li><strong>C3</strong> – Governance control – Voting power distribution</li>
               </ul>
             </div>
 
@@ -333,10 +333,10 @@ export default function MethodologyPage() {
             <div className="p-4 rounded-lg bg-white/5 border border-white/10">
               <h3 className="text-lg font-semibold text-white/80 mb-3">N/A Values</h3>
               <p className="text-sm text-white/60">
-                N/A values indicate genuine absence of a centralization vector (e.g., Bitcoin has no
-                treasury because there is no foundation). Projects cannot score poorly on metrics that
+                N/A means that a centralization vector does not exist (e.g., Bitcoin has no
+                treasury because there is no foundation) or that there is no reliable source. Projects cannot score poorly on metrics that
                 do not apply to them – this is intentional, as absence of control structures is
-                itself a form of decentralization. N/A also stands where there is no reliable source. The criterion
+                itself a form of decentralization. The criterion
                 on the project page says which of the two applies.
               </p>
             </div>

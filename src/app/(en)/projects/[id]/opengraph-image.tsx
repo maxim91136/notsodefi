@@ -63,7 +63,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', fontSize: 84, fontWeight: 800, letterSpacing: -2 }}>{p?.name ?? 'NotSoDeFi.com'}</div>
-            <div style={{ display: 'flex', fontSize: 30, color: MUTED, marginTop: 6 }}>{p ? `${p.symbol} · scores reviewed ${p.lastUpdated}` : ''}</div>
+            <div style={{ display: 'flex', fontSize: 30, color: MUTED, marginTop: 6 }}>{p ? `${p.symbol} · last criterion review ${p.lastUpdated}` : ''}</div>
           </div>
           <div style={{ display: 'flex', gap: 40, fontSize: 32 }}>
             {parts.map(([label, v]) => (

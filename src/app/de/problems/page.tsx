@@ -84,7 +84,7 @@ const PROBLEMS: Problem[] = [
   {
     title: '8. Zentralisierung durch Liquid Staking',
     problem:
-      'Liquid-Staking-Protokolle bündeln Stake. Das größte Liquid-Staking-Protokoll auf Ethereum macht rund 30 % des gestakten ETH aus. Nutzer übertragen aus Bequemlichkeit, und so entstehen neue Zentralisierungshebel in Proof-of-Stake-Systemen.',
+      'Liquid-Staking-Protokolle bündeln Stake. Lido, das größte Liquid-Staking-Protokoll auf Ethereum, hält 21,8 % des Stakes, der sich Anbietern zuordnen lässt (Dune-Daten, Stand 6. November 2026). Nutzer übertragen aus Bequemlichkeit, und so entstehen neue Zentralisierungshebel in Proof-of-Stake-Systemen.',
     approach:
       'Selbstbegrenzende Mechanismen. Obergrenzen für Stake. Verteilte Validator-Technik (DVT). Anreize im Protokoll gegen Konzentration.',
     limit:

@@ -73,12 +73,12 @@ export const controlCriteria: Criterion[] = [
     id: 'B5',
     name: 'Interventions in Balances and Chain',
     description:
-      'Have people deliberately frozen or moved balances, reversed valid payments, or discarded or restarted a chain? Attacks from outside do not count. 0 if one single party can halt or freeze.',
+      'Have people deliberately frozen or moved balances, reversed valid payments, deliberately stopped the running chain, or discarded or restarted a chain? A restart that keeps all balances is not counted as a stop. Attacks from outside do not count. 0 if one single party can halt or freeze.',
     category: 'control',
     mappings: [
       { min: 10, max: 11, score: 10, label: 'No documented intervention' },
       { min: 6, max: 10, score: [6, 10], label: 'Small circle with only bug or attacker coins, or a broad hard fork on valid balances' },
-      { min: 1, max: 6, score: [1, 6], label: 'Small circle reverses valid payments' },
+      { min: 1, max: 6, score: [1, 6], label: 'Small circle reverses valid payments or stops the whole chain' },
       { min: 0, max: 1, score: [0, 1], label: 'Single party can halt or freeze' },
     ],
     sources: [
@@ -89,7 +89,7 @@ export const controlCriteria: Criterion[] = [
     id: 'B6',
     name: 'Forced Upgrades',
     description:
-      'How often did the rules force everyone to move? Half: interventions since launch (consensus or proof of work changed, money schedule changed or burn introduced, split in dispute). Half: planned hard forks per five years. 0 changes = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, falling to 1 at 10.',
+      'How often did the rules force everyone to move? Half: interventions since launch (consensus or proof of work changed, money schedule changed or burn introduced, split in dispute). Half: planned hard forks per five years. 0 changes = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, falling to 1 at 10. A value below one change per five years counts as 0. Frozen or moved balances count in B5 only.',
     category: 'control',
     mappings: [
       { min: 8, max: 10, score: [8, 10], label: 'Hardly ever forced to switch' },

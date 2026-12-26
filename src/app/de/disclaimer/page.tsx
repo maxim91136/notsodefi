@@ -133,14 +133,6 @@ export default function DisclaimerPageDe() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-white mb-4">Satirische Inhalte</h2>
-          <p>
-            Einzelne Seiten (darunter „Risikoindikatoren“) enthalten satirische Kommentare, die zum kritischen Denken
-            anregen sollen. Diese Inhalte sind klar gekennzeichnet und sind nicht als Tatsachenbehauptungen über einzelne Projekte zu verstehen.
-          </p>
-        </section>
-
         <section className="bg-gray-800/50 border border-gray-700 rounded-lg p-6">
           <h2 className="text-xl font-bold text-white mb-4">Korrekturen und Streitfälle</h2>
           <p className="mb-4">Genauigkeit und Fairness sind verbindliche Ziele.</p>

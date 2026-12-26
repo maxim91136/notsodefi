@@ -4,6 +4,7 @@
 import type { NetworkData, NetworkNode, Side } from "./networkData";
 import Fold from "./Fold";
 import { fmtDec, fmtInt, fmtLongDate, useLang, type Lang } from "./lang";
+import { net as netPath } from "./paths";
 import "./scores.css";
 
 /** Readable host name: curated name, registered AS name, category, then the bare ASN. */
@@ -38,7 +39,8 @@ function distinct(nodes: NetworkNode[], side: Side, key: "asn" | "country"): num
 
 /** Name linked to the provider's own page when it has one. */
 function HostLink({ data, asn, name }: { data: NetworkData; asn: string; name: string }) {
-  return data.hostSlugs?.includes(asn.toLowerCase()) ? <a href={`/hosts/${asn.toLowerCase()}`}>{name}</a> : <>{name}</>;
+  const lang = useLang();
+  return data.hostSlugs?.includes(asn.toLowerCase()) ? <a href={netPath(lang, `/hosts/${asn.toLowerCase()}`)}>{name}</a> : <>{name}</>;
 }
 
 interface Metric {
@@ -125,12 +127,12 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
   const shared = data.connections[0] ? data.nodes.find((n) => n.asn === data.connections[0]!.asn) : undefined;
 
   return (
-    <Fold id="scores" title={de ? "Die Werte von heute: Dreier-DeFi-Score Netze" : "Today’s values: Dreier DeFi Score Networks"} summary={de ? `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: Hoster für die Hälfte` : `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: providers that hold half`}>
+    <Fold id="scores" title={de ? "Die Werte von heute: Netz-Kennzahlen" : "Today’s values: network figures"} summary={de ? `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: Hoster für die Hälfte` : `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: providers that hold half`}>
       <div className="wrap section-grid">
         <div className="rail">
           <div className="rail-sticky">
             <h2 id="scores-title">{de ? "Die Werte von heute" : "Today’s values"}</h2>
-            <p className="rail-kicker">{de ? "Dreier-DeFi-Score Netze" : "Dreier DeFi Score Networks"}</p>
+            <p className="rail-kicker">{de ? "Netz-Kennzahlen" : "Network figures"}</p>
             <p>
               {de
                 ? `Stand vom ${longDate(data.snapshot_date)}. Zwei Ebenen: wer das Protokoll kontrolliert und bei welchen Firmen die Rechner laufen.`

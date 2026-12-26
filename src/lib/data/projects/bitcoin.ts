@@ -20,7 +20,7 @@ export const bitcoin: Project = {
     'The first decentralized cryptocurrency. Proof-of-Work consensus with no central authority.',
   ...projectFields('bitcoin'),
   notes: [
-    'Bitcoin currently scores highest based on framework criteria.',
+    'Under the criteria of the model, Bitcoin is currently clearly ahead of all other listed networks.',
     'Node count shows only publicly reachable nodes (current daily value in the history above). Actual total estimated 50–100k (non-listening, Tor, NAT).',
     'Pool concentration ≠ miner concentration. Miners can switch pools instantly.',
   ],

@@ -12,8 +12,8 @@ export const bitcoincashEvidence: ProjectEvidence = {
       de: 'Drei Mining-Pools fanden mehr als die Hälfte der zugeordneten Blöcke der letzten sieben Tage.',
     },
     secondHand: {
-      en: 'The site counts blocks from the blockchain.com explorer.',
-      de: 'Die Seite zählt Blöcke aus dem Explorer von blockchain.com.',
+      en: 'The cited page counts blocks from the blockchain.com explorer.',
+      de: 'Die genannte Seite zählt Blöcke aus dem Explorer von blockchain.com.',
     },
     sources: [
       { label: 'ASIC Profit, BCH blocks per pool', url: 'https://asicprofit.com/pools/BCH' },
@@ -28,8 +28,8 @@ export const bitcoincashEvidence: ProjectEvidence = {
       de: 'Anteil der fünf größten Pools an den zugeordneten Blöcken. 28,9 % der 1.020 Blöcke haben keinen bekannten Pool; zählt man sie mit, sind es 59 %.',
     },
     secondHand: {
-      en: 'The site counts blocks from the blockchain.com explorer.',
-      de: 'Die Seite zählt Blöcke aus dem Explorer von blockchain.com.',
+      en: 'The cited page counts blocks from the blockchain.com explorer.',
+      de: 'Die genannte Seite zählt Blöcke aus dem Explorer von blockchain.com.',
     },
     sources: [
       { label: 'ASIC Profit, BCH blocks per pool', url: 'https://asicprofit.com/pools/BCH' },
@@ -90,8 +90,8 @@ export const bitcoincashEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-26',
     why: {
-      en: 'A small group maintains the program that about two thirds of public nodes run.',
-      de: 'Eine kleine Gruppe pflegt das Programm, das rund zwei Drittel der öffentlichen Nodes nutzen.',
+      en: 'A small group maintains the program that most nodes run.',
+      de: 'Eine kleine Gruppe pflegt das Programm, das die meisten Nodes nutzen.',
     },
     sources: [
       { label: 'coin.dance, BCH nodes', url: 'https://cash.coin.dance/nodes' },

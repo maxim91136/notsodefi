@@ -53,7 +53,7 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">About the Dreier DeFi Score</h2>
           <p className="mb-4">
-            The Dreier DeFi Score on NotSoDeFi reflects the methodology&rsquo;s assessment of decentralization factors. They do not
+            The Dreier DeFi Score on NotSoDeFi reflects the methodology&rsquo;s assessment of decentralization factors. It does not
             represent:
           </p>
           <ul className="space-y-2 list-disc pl-6 mb-4">
@@ -127,15 +127,6 @@ export default function DisclaimerPage() {
               Methodology page
             </Link>
             . It reflects measurable decentralization factors based on our interpretation of public data.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-white mb-4">Satirical Content</h2>
-          <p>
-            Certain pages (including &ldquo;Risk Indicators&rdquo;) contain satirical commentary intended to
-            encourage critical thinking. This content is clearly marked and should not be interpreted as factual
-            assertions about specific projects.
           </p>
         </section>
 

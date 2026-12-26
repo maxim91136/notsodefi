@@ -33,7 +33,7 @@ const COPY = {
     noscript:
       "The 3D map and the daily scores load with JavaScript, which is off or blocked here. The open data is still available as",
     levels: (a: number, b: number, c: number, d: number) =>
-      `Why the numbers differ: they count two different things. Hosting (the two big numbers above) is where the computers run; the protocol level is who controls the network. Bitcoin: ${a} mining pools hold half of the mining, but its nodes sit at ${b} hosting providers. Tor: ${c} relay families hold half, but only ${d} hosting providers.`,
+      `Why the numbers differ: they count two different things. Hosting (the two big numbers above) is where the computers run; the protocol level is who controls the network. Bitcoin: ${a} mining pools hold more than half of the mining, but for more than half of the nodes with a visible host it takes ${b} hosting providers. Tor: it takes ${c} relay families to hold more than half, but only ${d} hosting providers.`,
     legend:
       "Each dot is a hosting provider, sized by its nodes or relays (Lightning: by channel capacity). Lines join the 20 providers that matter most across several networks. Use the network buttons to show or hide one.",
   },
@@ -50,7 +50,7 @@ const COPY = {
     noscript:
       "Karte und Tageswerte laden per JavaScript, das hier aus oder blockiert ist. Die offenen Daten gibt es als",
     levels: (a: number, b: number, c: number, d: number) =>
-      `Warum die Zahlen auseinanderliegen: Sie zählen zwei verschiedene Dinge. Hosting (die zwei großen Zahlen oben) ist, wo die Rechner laufen; die Protokoll-Ebene ist, wer das Netz kontrolliert. Bitcoin: ${a} Mining-Pools halten die Hälfte des Minings, die Knoten laufen aber bei ${b} Hostern. Tor: ${c} Relay-Familien halten die Hälfte, aber nur ${d} Hoster.`,
+      `Warum die Zahlen auseinanderliegen: Sie zählen zwei verschiedene Dinge. Hosting (die zwei großen Zahlen oben) ist, wo die Rechner laufen; die Protokoll-Ebene ist, wer das Netz kontrolliert. Bitcoin: ${a} Mining-Pools halten mehr als die Hälfte des Minings, für mehr als die Hälfte der Knoten mit erkennbarem Hoster braucht es aber ${b} Hoster. Tor: Für mehr als die Hälfte braucht es ${c} Relay-Familien, aber nur ${d} Hoster.`,
     legend:
       "Jeder Punkt ist ein Hoster, so groß wie seine Knoten oder Relays (Lightning: nach Kanal-Kapazität). Linien verbinden die 20 wichtigsten Hoster, die mehrere Netze tragen. Mit den Netz-Knöpfen blendet man eines ein oder aus.",
   },

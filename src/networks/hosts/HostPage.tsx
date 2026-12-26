@@ -163,6 +163,14 @@ function Side({ name, side, unit, dot, lang }: { name: string; side: Host["bitco
   );
 }
 
+function countryDe(cc: string): string {
+  try {
+    return new Intl.DisplayNames(["de"], { type: "region" }).of(cc) ?? cc;
+  } catch {
+    return cc;
+  }
+}
+
 export default function HostPage({ lang, slug }: { lang: Lang; slug: string }) {
   const hosts = loadHosts();
   const i = hosts.findIndex((x) => x.slug === slug);
@@ -184,7 +192,7 @@ export default function HostPage({ lang, slug }: { lang: Lang; slug: string }) {
         <h1>{h.name}</h1>
         <p className="report-meta">
           {de
-            ? `${h.asn}, registriert in ${h.country}. Nummer ${h.rank} der ${hosts.length} Anbieter, die für Bitcoin und Tor zusammen am meisten zählen.`
+            ? `${h.asn}, Registrierungsland: ${countryDe(h.country)}. Nummer ${h.rank} der ${hosts.length} Anbieter, die für Bitcoin und Tor zusammen am meisten zählen.`
             : `${h.asn}, registered in ${h.country}. Number ${h.rank} of the ${hosts.length} providers that matter most to Bitcoin and Tor together.`}
         </p>
       </div>

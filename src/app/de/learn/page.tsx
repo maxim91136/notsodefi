@@ -8,7 +8,7 @@ const LEVELS = [
   { title: 'Niemand', text: 'Kein Schlüssel, kein Schalter, kein Admin. Die Regeln ändern sich nur, wenn sich fast alle einig sind.' },
   { title: 'Viele', text: 'Eine große, unabhängige Gruppe muss zustimmen, bevor etwas angehalten oder geändert werden kann.' },
   { title: 'Wenige', text: 'Eine kleine Gruppe von Schlüsselinhabern (eine Multisig) kann anhalten, Updates einspielen oder Mittel bewegen.' },
-  { title: 'Einer', text: 'Ein einzelnes Unternehmen oder eine einzelne Person kann das System stoppen oder umschreiben. Das ist der Kill-Switch, den das Modell auf 1,0 begrenzt.' },
+  { title: 'Einer', text: 'Ein einzelnes Unternehmen oder eine einzelne Person kann das System anhalten oder einfrieren. Das ist der Kill-Switch, den das Modell auf 1,0 begrenzt.' },
 ];
 
 export default function LearnPageDe() {
@@ -73,7 +73,7 @@ export default function LearnPageDe() {
         <h2 id="next-heading" className="text-2xl font-semibold mb-3">Wie es weitergeht</h2>
         <div className="flex flex-wrap gap-3">
           <Link href="/de/projects" className="px-5 py-2.5 bg-white text-black font-medium rounded-lg hover:bg-white/90">Zu den Projekten</Link>
-          <Link href="/de/finder" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">Ordnen nach dem, was dir wichtig ist</Link>
+          <Link href="/de/finder" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">Eigene Gewichte setzen</Link>
           <Link href="/de/methodology" className="px-5 py-2.5 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20">So entsteht der Dreier-DeFi-Score</Link>
         </div>
         <p className="mt-6 text-xs text-white/40">Bildungsinhalt, keine Anlageberatung.</p>

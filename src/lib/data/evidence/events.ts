@@ -8,7 +8,8 @@
  *   10  no documented intervention
  *    6  a small circle, only bug or attacker coins, or no documented loss for honest users;
  *       or a hard fork that everyone had to follow moved balances that were valid under the code
- *    3  a small circle reversed valid payments
+ *    3  a small circle reversed valid payments or deliberately stopped the whole running chain
+ *       (a restart that keeps all balances is not a stop and counts 6)
  *    0  one single party can halt or freeze (kill switch: the total is capped at 1.0)
  *
  * B6, forced upgrades: the average of two numbers, each on the same scale.
