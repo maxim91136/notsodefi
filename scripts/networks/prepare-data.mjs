@@ -9,6 +9,7 @@ import { buildReports, monthLabel } from "./reports.mjs";
 import { buildHosts } from "./hosts.mjs";
 import { countrySummary, byCountry, nakamoto as countryNakamoto } from "./countries.mjs";
 import { badgeSvg, cardSvg } from "./badges.mjs";
+import { buildGroups } from "./groups.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const DATA = path.join(ROOT, "data", "networks");
@@ -33,6 +34,7 @@ const snapshotFile = latestSnapshotFile();
 const snapshot = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, snapshotFile), "utf-8"));
 const layout = JSON.parse(readFileSync(LAYOUT_PATH, "utf-8"));
 const rollingAverages = JSON.parse(readFileSync(SCORES_PATH, "utf-8"));
+// The infrastructure averages are recomputed below by company; the pipeline stores them by ASN.
 
 // Registered AS names from the IP -> ASN cache, as a readable fallback for
 // ASNs outside the curated provider list ("HETZNER-AS - Hetzner Online GmbH, DE"
@@ -48,16 +50,49 @@ for (const info of Object.values(JSON.parse(readFileSync(ASN_CACHE_PATH, "utf-8"
 
 const positionByAsn = new Map(layout.positions.map((p) => [p.asn, p]));
 const countryOf = (asn) => positionByAsn.get(asn)?.country ?? "??";
-const hostName = (asn) => positionByAsn.get(asn)?.providerName ?? asNameByAsn.get(asn) ?? asn;
+
+// One company, several ASNs: all headline figures count the company (see groups.mjs).
+const allDays = readdirSync(SNAPSHOTS_DIR).filter((f) => f.endsWith(".json")).sort()
+  .map((f) => ({ date: f.replace(".json", ""), ...JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8")) }));
+const weight = {};
+for (const d of allDays) {
+  for (const net of [d.bitcoin, d.tor, d.nostr]) {
+    for (const [asn, c] of Object.entries(net?.asn_distribution ?? {})) weight[asn] = (weight[asn] ?? 0) + c;
+  }
+}
+const groups = buildGroups(JSON.parse(readFileSync(path.join(DATA, "provider-groups.json"), "utf-8")), asNameByAsn, weight);
+const hostName = (asn) => groups.name(asn) ?? positionByAsn.get(asn)?.providerName ?? asNameByAsn.get(asn) ?? asn;
+
+/** Smallest number of companies holding more than half. */
+function half(values) {
+  const sorted = [...values].sort((a, b) => b - a);
+  const all = sorted.reduce((a, b) => a + b, 0);
+  let sum = 0;
+  let n = 0;
+  while (all > 0 && sum <= all / 2) sum += sorted[n++];
+  return n;
+}
+const hhi = (values) => {
+  const all = values.reduce((a, b) => a + b, 0);
+  return all > 0 ? values.reduce((a, c) => a + ((c / all) * 100) ** 2, 0) : 0;
+};
+/** A snapshot's network with its figures counted by company. The stored ASN distribution stays as measured. */
+function byCompany(net) {
+  if (!net) return net;
+  const companies = groups.merge(net.asn_distribution);
+  const values = Object.values(companies);
+  return { ...net, companies, nakamoto_infra: half(values), hhi_infra: Math.round(hhi(values)) };
+}
+for (const d of allDays) {
+  d.bitcoin = byCompany(d.bitcoin);
+  d.tor = byCompany(d.tor);
+  d.nostr = byCompany(d.nostr);
+}
+snapshot.bitcoin = byCompany(snapshot.bitcoin);
+snapshot.tor = byCompany(snapshot.tor);
 
 // Lightning and Nostr from the latest snapshot that has them (a source can fail on a day).
-const latestWith = (key) => {
-  for (const f of readdirSync(SNAPSHOTS_DIR).filter((x) => x.endsWith(".json")).sort().reverse()) {
-    const v = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8"))[key];
-    if (v) return v;
-  }
-  return null;
-};
+const latestWith = (key) => [...allDays].reverse().find((d) => d[key])?.[key] ?? null;
 const lnSnap = latestWith("lightning");
 const nostrSnap = latestWith("nostr");
 const lnNodes = lnSnap?.asn_distribution ?? {};
@@ -81,6 +116,8 @@ const nodes = [...asns]
       category: position.category,
       providerName: position.providerName,
       asName: asNameByAsn.get(asn) ?? null,
+      company: groups.of(asn),
+      companyName: groups.name(groups.of(asn)) ?? hostName(groups.of(asn)),
       country: position.country,
       x: position.x,
       y: position.y,
@@ -121,28 +158,24 @@ const links = nodes
 // every incidental overlap.
 const TOP_CONNECTIONS = 50;
 
-const connections = nodes
-  .filter((n) => n.bitcoinCount > 0 && n.torCount > 0)
-  .map((n) => ({
-    asn: n.asn,
-    dominance: n.bitcoinCount / snapshot.bitcoin.node_count + n.torCount / snapshot.tor.relay_count,
+const connections = Object.keys(snapshot.bitcoin.companies)
+  .filter((asn) => (snapshot.tor.companies[asn] ?? 0) > 0)
+  .map((asn) => ({
+    asn,
+    dominance: snapshot.bitcoin.companies[asn] / snapshot.bitcoin.node_count + snapshot.tor.companies[asn] / snapshot.tor.relay_count,
   }))
   .sort((a, b) => b.dominance - a.dominance)
   .slice(0, TOP_CONNECTIONS);
 
 // Daily history of the headline numbers, oldest first, for the trend section.
 // One small row per snapshot (~100 bytes), so the full archive stays cheap.
-const history = readdirSync(SNAPSHOTS_DIR)
-  .filter((f) => f.endsWith(".json"))
-  .sort()
-  .map((f) => {
-    const s = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8"));
+const history = allDays.map((s) => {
     const row = (n, count) => {
       // Largest hosting provider that day, by readable name.
       let topAsn = null;
       let topCount = 0;
       let sum = 0;
-      for (const [asn, c] of Object.entries(n.asn_distribution)) {
+      for (const [asn, c] of Object.entries(n.companies)) {
         sum += c;
         if (c > topCount) {
           topCount = c;
@@ -157,12 +190,13 @@ const history = readdirSync(SNAPSHOTS_DIR)
       stale: n.stale_since ? true : undefined,
       top: topAsn ? hostName(topAsn) : undefined,
       topShare: sum > 0 ? Math.round((topCount / sum) * 1000) / 10 : undefined,
-      dist: n.asn_distribution,
+      dist: n.companies,
       nc: countryNakamoto(byCountry(n.asn_distribution, countryOf)),
+      raw: n.asn_distribution,
       };
     };
     return {
-      date: f.replace(".json", ""),
+      date: s.date,
       bitcoin: row(s.bitcoin, s.bitcoin.node_count),
       tor: row(s.tor, s.tor.relay_count),
       ...(s.nostr ? { nostr: { count: s.nostr.relay_count, ni: s.nostr.nakamoto_infra, hhi: s.nostr.hhi_infra } } : {}),
@@ -187,9 +221,8 @@ const hosts = buildHosts(history, (asn) => ({
 
 // Lightning (third network, since December 2026): latest snapshot that has it.
 function lightningSummary() {
-  const files = readdirSync(SNAPSHOTS_DIR).filter((f) => f.endsWith(".json")).sort().reverse();
-  for (const f of files) {
-    const l = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8")).lightning;
+  for (const day of [...allDays].reverse()) {
+    const l = day.lightning;
     if (!l) continue;
     const capTotal = Object.values(l.capacity_distribution).reduce((a, b) => a + b, 0);
     const top = Object.entries(l.asn_distribution)
@@ -197,9 +230,9 @@ function lightningSummary() {
       .slice(0, 10)
       .map(([asn, nodes]) => {
         // A provider group (e.g. Amazon) can span several ASNs; count Bitcoin and Tor on all of them.
-        const group = l.asn_groups?.[asn] ?? [asn];
-        const sum = (dist) => group.reduce((acc, a) => acc + (dist[a] ?? 0), 0);
-        const node = { b: sum(snapshot.bitcoin.asn_distribution), t: sum(snapshot.tor.asn_distribution) };
+        const companies = new Set((l.asn_groups?.[asn] ?? [asn]).map(groups.of));
+        const sum = (dist) => [...companies].reduce((acc, a) => acc + (dist[a] ?? 0), 0);
+        const node = { b: sum(snapshot.bitcoin.companies), t: sum(snapshot.tor.companies) };
         return {
           asn,
           name: l.asn_names[asn] ?? hostName(asn),
@@ -211,7 +244,7 @@ function lightningSummary() {
         };
       });
     return {
-      date: f.replace(".json", ""),
+      date: day.date,
       node_count: l.node_count,
       nakamoto_infra: l.nakamoto_infra,
       hhi_infra: l.hhi_infra,
@@ -226,19 +259,18 @@ function lightningSummary() {
 
 // Nostr relays (fourth network, since December 2026): latest snapshot that has them.
 function nostrSummary() {
-  const files = readdirSync(SNAPSHOTS_DIR).filter((f) => f.endsWith(".json")).sort().reverse();
-  for (const f of files) {
-    const n = JSON.parse(readFileSync(path.join(SNAPSHOTS_DIR, f), "utf-8")).nostr;
+  for (const day of [...allDays].reverse()) {
+    const n = day.nostr;
     if (!n) continue;
     return {
-      date: f.replace(".json", ""),
+      date: day.date,
       relay_count: n.relay_count,
       relays_listed: n.relays_listed,
       nakamoto_infra: n.nakamoto_infra,
       hhi_infra: n.hhi_infra,
-      providers: Object.keys(n.asn_distribution).length,
+      providers: Object.keys(n.companies).length,
       countries: countrySummary(n.asn_distribution, countryOf, 3),
-      top: Object.entries(n.asn_distribution)
+      top: Object.entries(n.companies)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 10)
         .map(([asn, relays]) => ({
@@ -246,12 +278,22 @@ function nostrSummary() {
           name: hostName(asn),
           relays,
           share: Math.round((relays / n.relay_count) * 1000) / 10,
-          bitcoinNodes: snapshot.bitcoin.asn_distribution[asn] ?? 0,
-          torRelays: snapshot.tor.asn_distribution[asn] ?? 0,
+          bitcoinNodes: snapshot.bitcoin.companies[asn] ?? 0,
+          torRelays: snapshot.tor.companies[asn] ?? 0,
         })),
     };
   }
   return null;
+}
+
+// Same window as the pipeline; days with carried-over node data do not count.
+for (const key of ["bitcoin", "tor"]) {
+  const window = allDays.slice(-rollingAverages.window_days).map((d) => d[key]).filter(Boolean);
+  const fresh = window.filter((e) => !e.stale_since);
+  const infra = fresh.length > 0 ? fresh : window;
+  const avg = (values) => Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 100) / 100;
+  rollingAverages[key].avg_nakamoto_infra = avg(infra.map((e) => e.nakamoto_infra));
+  rollingAverages[key].avg_hhi_infra = avg(infra.map((e) => e.hhi_infra));
 }
 
 const output = {
@@ -276,8 +318,8 @@ const output = {
   connections,
   history: history.map(({ date, bitcoin, tor }) => ({
     date,
-    bitcoin: { ...bitcoin, top: undefined, topShare: undefined, dist: undefined },
-    tor: { ...tor, top: undefined, topShare: undefined, dist: undefined },
+    bitcoin: { ...bitcoin, top: undefined, topShare: undefined, dist: undefined, raw: undefined },
+    tor: { ...tor, top: undefined, topShare: undefined, dist: undefined, raw: undefined },
   })),
   events,
   news,
@@ -293,10 +335,10 @@ const output = {
   nostr: nostrSummary(),
   countries: {
     bitcoin: {
-      ...countrySummary(([...history].reverse().find((d) => !d.bitcoin.stale) ?? history.at(-1)).bitcoin.dist, countryOf),
+      ...countrySummary(([...history].reverse().find((d) => !d.bitcoin.stale) ?? history.at(-1)).bitcoin.raw, countryOf),
       asOf: ([...history].reverse().find((d) => !d.bitcoin.stale) ?? history.at(-1)).date,
     },
-    tor: { ...countrySummary(history.at(-1).tor.dist, countryOf), asOf: history.at(-1).date },
+    tor: { ...countrySummary(history.at(-1).tor.raw, countryOf), asOf: history.at(-1).date },
   },
   rollingAverage: {
     window_days: rollingAverages.window_days,

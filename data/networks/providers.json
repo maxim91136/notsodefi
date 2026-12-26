@@ -19,8 +19,8 @@
   "AS9009": { "name": "M247 Europe SRL", "category": "Cloud/Hosting" },
   "AS60781": { "name": "LeaseWeb Netherlands B.V.", "category": "Cloud/Hosting" },
   "AS16265": { "name": "LeaseWeb Network", "category": "Cloud/Hosting" },
-  "AS201814": { "name": "LeaseWeb Deutschland GmbH", "category": "Cloud/Hosting" },
-  "AS39351": { "name": "IONOS SE", "category": "Cloud/Hosting" },
+  "AS201814": { "name": "MEVSPACE sp. z o.o.", "category": "Cloud/Hosting" },
+  "AS39351": { "name": "31173 Services AB", "category": "Cloud/Hosting" },
   "AS8560": { "name": "IONOS SE", "category": "Cloud/Hosting" },
   "AS12876": { "name": "Online S.a.s. (Scaleway)", "category": "Cloud/Hosting" },
   "AS54825": { "name": "Packet Host, Inc. (Equinix Metal)", "category": "Cloud/Hosting" },
@@ -42,5 +42,5 @@
   "AS212238": { "name": "Datacamp Limited", "category": "Cloud/Hosting" },
   "AS49981": { "name": "WorldStream B.V.", "category": "Cloud/Hosting" },
   "AS58073": { "name": "Global Layer B.V.", "category": "Cloud/Hosting" },
-  "AS395954": { "name": "QuadraNet Enterprises LLC", "category": "Cloud/Hosting" }
+  "AS395954": { "name": "Leaseweb USA, Inc.", "category": "Cloud/Hosting" }
 }

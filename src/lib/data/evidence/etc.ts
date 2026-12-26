@@ -86,14 +86,15 @@ export const etcEvidence: ProjectEvidence = {
   B2: {
     value: 4,
     kind: 'assessed',
-    asOf: '2025-12-28',
+    asOf: '2026-12-26',
     why: {
-      en: 'Few people maintain the program that almost everybody uses.',
-      de: 'Wenige Personen pflegen das Programm, das fast alle benutzen.',
+      en: 'Almost everybody runs one program, Core-Geth, kept by a few core developers. It moved to a new repository in December 2026, and since September 2026 there has been an open dispute about which release line to run.',
+      de: 'Fast alle benutzen ein Programm, Core-Geth, gepflegt von wenigen Kernentwicklern. Es zog im Dezember 2026 in ein neues Repository um, und seit September 2026 wird offen gestritten, welche Versionsreihe man nutzen soll.',
     },
     sources: [
       { label: 'ethereumclassic.com, clients', url: 'https://ethereumclassic.com/build/clients' },
-      { label: 'core-geth, earlier repository', url: 'https://github.com/etclabscore/core-geth' },
+      { label: 'Core-Geth, ETC Cooperative transition', url: 'https://docs.coregeth.com/etc-cooperative-transition/' },
+      { label: 'Classix, report on the September 2026 release', url: 'https://classix.dev/260916-rogue-core-geth-release' },
     ],
   },
   B3: {

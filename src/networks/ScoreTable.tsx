@@ -2,6 +2,7 @@
 // 7-day average beside each value and a few supporting facts underneath.
 
 import type { NetworkData, NetworkNode, Side } from "./networkData";
+import { byCompany } from "./networkData";
 import Fold from "./Fold";
 import { fmtDec, fmtInt, fmtLongDate, useLang, type Lang } from "./lang";
 import { net as netPath } from "./paths";
@@ -122,9 +123,10 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
     },
   ];
 
-  const btcTop = topHost(data.nodes, "bitcoin");
-  const torTop = topHost(data.nodes, "tor");
-  const shared = data.connections[0] ? data.nodes.find((n) => n.asn === data.connections[0]!.asn) : undefined;
+  const companies = byCompany(data.nodes);
+  const btcTop = topHost(companies, "bitcoin");
+  const torTop = topHost(companies, "tor");
+  const shared = data.connections[0] ? companies.find((n) => n.asn === data.connections[0]!.asn) : undefined;
 
   return (
     <Fold id="scores" title={de ? "Die Werte von heute: Netz-Kennzahlen" : "Today’s values: network figures"} summary={de ? `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: Hoster für die Hälfte` : `Bitcoin ${data.bitcoin.nakamoto_infra}, Tor ${data.tor.nakamoto_infra}: providers that hold half`}>
@@ -199,8 +201,8 @@ export default function ScoreTable({ data }: { data: NetworkData }) {
               </tr>
               <tr>
                 <th scope="row">{de ? "Hoster" : "Hosting providers"}</th>
-                <td className="num">{fmt(distinct(data.nodes, "bitcoin", "asn"))}</td>
-                <td className="num">{fmt(distinct(data.nodes, "tor", "asn"))}</td>
+                <td className="num">{fmt(distinct(companies, "bitcoin", "asn"))}</td>
+                <td className="num">{fmt(distinct(companies, "tor", "asn"))}</td>
               </tr>
               <tr>
                 <th scope="row">{de ? "Länder" : "Countries"}</th>

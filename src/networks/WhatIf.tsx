@@ -11,6 +11,7 @@ import { COLOR_BITCOIN, COLOR_TOR } from "./colors";
 /** Shown switched off on first load so the effect is visible at once (Hetzner). */
 const DEFAULT_OFF = "AS24940";
 import type { NetworkData, NetworkNode, Side } from "./networkData";
+import { byCompany } from "./networkData";
 import Fold from "./Fold";
 import { fmtDec, fmtInt, useLang, type Lang } from "./lang";
 import { net } from "./paths";
@@ -97,11 +98,11 @@ function outcome(nodes: NetworkNode[], side: Side, off: Set<string>): Outcome {
   };
 }
 
-function readHash(valid: Set<string>): Set<string> {
+function readHash(valid: Set<string>, companyOf: Map<string, string>): Set<string> {
   if (typeof window === "undefined") return new Set();
   const h = window.location.hash.slice(1);
   if (!h.startsWith(HASH_KEY)) return new Set();
-  return new Set(h.slice(HASH_KEY.length).split(",").filter((a) => valid.has(a)));
+  return new Set(h.slice(HASH_KEY.length).split(",").map((a) => companyOf.get(a) ?? a).filter((a) => valid.has(a)));
 }
 
 function Result({
@@ -180,22 +181,23 @@ export default function WhatIf({ data }: { data: NetworkData }) {
   const pct = (n: number) => `${fmtDec(n, lang, n < 10 ? 1 : 0)}${de ? "\u00a0%" : "%"}`;
   // A shared link may name a provider outside the top list (e.g. from a provider page): add it as an extra button.
   const [extra, setExtra] = useState<string[]>([]);
+  const companies = useMemo(() => byCompany(data.nodes), [data]);
   const choices = useMemo(() => {
     const bt = data.bitcoin.resolved_count ?? data.bitcoin.node_count;
     const tt = data.tor.relay_count;
-    const top = [...data.nodes]
+    const top = [...companies]
       .map((n) => ({ node: n, weight: n.bitcoinCount / bt + n.torCount / tt }))
       .sort((a, b) => b.weight - a.weight)
       .slice(0, CHOICES)
       .map((c) => c.node);
     const more = extra
       .filter((a) => !top.some((n) => n.asn === a))
-      .map((a) => data.nodes.find((n) => n.asn === a))
+      .map((a) => companies.find((n) => n.asn === a))
       .filter((n): n is NetworkNode => Boolean(n));
     return [...top, ...more];
-  }, [data, extra]);
+  }, [data, companies, extra]);
 
-  const known = useMemo(() => new Set(data.nodes.map((n) => n.asn)), [data]);
+  const known = useMemo(() => new Set(companies.map((n) => n.asn)), [companies]);
   const valid = known;
   const [off, setOff] = useState<Set<string>>(new Set());
   const [copied, setCopied] = useState(false);
@@ -205,7 +207,7 @@ export default function WhatIf({ data }: { data: NetworkData }) {
   }, []);
 
   useEffect(() => {
-    const fromHash = readHash(valid);
+    const fromHash = readHash(valid, new Map(data.nodes.map((n) => [n.asn, n.company ?? n.asn])));
     if (fromHash.size > 0) {
       setExtra([...fromHash]);
       setOff(fromHash);
@@ -213,7 +215,7 @@ export default function WhatIf({ data }: { data: NetworkData }) {
     } else if (valid.has(DEFAULT_OFF)) {
       setOff(new Set([DEFAULT_OFF]));
     }
-  }, [valid]);
+  }, [valid, data]);
 
   const update = (next: Set<string>) => {
     setOff(next);
@@ -229,8 +231,8 @@ export default function WhatIf({ data }: { data: NetworkData }) {
     update(next);
   };
 
-  const btc = outcome(data.nodes, "bitcoin", off);
-  const tor = outcome(data.nodes, "tor", off);
+  const btc = outcome(companies, "bitcoin", off);
+  const tor = outcome(companies, "tor", off);
   const unresolved = data.bitcoin.node_count - btc.total;
 
   const share = async () => {

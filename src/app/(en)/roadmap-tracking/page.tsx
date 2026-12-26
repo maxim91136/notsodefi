@@ -36,8 +36,9 @@ const promisesData: PromiseEntry[] = [
     project: 'Monero',
     id: 'monero',
     symbol: 'XMR',
-    de: { promise: 'Privates, dezentrales Geld', currentState: 'Eingelöst. Keine Firma und keine Stiftung; bezahlt wird die Arbeit aus öffentlichen Spenden.' },
-    promise: 'Private, decentralized money',
+    de: { promise: 'Private, dezentrale Kryptowährung', currentState: 'Eingelöst. Keine Firma und keine Stiftung; bezahlt wird die Arbeit aus öffentlichen Spenden.' },
+    promise: 'Private, decentralized cryptocurrency',
+    source: 'https://www.getmonero.org/',
     date: '2014',
     currentState: 'Delivered. No company and no foundation; work is paid through public donations.',
     verdict: 'delivered',
@@ -46,8 +47,9 @@ const promisesData: PromiseEntry[] = [
     project: 'Litecoin',
     id: 'litecoin',
     symbol: 'LTC',
-    de: { promise: 'Leichtgewichtige Alternative zu Bitcoin', currentState: 'Kein Premine. Keine Firma ist Eigentümer des Netzes; die Litecoin Foundation unterstützt es, hat aber keine Macht über das Protokoll.' },
-    promise: 'Lightweight Bitcoin alternative',
+    de: { promise: 'Eine leichtere Version von Bitcoin', currentState: 'Kein Premine. Keine Firma ist Eigentümer des Netzes; die Litecoin Foundation unterstützt es, hat aber keine Macht über das Protokoll.' },
+    promise: 'A lite version of Bitcoin',
+    source: 'https://bitcointalk.org/index.php?topic=47417.0',
     date: '2011',
     currentState: 'No premine. No company owns the network; the Litecoin Foundation supports it but has no power over the protocol.',
     verdict: 'delivered',
@@ -56,8 +58,9 @@ const promisesData: PromiseEntry[] = [
     project: 'Dogecoin',
     id: 'dogecoin',
     symbol: 'DOGE',
-    de: { promise: 'Eine unterhaltsame, von der Community getragene Kryptowährung', currentState: 'Kein Premine. Die Gründer gingen früh, keine Firma ist Eigentümer des Netzes; die Dogecoin Foundation unterstützt es, betreibt es aber nicht.' },
-    promise: 'Fun, community-driven cryptocurrency',
+    de: { promise: 'Eine Währung des Volkes, für das Volk', currentState: 'Kein Premine. Die Gründer gingen früh, keine Firma ist Eigentümer des Netzes; die Dogecoin Foundation unterstützt es, betreibt es aber nicht.' },
+    promise: 'A currency of the people, for the people',
+    source: 'https://dogecoin.com/dogepedia/articles/what-is-dogecoin/',
     date: '2013',
     currentState: 'No premine. The founders left early and no company owns the network; the Dogecoin Foundation supports it but does not run it.',
     verdict: 'delivered',
@@ -66,8 +69,9 @@ const promisesData: PromiseEntry[] = [
     project: 'Bitcoin Cash',
     id: 'bitcoincash',
     symbol: 'BCH',
-    de: { promise: 'Elektronisches Bargeld von Teilnehmer zu Teilnehmer', currentState: 'Übernahm 2017 den Kontostand von Bitcoin. Mehrere unabhängige Teams, keines hat das Sagen.' },
-    promise: 'Peer-to-peer electronic cash',
+    de: { promise: 'Besseres Geld für die Welt', currentState: 'Übernahm 2017 den Kontostand von Bitcoin. Mehrere unabhängige Teams, keines hat das Sagen.' },
+    promise: 'Better money for the world',
+    source: 'https://bitcoincash.org/',
     date: '2017',
     currentState: 'Took over Bitcoin’s ledger in 2017. Several independent teams, none in charge.',
     verdict: 'delivered',
@@ -87,8 +91,9 @@ const promisesData: PromiseEntry[] = [
     project: 'Ethereum Classic',
     id: 'etc',
     symbol: 'ETC',
-    de: { promise: 'Unveränderliche Fortsetzung von Ethereum', currentState: 'Führt die ursprüngliche Chain nach dem DAO-Fork weiter. Mehrere kleine Organisationen unterstützen das Netz, keine hat das Sagen.' },
-    promise: 'Immutable Ethereum continuation',
+    de: { promise: 'Die ursprüngliche Ethereum-Chain, weitergeführt', currentState: 'Führt die ursprüngliche Chain nach dem DAO-Fork weiter. Mehrere kleine Organisationen unterstützen das Netz, keine hat das Sagen.' },
+    promise: 'The original Ethereum chain, continued',
+    source: 'https://ethereumclassic.org/why-classic/genesis',
     date: '2016',
     currentState: 'Continues the original chain after the DAO fork. Several small organizations support the network, none of them is in charge.',
     verdict: 'delivered',
@@ -98,7 +103,8 @@ const promisesData: PromiseEntry[] = [
     id: 'ethereum',
     symbol: 'ETH',
     de: { promise: 'Weltcomputer', currentState: 'Nicht bewertet. Die Ethereum Foundation finanziert Forschung und stimmt Upgrades ab; nach eigener Aussage ist sie weder Eigentümer noch Herrscher und kann Protokolländerungen nicht erzwingen.' },
-    promise: 'World computer',
+    promise: 'The World Computer',
+    source: 'https://ethereum.org/foundation/mandate/',
     date: '2015',
     currentState: 'Not rated. The Ethereum Foundation funds research and coordinates upgrades; by its own account it is neither owner nor ruler and cannot force protocol changes.',
     verdict: 'unrated',
@@ -189,7 +195,7 @@ export default function BrokenPromisesPage() {
 
       <h1 className="text-3xl font-bold mb-2">{de ? 'Roadmap-Verfolgung' : 'Roadmap Tracking'}</h1>
       <p className="text-gray-400 mb-4">
-        {de ? 'Angekündigte Roadmaps zur Dezentralisierung im Vergleich mit dem heute beobachtbaren Stand.' : 'Comparing stated decentralization roadmaps against current observable status.'}
+        {de ? 'Womit jedes Netz angetreten ist, mit Quelle, und wie es heute steht.' : 'What each network set out to be, with its source, and how it stands today.'}
       </p>
 
       <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4 mb-8">
