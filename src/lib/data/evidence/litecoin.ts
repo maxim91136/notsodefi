@@ -102,7 +102,16 @@ export const litecoinEvidence: ProjectEvidence = {
     ],
   },
   B4: noTreasury('2025-12-24'),
-  B5: powNoHalt('2025-12-24'),
+  B5: {
+    ...powNoHalt('2026-12-26'),
+    why: {
+      en: 'Proof of work without admin keys or a pause function; no single party can stop the network. In March 2026, after a flaw in MWEB had been used to create about 85,000 LTC, developers and mining pools froze the attacker’s coins. One output remains frozen for good. The effect of this on the score is under review.',
+      de: 'Proof of Work ohne Admin-Schlüssel und ohne Pausenfunktion; niemand kann das Netz allein anhalten. Im März 2026, nachdem durch einen Fehler in MWEB rund 85.000 LTC erzeugt worden waren, sperrten Entwickler und Mining-Pools die Coins des Angreifers. Ein Ausgang bleibt dauerhaft gesperrt. Wie sich das auf die Note auswirkt, wird geprüft.',
+    },
+    sources: [
+      { label: 'litecoin.com, MWEB incident report', url: 'https://litecoin.com/news/litecoin-mweb-security-incident-postmortem' },
+    ],
+  },
   B6: {
     value: 1,
     kind: 'assessed',
