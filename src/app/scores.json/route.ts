@@ -1,9 +1,17 @@
 import { projects } from '@/lib/data/projects';
 import { basisOf, evidenceFor, MODEL_VERSION } from '@/lib/data/evidence';
-import { ratings } from '@/lib/data/ranges';
-import { RUNS, SEED } from '@/lib/framework/range';
+import { inputOf, ratings } from '@/lib/data/ranges';
+import { ALTERNATIVES, RUNS, SEED, SETTINGS } from '@/lib/framework/range';
+import { getAllCriteria } from '@/lib/framework';
+import type { ScoreMapping } from '@/lib/framework';
 
 export const dynamic = 'force-static';
+
+/** Points at the start and at the end of a band. A band without an upper end has one number. */
+function pointsOf({ max, score }: ScoreMapping): [number, number] {
+  if (!Array.isArray(score)) return [score, score];
+  return Number.isFinite(max) ? score : [score[0], score[0]];
+}
 
 // Public, read-only list of the current scores (static file /scores.json), for readers, bots and dashboards.
 export function GET() {
@@ -12,11 +20,28 @@ export function GET() {
     note: 'Educational data, not financial advice. Scores are 0-10 and given as a range (5th to 95th percentile); a project with an active admin kill switch is capped at 1.0. Method: https://notsodefi.com/methodology',
     modelVersion: MODEL_VERSION,
     range: { runs: RUNS, seed: SEED },
+    recalculate: 'https://notsodefi.com/recompute.mjs',
+    // Everything needed to get the ranges below from the criterion values: points per value, then the settings of the runs.
+    rules: {
+      runs: RUNS,
+      seed: SEED,
+      ...SETTINGS,
+      alternatives: ALTERNATIVES,
+      criteria: getAllCriteria().map((c) => ({
+        id: c.id,
+        category: c.category,
+        name: c.name,
+        bands: [...c.mappings]
+          .sort((a, b) => a.min - b.min)
+          .map((m) => ({ from: m.min, below: Number.isFinite(m.max) ? m.max : null, points: pointsOf(m) })),
+      })),
+    },
     projects: projects.map((p) => ({
       id: p.id,
       name: p.name,
       symbol: p.symbol,
       range: { low: ratings()[p.id].low, high: ratings()[p.id].high },
+      b5Recent: inputOf(p).b5Recent,
       chainScore: p.scores.chainScore,
       controlScore: p.scores.controlScore,
       fairnessScore: p.scores.fairnessScore,

@@ -4,6 +4,12 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- B6: the launch of a network is not a rule change. The 2017 split that created Bitcoin Cash no longer counts (B6 3.5 → 4.0).
+
+### Added
+- Recalculate every score: the points for every value on the methodology page, all settings in scores.json, and recompute.mjs, which rebuilds every range without any code of the site.
+
 ### Fixed
 - Critical read of all pages: provider links, outdated or unsupported sentences, leftover ranking wording, EN/DE mismatches. No score changes.
 

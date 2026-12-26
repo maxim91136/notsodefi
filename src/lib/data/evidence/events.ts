@@ -17,6 +17,8 @@
  *       introduced, chain split in a dispute. One incident counts once, repairs count.
  *   (2) planned hard forks per five years: how often everyone had to switch.
  * Balances count in B5 only, so no event is punished twice.
+ * The launch of a network is not a rule change: the split that created Bitcoin Cash is its start and does
+ * not count. Years and hard forks are counted from the start.
  */
 import type { Evidence, EvidenceSource } from './types';
 
@@ -94,7 +96,7 @@ export const B6_RECORD: Record<string, Upgrades> = {
   },
   bitcoincash: {
     since: '2017-08-01', hardForks: 13,
-    interventions: [iv('split 08/2017', 'Spaltung 08/2017'), iv('split 11/2018', 'Spaltung 11/2018'), iv('split 11/2020', 'Spaltung 11/2020')],
+    interventions: [iv('split 11/2018', 'Spaltung 11/2018'), iv('split 11/2020', 'Spaltung 11/2020')],
     sources: [src('Bitcoin Cash Node chain parameters', 'https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp')],
   },
   monero: {

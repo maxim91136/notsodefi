@@ -32,6 +32,16 @@ export const ALTERNATIVES: Record<string, Record<string, number[]>> = {
   ethereum: { C2: [10, 5, 20] },
 };
 
+/** The settings of a run, as published in /scores.json so that anyone can recalculate. */
+export const SETTINGS = {
+  weights: { chain: [0.3, 0.5], control: [0.3, 0.5], fairness: [0.1, 0.3] },
+  exponent: [0.7, 1.4],
+  judgements: ['B1', 'B2', 'B3'],
+  judgementShift: 1,
+  recentShare: 0.5,
+  percentiles: [0.05, 0.95],
+} as const;
+
 export interface RangeInput {
   id: string;
   values: Record<string, number | null | undefined>;
@@ -63,7 +73,7 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-const JITTER = ['B1', 'B2', 'B3'];
+const JITTER: readonly string[] = SETTINGS.judgements;
 const CATEGORY = ['chain', 'control', 'fairness'] as const;
 
 /** All totals of one network, one per run (not rounded). */
@@ -80,10 +90,11 @@ export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS, weig
   });
 
   for (let r = 0; r < runs; r++) {
-    const drawn = { chain: 0.3 + 0.2 * shared(), control: 0.3 + 0.2 * shared(), fairness: 0.1 + 0.2 * shared() };
+    const between = ([low, high]: readonly [number, number]) => low + (high - low) * shared();
+    const drawn = { chain: between(SETTINGS.weights.chain), control: between(SETTINGS.weights.control), fairness: between(SETTINGS.weights.fairness) };
     const w = weights ?? drawn;
-    const k = criteria.map(() => 0.7 + 0.7 * shared());
-    const recent = shared() < 0.5;
+    const k = criteria.map(() => between(SETTINGS.exponent));
+    const recent = shared() < SETTINGS.recentShare;
 
     const sum = { chain: 0, control: 0, fairness: 0 };
     const count = { chain: 0, control: 0, fairness: 0 };
@@ -92,7 +103,7 @@ export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS, weig
     criteria.forEach((c, i) => {
       let score = fixed[i];
       if (JITTER.includes(c.id)) {
-        const move = own() * 2 - 1;
+        const move = (own() * 2 - 1) * SETTINGS.judgementShift;
         const v = values[c.id];
         if (v !== null && v !== undefined) score = getScoreFromMapping(Math.min(10, Math.max(0, v + move)), c.mappings);
       }
@@ -121,7 +132,7 @@ export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS, weig
 export function rangeOfRuns(runs: Float64Array): Range {
   const sorted = Float64Array.from(runs).sort();
   const at = (p: number) => Math.round(sorted[Math.floor(p * (sorted.length - 1))] * 10) / 10;
-  return { low: at(0.05), high: at(0.95) };
+  return { low: at(SETTINGS.percentiles[0]), high: at(SETTINGS.percentiles[1]) };
 }
 
 /** Share of runs in which a scores higher than b. */
