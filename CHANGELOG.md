@@ -4,6 +4,13 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-26
+
+### Changed
+- Model 1.0 (in progress, not frozen): the Dreier DeFi Score is given as a range from 20,000 runs with a fixed start value, shown as bars on one scale, without places in a ranking. Home, project pages, finder, failure points, calculator, AI prompt, badge and scores.json follow. scores.json replaces `totalScore` with `range`.
+- B5 is now "Interventions in balances and chain" and B6 "Forced upgrades", both calculated from dated events with sources.
+- Every value is marked as measured, documented or judgement.
+
 ### Fixed
 - Litecoin, B5: the reason now names the freeze of an attacker’s coins in March 2026. Score unchanged, under review.
 - Methodology: validator concentration is assessed in A1 and A2, not in B1 and B3.
