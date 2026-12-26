@@ -7,6 +7,7 @@ import { useLang } from '@/components/layout/LangProvider';
 import { localePath, type Lang } from '@/lib/i18n';
 import { ratings } from '@/lib/data/ranges';
 import { fmtRange, mid } from '@/lib/range-format';
+import { ModelStatus } from '@/components/scores/ModelStatus';
 import type { Rated } from '@/lib/framework/range';
 
 const DE: Record<string, string> = {
@@ -177,6 +178,7 @@ export default function SPOFPage() {
     <div className="container mx-auto px-4 py-8 max-w-6xl">
 
       <h1 className="text-3xl font-bold mb-2">{de ? 'Analyse einzelner Ausfallpunkte' : 'Single Point of Failure Analysis'}</h1>
+      <ModelStatus lang={lang} className="mb-4" />
       <p className="text-gray-400 mb-4">
         {de ? 'Hängt ein Netz an einer einzelnen Person, Firma oder Stelle? Was passiert, wenn sie wegfällt?' : 'Does a network depend on a single person, company or body? What happens if that one is gone?'}
       </p>

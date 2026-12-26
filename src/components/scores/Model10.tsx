@@ -21,7 +21,6 @@ export function Model10({ lang }: { lang: Lang }) {
     <section aria-labelledby="model10" className="mb-10 space-y-5 text-white/80">
       <div>
         <h2 id="model10" className="text-[clamp(1.9rem,3.2vw,2.8rem)] leading-tight text-white">{t('Model 1.0: a range instead of one number', 'Modell 1.0: eine Spanne statt einer Zahl')}</h2>
-        <p className="mt-1 text-sm text-white/55">{t('Draft as of 26 December 2026, not yet frozen.', 'Entwurf, Stand 26. Dezember 2026, noch nicht eingefroren.')}</p>
       </div>
       <p>
         {t(

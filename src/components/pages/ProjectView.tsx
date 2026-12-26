@@ -12,6 +12,7 @@ import { answerSentence, projectJsonLd } from '@/lib/answer';
 import { localePath, fmt1, type Lang } from '@/lib/i18n';
 import { ratings } from '@/lib/data/ranges';
 import { fmtRange, mid } from '@/lib/range-format';
+import { ModelStatus } from '@/components/scores/ModelStatus';
 import { RangeChart } from '@/components/scores/RangeChart';
 import { localizeProject } from '@/lib/i18n/de-projects';
 
@@ -70,6 +71,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
               arcColor={scoreGlow(mid(range))}
               className="mt-3 max-w-[300px] mx-auto"
             />
+            <ModelStatus lang={lang} className="mt-3 text-center" />
             <p className="mt-3 font-mono text-xs text-white/50">
               {de ? 'Spanne aus 20.000 Durchläufen mit festem Startwert. ' : 'Range from 20,000 runs with a fixed start value. '}
               <a href={localePath(lang, '/methodology')} className="text-blue-400 hover:text-blue-300 underline">{de ? 'Rechenweg' : 'How it is calculated'}</a>

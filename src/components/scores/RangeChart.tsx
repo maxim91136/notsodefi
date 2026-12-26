@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { byRange, lead } from '@/lib/data/ranges';
+import { ModelStatus } from './ModelStatus';
 import { fmtRange } from '@/lib/range-format';
 import { localePath, type Lang } from '@/lib/i18n';
 
@@ -22,6 +23,7 @@ export function RangeChart({ lang, highlight }: { lang: Lang; highlight?: string
   const de = lang === 'de';
   return (
     <figure className="m-0">
+      <ModelStatus lang={lang} className="mb-3" />
       <ul className="wide-list space-y-1.5">
         {byRange().map((p) => {
           const on = !highlight || highlight === p.id;

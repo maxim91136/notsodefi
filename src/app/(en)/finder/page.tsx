@@ -8,6 +8,7 @@ import { useLang } from '@/components/layout/LangProvider';
 import { localePath } from '@/lib/i18n';
 import { rangesForWeights, ratings } from '@/lib/data/ranges';
 import { fmtRange, mid } from '@/lib/range-format';
+import { ModelStatus } from '@/components/scores/ModelStatus';
 import { DEFAULT_WEIGHTS, PRESETS, normalizeWeights, isOfficial, type Weights } from '@/lib/finder';
 
 const SLIDERS: { key: keyof Weights; label: string; hint: string; labelDe: string; hintDe: string; color: string }[] = [
@@ -40,6 +41,8 @@ export default function FinderPage() {
           ? 'Welches Projekt passt zu dem, was dir wichtig ist? Bewege die Regler, und die Spannen verschieben sich. Das ist deine persönliche Sicht auf dieselben Kriterien. Der offizielle Dreier-DeFi-Score und seine Gewichte bleiben auf den Projektseiten unverändert. Keine Anlageberatung.'
           : 'Which project fits what you care about? Move the sliders and the ranges shift. This is your personal view of the same criteria. The official Dreier DeFi Score and its weights stay as they are on the project pages. Not financial advice.'}
       </p>
+
+      <ModelStatus lang={lang} className="mb-6" />
 
       <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label={de ? 'Voreinstellungen' : 'Presets'}>
         {PRESETS.map((p) => (
