@@ -5,6 +5,7 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Fixed
+- Litecoin, B5: the reason now names the freeze of an attacker’s coins in March 2026. Score unchanged, under review.
 - Methodology: validator concentration is assessed in A1 and A2, not in B1 and B3.
 - Data pipeline details on phones: long source names wrap, the time stays inside the card.
 
