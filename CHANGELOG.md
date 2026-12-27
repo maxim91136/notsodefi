@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Added
+- Page “Objections and answers” (/objections, EN and DE) with the strongest objections to the approach and to model 1.1, and a short note on top of the start page: without a scale there is no answer to “how decentralized?”. No rule or score changes.
+
 ### Fixed
 - Calculator: the unchanged values of a rated network are now shown as what they are, the rating by NotSoDeFi. Changed values are “your variant”, own values for a rated network “your estimate”, both with the NotSoDeFi rating next to them. Results for any other coin stay the reader's own. The AI prompt for a rated network links the rating without giving the number. Changing one value of a rated network no longer drops the second readings of the others. No rule or score changes.
 
