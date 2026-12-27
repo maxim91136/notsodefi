@@ -73,6 +73,10 @@ export function Model10({ lang }: { lang: Lang }) {
           </tbody>
         </table>
       </div>
+      <p className="text-sm text-white/65">
+        {t('All inputs of model 1.0 as published on 27 December 2026 stay readable and can be recalculated: ', 'Alle Eingangswerte von Modell 1.0, Stand 27. Dezember 2026, bleiben einsehbar und nachrechenbar: ')}
+        <a className={link} href="/scores-1.0.json">scores-1.0.json</a>.
+      </p>
       <p>{t('The result, said openly: 1.1 does not tell the networks apart any better than 1.0. The ranges of networks with unknown providers become a little wider, which shows the uncertainty that was there before. Ethereum’s range moves up by 0.1 to 0.3, because counting the whole stake favours it. Only Bitcoin Cash and Kaspa swap places by the middle of their ranges, and those overlap.', 'Das Ergebnis, offen gesagt: 1.1 trennt die Netze nicht besser als 1.0. Bei Netzen mit unbekannten Anbietern werden die Spannen etwas breiter und zeigen damit die Unsicherheit, die vorher schon da war. Die Spanne von Ethereum rückt um 0,1 bis 0,3 nach oben, weil die Zählung am gesamten Stake ihm nützt. Nur Bitcoin Cash und Kaspa tauschen nach der Spannenmitte die Plätze, und deren Spannen überlappen.')}</p>
 
       <h3 className="pt-2 text-xl text-white">{t('How the range is calculated', 'So wird die Spanne gerechnet')}</h3>
