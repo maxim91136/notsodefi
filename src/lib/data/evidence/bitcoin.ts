@@ -78,13 +78,14 @@ export const bitcoinEvidence: ProjectEvidence = {
   B2: {
     value: 4,
     kind: 'assessed',
-    asOf: '2026-12-22',
+    asOf: '2026-12-27',
     why: {
-      en: 'Only six people can merge code into Bitcoin Core (since January 2026), the program behind more than 90% of the nodes. The circle is small.',
-      de: 'Nur sechs Personen dürfen Code in Bitcoin Core übernehmen (seit Januar 2026), dem Programm hinter mehr als 90 % der Nodes. Der Kreis ist klein.',
+      en: 'Only a handful of people can merge code into Bitcoin Core, the program behind more than 90% of the nodes: six in January 2026, one of them stepped down in February. The circle is small.',
+      de: 'Nur eine Handvoll Personen darf Code in Bitcoin Core übernehmen, dem Programm hinter mehr als 90 % der Nodes: sechs im Januar 2026, eine davon trat im Februar zurück. Der Kreis ist klein.',
     },
     sources: [
       { label: 'Bitcoin++ Insider, new maintainer', url: 'https://insider.btcpp.dev/p/bitcoin-core-adds-new-maintainer' },
+      { label: 'DL News, maintainer steps down, Feb 2026', url: 'https://www.dlnews.com/articles/people-culture/gloria-zhao-steps-down-as-bitcoin-core-maintainer/' },
       { label: 'Bitcoin Core repository', url: 'https://github.com/bitcoin/bitcoin' },
     ],
   },
