@@ -811,7 +811,7 @@
           "basis": "measured",
           "asOf": "2026-11-06",
           "secondary": true,
-          "reason": "Staking operators that together hold more than half of the attributed stake: Lido 21.8%, Binance 7.4%, ether.fi 4.0%. For 39.1% of the stake no operator is known; these shares are left out. Lido itself spreads its stake over many operators.",
+          "reason": "Staking operators that together hold more than half of the attributed stake: Lido 21.8%, Binance 7.4%, ether.fi 4.0% (shares of the whole stake; of the attributed part together 55%). For 39.1% of the stake no operator is known; these shares are left out. Lido itself spreads its stake over many operators.",
           "sources": [
             "https://katemgrey.substack.com/p/who-stakes-ethereum"
           ]
@@ -1187,7 +1187,7 @@
           "basis": "measured",
           "asOf": "2026-12-22",
           "secondary": true,
-          "reason": "Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8%. 18.2% come from other or solo miners and are left out.",
+          "reason": "Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8% (shares of the whole network; of the attributed part together 61%). 18.2% come from other or solo miners and are left out.",
           "sources": [
             "https://xmrlist.com/tools/mining-pools"
           ]
@@ -1797,7 +1797,7 @@
           "basis": "measured",
           "asOf": "2025-01",
           "secondary": false,
-          "reason": "Active nodes in January 2025. A newer count was not found.",
+          "reason": "Active nodes in January 2025. A newer count was not found, and the source site did not answer on 27 December 2026.",
           "sources": [
             "https://kaspanodes.com"
           ]
@@ -1887,7 +1887,7 @@
           "basis": "judgement",
           "asOf": "2026-12-26",
           "secondary": false,
-          "reason": "No premine. DAGlabs, funded by investors, mined about 3% after the start with more computing power than others had. This head start is rated like an allocation in advance; by the plain share it would be 3. The founder said himself that Kaspa does not claim to be a fair launch. The same post announced a sale of rights to future coins before the start; An article published under Kaspa’s name and a Blockworks report state that there was no pre-sale; this is not independently verified.",
+          "reason": "No premine. DAGlabs, funded by investors, mined about 3% after the start with more computing power than others had. This head start is rated like an allocation in advance; by the plain share it would be 3. The founder said himself that Kaspa does not claim to be a fair launch. The same post announced a sale of rights to future coins before the start; an article published under Kaspa’s name and a Blockworks report state that there was no pre-sale; this is not independently verified.",
           "sources": [
             "https://medium.com/kaspa-currency/kaspas-fair-launch-7a6138446621",
             "https://app.blockworks.com/projects/kaspa/disclosures",
