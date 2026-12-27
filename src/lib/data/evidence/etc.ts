@@ -91,8 +91,8 @@ export const etcEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-26',
     why: {
-      en: 'No single owner of the brand is known, websites and wallets are independent.',
-      de: 'Ein einzelner Eigentümer der Marke ist nicht bekannt, Webseiten und Wallets sind unabhängig.',
+      en: 'No registered trademark claimed for the network was found. Who runs the main site is not documented here, which costs one point.',
+      de: 'Eine eingetragene Marke, die jemand für das Netz beansprucht, wurde nicht gefunden. Wer die Hauptseite betreibt, ist hier nicht belegt; das kostet einen Punkt.',
     },
     sources: [
       { label: 'ethereumclassic.org', url: 'https://ethereumclassic.org' },
