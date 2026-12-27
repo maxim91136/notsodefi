@@ -20,3 +20,11 @@ test('leaving out one criterion moves a range end by at most the stated number',
   }
   assert.equal(Math.round(max * 10) / 10, stated);
 });
+
+test('the shared links of the objections stay as they are', () => {
+  const src = readFileSync(new URL('../src/components/pages/ObjectionsView.tsx', import.meta.url), 'utf8');
+  assert.deepEqual([...src.matchAll(/^      id: '([a-z0-9-]+)',$/gm)].map((m) => m[1]), [
+    'one-quantity', 'measure-only', 'weights', 'precision',
+    'selection', 'one-rater', 'not-uncertainty', 'missing', 'a1-a2', 'rule-changes', 'pow-pos', 'data', 'author', 'review',
+  ]);
+});
