@@ -2,7 +2,9 @@
 import Link from 'next/link';
 import { localePath, type Lang } from '@/lib/i18n';
 import { CopyLink } from '@/components/ui/CopyLink';
-import { RUNS } from '@/lib/framework/range';
+import { CLEAR, RUNS, share, simulate } from '@/lib/framework/range';
+import { projects } from '@/lib/data/projects';
+import { inputOf } from '@/lib/data/ranges';
 import { maxTotal } from '@/lib/framework/maximum';
 
 /** Largest move of a range end when one criterion is left out (checked in tests/objections.test.mjs). */
@@ -28,10 +30,23 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
   );
   const own = (path: string, label: string) => <Link className={link} href={href(path)}>{label}</Link>;
 
+  // In how many pairs of networks one is ahead of the other in at least 95% of the runs.
+  const runs = projects.map((p) => simulate(inputOf(p)));
+  let pairs = 0;
+  let clearPairs = 0;
+  for (let i = 0; i < runs.length; i++) {
+    for (let j = i + 1; j < runs.length; j++) {
+      const ahead = share(runs[i], runs[j]);
+      pairs += 1;
+      if (ahead >= CLEAR || ahead <= 1 - CLEAR) clearPairs += 1;
+    }
+  }
+  const pct = `${CLEAR * 100}${de ? ' %' : '%'}`;
+
   const approach: Objection[] = [
     {
       id: 'one-quantity',
-      q: t('“Temperature is one quantity. Decentralization is many things.”', '„Temperatur ist eine Größe. Dezentralisierung besteht aus vielen.“'),
+      q: t('“Your temperature comparison does not work: decentralization is not just one thing.”', '„Euer Temperatur-Vergleich hinkt: Dezentralisierung ist nicht nur eine Sache.“'),
       a: (
         <>
           <p>{t('All 14 criteria stay visible one by one, with three partial scores next to the total. Nothing disappears inside one number.', 'Alle 14 Kriterien bleiben einzeln sichtbar, dazu drei Teilwerte neben der Gesamtnote. Nichts verschwindet in einer Zahl.')}</p>
@@ -46,7 +61,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     },
     {
       id: 'measure-only',
-      q: t('“Measure, but do not rate. A score can be attacked.”', '„Messen ja, bewerten nein. Ein Score ist angreifbar.“'),
+      q: t('“Measure all you like, but you have no business grading it.”', '„Messen ja, aber benoten dürft ihr das nicht.“'),
       a: <p>{t('A coefficient is a score too. Even for the Nakamoto coefficient somebody sets the threshold: more than one third or more than half. With the same data, that choice changes the number. A score states its judgement, so it can be checked and corrected.', 'Ein Koeffizient ist auch ein Score. Schon beim Nakamoto-Koeffizienten legt jemand die Schwelle fest: mehr als ein Drittel oder mehr als die Hälfte. Bei gleichen Daten ändert diese Wahl die Zahl. Ein Score nennt seine Wertung, deshalb lässt er sich prüfen und korrigieren.')}</p>,
       open: t('A score can be attacked, because it claims something.', 'Ein Score ist angreifbar, weil er etwas behauptet.'),
     },
@@ -67,7 +82,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     },
     {
       id: 'precision',
-      q: t('“A number pretends to be more exact than the matter is.”', '„Eine Zahl täuscht eine Genauigkeit vor, die es nicht gibt.“'),
+      q: t('“Your numbers pretend to be more exact than they are.”', '„Eure Zahlen tun genauer, als sie sind.“'),
       a: <p>{t('That is why there is no single number here: every network gets a range and no place in a ranking.', 'Deshalb steht hier keine einzelne Zahl: Jedes Netz bekommt eine Spanne und keinen Platz in einer Rangliste.')}</p>,
       open: t('For a single number with a decimal the objection is right. The range, too, is the result of a model, not a reading from nature.', 'Für eine einzelne Kommazahl stimmt der Einwand. Auch die Spanne ist das Ergebnis eines Modells, kein Messwert aus der Natur.'),
     },
@@ -75,11 +90,17 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
 
   const model: Objection[] = [
     {
+      id: 'overlap',
+      q: t('“The ranges overlap. So the model says nothing.”', '„Die Spannen überlappen sich. Dann sagt das Modell nichts.“'),
+      a: <p>{t(`The overlap is a result. In ${clearPairs} of ${pairs} pairs one network is ahead of the other in at least ${pct} of the ${num(RUNS)} runs. In the remaining ${pairs - clearPairs} it is not, and the site says so instead of claiming an order.`, `Die Überlappung ist ein Ergebnis. In ${clearPairs} von ${pairs} Paaren liegt ein Netz in mindestens ${pct} der ${num(RUNS)} Durchläufe vor dem anderen. In den übrigen ${pairs - clearPairs} nicht, und das steht da, statt eine Reihenfolge zu behaupten.`)}</p>,
+      open: t('Where two networks cannot be told apart, the model gives no order for them.', 'Wo sich zwei Netze nicht trennen lassen, liefert das Modell für sie keine Reihenfolge.'),
+    },
+    {
       id: 'ten',
-      q: t('“Can a network get a 10 at all?”', '„Kann ein Netz überhaupt eine 10 bekommen?“'),
+      q: t('“No network can reach a 10. Then the scale is wrong.”', '„Eine 10 kann kein Netz erreichen. Dann stimmt die Skala nicht.“'),
       a: (
         <p>
-          {t(`No. The human factor is always there: people write the code and merge it. The 10 is the upper end of the scale, much as absolute zero is the lower end of temperature: never reached, and yet part of the scale. With every criterion known, the rules allow at most ${num(Math.round(maxTotal() * 10) / 10)}. `, `Nein. Der Faktor Mensch ist immer dabei: Menschen schreiben den Code und übernehmen ihn. Die 10 ist das obere Ende der Skala, so wie der absolute Nullpunkt das untere Ende der Temperatur ist: nie erreicht, und doch Teil der Skala. Sind alle Kriterien bekannt, lassen die Regeln höchstens ${num(Math.round(maxTotal() * 10) / 10)} zu. `)}
+          {t(`The 10 is the upper end of the scale, much as absolute zero is the lower end of temperature: never reached, and yet part of the scale. No network gets there, because the human factor is always there: people write the code and merge it. With every criterion known, the rules allow at most ${num(Math.round(maxTotal() * 10) / 10)}. `, `Die 10 ist das obere Ende der Skala, so wie der absolute Nullpunkt das untere Ende der Temperatur ist: nie erreicht, und doch Teil der Skala. Kein Netz kommt dorthin, weil der Faktor Mensch immer dabei ist: Menschen schreiben den Code und übernehmen ihn. Sind alle Kriterien bekannt, lassen die Regeln höchstens ${num(Math.round(maxTotal() * 10) / 10)} zu. `)}
           {own('/methodology#ten', t('How this is calculated', 'So ist das gerechnet'))}
         </p>
       ),
@@ -100,11 +121,22 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       open: t(`The ${num(RUNS)} runs vary weights, scales and judgements, not the choice of criteria. Leaving out a single criterion moves an end of a range by up to ${num(LEFT_OUT)} points.`, `Die ${num(RUNS)} Durchläufe verändern Gewichte, Stufen und Einschätzungen, nicht die Auswahl der Kriterien. Lässt man ein einzelnes Kriterium weg, verschiebt sich ein Ende einer Spanne um bis zu ${num(LEFT_OUT)} Punkte.`),
     },
     {
-      id: 'one-rater',
-      q: t('“B1 to B3 and C2 are the opinion of one person.”', '„B1 bis B3 und C2 sind die Meinung einer einzigen Person.“'),
+      id: 'eight',
+      q: t('“Only eight networks. Who picked them?”', '„Nur acht Netze. Wer hat die ausgesucht?“'),
       a: (
         <p>
-          {t('B1 to B3 are counted by fixed rules: three levers, people who merge, name and website. For C2 only what demonstrably went to insiders counts. Every value is published with its reasoning and sources, so anyone can contradict it with evidence: ', 'B1 bis B3 werden nach festen Regeln gezählt: drei Hebel, Personen, die Code übernehmen, Name und Hauptseite. Bei C2 zählt nur, was nachweislich an Insider ging. Jeder Wert steht mit Begründung und Quelle auf der Seite, jeder kann ihm mit Belegen widersprechen: ')}
+          {t('The rules are not tied to the eight. Anyone can check any other coin with the same criteria in the ', 'Die Regeln hängen nicht an den acht. Jeder kann jeden anderen Coin mit denselben Kriterien prüfen, im ')}
+          {own('/calculator', t('calculator', 'Rechner'))}.
+        </p>
+      ),
+      open: t('There is no published rule for the selection of the eight. It is a choice.', 'Für die Auswahl der acht gibt es keine veröffentlichte Regel. Sie ist eine Festlegung.'),
+    },
+    {
+      id: 'one-rater',
+      q: t('“Some of your grades are just one person’s opinion.”', '„Ein Teil eurer Noten ist nur die Meinung einer Person.“'),
+      a: (
+        <p>
+          {t('This means the criteria on control and insider holdings (B1 to B3, C2). B1 to B3 are counted by fixed rules: three levers, people who merge, name and website. For C2 only what demonstrably went to insiders counts; for Bitcoin, Bitcoin Cash and Kaspa there is no single value, so several documented bounds go into the range alike. Every value is published with its reasoning and sources, so anyone can contradict it with evidence: ', 'Gemeint sind die Kriterien zu Kontrolle und Insiderbesitz (B1 bis B3, C2). B1 bis B3 werden nach festen Regeln gezählt: drei Hebel, Personen, die Code übernehmen, Name und Hauptseite. Bei C2 zählt nur, was nachweislich an Insider ging; bei Bitcoin, Bitcoin Cash und Kaspa gibt es keinen einzelnen Wert, dort gehen mehrere belegte Grenzen gleichberechtigt in die Spanne ein. Jeder Wert steht mit Begründung und Quelle auf der Seite, jeder kann ihm mit Belegen widersprechen: ')}
           {ext('https://github.com/maxim91136/notsodefi/issues', t('open an issue', 'Issue öffnen'))}
           {t('. In the range calculation B1 to B3 are moved by up to 1 point.', '. In der Spannenrechnung werden B1 bis B3 um bis zu 1 Punkt verschoben.')}
         </p>
@@ -113,43 +145,48 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     },
     {
       id: 'not-uncertainty',
-      q: t('“The range is not a measurement uncertainty.”', '„Die Spanne ist keine Messunsicherheit.“'),
-      a: <p>{t('It does not claim to be one. It shows how much the result depends on settings that reasonable people would make differently, and on some disputed inputs.', 'Sie will auch keine sein. Sie zeigt, wie stark das Ergebnis an Einstellungen hängt, die man vertretbar auch anders wählen kann, und an einigen strittigen Werten.')}</p>,
-      open: t('It does not cover every error in the raw data.', 'Fehler in den Rohdaten deckt sie nicht vollständig ab.'),
+      q: t('“You decided yourselves how wide the range is.”', '„Wie breit die Spanne ist, habt ihr doch selbst festgelegt.“'),
+      a: (
+        <p>
+          {t('Yes, by published rules: weights from 0.3 to 0.5 and 0.1 to 0.3, judgements moved by up to 1 point, disputed inputs in every documented reading. The range shows where the result lands under these assumptions. Anyone who prefers other limits can recalculate with the open code: ', 'Ja, nach veröffentlichten Regeln: Gewichte von 0,3 bis 0,5 und 0,1 bis 0,3, Einschätzungen um bis zu 1 Punkt verschoben, strittige Werte in jeder belegten Lesart. Die Spanne zeigt, wo das Ergebnis mit diesen Annahmen landet. Wer andere Grenzen will, rechnet mit dem offenen Code nach: ')}
+          <a className={link} href="/recompute.mjs" download>recompute.mjs</a>.
+        </p>
+      ),
+      open: t('Other limits give another width. And if a starting value is wrong, the range does not necessarily notice.', 'Andere Grenzen geben eine andere Breite. Und ist ein Ausgangswert falsch, merkt die Spanne das nicht unbedingt.'),
     },
     {
       id: 'missing',
-      q: t('“What is unknown costs no points.”', '„Was unbekannt ist, kostet keine Punkte.“'),
-      a: <p>{t('That is right, and it brings none either. A gap in the data says nothing about the network, so the criterion is not counted. The project page marks it as unknown and says how many of the criteria that apply are known. “Does not apply” needs a source that shows the lever does not exist.', 'Das stimmt, und es bringt auch keine. Eine Datenlücke sagt nichts über das Netz aus, deshalb zählt das Kriterium nicht mit. Die Projektseite kennzeichnet es als unbekannt und sagt, wie viele der zutreffenden Kriterien bekannt sind. „Trifft nicht zu“ braucht eine Quelle, die zeigt, dass es den Hebel nicht gibt.')}</p>,
-      open: t('The other criteria then weigh more, so a network with a gap is compared on fewer questions. B4 and C3 currently have no value for any of the eight networks.', 'Die anderen Kriterien wiegen dann mehr, ein Netz mit Lücke wird also an weniger Fragen gemessen. B4 und C3 haben derzeit bei keinem der acht Netze einen Wert.'),
+      q: t('“Whoever discloses nothing looks better.”', '„Wer nichts offenlegt, steht besser da.“'),
+      a: <p>{t('A gap brings no points and costs none, and it is shown: the project page marks the criterion as unknown and says how many of the criteria that apply are known. If less than half is known in one group, the result counts as incomplete.', 'Eine Lücke bringt keine Punkte und kostet keine, und sie wird gezeigt: Die Projektseite kennzeichnet das Kriterium als unbekannt und sagt, wie viele der zutreffenden Kriterien bekannt sind. Ist in einer Gruppe weniger als die Hälfte bekannt, gilt das Ergebnis als unvollständig.')}</p>,
+      open: t('The other criteria then weigh more, so a network with a gap is compared on fewer questions. B4 and C3 currently have no value for any of the eight networks, and A4 is unknown for Kaspa and Ethereum Classic.', 'Die anderen Kriterien wiegen dann mehr, ein Netz mit Lücke wird also an weniger Fragen gemessen. B4 und C3 haben derzeit bei keinem der acht Netze einen Wert, A4 ist bei Kaspa und Ethereum Classic unbekannt.'),
     },
     {
       id: 'a1-a2',
-      q: t('“A1 and A2 count the same shares twice, and A1 hardly separates anything.”', '„A1 und A2 zählen dieselben Anteile doppelt, und A1 unterscheidet kaum.“'),
-      a: <p>{t('They ask two different questions: how many does it take for more than half, and how much do the five largest hold together. Where the sources allow two readings of the shares, both criteria always use the same one.', 'Sie stellen zwei verschiedene Fragen: Wie viele braucht es für mehr als die Hälfte, und wie viel halten die fünf größten zusammen. Lassen die Quellen zwei Lesarten der Anteile zu, nutzen beide Kriterien immer dieselbe.')}</p>,
-      open: t('Both rest on the same shares. All eight networks currently fall into the lowest band of A1, and A1 counts names of pools: who stands behind a name is not always known.', 'Beide beruhen auf denselben Anteilen. Bei A1 liegen derzeit alle acht Netze in der untersten Stufe, und A1 zählt Poolnamen: Wer dahintersteht, ist nicht immer bekannt.'),
+      q: t('“You count the same thing twice: how much power a few big ones hold.”', '„Ihr zählt dieselbe Sache zweimal: wie viel Macht bei wenigen Großen liegt.“'),
+      a: <p>{t('This is about criteria A1 and A2. They ask two different questions: how many does it take for more than half, and how much do the five largest hold together. Where the sources allow two readings of the shares, both criteria always use the same one.', 'Gemeint sind die Kriterien A1 und A2. Sie stellen zwei verschiedene Fragen: Wie viele braucht es für mehr als die Hälfte, und wie viel halten die fünf größten zusammen. Lassen die Quellen zwei Lesarten der Anteile zu, nutzen beide Kriterien immer dieselbe.')}</p>,
+      open: t('Both rest on the same shares. By the value shown, all eight networks currently fall into the lowest band of A1, and A1 counts names of pools: who stands behind a name is not always known.', 'Beide beruhen auf denselben Anteilen. Nach dem angezeigten Wert liegen bei A1 derzeit alle acht Netze in der untersten Stufe, und A1 zählt Poolnamen: Wer dahintersteht, ist nicht immer bekannt.'),
     },
     {
       id: 'rule-changes',
-      q: t('“A rule change does not prove that somebody is in control.”', '„Eine Regeländerung beweist noch nicht, dass jemand die Kontrolle hat.“'),
-      a: <p>{t('B6 does not claim that. It counts documented, dated changes that every operator has to follow to stay on the network. Who controls code and keys is rated separately, in B1 to B4.', 'Das behauptet B6 auch nicht. Es zählt belegte, datierte Änderungen, denen jeder Betreiber folgen muss, um im Netz zu bleiben. Wer über Code und Schlüssel verfügt, bewerten B1 bis B4 getrennt.')}</p>,
+      q: t('“Just because a network changes its rules, nobody controls it.”', '„Nur weil ein Netz seine Regeln ändert, kontrolliert es noch lange keiner.“'),
+      a: <p>{t('The rating does not claim that. Criterion B6 counts documented, dated changes that every operator has to follow to stay on the network. Who controls code and keys is rated separately, in B1 to B4.', 'Das behauptet die Bewertung auch nicht. Das Kriterium B6 zählt belegte, datierte Änderungen, denen jeder Betreiber folgen muss, um im Netz zu bleiben. Wer über Code und Schlüssel verfügt, bewerten B1 bis B4 getrennt.')}</p>,
       open: t('Widely agreed changes count too, while soft forks count for no network. B6 does not measure separately whether somebody could force a change against the will of the operators.', 'Auch breit beschlossene Änderungen zählen, Soft Forks dagegen bei keinem Netz. Ob jemand eine Änderung gegen den Willen der Betreiber durchsetzen könnte, misst B6 nicht gesondert.'),
     },
     {
       id: 'pow-pos',
-      q: t('“Proof of work and proof of stake cannot be compared.”', '„Proof of Work und Proof of Stake lassen sich nicht vergleichen.“'),
+      q: t('“You are comparing apples with oranges: mining and staking are two different worlds.”', '„Ihr vergleicht Äpfel mit Birnen: Mining und Staking sind zwei verschiedene Welten.“'),
       a: <p>{t('This is not apples against oranges. Both are asked the same question: how many would have to team up to control the network? Only the place to look differs, mining pools at proof of work, deposited coins (stake) at proof of stake. Every network is marked with its kind. At proof of stake a second threshold goes into the range (more than one third).', 'Das sind nicht Äpfel und Birnen. Beide bekommen dieselbe Frage: Wie viele müssten sich zusammentun, um das Netz zu kontrollieren? Nur der Ort der Antwort ist verschieden, bei Proof of Work die Mining-Pools, bei Proof of Stake die hinterlegten Coins (Stake). An jedem Netz steht seine Art. Bei Proof of Stake geht eine zweite Schwelle (mehr als ein Drittel) in die Spanne ein.')}</p>,
       open: t('Only one of the eight networks is proof of stake, so the model does not support a general verdict on one method against the other.', 'Nur eines der acht Netze arbeitet mit Proof of Stake. Ein allgemeines Urteil über die eine oder andere Methode trägt das Modell deshalb nicht.'),
     },
     {
       id: 'data',
-      q: t('“The data is of different age and measured in different ways.”', '„Die Daten sind verschieden alt und verschieden gemessen.“'),
+      q: t('“Some of your data is old, and not every network is measured the same way.”', '„Eure Daten sind teils alt und nicht bei allen gleich gemessen.“'),
       a: <p>{t('Every value carries its date and source. Some are measured daily, for example the mining pools of Bitcoin and Litecoin.', 'Zu jedem Wert gehören Stand und Quelle. Manche werden täglich gemessen, etwa die Mining-Pools von Bitcoin und Litecoin.')}</p>,
-      open: t('Other values are entered by hand, some are older, and not all networks are measured the same way.', 'Andere Werte sind von Hand eingetragen, manche sind älter, und nicht alle Netze werden gleich gemessen.'),
+      open: t('Other values are entered by hand, some are older, and not all networks are measured the same way. For Ethereum and Kaspa, B2 rests on a sample (12 of 1,005 and 50 of 119 merges read).', 'Andere Werte sind von Hand eingetragen, manche sind älter, und nicht alle Netze werden gleich gemessen. Bei Ethereum und Kaspa beruht B2 auf einer Stichprobe (12 von 1.005 und 50 von 119 Übernahmen gelesen).'),
     },
     {
       id: 'author',
-      q: t('“Whoever writes the rules can steer the outcome.”', '„Wer die Regeln schreibt, kann das Ergebnis lenken.“'),
+      q: t('“You wrote the rules yourself, so you can get whatever result you like.”', '„Ihr habt die Regeln selbst geschrieben, da kommt raus, was ihr wollt.“'),
       a: (
         <p>
           {t('The rules are public and versioned. A change comes only as a new version with a date and a reason, and earlier results stay readable. Anyone can ', 'Die Regeln sind öffentlich und haben Versionen. Eine Änderung kommt nur als neue Version mit Datum und Begründung, frühere Ergebnisse bleiben einsehbar. ')}
@@ -157,6 +194,17 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
         </p>
       ),
       open: t('One person set the rules.', 'Die Regeln hat eine Person festgelegt.'),
+    },
+    {
+      id: 'versions',
+      q: t('“Three versions in two days. You keep turning the knobs until it fits.”', '„Drei Versionen in zwei Tagen. Ihr dreht, bis es passt.“'),
+      a: (
+        <p>
+          {t('Every version has a date and a reason, and 1.0 and 1.1 stay readable and can be recalculated. The step to 1.2 on 27 December 2026 moved ranges in both directions: Bitcoin and Monero down, Kaspa and Bitcoin Cash up. ', 'Jede Version hat Datum und Grund, 1.0 und 1.1 bleiben abrufbar und nachrechenbar. Der Schritt zu 1.2 am 27. Dezember 2026 hat Spannen in beide Richtungen bewegt: Bitcoin und Monero nach unten, Kaspa und Bitcoin Cash nach oben. ')}
+          {own('/methodology', t('Versions and reasons', 'Versionen und Gründe'))}
+        </p>
+      ),
+      open: t('A model that changes this fast is not finished.', 'Ein Modell, das sich so schnell ändert, ist nicht fertig.'),
     },
     {
       id: 'review',
