@@ -9,7 +9,7 @@ type Text = [en: string, de: string];
  * given for B2, B3 and B4 in the evidence; change them together.
  */
 export const SHORT: Record<string, { program: Text; name: Text; treasury: Text }> = {
-  bitcoin: { program: ['six people can merge into the main program', 'sechs Personen können Code ins Hauptprogramm übernehmen'], name: ['nobody owns the name', 'niemandem gehört der Name'], treasury: ['none', 'keine'] },
+  bitcoin: { program: ['a handful of people can merge into the main program', 'eine Handvoll Personen kann Code ins Hauptprogramm übernehmen'], name: ['nobody owns the name', 'niemandem gehört der Name'], treasury: ['none', 'keine'] },
   ethereum: { program: ['several teams, several programs', 'mehrere Teams, mehrere Programme'], name: ['foundation runs ethereum.org', 'Stiftung betreibt ethereum.org'], treasury: ['none in the protocol', 'keine im Protokoll'] },
   litecoin: { program: ['one program, few people', 'ein Programm, wenige Personen'], name: ['foundation holds the trademark', 'Stiftung hält die Marke'], treasury: ['none', 'keine'] },
   dogecoin: { program: ['one program, few people', 'ein Programm, wenige Personen'], name: ['foundation owns the trademark', 'Stiftung besitzt die Marke'], treasury: ['none', 'keine'] },
