@@ -256,8 +256,13 @@ export default function MethodologyPage() {
       <Collapse title={"Model versions"}>
         <div className="space-y-4 text-white/80">
           <p>
+            <strong>Version 1.1, rules of 27 December 2026.</strong> Two counting disputes go into the range (unknown providers;
+            at proof of stake the one-third threshold), and B6 counts rule changes by vote like hard forks. No score of a criterion
+            changed; one input did (Ethereum A3, Besu counts). Details above.
+          </p>
+          <p>
             <strong>Version 1.0, frozen on 26 December 2026.</strong> A range per network instead of a single number; B5 and B6
-            are calculated from dated events. Findings are collected and will come as version 1.1 with a date and a reason.
+            are calculated from dated events. 
           </p>
           <ModelV3 lang="en" />
           <p>
@@ -319,7 +324,7 @@ export default function MethodologyPage() {
                 <li><strong>B3</strong> – Brand &amp; frontend control – Domain ownership, official apps, alternatives</li>
                 <li><strong>B4</strong> – Treasury/upgrade keys – Multisig composition, signer independence</li>
                 <li><strong>B5</strong> – Interventions in balances and chain – Were there deliberate ones, and can one party halt alone?</li>
-                <li><strong>B6</strong> – Forced upgrades – Interventions since launch and planned hard forks per five years</li>
+                <li><strong>B6</strong> – Forced upgrades – Interventions since launch and planned rule changes (hard fork or vote) per five years</li>
               </ul>
             </div>
 
@@ -384,6 +389,9 @@ export default function MethodologyPage() {
             Some caveats:
           </p>
           <ul className="list-disc space-y-1 pl-6">
+            <li>B1 to B3 and C2 are judgements of a single rater; no second rater has checked them yet</li>
+            <li>A1 barely tells the eight networks apart: all of them fall into the lowest band</li>
+            <li>B4 and C3 have no value for any of the eight, and A3 sets only Ethereum apart</li>
             <li>Data is updated periodically – snapshots, not real-time</li>
             <li>Some criteria require manual assessment (brand ownership, governance dynamics)</li>
             <li>New attack vectors may emerge that our criteria do not capture</li>

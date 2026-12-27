@@ -22,6 +22,7 @@ import { getScoreTextColor } from '@/lib/utils';
 import { ModelStatus } from '@/components/scores/ModelStatus';
 import { useLang } from '@/components/layout/LangProvider';
 import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
+import { MethodHint } from '@/components/calculator/MethodHint';
 import { scorePrompt } from '@/lib/framework/prompt';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
@@ -96,6 +97,8 @@ export default function CalculatorPage() {
         )}
       </div>
 
+      <MethodHint lang={lang} />
+
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <CopyButton
           text={scorePrompt(lang, symbol && symbol !== coin ? `${coin} (${symbol})` : coin)}
@@ -110,8 +113,8 @@ export default function CalculatorPage() {
       </div>
       <p className="mb-4 -mt-2 text-xs text-white/55">
         {de
-          ? 'Getestet am 26.12.2026 mit Gemini in der Standardeinstellung: Die KI sucht damit im Web. Bei anderen KIs die Websuche einschalten. Prüf die Quellen, nicht jede belegt die genannte Zahl.'
-          : 'Tested on 26 December 2026 with Gemini in its default setting: the AI searches the web with it. With other assistants, switch web search on. Check the sources, not every one backs the number it gives.'}
+          ? 'Getestet am 27.12.2026 mit Gemini in der Standardeinstellung: Die KI sucht damit im Web. Bei anderen KIs die Websuche einschalten. Prüf die Quellen, nicht jede belegt die genannte Zahl, und rechne die Note im Rechner nach, die KI kann sich verrechnen.'
+          : 'Tested on 27 December 2026 with Gemini in its default setting: the AI searches the web with it. With other assistants, switch web search on. Check the sources, not every one backs the number it gives, and check the score in the calculator, an AI can miscalculate.'}
       </p>
 
       <div className="mb-6 flex flex-col gap-3 rounded-sm border border-white/15 p-4 sm:flex-row sm:items-end sm:justify-between">
@@ -340,7 +343,10 @@ function CriteriaForm({
               <div className="grid flex-1 gap-1" role="group" aria-label={`${criterion.name}: ${de ? 'Stufen' : 'bands'}`}>
                 {criterion.mappings.map((m) => {
                   const hit = inBand(values[criterion.id], m, criterion.mappings);
-                  const sc = Array.isArray(m.score)
+                  // A band without an upper end has one number: the score of its start.
+                  const sc = Array.isArray(m.score) && !Number.isFinite(m.max)
+                    ? fmt1(lang, m.score[0])
+                    : Array.isArray(m.score)
                     ? `${fmt1(lang, Math.min(...m.score))}–${fmt1(lang, Math.max(...m.score))}`
                     : fmt1(lang, m.score);
                   return (

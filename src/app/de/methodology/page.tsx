@@ -253,8 +253,14 @@ export default function MethodologyPageDe() {
       <Collapse title={"Modellversionen"}>
         <div className="space-y-4 text-white/80">
           <p>
+            <strong>Version 1.1, Regeln vom 27. Dezember 2026.</strong> Zwei strittige Zählweisen gehen in die Spanne ein
+            (unbekannte Anbieter; bei Proof of Stake die Schwelle von einem Drittel), und B6 zählt Regeländerungen per
+            Abstimmung wie Hard Forks. Keine Kriteriennote hat sich
+            geändert, ein Eingangswert schon (Ethereum A3, Besu zählt). Einzelheiten oben.
+          </p>
+          <p>
             <strong>Version 1.0, eingefroren am 26. Dezember 2026.</strong> Eine Spanne je Netz statt einer Zahl; B5 und B6
-            werden aus datierten Ereignissen gerechnet. Funde werden gesammelt und kommen als Version 1.1 mit Datum und Begründung.
+            werden aus datierten Ereignissen gerechnet.
           </p>
           <ModelV3 lang="de" />
           <p>
@@ -316,7 +322,7 @@ export default function MethodologyPageDe() {
                 <li><strong>B3</strong> – Kontrolle über Marke und Frontend – Domain-Eigentum, offizielle Apps, Alternativen</li>
                 <li><strong>B4</strong> – Treasury- und Upgrade-Schlüssel – Zusammensetzung der Multisig, Unabhängigkeit der Unterzeichner</li>
                 <li><strong>B5</strong> – Eingriffe in Guthaben und Kette – Wurde bewusst eingegriffen, und kann eine Stelle allein anhalten?</li>
-                <li><strong>B6</strong> – Erzwungene Umstiege – Eingriffe seit dem Start und geplante Hard Forks je fünf Jahre</li>
+                <li><strong>B6</strong> – Erzwungene Umstiege – Eingriffe seit dem Start und geplante Regeländerungen (Hard Fork oder Abstimmung) je fünf Jahre</li>
               </ul>
             </div>
 
@@ -381,6 +387,9 @@ export default function MethodologyPageDe() {
             Einige Vorbehalte:
           </p>
           <ul className="list-disc space-y-1 pl-6">
+            <li>B1 bis B3 und C2 sind Urteile eines einzigen Bewerters; ein zweiter hat sie noch nicht geprüft</li>
+            <li>A1 unterscheidet die acht Netze kaum: Alle liegen in der untersten Stufe</li>
+            <li>B4 und C3 haben bei keinem der acht einen Wert, und A3 hebt nur Ethereum ab</li>
             <li>Die Daten werden regelmäßig aktualisiert – Momentaufnahmen, keine Echtzeit</li>
             <li>Manche Kriterien brauchen eine manuelle Einschätzung (Eigentum an der Marke, Dynamik der Governance)</li>
             <li>Es können neue Angriffswege entstehen, die die Kriterien nicht erfassen</li>

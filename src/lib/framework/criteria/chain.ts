@@ -12,7 +12,7 @@ export const chainCriteria: Criterion[] = [
     id: 'A1',
     name: 'Nakamoto Coefficient',
     description:
-      'Number of independent entities that would need to collude to compromise the system. Higher is better.',
+      'Number of independent entities that together hold more than half of the hash power or stake and could decide which blocks count. At proof of stake, more than one third is enough to stop finality; that reading goes into the range. Higher is better.',
     category: 'chain',
     mappings: [
       { min: 40, max: Infinity, score: 10, label: 'Excellent (≥ 40)' },

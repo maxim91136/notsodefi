@@ -1,6 +1,14 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 /**
  * Model 1.0: a range instead of one number, and no places.
+ * Model 1.1 (rules of 27 December 2026) adds two counting disputes for A1 and A2 to ALTERNATIVES:
+ *
+ *   - unknown providers: the value shown counts the attributed part only; the second reading counts the whole
+ *     and lets the unknown part belong to nobody
+ *   - A1 at proof of stake: the value shown is "more than half"; "more than one third" (enough to stop
+ *     finality) is the second reading
+ *
+ * Bitcoin and Litecoin are measured daily on the whole already (unknown about 4% or less), so they have one reading.
  *
  * A single number depends on settings that reasonable people would make differently. So the score is
  * calculated RUNS times while these settings are varied, with a fixed start value (SEED), so that anyone
@@ -28,8 +36,12 @@ export const WINDOW_START = '2016-12-26';
 
 /** Inputs where the sources allow more than one value; the first one is the value shown on the site. */
 export const ALTERNATIVES: Record<string, Record<string, number[]>> = {
-  kaspa: { C1: [30, 3], C2: [25, 10, 30] },
-  ethereum: { C2: [10, 5, 20] },
+  monero: { A1: [2, 3], A2: [92, 76] },
+  dogecoin: { A2: [96, 83] },
+  bitcoincash: { A1: [3, 4], A2: [83, 59] },
+  kaspa: { A1: [2, 3], A2: [91, 71], C1: [30, 3], C2: [25, 10, 30] },
+  // A1: half attributed (shown), half whole, third attributed, third whole
+  ethereum: { A1: [3, 10, 1, 4], A2: [66, 40], C2: [10, 5, 20] },
 };
 
 /** The settings of a run, as published in /scores.json so that anyone can recalculate. */

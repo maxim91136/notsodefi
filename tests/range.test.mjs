@@ -39,3 +39,11 @@ test('B5 and B6 are calculated from the dated record', () => {
   assert.equal(b6Parts('bitcoin').value, 10);
   assert.equal(b6Parts('monero').value, 2.78);
 });
+
+test('model 1.1: the first value of every disputed input is the one shown', async () => {
+  const { ALTERNATIVES } = await import('../src/lib/framework/range.ts');
+  const { evidenceFor } = await import('../src/lib/data/evidence/index.ts');
+  for (const [id, criteria] of Object.entries(ALTERNATIVES)) {
+    for (const [c, values] of Object.entries(criteria)) assert.equal(values[0], evidenceFor(id)[c].value, `${id} ${c}`);
+  }
+});
