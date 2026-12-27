@@ -57,8 +57,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           </p>
           <p className="!max-w-none mt-1.5 text-[14px] sm:text-[16px] leading-snug text-[#e1d2b3]">
             {t(
-              'As with temperature: without a scale there is only “warmer” or “colder”. That is already a judgement, just a rough one. A scale makes it precise and open to checking.',
-              'Wie bei der Temperatur: Ohne Skala bleibt nur „wärmer“ oder „kälter“. Schon das ist ein Urteil, nur ein ungenaues. Die Skala macht es genau und nachprüfbar.',
+              'As with temperature: without a scale there is only “warmer” or “colder”. That is already a judgement, just a rough one. A scale makes it more precise and open to checking.',
+              'Wie bei der Temperatur: Ohne Skala bleibt nur „wärmer“ oder „kälter“. Schon das ist ein Urteil, nur ein ungenaues. Die Skala macht es genauer und nachprüfbar.',
             )}{' '}
             <Link href={href('/objections')} className="font-semibold text-[#e8b85a] hover:text-[#ffe2a0] underline underline-offset-4 whitespace-nowrap">
               {t('Objections and answers', 'Einwände und Antworten')} →
