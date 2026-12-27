@@ -33,8 +33,8 @@ export const controlCriteria: Criterion[] = [
     category: 'control',
     mappings: [
       { min: 8, max: 10, score: [8, 10], label: '10 or more people' },
-      { min: 5, max: 8, score: [5, 7], label: 'About 5 to 9 people' },
-      { min: 0, max: 5, score: [1, 4], label: 'Fewer than about 5 people' },
+      { min: 5, max: 8, score: [5, 8], label: 'About 5 to 9 people' },
+      { min: 0, max: 5, score: [0, 5], label: 'Fewer than about 5 people' },
     ],
     sources: ['https://oakresearch.io/en/reports/sectors/layer-1-report-year-2024'],
   },

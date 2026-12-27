@@ -19,7 +19,7 @@ interface CriterionRowProps {
 function valueLine(id: string, e: Evidence, lang: Lang): string {
   if (e.bounds) return `${e.bounds.map((n) => n.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')).join(' / ')} ${unitOf(id, lang)} (${lang === 'de' ? 'belegte Grenzen' : 'documented bounds'})`;
   if (e.value === null) return KIND[e.kind][lang];
-  if (e.kind === 'assessed' && !id.startsWith('A') && id.startsWith('B')) return `${e.value.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')} ${lang === 'de' ? 'von 10 Punkten' : 'of 10 points'}`;
+  if (id === 'B2' || (e.kind === 'assessed' && id.startsWith('B'))) return `${e.value.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')} ${lang === 'de' ? 'von 10 Punkten' : 'of 10 points'}`;
   if (id === 'B5' || id === 'B6') return `${KIND.documented[lang]}: ${lang === 'de' ? 'Wert' : 'value'} ${e.value.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')}`;
   let unit = unitOf(id, lang);
   if (id === 'A3' && e.value === 1) unit = lang === 'de' ? 'unabhängiger Client' : 'independent client';

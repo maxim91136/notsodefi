@@ -1,6 +1,7 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
+import { b2Evidence } from './readings';
 
 export const dogecoinEvidence: ProjectEvidence = {
   A1: {
@@ -74,40 +75,29 @@ export const dogecoinEvidence: ProjectEvidence = {
     ],
   },
   B1: {
-    value: 9,
+    value: 8,
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'The founders left early and no company owns the network. The Dogecoin Foundation supports it but does not run it.',
-      de: 'Die Gründer gingen früh, keine Firma ist Eigentümer des Netzes. Die Dogecoin Foundation unterstützt es, betreibt es aber nicht.',
+      en: 'The foundation publishes the roadmap and takes part in the developer fund (three of five signatures), without controlling it alone: two levers in part.',
+      de: 'Die Stiftung veröffentlicht den Fahrplan und ist an der Entwicklerkasse beteiligt (drei von fünf Unterschriften nötig), führt sie aber nicht allein: zwei Hebel zum Teil.',
     },
     sources: [
-      { label: 'dogecoin.com', url: 'https://dogecoin.com' },
+      { label: 'Dogecoin Foundation, developer fund, Dec 2022', url: 'https://foundation.dogecoin.com/announcements/2022-12-31-corefund/' },
+      { label: 'Dogecoin Foundation, roadmap', url: 'https://foundation.dogecoin.com/trailmap/' },
     ],
   },
-  B2: {
-    value: 4,
-    kind: 'assessed',
-    asOf: '2026-12-26',
-    why: {
-      en: 'Almost everybody uses one program. In 2022 a post in the project’s discussions said that two people had done about 95% of the review work of the past year.',
-      de: 'Fast alle nutzen ein Programm. 2022 hieß es in einem Beitrag in den Diskussionen des Projekts, zwei Personen hätten rund 95 % der Prüfarbeit des vergangenen Jahres erledigt.',
-    },
-    sources: [
-      { label: 'Dogecoin discussions, Feb 2022', url: 'https://github.com/dogecoin/dogecoin/discussions/2861' },
-      { label: 'Dogecoin Core repository', url: 'https://github.com/dogecoin/dogecoin' },
-    ],
-  },
+  B2: b2Evidence('dogecoin', [{ label: 'Dogecoin Core repository', url: 'https://github.com/dogecoin/dogecoin' }]),
   B3: {
-    value: 7,
+    value: 6,
     kind: 'assessed',
-    asOf: '2026-12-22',
+    asOf: '2026-12-27',
     why: {
-      en: 'The Dogecoin Foundation owns the trademark; an exclusive licence for a company ended in October 2026. Wallets and services are independent. Until model 0.2 this said the brand belongs to nobody, which was wrong.',
-      de: 'Die Dogecoin Foundation besitzt die Marke; eine exklusive Lizenz für eine Firma endete im Oktober 2026. Wallets und Dienste sind unabhängig. Bis Modell 0.2 stand hier, die Marke gehöre niemandem. Das war falsch.',
+      en: 'The foundation registered the trademarks and runs the main site.',
+      de: 'Die Stiftung hat die Marken eintragen lassen und betreibt die Hauptseite.',
     },
     sources: [
-      { label: 'Cryptoticker, Dogecoin trademark, Oct 2026', url: 'https://cryptoticker.io/en/dogecoin-trademark-license-house-of-doge-ended-25-october-2026/' },
+      { label: 'dogecoin.com, trademarks', url: 'https://dogecoin.com/trademarks' },
     ],
   },
   B4: noTreasury('2025-12-24'),

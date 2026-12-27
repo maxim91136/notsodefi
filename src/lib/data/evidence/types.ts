@@ -30,7 +30,7 @@ export interface Evidence {
   bounds?: readonly number[];
   kind: EvidenceKind;
   /** Overrides the basis that follows from criterion and kind. */
-  basis?: 'judgement';
+  basis?: 'judgement' | 'measured';
   /** ISO date of the data or, for judgements, of the last review. */
   asOf: string;
   why: { en: string; de: string };

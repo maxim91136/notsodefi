@@ -72,6 +72,9 @@ interface Upgrades {
   hardForks: number;
   /** Interventions in the sense of B6 (1). */
   interventions: { en: string; de: string }[];
+  /** Interventions left out in a second reading that goes into the range. */
+  disputed?: number;
+  note?: { en: string; de: string };
   sources: EvidenceSource[];
 }
 
@@ -107,9 +110,11 @@ export const B6_RECORD: Record<string, Upgrades> = {
     sources: [src('Monero hard fork list', 'https://github.com/monero-project/monero/blob/master/src/hardforks/hardforks.cpp'), src('settings at launch', 'https://github.com/monero-project/monero/blob/v0.8.8.6/src/cryptonote_config.h'), src('settings later', 'https://github.com/monero-project/monero/blob/v0.9.0/src/cryptonote_config.h')],
   },
   kaspa: {
-    since: '2021-11-07', hardForks: 3,
-    interventions: [iv('new emission schedule 05/2022', 'neuer Ausgabeplan 05/2022')],
-    sources: [src('Kaspa on the emission schedule', 'https://medium.com/kaspa-currency/the-chromatic-symphony-of-kaspa-3b1e72796977'), src('rusty-kaspa, parameters', 'https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/core/src/config/params.rs')],
+    since: '2021-11-07', hardForks: 5,
+    interventions: [iv('restart 11/2021', 'Neustart 11/2021'), iv('new emission schedule 05/2022', 'neuer Ausgabeplan 05/2022')],
+    disputed: 1,
+    note: iv('The hard forks: new emission schedule (released 12/2021), 04/2022, 09/2022, 05/2025 and 06/2026. The restart also counts in B5; the second reading leaves it out here.', 'Die Hard Forks: neuer Ausgabeplan (veröffentlicht 12/2021), 04/2022, 09/2022, 05/2025 und 06/2026. Der Neustart zählt auch in B5; die zweite Lesart lässt ihn hier weg.'),
+    sources: [src('kaspad changelog', 'https://github.com/kaspanet/kaspad/blob/master/changelog.txt'), src('kaspa.org, history', 'https://kaspa.org/lore'), src('Kaspa on the emission schedule', 'https://medium.com/kaspa-currency/the-chromatic-symphony-of-kaspa-3b1e72796977'), src('rusty-kaspa, parameters', 'https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/core/src/config/params.rs')],
   },
   etc: {
     since: '2015-07-30', hardForks: 12,
@@ -134,12 +139,13 @@ export function changeScale(n: number): number {
   return Math.max(1, 3 - (n - 4) / 3);
 }
 
-export function b6Parts(id: string): { interventions: number; years: number; per5: number; value: number } {
+export function b6Parts(id: string, disputed = false): { interventions: number; years: number; per5: number; value: number } {
   const r = B6_RECORD[id];
   const years = (Date.parse(RECORD_DATE) - Date.parse(r.since)) / (365.25 * 864e5);
   const per5 = (r.hardForks / years) * 5;
-  const value = Math.round(((changeScale(r.interventions.length) + changeScale(per5)) / 2) * 100) / 100;
-  return { interventions: r.interventions.length, years, per5, value };
+  const interventions = r.interventions.length - (disputed ? (r.disputed ?? 0) : 0);
+  const value = Math.round(((changeScale(interventions) + changeScale(per5)) / 2) * 100) / 100;
+  return { interventions, years, per5, value };
 }
 
 const month = (d: string) => `${d.slice(5, 7)}/${d.slice(0, 4)}`;
@@ -169,8 +175,8 @@ export function b6Evidence(id: string): Evidence {
     kind: 'documented',
     asOf: RECORD_DATE,
     why: {
-      en: `Interventions since launch: ${p.interventions}${list('en')}. Planned hard forks: ${r.hardForks} in ${num(p.years, 'en')} years, ${num(p.per5, 'en')} per five years. The value is the average of both on the same scale.`,
-      de: `Eingriffe seit dem Start: ${p.interventions}${list('de')}. Geplante Hard Forks: ${r.hardForks} in ${num(p.years, 'de')} Jahren, ${num(p.per5, 'de')} je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala.`,
+      en: `Interventions since launch: ${p.interventions}${list('en')}. Planned hard forks: ${r.hardForks} in ${num(p.years, 'en')} years, ${num(p.per5, 'en')} per five years. The value is the average of both on the same scale.${r.note ? ` ${r.note.en}` : ''}`,
+      de: `Eingriffe seit dem Start: ${p.interventions}${list('de')}. Geplante Hard Forks: ${r.hardForks} in ${num(p.years, 'de')} Jahren, ${num(p.per5, 'de')} je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala.${r.note ? ` ${r.note.de}` : ''}`,
     },
     sources: r.sources,
   };
