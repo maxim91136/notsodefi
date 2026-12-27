@@ -74,14 +74,16 @@ export const kaspaEvidence: ProjectEvidence = {
   B1: {
     value: 8,
     kind: 'assessed',
-    asOf: '2026-12-22',
+    asOf: '2026-12-27',
     why: {
-      en: 'The founding company DAGlabs was dissolved. Since then there is no legal entity behind the network.',
-      de: 'Die Gründungsfirma DAGlabs wurde aufgelöst. Seither steht keine juristische Person hinter dem Netz.',
+      en: 'The founding company DAGlabs was dissolved. No company or foundation controls the network. Foundations such as the Kaspa Ecosystem Foundation (KEF), announced in March 2024, support development; according to a co-founder (February 2026), it has given grants to three core developers.',
+      de: 'Die Gründungsfirma DAGlabs wurde aufgelöst. Keine Firma oder Stiftung kontrolliert das Netz. Stiftungen wie die im März 2024 vorgestellte Kaspa Ecosystem Foundation (KEF) fördern die Entwicklung; laut einem Mitgründer (Februar 2026) gab sie Zuschüsse für drei Kernentwickler.',
     },
     sources: [
       { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },
       { label: 'Kaspa wiki, prehistory', url: 'https://wiki.kaspa.org/en/prehistory' },
+      { label: 'Kaspa Ecosystem Foundation, announcement, March 2024', url: 'https://bitcointalk.org/index.php?topic=5490039.0' },
+      { label: 'Yonatan Sompolinsky on funding, Feb 2026', url: 'https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402' },
     ],
   },
   B2: {
