@@ -120,7 +120,7 @@ export default function MethodologyPage() {
             <ul className="list-disc space-y-1 pl-6">
               {chainCriteria.map((c) => (
                 <li key={c.id}>
-                  <strong>{c.id}:</strong> {c.name} - {c.description.split('.')[0]}.
+                  <strong>{c.id}:</strong> {c.name} - {c.description}
                 </li>
               ))}
             </ul>
@@ -131,7 +131,7 @@ export default function MethodologyPage() {
             <ul className="list-disc space-y-1 pl-6">
               {controlCriteria.map((c) => (
                 <li key={c.id}>
-                  <strong>{c.id}:</strong> {c.name} - {c.description.split('.')[0]}.
+                  <strong>{c.id}:</strong> {c.name} - {c.description}
                 </li>
               ))}
             </ul>
@@ -142,7 +142,7 @@ export default function MethodologyPage() {
             <ul className="list-disc space-y-1 pl-6">
               {fairnessCriteria.map((c) => (
                 <li key={c.id}>
-                  <strong>{c.id}:</strong> {c.name} - {c.description.split('.')[0]}.
+                  <strong>{c.id}:</strong> {c.name} - {c.description}
                 </li>
               ))}
             </ul>

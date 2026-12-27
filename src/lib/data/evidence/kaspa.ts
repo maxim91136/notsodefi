@@ -64,8 +64,8 @@ export const kaspaEvidence: ProjectEvidence = {
     kind: 'dated',
     asOf: '2025-01',
     why: {
-      en: 'Active nodes in January 2025. A newer count was not found.',
-      de: 'Aktive Nodes im Januar 2025. Eine neuere Zählung wurde nicht gefunden.',
+      en: 'Active nodes in January 2025. A newer count was not found, and the source site did not answer on 27 December 2026.',
+      de: 'Aktive Nodes im Januar 2025. Eine neuere Zählung wurde nicht gefunden, und die Quellseite antwortete am 27. Dezember 2026 nicht.',
     },
     sources: [
       { label: 'kaspanodes.com', url: 'https://kaspanodes.com' },
@@ -131,7 +131,7 @@ export const kaspaEvidence: ProjectEvidence = {
     basis: 'judgement',
     asOf: '2026-12-26',
     why: {
-      en: 'No premine. DAGlabs, funded by investors, mined about 3% after the start with more computing power than others had. This head start is rated like an allocation in advance; by the plain share it would be 3. The founder said himself that Kaspa does not claim to be a fair launch. The same post announced a sale of rights to future coins before the start; An article published under Kaspa’s name and a Blockworks report state that there was no pre-sale; this is not independently verified.',
+      en: 'No premine. DAGlabs, funded by investors, mined about 3% after the start with more computing power than others had. This head start is rated like an allocation in advance; by the plain share it would be 3. The founder said himself that Kaspa does not claim to be a fair launch. The same post announced a sale of rights to future coins before the start; an article published under Kaspa’s name and a Blockworks report state that there was no pre-sale; this is not independently verified.',
       de: 'Kein Premine. Die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start rund 3 %, mit mehr Rechenleistung als andere. Dieser Vorsprung wird wie eine Vorab-Zuteilung bewertet; nach dem reinen Anteil wären es 3. Der Gründer schrieb selbst, dass Kaspa keinen fairen Start beansprucht. Derselbe Beitrag kündigte vor dem Start einen Verkauf von Rechten auf künftige Coins an; laut einem Beitrag unter dem Namen Kaspa und einem Bericht von Blockworks gab es ihn nicht. Unabhängig geprüft ist das nicht.',
     },
     sources: [

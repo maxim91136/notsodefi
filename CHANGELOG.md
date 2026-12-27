@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Text check of model 1.0, no rule or score changes: the Lido share on the problems page is a share of all staked ETH; pool and operator shares on Ethereum and Monero now say what they refer to; the methodology page shows every criterion description in full (some were cut off); an unsourced node estimate for Bitcoin is removed; the unreachable Kaspa node-count source is marked.
+
 ### Changed
 - The EN switch on the German start page now works on every phone browser: it opens `/?lang=en`, and a visit coming from the site itself is never redirected by browser language.
 - AI prompt (EN and DE): the assistant has to search for every criterion before writing N/A, say where it searched, cite only pages it actually opened (exact subpage, access date), say first if it cannot search, and flag projects without a chain of their own. No rule or score changes.

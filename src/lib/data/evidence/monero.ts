@@ -8,8 +8,8 @@ export const moneroEvidence: ProjectEvidence = {
     kind: 'measured',
     asOf: '2026-12-22',
     why: {
-      en: 'Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8%. 18.2% come from other or solo miners and are left out.',
-      de: 'Zwei Mining-Pools halten mehr als die Hälfte der zugeordneten Rechenleistung: SupportXMR 30,0 %, Nanopool 19,8 %. 18,2 % kommen von anderen oder einzelnen Minern und bleiben außen vor.',
+      en: 'Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8% (shares of the whole network; of the attributed part together 61%). 18.2% come from other or solo miners and are left out.',
+      de: 'Zwei Mining-Pools halten mehr als die Hälfte der zugeordneten Rechenleistung: SupportXMR 30,0 %, Nanopool 19,8 % (Anteile am ganzen Netz; am zugeordneten Teil zusammen 61 %). 18,2 % kommen von anderen oder einzelnen Minern und bleiben außen vor.',
     },
     secondHand: {
       en: 'The pools report these figures themselves. Monero blocks do not show who found them.',
