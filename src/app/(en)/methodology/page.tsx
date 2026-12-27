@@ -389,6 +389,9 @@ export default function MethodologyPage() {
             Some caveats:
           </p>
           <ul className="list-disc space-y-1 pl-6">
+            <li>B1 to B3 and C2 are judgements of a single rater; no second rater has checked them yet</li>
+            <li>A1 barely tells the eight networks apart: all of them fall into the lowest band</li>
+            <li>B4 and C3 have no value for any of the eight, and A3 sets only Ethereum apart</li>
             <li>Data is updated periodically – snapshots, not real-time</li>
             <li>Some criteria require manual assessment (brand ownership, governance dynamics)</li>
             <li>New attack vectors may emerge that our criteria do not capture</li>

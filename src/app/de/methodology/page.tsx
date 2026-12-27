@@ -386,6 +386,9 @@ export default function MethodologyPageDe() {
             Einige Vorbehalte:
           </p>
           <ul className="list-disc space-y-1 pl-6">
+            <li>B1 bis B3 und C2 sind Urteile eines einzigen Bewerters; ein zweiter hat sie noch nicht geprüft</li>
+            <li>A1 unterscheidet die acht Netze kaum: Alle liegen in der untersten Stufe</li>
+            <li>B4 und C3 haben bei keinem der acht einen Wert, und A3 hebt nur Ethereum ab</li>
             <li>Die Daten werden regelmäßig aktualisiert – Momentaufnahmen, keine Echtzeit</li>
             <li>Manche Kriterien brauchen eine manuelle Einschätzung (Eigentum an der Marke, Dynamik der Governance)</li>
             <li>Es können neue Angriffswege entstehen, die die Kriterien nicht erfassen</li>
