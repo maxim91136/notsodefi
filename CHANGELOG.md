@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Wording on the start page and the objections page: a scale makes a judgement “more precise”, not “precise”. No rule or score changes.
+
 ### Changed
 - Start page: one sentence next to the scale argument, on whom the score is for. No rule or score changes.
 - Every network is marked “Proof of Work” or “Proof of Stake”, with a sentence on where power lies there; the objection on comparing the two is answered in more detail. No rule or score changes.
