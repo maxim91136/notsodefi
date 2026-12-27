@@ -3,6 +3,7 @@ import { projects } from '@/lib/data/projects';
 import { evidenceFor } from '@/lib/data/evidence';
 import { B5_EVENTS } from '@/lib/data/evidence/events';
 import { ENTRY, CHECKED, POWER_PRICE, powerPerMonth, type Fact } from '@/lib/data/entry-costs';
+import { KeysOverview } from './KeysOverview';
 import { ModelStatus } from '@/components/scores/ModelStatus';
 import { Collapse } from '@/components/ui';
 import { localePath, fmt1, type Lang } from '@/lib/i18n';
@@ -47,7 +48,10 @@ export function KeysView({ lang }: { lang: Lang }) {
         )}
       </p>
 
-      <h2 className="mb-3 text-2xl">{t('The keys, network by network', 'Die Schlüssel, Netz für Netz')}</h2>
+      <h2 className="mb-3 text-2xl">{t('All eight at a glance', 'Alle acht auf einen Blick')}</h2>
+      <KeysOverview lang={lang} />
+
+      <h2 className="mt-12 mb-3 text-2xl">{t('The keys, network by network', 'Die Schlüssel, Netz für Netz')}</h2>
       {projects.map((p) => {
         const e = evidenceFor(p.id);
         const decided = (B5_EVENTS[p.id] ?? []).map((x) => ({ when: `${x.date.slice(5, 7)}/${x.date.slice(0, 4)}`, who: x.by?.[lang] ?? t('not documented', 'nicht belegt') }));
@@ -90,6 +94,9 @@ export function KeysView({ lang }: { lang: Lang }) {
       </ul>
 
       <h2 className="mt-12 mb-3 text-2xl">{t('Take part: what it takes to help decide', 'Mitbestimmen: was es dafür braucht')}</h2>
+      <p className="mb-3 text-sm text-white/70">
+        {t('At proof of work, one device alone practically never finds a block: miners join a pool. The pool, not the miner, decides what goes into its blocks.', 'Bei Proof of Work findet ein einzelnes Gerät praktisch nie allein einen Block: Miner schließen sich einem Pool an. Was in die Blöcke kommt, bestimmt der Pool, nicht der Miner.')}
+      </p>
       <ul className="space-y-3 text-sm text-white/80">
         {projects.map((p) => {
           const c = ENTRY[p.id];

@@ -38,8 +38,8 @@ export const CHECKED = '2026-12-27';
 export const powerPerMonth = (watts: number): number => Math.round((watts / 1000) * 730 * POWER_PRICE.usd);
 
 const pool = {
-  en: 'One device alone practically never finds a block: miners join a pool, and the pool builds the blocks.',
-  de: 'Ein einzelnes Gerät findet praktisch nie allein einen Block: Man schließt sich einem Pool an, und der Pool baut die Blöcke.',
+  en: 'Through a pool; the pool builds the blocks.',
+  de: 'Über einen Pool; der Pool baut die Blöcke.',
 };
 
 const s21: Device = { name: 'Antminer S21 XP (270 TH/s, 13.5 J/TH)', price: 3420, watts: 3645, priceSource: 'https://minersdeals.com/asic-miners/bitmain-antminer-s21-xp', priceDate: '2026-09-25' };
