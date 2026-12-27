@@ -7,8 +7,8 @@
  *
  * "FAIR LAUNCH" CONTROVERSY:
  * - No technical premine (coins weren't pre-created)
- * - BUT: DAGlabs ($8M Polychain funding) mined ~2.5-3% of supply post-launch
- * - Founder Sompolinsky (Dec 2021): "Kaspa is neither attempting nor
+ * - BUT: DAGlabs ($8M Polychain funding) mined at most 3% of max supply post-launch (Kaspa wiki, not independently verified)
+ * - Founder Sompolinsky (Dec 2020, before the start): "Kaspa is neither attempting nor
  *   pretending to be a 'fair launch' coin"
  * - "DAGlabs is a for-profit entity whose business model is based on mining Kaspa"
  * - Source: https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b
@@ -27,6 +27,6 @@ export const kaspa: Project = {
   consensusType: 'pow',
   website: 'https://kaspa.org',
   description:
-    'PoW blockDAG with GHOSTDAG consensus. No technical premine, but ~3% mined by VC-funded DAGlabs ($8M Polychain) at launch. Founder Sompolinsky: “Kaspa is neither attempting nor pretending to be a fair launch coin” (see sources).',
+    'PoW blockDAG with GHOSTDAG consensus. No technical premine, but VC-funded DAGlabs (about $8M, mainly Polychain) mined up to 3% of the maximum supply after the start, according to the Kaspa wiki. Founder Sompolinsky in December 2020, before the start: “Kaspa is neither attempting nor pretending to be a fair launch coin” (see sources).',
   ...projectFields('kaspa'),
 };

@@ -80,11 +80,11 @@ const promisesData: PromiseEntry[] = [
     project: 'Kaspa',
     id: 'kaspa',
     symbol: 'KAS',
-    de: { promise: 'Proof-of-Work mit fairem Start', currentState: 'Die Quellen widersprechen sich: Ein Beitrag unter dem Namen Kaspa nennt den Start fair, der Gründer schrieb im Dezember 2021: „Kaspa is neither attempting nor pretending to be a fair launch coin.“ Kein Premine; die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start rund 3 %.' },
+    de: { promise: 'Proof-of-Work mit fairem Start', currentState: 'Die Quellen widersprechen sich: Ein Beitrag unter dem Namen Kaspa nennt den Start fair, der Gründer schrieb im Dezember 2020, vor dem Start: „Kaspa is neither attempting nor pretending to be a fair launch coin.“ Kein Premine; die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start laut Kaspa-Wiki bis zu 3 % der maximalen Menge.' },
     promise: 'Fair launch PoW',
     source: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b',
     date: '2021',
-    currentState: 'Sources differ: an article published under Kaspa’s name calls the launch fair, while the founder wrote in December 2021: “Kaspa is neither attempting nor pretending to be a fair launch coin.” No premine; DAGlabs, funded by investors, mined about 3% after the start.',
+    currentState: 'Sources differ: an article published under Kaspa’s name calls the launch fair, while the founder wrote in December 2020, before the start: “Kaspa is neither attempting nor pretending to be a fair launch coin.” No premine; DAGlabs, funded by investors, mined up to 3% of the maximum supply after the start, according to the Kaspa wiki.',
     verdict: 'unrated',
   },
   {
