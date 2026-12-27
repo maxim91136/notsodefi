@@ -3,7 +3,7 @@ import { projects } from '@/lib/data/projects';
 import { evidenceFor } from '@/lib/data/evidence';
 import { B5_EVENTS } from '@/lib/data/evidence/events';
 import { ENTRY, CHECKED, POWER_PRICE, powerPerMonth, type Fact } from '@/lib/data/entry-costs';
-import { KeysOverview } from './KeysOverview';
+import { KeysOverview, SECURING } from './KeysOverview';
 import { ModelStatus } from '@/components/scores/ModelStatus';
 import { Collapse } from '@/components/ui';
 import { localePath, fmt1, type Lang } from '@/lib/i18n';
@@ -58,6 +58,15 @@ export function KeysView({ lang }: { lang: Lang }) {
         return (
           <Collapse key={p.id} title={p.name} hint={ENTRY[p.id].method[lang]}>
             <dl className="space-y-4 text-white/80">
+              {SECURING[p.id] && (
+                <div>
+                  <dt className="font-semibold text-white">{t('Has the way it is secured changed?', 'Wurde geändert, wie es gesichert wird?')}</dt>
+                  <dd className="mt-1 text-sm">
+                    {SECURING[p.id].long[de ? 1 : 0]}
+                    {SECURING[p.id].url && <> <a className={link} href={SECURING[p.id].url} target="_blank" rel="noopener noreferrer">{t('source', 'Quelle')}</a></>}
+                  </dd>
+                </div>
+              )}
               {KEYS.map(([id, en, d]) => (
                 <div key={id}>
                   <dt className="font-semibold text-white">{t(en, d)}</dt>

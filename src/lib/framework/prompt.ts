@@ -10,7 +10,8 @@ import { citation } from './citation';
 const LETTER: Record<Criterion['category'], string> = { chain: 'Chain', control: 'Control', fairness: 'Fairness' };
 
 function band(m: ScoreMapping, lang: Lang): string {
-  const s = Array.isArray(m.score) ? `${Math.max(...m.score)}–${Math.min(...m.score)}` : String(m.score);
+  // A band without an upper end has one number: the score of its start.
+  const s = !Array.isArray(m.score) ? String(m.score) : Number.isFinite(m.max) ? `${Math.max(...m.score)}–${Math.min(...m.score)}` : String(m.score[0]);
   return `${m.label} = ${s}`;
 }
 

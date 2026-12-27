@@ -19,6 +19,30 @@ export const SHORT: Record<string, { program: Text; name: Text; treasury: Text }
   etc: { program: ['one program, few core developers', 'ein Programm, wenige Kernentwickler'], name: ['no single owner known', 'kein einzelner Eigentümer bekannt'], treasury: ['none today', 'heute keine'] },
 };
 
+/** Changes to the way a network is secured, from the interventions counted in B6. */
+export const SECURING: Record<string, { short: Text; long: Text; url?: string }> = {
+  ethereum: {
+    short: ['2022 from proof of work to proof of stake', '2022 von Proof of Work auf Proof of Stake'],
+    long: [
+      'On 15 September 2022 Ethereum switched from proof of work to proof of stake. Miners no longer produce blocks; whoever stakes ETH does. There was no coin vote: protocol changes are decided in an informal process off the chain, mainly among protocol developers; node operators can refuse to adopt them.',
+      'Am 15. September 2022 wechselte Ethereum von Proof of Work auf Proof of Stake. Miner erzeugen keine Blöcke mehr, das tut, wer ETH einsetzt. Eine Abstimmung nach Coins gab es nicht: Protokolländerungen werden in einem informellen Verfahren außerhalb der Kette entschieden, vor allem unter Protokollentwicklern; Node-Betreiber können die Übernahme verweigern.',
+    ],
+    url: 'https://ethereum.org/governance/',
+  },
+  monero: {
+    short: ['mining algorithm changed four times, 2018 and 2019', 'Mining-Verfahren 2018 und 2019 viermal geändert'],
+    long: ['The mining algorithm was changed four times in 2018 and 2019. It stayed proof of work. Who decided is not documented here.', 'Das Mining-Verfahren wurde 2018 und 2019 viermal geändert. Es blieb Proof of Work. Wer entschieden hat, ist hier nicht belegt.'],
+  },
+  dogecoin: {
+    short: ['since 2014 mined together with Litecoin', 'seit 2014 gemeinsam mit Litecoin gemined'],
+    long: ['Since 2014 Dogecoin can be mined together with Litecoin, so much of its security comes from Litecoin miners. Who decided is not documented here.', 'Seit 2014 kann Dogecoin gemeinsam mit Litecoin gemined werden, ein großer Teil der Sicherheit kommt damit von Litecoin-Minern. Wer entschieden hat, ist hier nicht belegt.'],
+  },
+  etc: {
+    short: ['new mining algorithm 2020', 'neues Mining-Verfahren 2020'],
+    long: ['The mining algorithm was changed in 2020. It stayed proof of work. Who decided is not documented here.', 'Das Mining-Verfahren wurde 2020 geändert. Es blieb Proof of Work. Wer entschieden hat, ist hier nicht belegt.'],
+  },
+};
+
 /** All networks against the five key questions, in words and without a score. Cards on a phone, a table on wide screens. */
 export function KeysOverview({ lang }: { lang: Lang }) {
   const i = lang === 'de' ? 1 : 0;
@@ -38,7 +62,7 @@ export function KeysOverview({ lang }: { lang: Lang }) {
       name: p.name,
       cells: [
         t('no one', 'niemand') + (events.length ? t(`; stepped in ${events.join(', ')}`, `; eingegriffen ${events.join(', ')}`) : t('; no case found', '; kein Fall gefunden')),
-        t(`${r.hardForks} hard ${r.hardForks === 1 ? 'fork' : 'forks'}, ${r.interventions.length} ${r.interventions.length === 1 ? 'intervention' : 'interventions'}`, `${r.hardForks} Hard ${r.hardForks === 1 ? 'Fork' : 'Forks'}, ${r.interventions.length} ${r.interventions.length === 1 ? 'Eingriff' : 'Eingriffe'}`),
+        t(`${r.hardForks} hard ${r.hardForks === 1 ? 'fork' : 'forks'}, ${r.interventions.length} ${r.interventions.length === 1 ? 'intervention' : 'interventions'}`, `${r.hardForks} Hard ${r.hardForks === 1 ? 'Fork' : 'Forks'}, ${r.interventions.length} ${r.interventions.length === 1 ? 'Eingriff' : 'Eingriffe'}`) + (SECURING[p.id] ? `; ${SECURING[p.id].short[i]}` : ''),
         SHORT[p.id].program[i],
         SHORT[p.id].name[i],
         SHORT[p.id].treasury[i],
