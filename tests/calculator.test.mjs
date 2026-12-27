@@ -153,3 +153,34 @@ test('the calculator says whose rating it shows', async () => {
   const [a, b] = rated;
   assert.deepEqual(whose(b.name, a.values, a.id, rated), { kind: 'own', network: b });
 });
+
+test('a shared variant gives the same range when it is opened again', async () => {
+  const { whose, startFromHash } = await import('../src/lib/calculator.ts');
+  const { rangeOfValues } = await import('../src/lib/data/ranges.ts');
+  const all = getAllCriteria();
+  const rated = projects.map((p) => ({ id: p.id, name: p.name, symbol: p.symbol, values: valuesFromScores(p.scores.criterionScores) }));
+  // What the page does: the range follows from the values and from whose rating it is.
+  const shown = (values, start) => {
+    const owner = whose('', values, start, rated);
+    const variantOf = owner.kind === 'variant' ? owner.network.id : undefined;
+    return { range: rangeOfValues(values, variantOf), link: `#${toHash(values, all, [], variantOf)}` };
+  };
+  let lostWithout = 0;
+  for (const n of rated) {
+    for (const id of ['A1', 'B1', 'B5']) {
+      const sent = shown({ ...n.values, [id]: n.values[id] - 1 }, n.id);
+      const opened = shown(fromHash(sent.link, all), startFromHash(sent.link, rated));
+      assert.deepEqual(opened, sent, `${n.id} ${id}`);
+      if (JSON.stringify(rangeOfValues(fromHash(sent.link, all))) !== JSON.stringify(sent.range)) lostWithout++;
+    }
+    // An unchanged rating needs no start.
+    assert.doesNotMatch(shown(n.values, n.id).link, /v=/);
+  }
+  assert.ok(lostWithout > 0);
+  // Links from before, and unknown networks: values as they are, no start
+  assert.equal(startFromHash('#A1=3&B1=7', rated), null);
+  assert.equal(startFromHash('#A1=3&v=<b>', rated), null);
+  assert.deepEqual(fromHash('#A1=3&v=bitcoin', all), { A1: 3 });
+  // Long decimals survive the trip
+  assert.deepEqual(fromHash(toHash({ A2: 66.66666666666667 }, all), all), { A2: 66.66666666666667 });
+});

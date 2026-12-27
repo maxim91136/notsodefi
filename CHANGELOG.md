@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Calculator: a link to a variant of a rated network now says which network it started from. Without it the second readings of the unchanged values were lost, and whoever opened the link could see a different range than the one shared (example: Bitcoin with B1 one point lower, 6.1–7.4 shared, 6.1–7.0 opened). Links from before still open as they did. Values with more than four decimals are no longer dropped from links. No rule or score changes.
+
 ### Changed
 - Objections page: the answers on overlapping ranges and on three versions in two days say their point first. No rule or score changes.
 - Objections page: the answer on the eight networks names the reason for the selection, and the page states its goal at the top.

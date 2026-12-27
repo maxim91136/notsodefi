@@ -16,7 +16,7 @@ import {
   CATEGORIES,
   type RawValue,
 } from '@/lib/framework';
-import { bandValue, b2FromPeople, completeness, fromHash, mergesFromHash, parseMerges, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, networkByName, whose, type CalcValues, type RatedNetwork } from '@/lib/calculator';
+import { bandValue, b2FromPeople, completeness, fromHash, mergesFromHash, startFromHash, parseMerges, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, networkByName, whose, type CalcValues, type RatedNetwork } from '@/lib/calculator';
 import { getProjectsByScore } from '@/lib/data';
 import { rangeOfValues, ratings } from '@/lib/data/ranges';
 import { MODEL_VERSION } from '@/lib/data/evidence';
@@ -65,6 +65,7 @@ export default function CalculatorPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the hash exists only in the browser, after the first render
     setValues(fromLink);
     setMerges(mergesFromHash(window.location.hash, fromLink));
+    setStartedFrom(startFromHash(window.location.hash, RATED));
     setShared(true);
   }, []);
 
@@ -91,7 +92,8 @@ export default function CalculatorPage() {
   const symbol = COIN_NAMES.find(([n]) => n.toLowerCase() === coin.toLowerCase())?.[1];
 
   const scores = calculateProjectScores(values);
-  const range = useRange(values, owner.kind === 'variant' ? owner.network.id : undefined, merges);
+  const variantOf = owner.kind === 'variant' ? owner.network.id : undefined;
+  const range = useRange(values, variantOf, merges);
   const { rated, total, unknown, open, enough } = completeness(values, getAllCriteria());
   const hasAnyValue = rated + unknown > 0;
 
@@ -124,7 +126,7 @@ export default function CalculatorPage() {
         </label>
         <CoinPicker value={name} onChange={setName} de={de} />
         <p id="calc-name-note" className="mt-2 text-xs text-white/60">
-          {de ? 'Freiwillig. Die Liste ist eine Eingabehilfe, bewertet sind davon acht Netze. Der Name bleibt in deinem Browser und steht nicht im Link zum Teilen.' : 'Optional. The list is an input aid; eight of its networks are rated. The name stays in your browser and is not part of the share link.'}
+          {de ? 'Freiwillig. Die Liste ist eine Eingabehilfe, bewertet sind davon acht Netze. Der eingetippte Name bleibt in deinem Browser und steht nicht im Link zum Teilen.' : 'Optional. The list is an input aid; eight of its networks are rated. The name you type stays in your browser and is not part of the share link.'}
         </p>
         {named && (
           <div className="mt-4 flex flex-col gap-3 border-t border-[#e8b85a]/25 pt-4 sm:flex-row sm:items-center sm:justify-between">
@@ -228,7 +230,7 @@ export default function CalculatorPage() {
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="min-w-0 font-mono text-white/70">
                 <span className="block truncate">{shownName}</span>
-                {(owner.kind === 'variant' || owner.kind === 'own') && <span className="block text-xs text-white/60">{ownLabel(owner.kind, de)}</span>}
+                {(owner.kind === 'variant' || owner.kind === 'own') && <span className="block text-xs text-white/60">{ownLabel(owner.kind, de, shared)}</span>}
               </span>
               <span className="text-xs text-white/50">{rated} / {total}</span>
               <span className={`font-mono text-xl font-semibold ${getScoreTextColor(mid(range))}`}>{fmtRange(lang, range)}</span>
@@ -258,7 +260,7 @@ export default function CalculatorPage() {
                         detail="small"
                         className="max-w-[220px] mx-auto"
                       />
-                      <WhoseNote owner={owner} lang={lang} />
+                      <WhoseNote owner={owner} lang={lang} shared={shared} />
                     </div>
                     <p className="text-center text-sm text-white/70">
                       {de ? `${rated} von ${total} Kriterien mit Wert` : `${rated} of ${total} criteria with a value`}
@@ -287,12 +289,14 @@ export default function CalculatorPage() {
                     </div>
                     <div className="text-center">
                       <CopyButton
-                        text={`https://notsodefi.com${de ? '/de' : ''}/calculator#${toHash(values, getAllCriteria(), merges)}`}
+                        text={`https://notsodefi.com${de ? '/de' : ''}/calculator#${toHash(values, getAllCriteria(), merges, variantOf)}`}
                         label={de ? 'Link zu diesen Werten kopieren' : 'Copy a link to these values'}
                         done={de ? 'Kopiert' : 'Copied'}
                       />
                       <p className="mt-2 text-xs text-white/60">
-                        {de ? 'Die Werte stehen nur im Link. Nichts wird gespeichert oder veröffentlicht.' : 'The values are only in the link. Nothing is stored or published.'}
+                        {variantOf
+                          ? de ? 'Die Werte und das Netz, mit dem du begonnen hast, stehen nur im Link. Nichts wird gespeichert oder veröffentlicht.' : 'The values and the network you started from are only in the link. Nothing is stored or published.'
+                          : de ? 'Die Werte stehen nur im Link. Nichts wird gespeichert oder veröffentlicht.' : 'The values are only in the link. Nothing is stored or published.'}
                       </p>
                     </div>
                     <div className="pt-4 border-t border-white/10">
@@ -315,8 +319,8 @@ export default function CalculatorPage() {
   );
 }
 
-const ownLabel = (kind: 'variant' | 'own', de: boolean) =>
-  kind === 'variant' ? (de ? 'Deine Variante' : 'Your variant') : de ? 'Deine Einschätzung' : 'Your estimate';
+const ownLabel = (kind: 'variant' | 'own', de: boolean, shared: boolean) =>
+  kind === 'variant' && shared ? (de ? 'Geteilte Variante' : 'Shared variant') : kind === 'variant' ? (de ? 'Deine Variante' : 'Your variant') : de ? 'Deine Einschätzung' : 'Your estimate';
 
 /** The published rating of a listed network, with a link to its page. */
 function NetworkRating({ network, lang }: { network: RatedNetwork; lang: Lang }) {
@@ -334,7 +338,7 @@ function NetworkRating({ network, lang }: { network: RatedNetwork; lang: Lang })
 }
 
 /** Says under the result whose rating it is. Results for other coins are never a statement of NotSoDeFi. */
-function WhoseNote({ owner, lang }: { owner: ReturnType<typeof whose>; lang: Lang }) {
+function WhoseNote({ owner, lang, shared }: { owner: ReturnType<typeof whose>; lang: Lang; shared: boolean }) {
   const de = lang === 'de';
   if (owner.kind === 'other') {
     return (
@@ -356,7 +360,7 @@ function WhoseNote({ owner, lang }: { owner: ReturnType<typeof whose>; lang: Lan
   return (
     <div className="mt-3 text-center">
       <p className="mb-2 text-sm font-semibold text-white">
-        {ownLabel(owner.kind, de)}
+        {ownLabel(owner.kind, de, shared)}
       </p>
       <NetworkRating network={owner.network} lang={lang} />
     </div>
