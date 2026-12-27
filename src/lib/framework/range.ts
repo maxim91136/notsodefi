@@ -39,7 +39,7 @@ export const ALTERNATIVES: Record<string, Record<string, number[]>> = {
   monero: { A1: [2, 3], A2: [92, 76] },
   dogecoin: { A2: [96, 83] },
   bitcoincash: { A1: [3, 4], A2: [83, 59] },
-  kaspa: { A1: [2, 3], A2: [91, 71], C1: [30, 3], C2: [25, 10, 30] },
+  kaspa: { A1: [2, 3], A2: [91, 71], C1: [30, 3] },
   // A1: half attributed (shown), half whole, third attributed, third whole
   ethereum: { A1: [3, 10, 1, 4], A2: [66, 40], C2: [10, 5, 20] },
 };
