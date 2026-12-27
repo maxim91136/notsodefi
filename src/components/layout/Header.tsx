@@ -24,6 +24,7 @@ const NAV: Record<Lang, { primary: NavItem[]; more: NavItem[]; moreLabel: string
     more: [
       { href: '/keys', label: 'Who has the keys?' },
       { href: '/methodology', label: 'Methodology' },
+      { href: '/objections', label: 'Objections and answers' },
       { href: '/problems', label: 'Known Problems' },
       { href: '/risk-indicators', label: 'Risk Indicators' },
       { href: '/spof', label: 'Single Points of Failure' },
@@ -50,6 +51,7 @@ const NAV: Record<Lang, { primary: NavItem[]; more: NavItem[]; moreLabel: string
     more: [
       { href: '/keys', label: 'Wer hat die Schlüssel?' },
       { href: '/methodology', label: 'Methodik' },
+      { href: '/objections', label: 'Einwände und Antworten' },
       { href: '/problems', label: 'Bekannte Probleme' },
       { href: '/risk-indicators', label: 'Risikoindikatoren' },
       { href: '/spof', label: 'Einzelne Ausfallpunkte' },

@@ -45,6 +45,22 @@ export function HomeView({ lang }: { lang: Lang }) {
 
   return (
     <>
+      {/* The argument first: decentralization needs a scale */}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-3 sm:pt-5">
+        <aside className="border-l-[3px] border-[#e8b85a] bg-[#e8b85a]/[0.07] px-4 py-3 sm:px-6 sm:py-4" aria-label={t('Why a score', 'Warum ein Score')}>
+          <p className="font-display text-[25px] sm:text-[34px] leading-tight text-[#ffe2a0]">{t('How decentralized? No answer without a scale.', 'Wie dezentral? Ohne Skala keine Antwort.')}</p>
+          <p className="!max-w-none mt-1.5 text-[14px] sm:text-[16px] leading-snug text-[#e1d2b3]">
+            {t(
+              'As with temperature: without a scale there is only “warmer” or “colder”. That is already a judgement, just a rough one. A scale makes it precise and open to checking.',
+              'Wie bei der Temperatur: Ohne Skala bleibt nur „wärmer“ oder „kälter“. Schon das ist ein Urteil, nur ein ungenaues. Die Skala macht es genau und nachprüfbar.',
+            )}{' '}
+            <Link href={href('/objections')} className="font-semibold text-[#e8b85a] hover:text-[#ffe2a0] underline underline-offset-4 whitespace-nowrap">
+              {t('Objections and answers', 'Einwände und Antworten')} →
+            </Link>
+          </p>
+        </aside>
+      </div>
+
       {/* Hero „Tresor“: every project is a vault, the question is who holds the keys */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-6 sm:pt-8 sm:pb-8 grid gap-3 md:gap-10 md:grid-cols-[1.15fr_0.85fr] md:items-center" aria-labelledby="hero-heading">
         <div>
