@@ -6,6 +6,7 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ### Changed
 - Objections page: the answers on overlapping ranges and on three versions in two days say their point first. No rule or score changes.
+- Objections page: the answer on the eight networks names the reason for the selection, and the page states its goal at the top.
 
 ### Changed
 - Objections page: headings worded the way a critic would say them; three objections added (overlapping ranges, the choice of the eight networks, three versions in two days); gaps named more fully. Existing links unchanged; no rule or score changes.

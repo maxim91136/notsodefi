@@ -125,11 +125,11 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       q: t('“Only eight networks. Who picked them?”', '„Nur acht Netze. Wer hat die ausgesucht?“'),
       a: (
         <p>
-          {t('The rules are not tied to the eight. Anyone can check any other coin with the same criteria in the ', 'Die Regeln hängen nicht an den acht. Jeder kann jeden anderen Coin mit denselben Kriterien prüfen, im ')}
+          {t('We did, by the risk of being sued. Anyone who grades crypto projects in public can be hit with lawsuits, including unfounded ones. A small project cannot survive that. That is why there are eight here. Anyone can check any other coin with the same rules in the ', 'Wir selbst, und zwar nach Klagerisiko. Wer Krypto-Projekte öffentlich benotet, kann mit Klagen überzogen werden, auch mit unberechtigten. Ein kleines Projekt hält das nicht durch. Deshalb stehen hier acht. Jedes andere kann jeder selbst mit denselben Regeln prüfen, im ')}
           {own('/calculator', t('calculator', 'Rechner'))}.
         </p>
       ),
-      open: t('There is no published rule for the selection of the eight. It is a choice.', 'Für die Auswahl der acht gibt es keine veröffentlichte Regel. Sie ist eine Festlegung.'),
+      open: t('The eight do not stand for the whole market. There was no published rule for the selection.', 'Die acht stehen nicht für den ganzen Markt. Für die Auswahl gab es keine veröffentlichte Regel.'),
     },
     {
       id: 'one-rater',
@@ -248,6 +248,9 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       <h1>{t('Objections and answers', 'Einwände und Antworten')}</h1>
       <p className="text-[17px] leading-relaxed text-white/70">
         {t('The strongest objections to this approach and to model 1.2, each with the answer and what stays open. Every objection has its own link.', 'Die stärksten Einwände gegen den Ansatz und gegen das Modell 1.2, jeweils mit der Antwort und dem, was offen bleibt. Jeder Einwand hat seinen eigenen Link.')}
+      </p>
+      <p className="mt-3 text-[17px] leading-relaxed text-white/70">
+        {t('This is not about being right. The goal is ambitious: to get as close as possible to the truth about decentralization. Whoever finds a mistake helps.', 'Es geht nicht darum, recht zu behalten. Das Ziel ist ambitioniert: der Wahrheit über Dezentralität so nahe wie möglich zu kommen. Wer einen Fehler findet, hilft dabei.')}
       </p>
 
       <section id="scale" aria-labelledby="scale-title" className="safe scroll-mt-20 mt-8 p-5 sm:p-7">
