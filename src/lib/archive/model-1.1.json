@@ -1,0 +1,5541 @@
+{
+ "version": "1.1",
+ "date": "2026-12-27",
+ "commit": "8aeab571c2d9bdb73a78f6a6862841c32f17bc49",
+ "text": {
+  "en": [
+   [
+    "h",
+    "Methodology"
+   ],
+   [
+    "p",
+    "How the Dreier DeFi Score is made, the scoring model of NotSoDeFi.com by Steve Dreier (Dreier Labs). The rules and why they are so, to follow and to recalculate."
+   ],
+   [
+    "p",
+    "Every measurement is a judgement. NotSoDeFi puts its judgement in the open."
+   ],
+   [
+    "p",
+    "This is model 1.1, rules of Dec 27, 2026. The model is not finished; findings are collected and come as a new version. Earlier versions stay readable, from 0.2 on in full: model 1.0, all versions and what changed."
+   ],
+   [
+    "h",
+    "In short"
+   ],
+   [
+    "li",
+    "Every network is asked the same 14 questions. Each answer is a value: a count, a share or a judgement."
+   ],
+   [
+    "li",
+    "A fixed table turns each value into 0 to 10 points. More points mean less concentration or intervention. Not every table reaches from 0 to 10."
+   ],
+   [
+    "li",
+    "The points are averaged in three groups: Chain (A1 to A5), Control (B1 to B6) and Fairness (C1 to C3)."
+   ],
+   [
+    "li",
+    "Total = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness."
+   ],
+   [
+    "li",
+    "Because several settings could reasonably be different, the site shows a range and no place in a ranking."
+   ],
+   [
+    "h",
+    "Terms"
+   ],
+   [
+    "p",
+    "Chain"
+   ],
+   [
+    "p",
+    "A network’s shared ledger, built block by block."
+   ],
+   [
+    "p",
+    "Node, full node"
+   ],
+   [
+    "p",
+    "A computer in the network. A full node checks all rules itself."
+   ],
+   [
+    "p",
+    "Proof of work, pool"
+   ],
+   [
+    "p",
+    "Blocks are made by computing, called mining. In a pool many miners work together and the operator assembles the blocks."
+   ],
+   [
+    "p",
+    "Proof of stake"
+   ],
+   [
+    "p",
+    "Those who lock up coins as a deposit (the stake) decide on blocks."
+   ],
+   [
+    "p",
+    "Hard fork, soft fork"
+   ],
+   [
+    "p",
+    "A hard fork is a rule change that requires everyone to update. With a soft fork old software keeps working."
+   ],
+   [
+    "p",
+    "Premine"
+   ],
+   [
+    "p",
+    "Coins created before the public start."
+   ],
+   [
+    "p",
+    "Smart contract"
+   ],
+   [
+    "p",
+    "A program that runs on the chain."
+   ],
+   [
+    "p",
+    "Sequencer"
+   ],
+   [
+    "p",
+    "The party that sets the order of payments on some networks."
+   ],
+   [
+    "p",
+    "Tor"
+   ],
+   [
+    "p",
+    "A network that hides where a computer is."
+   ],
+   [
+    "h",
+    "One network step by step: Bitcoin"
+   ],
+   [
+    "table",
+    [
+     [
+      "Criterion",
+      "Value",
+      "Points",
+      "Kind"
+     ],
+     [
+      "A1 Nakamoto Coefficient",
+      "3",
+      "1.8",
+      "measured"
+     ],
+     [
+      "A2 Validator/Miner Concentration",
+      "80",
+      "2.0",
+      "measured"
+     ],
+     [
+      "A3 Client Independence",
+      "1",
+      "3.0",
+      "measured"
+     ],
+     [
+      "A4 Node Geography & Hosting",
+      "53",
+      "6.7",
+      "measured"
+     ],
+     [
+      "A5 Full Node Decentralization",
+      "23,082",
+      "10.0",
+      "measured"
+     ],
+     [
+      "B1 Corporate/Foundation Capture",
+      "10",
+      "10.0",
+      "judgement"
+     ],
+     [
+      "B2 Repo/Protocol Ownership",
+      "4",
+      "3.4",
+      "judgement"
+     ],
+     [
+      "B3 Brand & Frontend Control",
+      "9",
+      "9.0",
+      "judgement"
+     ],
+     [
+      "B4 Treasury & Upgrade Keys",
+      "–",
+      "N/A",
+      "N/A"
+     ],
+     [
+      "B5 Interventions in Balances and Chain",
+      "3",
+      "3.0",
+      "documented"
+     ],
+     [
+      "B6 Forced Upgrades",
+      "10",
+      "10.0",
+      "documented"
+     ],
+     [
+      "C1 Launch Fairness / Premine",
+      "0",
+      "10.0",
+      "documented"
+     ],
+     [
+      "C2 Token Concentration",
+      "0",
+      "10.0",
+      "judgement"
+     ],
+     [
+      "C3 Governance Control",
+      "–",
+      "N/A",
+      "N/A"
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Chain 4.7, Control 7.1, Fairness 10.0. 0.4 × 4.7 + 0.4 × 7.1 + 0.2 × 10.0 = 6.7. N/A is left out of the average. The calculation uses unrounded numbers, so the last digit can differ by 0.1 when recalculated from the rounded ones."
+   ],
+   [
+    "p",
+    "With the variations described under “The range”, Bitcoin moves between 6.3–7.6. Details: Bitcoin project page."
+   ],
+   [
+    "h",
+    "The 14 criteria"
+   ],
+   [
+    "p",
+    "Open a criterion to see how it is counted, its table, why it is counted that way, an example and what stays open. Where a table says “8 to 7”, the points move evenly from 8 at the start of the band to 7 at its end. A value beyond the last band gets that band’s end number. At the border between two bands the points can jump."
+   ],
+   [
+    "p",
+    "A judgement (B1 to B3, C2, in some cases A3 and C1) is also a value that the table turns into points, so value and points can differ a little."
+   ],
+   [
+    "h",
+    "Chain: the running network"
+   ],
+   [
+    "h",
+    "A1 Nakamoto Coefficient"
+   ],
+   [
+    "p",
+    "How many independent parties does it take to have more than half of the block production?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "At proof of work the parties are mining pools: the fewest pools that together found more than half of the blocks. At proof of stake they are staking providers: the fewest that together hold more than half of the stake."
+   ],
+   [
+    "li",
+    "Part of the blocks or the stake belongs to no known provider. Bitcoin and Litecoin are counted on all blocks. For Monero, Dogecoin, Bitcoin Cash, Kaspa and Ethereum, the value shown counts only blocks or stake with a known provider; a second count over everything goes into the range. Ethereum Classic has one reading, as only 0.4% of its blocks are unknown."
+   ],
+   [
+    "li",
+    "At proof of stake, more than one third is already enough to stop blocks from becoming final. That count goes into the range too (today this concerns Ethereum only)."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (parties)",
+      "Points"
+     ],
+     [
+      "0 to below 4",
+      "1 to 2"
+     ],
+     [
+      "4 to below 10",
+      "3 to 4"
+     ],
+     [
+      "10 to below 20",
+      "5 to 6"
+     ],
+     [
+      "20 to below 30",
+      "7 to 8"
+     ],
+     [
+      "30 to below 40",
+      "9"
+     ],
+     [
+      "40 and more",
+      "10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Whoever holds more than half can decide which blocks count. The fewer parties that takes, the easier they can agree or be put under pressure."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 3 → 1.8 points (1 + (3 − 0) / (4 − 0) × (2 − 1))"
+   ],
+   [
+    "li",
+    "Litecoin: value 2 → 1.5 points (1 + (2 − 0) / (4 − 0) × (2 − 1))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "A pool is not its miners: they can switch at any time. All eight networks fall into the lowest band, so A1 barely tells them apart. Several figures come from third-party pages or small samples; the project page says so."
+   ],
+   [
+    "h",
+    "A2 Validator/Miner Concentration"
+   ],
+   [
+    "p",
+    "How much do the five largest pools or staking providers hold together?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "The share of the five largest in the blocks of a period, at proof of stake in the stake."
+   ],
+   [
+    "li",
+    "Unknown providers are handled as in A1: a second count over everything goes into the range."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (% held by the top 5)",
+      "Points"
+     ],
+     [
+      "0 to below 25",
+      "10"
+     ],
+     [
+      "25 to below 40",
+      "8 to 7"
+     ],
+     [
+      "40 to below 60",
+      "6 to 4"
+     ],
+     [
+      "60 to 100",
+      "3 to 1"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "A1 only asks for the smallest majority. A2 shows how much is left for everyone else. Both read the same shares but ask two different questions, and both count."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 80 → 2.0 points (3 + (80 − 60) / (101 − 60) × (1 − 3))"
+   ],
+   [
+    "li",
+    "Ethereum Classic: value 99 → 1.1 points (3 + (99 − 60) / (101 − 60) × (1 − 3))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "The measuring periods differ: daily over seven days for Bitcoin and Litecoin, single counts with their own date elsewhere. For Monero, one of the five largest is P2Pool, a pool without an operator."
+   ],
+   [
+    "h",
+    "A3 Client Independence"
+   ],
+   [
+    "p",
+    "How many programs with a code base of their own run the network?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "A full-node program counts if it has its own code and at least 10% of the nodes or blocks."
+   ],
+   [
+    "li",
+    "A variant built on the same code is not a second program (Bitcoin Knots builds on Bitcoin Core)."
+   ],
+   [
+    "li",
+    "At Ethereum the execution programs are counted."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (independent clients)",
+      "Points"
+     ],
+     [
+      "0 to below 2",
+      "2 to 4"
+     ],
+     [
+      "2 to below 3",
+      "6 to 8"
+     ],
+     [
+      "3 and more",
+      "9"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "If everyone runs one program, one bug or one team reaches the whole network."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 1 → 3.0 points (2 + (1 − 0) / (2 − 0) × (4 − 2))"
+   ],
+   [
+    "li",
+    "Ethereum: value 4 → 9.0 points"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "The points do not ask whether one program still dominates: Ethereum has four programs from 10%, although the largest has more than half. Seven of the eight networks have exactly one program."
+   ],
+   [
+    "h",
+    "A4 Node Geography & Hosting"
+   ],
+   [
+    "p",
+    "What share of the reachable nodes runs at hosting companies?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "Percent of the reachable nodes with an IP address that sit in data centres. Nodes behind Tor hide their location and are left out."
+   ],
+   [
+    "li",
+    "If more than half of all nodes sit with one single company, they count as one party and are left out here and in A5."
+   ],
+   [
+    "li",
+    "Without a reliable measurement the criterion is N/A."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (% in the cloud)",
+      "Points"
+     ],
+     [
+      "0 to below 40",
+      "10 to 9"
+     ],
+     [
+      "40 to below 70",
+      "8 to 5"
+     ],
+     [
+      "70 to 100",
+      "4 to 1"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Nodes at few hosting companies can be switched off by their terms of use or by an order to the company."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 53 → 6.7 points (8 + (53 − 40) / (70 − 40) × (5 − 8))"
+   ],
+   [
+    "li",
+    "Litecoin: value 75 → 3.5 points (4 + (75 − 70) / (101 − 70) × (1 − 4))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "The name of the criterion also says “geography”, but countries are not counted here; for Bitcoin the Networks section shows them. Studies differ in method and date. Kaspa and Ethereum Classic have no reliable figure. The studies behind Bitcoin, Litecoin, Dogecoin and Bitcoin Cash date from 2025."
+   ],
+   [
+    "h",
+    "A5 Full Node Decentralization"
+   ],
+   [
+    "p",
+    "How many full nodes check the chain themselves?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "Publicly reachable full nodes. Bitcoin, Litecoin, Dogecoin and Bitcoin Cash are measured daily."
+   ],
+   [
+    "li",
+    "Nodes set aside under A4 are not counted here either."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (full nodes)",
+      "Points"
+     ],
+     [
+      "0 to below 100",
+      "0 to 1"
+     ],
+     [
+      "100 to below 500",
+      "2 to 3"
+     ],
+     [
+      "500 to below 1,000",
+      "4 to 5"
+     ],
+     [
+      "1,000 to below 5,000",
+      "6 to 7"
+     ],
+     [
+      "5,000 to below 10,000",
+      "8 to 9"
+     ],
+     [
+      "10,000 and more",
+      "10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Every full node checks the rules on its own. The more there are, the harder it is to push a change through or to filter payments unnoticed."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 23,082 → 10.0 points"
+   ],
+   [
+    "li",
+    "Ethereum Classic: value 250 → 2.4 points (2 + (250 − 100) / (500 − 100) × (3 − 2))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "Nodes that accept no incoming connections are not seen, so the real number is higher. Sources count differently, and some figures are old (Kaspa: January 2025) or approximate (Ethereum Classic: no dated count was found)."
+   ],
+   [
+    "h",
+    "Control: who can steer"
+   ],
+   [
+    "h",
+    "B1 Corporate/Foundation Capture"
+   ],
+   [
+    "p",
+    "Does one company or foundation in practice decide the roadmap, who gets hired and what is said in public for the network?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "A judgement from 0 to 10 with reason and sources. 10 means no company and no foundation owns or steers the project; the lower the value, the more one body decides."
+   ],
+   [
+    "li",
+    "There is no fixed counting formula for this value."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (points, 0 to 10)",
+      "Points"
+     ],
+     [
+      "0 to below 2",
+      "0 to 2"
+     ],
+     [
+      "2 to below 6",
+      "2 to 5"
+     ],
+     [
+      "6 to below 9",
+      "6 to 8"
+     ],
+     [
+      "9 to below 10",
+      "9 to 10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Whoever pays the developers and sets the plan can change the direction, without holding a single key."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 10 → 10.0 points"
+   ],
+   [
+    "li",
+    "Ethereum: value 4 → 3.5 points (2 + (4 − 2) / (6 − 2) × (5 − 2))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "This is the judgement of one person; no second rater has checked it. Without a counting rule two raters can reach different values."
+   ],
+   [
+    "h",
+    "B2 Repo/Protocol Ownership"
+   ],
+   [
+    "p",
+    "Who can add changes to the software that most nodes run, and how many share that right?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "A judgement from 0 to 10, based on who has the right to merge and how many programs and teams there are."
+   ],
+   [
+    "li",
+    "There is no fixed number of people for each value."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (points, 0 to 10)",
+      "Points"
+     ],
+     [
+      "0 to below 5",
+      "1 to 4"
+     ],
+     [
+      "5 to below 8",
+      "5 to 7"
+     ],
+     [
+      "8 to below 10",
+      "8 to 10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Code that few can change is a short path to changing the network, even though node operators still have to install it."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 4 → 3.4 points (1 + (4 − 0) / (5 − 0) × (4 − 1))"
+   ],
+   [
+    "li",
+    "Ethereum: value 5 → 5.0 points (5 + (5 − 5) / (8 − 5) × (7 − 5))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "The evidence is uneven: for Bitcoin the people who may merge changes (maintainers) are counted, for Dogecoin a statement from 2022 is used, for Kaspa it is an assessment and not measured."
+   ],
+   [
+    "h",
+    "B3 Brand & Frontend Control"
+   ],
+   [
+    "p",
+    "Who owns the name, the main website and the official apps, and are there alternatives?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "A judgement from 0 to 10. A brand held by one foundation or company lowers it; many independent wallets and websites raise it."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (points, 0 to 10)",
+      "Points"
+     ],
+     [
+      "0 to below 3",
+      "1 to 3"
+     ],
+     [
+      "3 to below 8",
+      "3 to 7"
+     ],
+     [
+      "8 to below 10",
+      "8 to 10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Whoever owns the name and the main website can decide what counts as “the” network and what users see."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 9 → 9.0 points (8 + (9 − 8) / (10 − 8) × (10 − 8))"
+   ],
+   [
+    "li",
+    "Ethereum: value 6 → 5.4 points (3 + (6 − 3) / (8 − 3) × (7 − 3))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "Trademark ownership differs by country and was not checked everywhere."
+   ],
+   [
+    "h",
+    "B4 Treasury & Upgrade Keys"
+   ],
+   [
+    "p",
+    "Is there a treasury or an upgrade key with power over the protocol, and how many independent people hold it?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "The number of independent people who sign to move the protocol’s money or change its rules. Donation and community funds without that power do not count."
+   ],
+   [
+    "li",
+    "If there is no such key, the criterion is N/A."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (independent signers)",
+      "Points"
+     ],
+     [
+      "0 to below 5",
+      "1 to 3"
+     ],
+     [
+      "5 to below 10",
+      "4 to 7"
+     ],
+     [
+      "10 and more",
+      "8"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "A key that can change contracts or move a treasury is direct control, whatever the number of nodes."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "p",
+    "All eight networks are N/A here, so there is no example."
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "None of the eight networks has such a key today, so B4 currently changes no score. It matters for protocols checked with the calculator."
+   ],
+   [
+    "h",
+    "B5 Interventions in Balances and Chain"
+   ],
+   [
+    "p",
+    "Have people deliberately frozen or moved balances, reversed valid payments, stopped the running chain or discarded it, and can a single party do so?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "The value follows from a list of dated events with sources, kept by hand. The lowest case found counts."
+   ],
+   [
+    "li",
+    "10: no documented intervention."
+   ],
+   [
+    "li",
+    "6: a small circle, but only coins from a bug or an attack, or without documented loss for honest users, or a restart that keeps all balances; or a hard fork everyone had to follow moved balances that were valid under the code."
+   ],
+   [
+    "li",
+    "3: a small circle reversed valid payments or deliberately stopped the whole running chain."
+   ],
+   [
+    "li",
+    "0: one single party can halt or freeze. Then the total is capped at 1.0."
+   ],
+   [
+    "li",
+    "Attacks from outside do not count."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (points, 0 to 10)",
+      "Points"
+     ],
+     [
+      "0 to below 1",
+      "0 to 1"
+     ],
+     [
+      "1 to below 6",
+      "1 to 6"
+     ],
+     [
+      "6 to below 10",
+      "6 to 10"
+     ],
+     [
+      "10 to below 11",
+      "10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "A past intervention shows that intervening is possible."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 3 → 3.0 points (1 + (3 − 1) / (6 − 1) × (6 − 1))"
+   ],
+   [
+    "li",
+    "Dogecoin: value 10 → 10.0 points"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "Old events weigh the same as new ones; in half of the range runs only the last ten years count. “Not found” rests on English sources only. Some cases are borderline and marked as such."
+   ],
+   [
+    "h",
+    "B6 Forced Upgrades"
+   ],
+   [
+    "p",
+    "How often did everyone have to switch to new rules?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "Two numbers, each turned into points and averaged."
+   ],
+   [
+    "li",
+    "First: interventions since launch, that is, a change in how blocks are agreed on or mined, a changed money schedule or a new burn, or a split in a dispute. One incident counts once."
+   ],
+   [
+    "li",
+    "Second: planned rule changes that bind all operators, by hard fork or by vote, per five years."
+   ],
+   [
+    "li",
+    "Points for n changes: below 1 gives 10. From 1 to below 2: 8 − (n − 1). From 2 to below 4: 6 − (n − 2). From 4 on: 3 − (n − 4) / 3, but at least 1."
+   ],
+   [
+    "li",
+    "Frozen or moved balances are not counted as an intervention here; they count in B5. A hard fork still counts in the second number, also when it was an intervention or moved balances. The launch of a network is not a rule change, even if it began as a split."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (points, 0 to 10)",
+      "Points"
+     ],
+     [
+      "0 to below 3",
+      "0 to 3"
+     ],
+     [
+      "3 to below 6",
+      "3 to 6"
+     ],
+     [
+      "6 to below 8",
+      "6 to 8"
+     ],
+     [
+      "8 to below 10",
+      "8 to 10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Every forced change needs somebody who plans it and a majority that follows. Where this happens often, a small group sets the pace."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 10 → 10.0 points"
+   ],
+   [
+    "li",
+    "Ethereum: value 2.11 → 2.1 points (0 + (2.11 − 0) / (3 − 0) × (3 − 0))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "Changes that old programs can ignore (soft forks) are not counted. Widely agreed changes count like disputed ones. Years are counted up to 26 December 2026."
+   ],
+   [
+    "h",
+    "Fairness: start and distribution"
+   ],
+   [
+    "h",
+    "C1 Launch Fairness / Premine"
+   ],
+   [
+    "p",
+    "What share of the coins was created, allocated or sold before the public start?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "Percent of the supply at the start that went to team, investors or foundation. Coins from a public sale open to everyone do not count (Ethereum 2014). A network that copied an existing ledger counts 0 if nothing was added for a team."
+   ],
+   [
+    "li",
+    "One exception rests on a judgement: for Kaspa, a head start in mining was announced before the launch. It counts like a pre-allocation (30%). The second reading of 3% goes into the range."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (% allocated in advance)",
+      "Points"
+     ],
+     [
+      "0 to below 5",
+      "10 to 9"
+     ],
+     [
+      "5 to below 25",
+      "8 to 6"
+     ],
+     [
+      "25 to below 50",
+      "5 to 3"
+     ],
+     [
+      "50 to 100",
+      "2 to 0"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Coins handed out before anyone could take part give a head start in money and influence."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 0 → 10.0 points (10 + (0 − 0) / (5 − 0) × (9 − 10))"
+   ],
+   [
+    "li",
+    "Kaspa: value 30 → 4.6 points (5 + (30 − 25) / (50 − 25) × (3 − 5))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "The Kaspa value rests on an announcement, not on a measured share, and is disputed for that reason."
+   ],
+   [
+    "h",
+    "C2 Token Concentration"
+   ],
+   [
+    "p",
+    "How much of the supply is with insiders (team, investors, foundation)?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "Percent of today’s supply, based on what insiders are documented to have received. Where this is uncertain, further readings go into the range (Ethereum, Kaspa)."
+   ],
+   [
+    "li",
+    "Coins mined or bought under the same rules as everyone else do not count."
+   ],
+   [
+    "li",
+    "One exception: Kaspa is set at 25%. That is a judgement which includes an assumed advantage of early miners with investor money; documented are at most 3%."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (% held by insiders)",
+      "Points"
+     ],
+     [
+      "0 to below 20",
+      "10 to 8"
+     ],
+     [
+      "20 to below 40",
+      "7 to 5"
+     ],
+     [
+      "40 to below 60",
+      "4 to 2"
+     ],
+     [
+      "60 to 100",
+      "2 to 0"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "Large holdings in few insider hands mean influence on price, funding and votes."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "li",
+    "Bitcoin: value 0 → 10.0 points (10 + (0 − 0) / (20 − 0) × (8 − 10))"
+   ],
+   [
+    "li",
+    "Kaspa: value 25 → 6.5 points (7 + (25 − 20) / (40 − 20) × (5 − 7))"
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "What insiders hold today is not measured for any of the eight networks. These values are judgements."
+   ],
+   [
+    "h",
+    "C3 Governance Control"
+   ],
+   [
+    "p",
+    "If coin holders vote: what share of the votes do insiders have?"
+   ],
+   [
+    "h",
+    "How it is counted"
+   ],
+   [
+    "li",
+    "Percent of the voting power with team, investors and foundation. 100 if one party decides alone."
+   ],
+   [
+    "li",
+    "N/A if there is no vote and nobody can change the rules alone, because every operator has to adopt a change."
+   ],
+   [
+    "h",
+    "From value to points"
+   ],
+   [
+    "table",
+    [
+     [
+      "Value (% of votes with insiders)",
+      "Points"
+     ],
+     [
+      "0 to below 20",
+      "10 to 8"
+     ],
+     [
+      "20 to below 40",
+      "7 to 5"
+     ],
+     [
+      "40 to below 60",
+      "4 to 2"
+     ],
+     [
+      "60 to 100",
+      "2 to 0"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Why"
+   ],
+   [
+    "p",
+    "A vote is worth little if insiders have the majority."
+   ],
+   [
+    "h",
+    "Example"
+   ],
+   [
+    "p",
+    "All eight networks are N/A here, so there is no example."
+   ],
+   [
+    "h",
+    "What stays open"
+   ],
+   [
+    "p",
+    "None of the eight networks votes by token, so C3 changes no score here."
+   ],
+   [
+    "p",
+    "Without a value today: A4 Kaspa, Ethereum Classic; B4 for all eight; C3 for all eight."
+   ],
+   [
+    "h",
+    "Rules that apply everywhere"
+   ],
+   [
+    "li",
+    "Every value has a reason and a date. Numbers also have a source. The project page shows all 14, and the score is calculated from exactly these entries."
+   ],
+   [
+    "li",
+    "Three kinds of values. Measured (counts and shares), documented (dated events and allocations) and judgement. So a reader sees how much rests on an opinion."
+   ],
+   [
+    "li",
+    "N/A is left out. Sometimes the thing asked about does not exist, such as a key. Sometimes there is no reliable source. Then the criterion is N/A (not available) and left out of the average, and the others of that group weigh more. Where “nothing found” is itself a value (B5, B3, C2), the criterion says so."
+   ],
+   [
+    "li",
+    "A result can be incomplete. In the calculator and in the ready-made question for an AI (the prompt) a result counts as complete only if every group has at least half of its criteria."
+   ],
+   [
+    "li",
+    "Daily measurements have limits. Daily values are A1, A2 and A5 for Bitcoin and Litecoin and A5 for Dogecoin and Bitcoin Cash. A day of pool data counts only if at most 10% of the blocks have no known pool. A measured value counts for at most 14 days. After that, the value kept by hand is used."
+   ],
+   [
+    "li",
+    "Second-hand figures say so. A figure published by somebody else says where it comes from. Every value shows its date, so that old figures can be seen."
+   ],
+   [
+    "li",
+    "B5 and B6 do not judge the same act twice. Frozen or moved balances count in B5 and are not an intervention in B6. A hard fork still counts among the rule changes of B6, whatever it did. One incident with its repairs is one intervention."
+   ],
+   [
+    "li",
+    "Kill switch: one party can stop everything. If one single party can halt or freeze (B5 below 1 point), the total is at most 1.0. None of the eight networks is affected."
+   ],
+   [
+    "h",
+    "The range"
+   ],
+   [
+    "p",
+    "A single number with a decimal looks more exact than it is. So every network gets the range its score moves in."
+   ],
+   [
+    "p",
+    "The score is calculated 20,000 times with a fixed start value (20261226), so that a second person gets the same numbers. In every run:"
+   ],
+   [
+    "li",
+    "Weights: Chain 0.3 to 0.5, Control 0.3 to 0.5, Fairness 0.1 to 0.3, scaled to a sum of 1."
+   ],
+   [
+    "li",
+    "Tables: the points s of a criterion become 10 × (s/10)^k, k between 0.7 and 1.4. It is drawn separately for each criterion and is the same for all networks. This mimics stricter or milder tables."
+   ],
+   [
+    "li",
+    "Judgements B1, B2, B3: the value is moved by up to 1 up or down, staying within 0 to 10."
+   ],
+   [
+    "li",
+    "Disputed values, each drawn on its own in every run: Monero A1 = 2 or 3, A2 = 92 or 76; Dogecoin A2 = 96 or 83; Bitcoin Cash A1 = 3 or 4, A2 = 83 or 59; Kaspa A1 = 2 or 3, A2 = 91 or 71, C1 = 30 or 3, C2 = 25 or 10 or 30; Ethereum A1 = 3 or 10 or 1 or 4, A2 = 66 or 40, C2 = 10 or 5 or 20."
+   ],
+   [
+    "li",
+    "B5: in half of the runs only events since Dec 26, 2016 count."
+   ],
+   [
+    "p",
+    "The four values of Ethereum A1 are: more than half (known providers only 3, all 10) and more than one third (known only 1, all 4)."
+   ],
+   [
+    "p",
+    "The range leaves out the most extreme results (5th to 95th percentile): one run in twenty lies below it, one in twenty above. A is clearly ahead of B if A scores higher in at least 95% of the runs. Two ranges can overlap and one network still be clearly ahead, because both move together with the weights."
+   ],
+   [
+    "p",
+    "Today Bitcoin is clearly ahead of each of the other seven. It is an outcome of the criteria and can change with new values or a new version."
+   ],
+   [
+    "p",
+    "On the chain criteria alone Ethereum (5.6) is ahead of Bitcoin (4.7), mainly because of A3: Ethereum has several independent programs, Bitcoin practically one."
+   ],
+   [
+    "li",
+    "Bitcoin: 6.3–7.6"
+   ],
+   [
+    "li",
+    "Dogecoin: 5.5–6.7"
+   ],
+   [
+    "li",
+    "Monero: 5.5–6.7"
+   ],
+   [
+    "li",
+    "Litecoin: 5.2–6.4"
+   ],
+   [
+    "li",
+    "Ethereum: 5.2–6.3"
+   ],
+   [
+    "li",
+    "Bitcoin Cash: 4.4–5.7"
+   ],
+   [
+    "li",
+    "Kaspa: 4.3–5.7"
+   ],
+   [
+    "li",
+    "Ethereum Classic: 4.3–5.4"
+   ],
+   [
+    "h",
+    "Recalculate it yourself"
+   ],
+   [
+    "p",
+    "All values, tables and settings are in scores.json. A short program rebuilds every range from it, without any code of this site: recompute.mjs (node recompute.mjs). The code of the site is open: range.ts, events.ts (the events behind B5 and B6)."
+   ],
+   [
+    "h",
+    "Why these weights and groups"
+   ],
+   [
+    "p",
+    "Chain and Control count equally (40% each), because both are necessary. A widely spread network means little if one body can change its rules; open rules mean little if two pools produce the blocks."
+   ],
+   [
+    "p",
+    "Fairness counts less (20%), because the start happened once. It still matters: who got coins first often still shapes who has money and influence."
+   ],
+   [
+    "p",
+    "Within a group all criteria count equally. That is a setting too: no evidence says one of them matters exactly twice as much as another."
+   ],
+   [
+    "p",
+    "The cap at 1.0 is there because a switch that lets one party stop the network outweighs everything else. An outage by a bug is not such a switch. Smart contract pause keys, documented emergency stops, a council that alone can halt the chain and a single sequencer are."
+   ],
+   [
+    "h",
+    "What this does not show"
+   ],
+   [
+    "p",
+    "Decentralization is not quality. Price, market value, locked money, speed, usability and the reputation of a team are left out on purpose."
+   ],
+   [
+    "li",
+    "B1 to B3 and C2, also A3 for some networks and C1 for Kaspa, are judgements of a single person, and so is the classing of the B5 events. No second rater has checked them, and there is no independent review."
+   ],
+   [
+    "li",
+    "A1 barely tells the eight networks apart. On A3 only Ethereum stands out. B4 and C3 have no value for any network."
+   ],
+   [
+    "li",
+    "The data are of different ages and measured in different ways."
+   ],
+   [
+    "li",
+    "It shows the state today, not where a network is going."
+   ],
+   [
+    "li",
+    "Not financial advice."
+   ],
+   [
+    "p",
+    "Objections and answers · Who has the keys?"
+   ],
+   [
+    "h",
+    "Versions"
+   ],
+   [
+    "p",
+    "Rules change only as a new version with a date and a reason. Measured values keep running and events are added as they happen, so a range can move without any rule changing."
+   ],
+   [
+    "p",
+    "All versions: what changed, when and why, with the old wording from 0.2 on"
+   ],
+   [
+    "p",
+    "Formula and criteria are licensed CC BY 4.0. If you use them, credit the source like this:"
+   ],
+   [
+    "p",
+    "Dreier DeFi Score by Steve Dreier (Dreier Labs), https://notsodefi.com/methodology, CC BY 4.0"
+   ]
+  ],
+  "de": [
+   [
+    "h",
+    "Methodik"
+   ],
+   [
+    "p",
+    "Wie der Dreier-DeFi-Score entsteht, das Bewertungsmodell von NotSoDeFi.com, entwickelt von Steve Dreier (Dreier Labs). Die Regeln und warum sie so sind, zum Nachvollziehen und Nachrechnen."
+   ],
+   [
+    "p",
+    "Jede Messung wertet. NotSoDeFi legt die Wertung offen."
+   ],
+   [
+    "p",
+    "Hier steht Modell 1.1, Regeln vom 27. Dez. 2026. Das Modell ist nicht fertig; Funde werden gesammelt und kommen als neue Version. Frühere Versionen bleiben nachlesbar, ab 0.2 im vollen Wortlaut: Modell 1.0, alle Versionen und was sich geändert hat."
+   ],
+   [
+    "h",
+    "Kurz gesagt"
+   ],
+   [
+    "li",
+    "Jedem Netz werden dieselben 14 Fragen gestellt. Jede Antwort ist ein Wert: eine Zahl, ein Anteil oder eine Einschätzung."
+   ],
+   [
+    "li",
+    "Eine feste Tabelle macht aus jedem Wert Punkte zwischen 0 und 10. Mehr Punkte heißen weniger Bündelung oder Eingriff. Nicht jede Tabelle reicht von 0 bis 10."
+   ],
+   [
+    "li",
+    "Die Punkte werden in drei Gruppen gemittelt: Chain (A1 bis A5), Control (B1 bis B6) und Fairness (C1 bis C3)."
+   ],
+   [
+    "li",
+    "Gesamt = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness."
+   ],
+   [
+    "li",
+    "Weil man mehrere Einstellungen vertretbar anders wählen kann, zeigt die Seite eine Spanne und keinen Platz in einer Rangliste."
+   ],
+   [
+    "h",
+    "Begriffe"
+   ],
+   [
+    "p",
+    "Chain"
+   ],
+   [
+    "p",
+    "Das gemeinsame Kontobuch eines Netzes, Block für Block."
+   ],
+   [
+    "p",
+    "Node, Full Node"
+   ],
+   [
+    "p",
+    "Ein Computer im Netz. Ein Full Node prüft alle Regeln selbst."
+   ],
+   [
+    "p",
+    "Proof of Work, Pool"
+   ],
+   [
+    "p",
+    "Blöcke entstehen durch Rechenarbeit, das Mining (Schürfen). In einem Pool rechnen viele gemeinsam, der Betreiber stellt die Blöcke zusammen."
+   ],
+   [
+    "p",
+    "Proof of Stake"
+   ],
+   [
+    "p",
+    "Über Blöcke entscheidet, wer Coins als Pfand (Stake) hinterlegt."
+   ],
+   [
+    "p",
+    "Hard Fork, Soft Fork"
+   ],
+   [
+    "p",
+    "Beim Hard Fork brauchen alle neue Software. Beim Soft Fork läuft alte Software weiter."
+   ],
+   [
+    "p",
+    "Premine"
+   ],
+   [
+    "p",
+    "Coins, die vor dem öffentlichen Start erzeugt wurden."
+   ],
+   [
+    "p",
+    "Smart Contract"
+   ],
+   [
+    "p",
+    "Ein Programm, das auf der Chain läuft."
+   ],
+   [
+    "p",
+    "Sequencer"
+   ],
+   [
+    "p",
+    "Die Stelle, die in manchen Netzen die Reihenfolge der Zahlungen festlegt."
+   ],
+   [
+    "p",
+    "Tor"
+   ],
+   [
+    "p",
+    "Ein Netz, das den Standort eines Computers verbirgt."
+   ],
+   [
+    "h",
+    "Ein Netz Schritt für Schritt: Bitcoin"
+   ],
+   [
+    "table",
+    [
+     [
+      "Kriterium",
+      "Wert",
+      "Punkte",
+      "Art"
+     ],
+     [
+      "A1 Nakamoto-Koeffizient",
+      "3",
+      "1,8",
+      "gemessen"
+     ],
+     [
+      "A2 Konzentration bei Validatoren/Minern",
+      "80",
+      "2,0",
+      "gemessen"
+     ],
+     [
+      "A3 Unabhängigkeit der Clients",
+      "1",
+      "3,0",
+      "gemessen"
+     ],
+     [
+      "A4 Standorte und Hosting der Nodes",
+      "53",
+      "6,7",
+      "gemessen"
+     ],
+     [
+      "A5 Verteilung der Full Nodes",
+      "23.082",
+      "10,0",
+      "gemessen"
+     ],
+     [
+      "B1 Zugriff durch Unternehmen oder Stiftung",
+      "10",
+      "10,0",
+      "Einschätzung"
+     ],
+     [
+      "B2 Eigentum an Repository und Protokoll",
+      "4",
+      "3,4",
+      "Einschätzung"
+     ],
+     [
+      "B3 Kontrolle über Marke und Frontend",
+      "9",
+      "9,0",
+      "Einschätzung"
+     ],
+     [
+      "B4 Treasury und Upgrade-Schlüssel",
+      "–",
+      "k. A.",
+      "k. A."
+     ],
+     [
+      "B5 Eingriffe in Guthaben und Kette",
+      "3",
+      "3,0",
+      "belegt"
+     ],
+     [
+      "B6 Erzwungene Umstiege",
+      "10",
+      "10,0",
+      "belegt"
+     ],
+     [
+      "C1 Fairness des Starts / Premine",
+      "0",
+      "10,0",
+      "belegt"
+     ],
+     [
+      "C2 Token-Konzentration",
+      "0",
+      "10,0",
+      "Einschätzung"
+     ],
+     [
+      "C3 Kontrolle über die Governance",
+      "–",
+      "k. A.",
+      "k. A."
+     ]
+    ]
+   ],
+   [
+    "p",
+    "Chain 4,7, Control 7,1, Fairness 10,0. 0,4 × 4,7 + 0,4 × 7,1 + 0,2 × 10,0 = 6,7. „k. A.“ zählt nicht in den Durchschnitt. Gerechnet wird ungerundet; wer mit den gerundeten Zahlen nachrechnet, kann um 0,1 abweichen."
+   ],
+   [
+    "p",
+    "Mit den unter „Die Spanne“ beschriebenen Schwankungen liegt Bitcoin zwischen 6,3–7,6. Einzelheiten: Projektseite Bitcoin."
+   ],
+   [
+    "h",
+    "Die 14 Kriterien"
+   ],
+   [
+    "p",
+    "Ein Kriterium öffnen zeigt: wie gezählt wird, die Tabelle, den Grund, ein Beispiel und was offen bleibt. Steht in einer Tabelle „8 bis 7“, gleiten die Punkte gleichmäßig von 8 am Anfang der Stufe auf 7 am Ende. Ein Wert über der letzten Stufe bekommt deren Endzahl. An der Grenze zwischen zwei Stufen können die Punkte springen."
+   ],
+   [
+    "p",
+    "Auch eine Einschätzung (B1 bis B3, C2, teils A3 und C1) ist ein Wert, aus dem die Tabelle Punkte macht. Wert und Punkte können deshalb etwas voneinander abweichen."
+   ],
+   [
+    "h",
+    "Chain: das laufende Netz"
+   ],
+   [
+    "h",
+    "A1 Nakamoto-Koeffizient"
+   ],
+   [
+    "p",
+    "Wie viele unabhängige Beteiligte braucht es für mehr als die Hälfte der Blockproduktion?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Bei Proof of Work sind die Beteiligten Mining-Pools: die kleinste Zahl von Pools, die zusammen mehr als die Hälfte der Blöcke fanden. Bei Proof of Stake sind es Staking-Anbieter: die kleinste Zahl, die zusammen mehr als die Hälfte des Stakes hält."
+   ],
+   [
+    "li",
+    "Ein Teil der Blöcke oder des Stakes gehört zu keinem bekannten Anbieter. Bitcoin und Litecoin werden an allen Blöcken gezählt. Bei Monero, Dogecoin, Bitcoin Cash, Kaspa und Ethereum zählt der angezeigte Wert nur Blöcke oder Stake mit bekanntem Anbieter; eine zweite Zählung über alles geht in die Spanne ein. Ethereum Classic hat eine Lesart, dort sind nur 0,4 % der Blöcke unbekannt."
+   ],
+   [
+    "li",
+    "Bei Proof of Stake reicht schon mehr als ein Drittel, damit Blöcke nicht mehr endgültig bestätigt werden. Auch diese Zählung geht in die Spanne ein (heute betrifft das nur Ethereum)."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (Beteiligte)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 4",
+      "1 bis 2"
+     ],
+     [
+      "4 bis unter 10",
+      "3 bis 4"
+     ],
+     [
+      "10 bis unter 20",
+      "5 bis 6"
+     ],
+     [
+      "20 bis unter 30",
+      "7 bis 8"
+     ],
+     [
+      "30 bis unter 40",
+      "9"
+     ],
+     [
+      "ab 40",
+      "10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Wer mehr als die Hälfte hält, kann bestimmen, welche Blöcke gelten. Je weniger Beteiligte dafür nötig sind, desto leichter können sie sich absprechen oder unter Druck gesetzt werden."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 3 → 1,8 Punkte (1 + (3 − 0) / (4 − 0) × (2 − 1))"
+   ],
+   [
+    "li",
+    "Litecoin: Wert 2 → 1,5 Punkte (1 + (2 − 0) / (4 − 0) × (2 − 1))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Ein Pool ist nicht seine Miner: Sie können jederzeit wechseln. Alle acht Netze liegen in der untersten Stufe, A1 unterscheidet sie also kaum. Mehrere Zahlen stammen von fremden Seiten oder aus kleinen Stichproben; das steht auf der Projektseite."
+   ],
+   [
+    "h",
+    "A2 Konzentration bei Validatoren/Minern"
+   ],
+   [
+    "p",
+    "Wie viel halten die fünf größten Pools oder Staking-Anbieter zusammen?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Der Anteil der fünf größten an den Blöcken eines Zeitraums, bei Proof of Stake am Stake."
+   ],
+   [
+    "li",
+    "Unbekannte Anbieter werden wie bei A1 behandelt: Eine zweite Zählung über alles geht in die Spanne ein."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (% bei den Top 5)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 25",
+      "10"
+     ],
+     [
+      "25 bis unter 40",
+      "8 bis 7"
+     ],
+     [
+      "40 bis unter 60",
+      "6 bis 4"
+     ],
+     [
+      "60 bis 100",
+      "3 bis 1"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "A1 fragt nur nach der kleinsten Mehrheit. A2 zeigt, wie viel für alle anderen bleibt. Beide lesen dieselben Anteile, stellen aber zwei verschiedene Fragen, und beide zählen."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 80 → 2,0 Punkte (3 + (80 − 60) / (101 − 60) × (1 − 3))"
+   ],
+   [
+    "li",
+    "Ethereum Classic: Wert 99 → 1,1 Punkte (3 + (99 − 60) / (101 − 60) × (1 − 3))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Die Messzeiträume sind verschieden: bei Bitcoin und Litecoin täglich über sieben Tage, sonst einzelne Zählungen mit eigenem Stand. Bei Monero ist einer der fünf größten P2Pool, ein Pool ohne Betreiber."
+   ],
+   [
+    "h",
+    "A3 Unabhängigkeit der Clients"
+   ],
+   [
+    "p",
+    "Wie viele Programme mit eigener Codebasis betreiben das Netz?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Ein Full-Node-Programm zählt, wenn es eigenen Code hat und mindestens 10 % der Nodes oder Blöcke."
+   ],
+   [
+    "li",
+    "Eine Variante auf demselben Code ist kein zweites Programm (Bitcoin Knots baut auf Bitcoin Core auf)."
+   ],
+   [
+    "li",
+    "Bei Ethereum werden die Ausführungsprogramme gezählt."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (unabhängige Clients)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 2",
+      "2 bis 4"
+     ],
+     [
+      "2 bis unter 3",
+      "6 bis 8"
+     ],
+     [
+      "ab 3",
+      "9"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Wenn alle dasselbe Programm benutzen, trifft ein Fehler oder ein Team das ganze Netz."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 1 → 3,0 Punkte (2 + (1 − 0) / (2 − 0) × (4 − 2))"
+   ],
+   [
+    "li",
+    "Ethereum: Wert 4 → 9,0 Punkte"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Die Punkte fragen nicht, ob ein Programm trotzdem überwiegt: Ethereum hat vier Programme ab 10 %, obwohl das größte mehr als die Hälfte hat. Sieben der acht Netze haben genau ein Programm."
+   ],
+   [
+    "h",
+    "A4 Standorte und Hosting der Nodes"
+   ],
+   [
+    "p",
+    "Welcher Anteil der erreichbaren Nodes läuft bei Hosting-Firmen?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Prozent der erreichbaren Nodes mit IP-Adresse, die in Rechenzentren stehen. Nodes hinter Tor verbergen ihren Standort und fehlen."
+   ],
+   [
+    "li",
+    "Steht mehr als die Hälfte aller Nodes bei einer einzigen Firma, gelten sie als ein Beteiligter und bleiben hier und in A5 außen vor."
+   ],
+   [
+    "li",
+    "Ohne verlässliche Messung steht „k. A.“."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (% in der Cloud)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 40",
+      "10 bis 9"
+     ],
+     [
+      "40 bis unter 70",
+      "8 bis 5"
+     ],
+     [
+      "70 bis 100",
+      "4 bis 1"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Nodes bei wenigen Hosting-Firmen lassen sich über deren Nutzungsbedingungen oder eine Anordnung an die Firma abschalten."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 53 → 6,7 Punkte (8 + (53 − 40) / (70 − 40) × (5 − 8))"
+   ],
+   [
+    "li",
+    "Litecoin: Wert 75 → 3,5 Punkte (4 + (75 − 70) / (101 − 70) × (1 − 4))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Der Name des Kriteriums nennt auch „Standorte“, Länder werden hier aber nicht gezählt; für Bitcoin stehen sie im Bereich „Netze“. Die Studien messen verschieden und zu verschiedenen Zeiten. Für Kaspa und Ethereum Classic gibt es keine verlässliche Zahl. Die Studien zu Bitcoin, Litecoin, Dogecoin und Bitcoin Cash stammen von 2025."
+   ],
+   [
+    "h",
+    "A5 Verteilung der Full Nodes"
+   ],
+   [
+    "p",
+    "Wie viele Full Nodes prüfen die Kette selbst?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Öffentlich erreichbare Full Nodes. Bitcoin, Litecoin, Dogecoin und Bitcoin Cash werden täglich gemessen."
+   ],
+   [
+    "li",
+    "Die bei A4 ausgenommenen Nodes zählen auch hier nicht."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (Full Nodes)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 100",
+      "0 bis 1"
+     ],
+     [
+      "100 bis unter 500",
+      "2 bis 3"
+     ],
+     [
+      "500 bis unter 1.000",
+      "4 bis 5"
+     ],
+     [
+      "1.000 bis unter 5.000",
+      "6 bis 7"
+     ],
+     [
+      "5.000 bis unter 10.000",
+      "8 bis 9"
+     ],
+     [
+      "ab 10.000",
+      "10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Jeder Full Node prüft die Regeln selbst. Je mehr es sind, desto schwerer lässt sich eine Änderung durchdrücken oder eine Zahlung unbemerkt ausfiltern."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 23.082 → 10,0 Punkte"
+   ],
+   [
+    "li",
+    "Ethereum Classic: Wert 250 → 2,4 Punkte (2 + (250 − 100) / (500 − 100) × (3 − 2))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Nodes ohne eingehende Verbindungen sieht man nicht, die wahre Zahl liegt also höher. Die Quellen zählen verschieden, manche Zahlen sind alt (Kaspa: Januar 2025) oder nur ungefähr (Ethereum Classic: keine Zählung mit Datum gefunden)."
+   ],
+   [
+    "h",
+    "Control: wer steuern kann"
+   ],
+   [
+    "h",
+    "B1 Zugriff durch Unternehmen oder Stiftung"
+   ],
+   [
+    "p",
+    "Bestimmt in der Praxis eine Firma oder Stiftung den Fahrplan, die Einstellung von Personal und das öffentliche Auftreten des Netzes?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Eine Einschätzung von 0 bis 10 mit Begründung und Quelle. 10 heißt: Keine Firma und keine Stiftung besitzt oder steuert das Projekt. Je niedriger der Wert, desto mehr entscheidet eine einzelne Stelle."
+   ],
+   [
+    "li",
+    "Eine feste Rechenvorschrift gibt es für diesen Wert nicht."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (Punkte, 0 bis 10)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 2",
+      "0 bis 2"
+     ],
+     [
+      "2 bis unter 6",
+      "2 bis 5"
+     ],
+     [
+      "6 bis unter 9",
+      "6 bis 8"
+     ],
+     [
+      "9 bis unter 10",
+      "9 bis 10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Wer die Entwickler bezahlt und den Plan vorgibt, kann die Richtung ändern, auch ohne einen einzigen Schlüssel."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 10 → 10,0 Punkte"
+   ],
+   [
+    "li",
+    "Ethereum: Wert 4 → 3,5 Punkte (2 + (4 − 2) / (6 − 2) × (5 − 2))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Das ist die Einschätzung einer Person, ein zweiter Bewerter hat sie nicht geprüft. Ohne Zählregel können zwei Bewerter zu verschiedenen Werten kommen."
+   ],
+   [
+    "h",
+    "B2 Eigentum an Repository und Protokoll"
+   ],
+   [
+    "p",
+    "Wer darf Änderungen in die Software einbauen, die die meisten Nodes benutzen, und auf wie viele verteilt sich dieses Recht?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Eine Einschätzung von 0 bis 10 danach, wer das Recht zum Übernehmen hat und wie viele Programme und Teams es gibt."
+   ],
+   [
+    "li",
+    "Eine feste Personenzahl je Wert gibt es nicht."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (Punkte, 0 bis 10)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 5",
+      "1 bis 4"
+     ],
+     [
+      "5 bis unter 8",
+      "5 bis 7"
+     ],
+     [
+      "8 bis unter 10",
+      "8 bis 10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Code, den nur wenige ändern können, ist ein kurzer Weg, das Netz zu ändern, auch wenn die Node-Betreiber ihn noch installieren müssen."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 4 → 3,4 Punkte (1 + (4 − 0) / (5 − 0) × (4 − 1))"
+   ],
+   [
+    "li",
+    "Ethereum: Wert 5 → 5,0 Punkte (5 + (5 − 5) / (8 − 5) × (7 − 5))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Die Belege sind ungleich: Bei Bitcoin sind die Personen gezählt, die Änderungen einbauen dürfen (Maintainer), bei Dogecoin dient eine Aussage von 2022, bei Kaspa ist es eine Einschätzung und keine Messung."
+   ],
+   [
+    "h",
+    "B3 Kontrolle über Marke und Frontend"
+   ],
+   [
+    "p",
+    "Wem gehören Name, wichtigste Webseite und offizielle Apps, und gibt es Alternativen?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Eine Einschätzung von 0 bis 10. Eine Marke bei einer Stiftung oder Firma senkt den Wert, viele unabhängige Wallets und Webseiten heben ihn."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (Punkte, 0 bis 10)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 3",
+      "1 bis 3"
+     ],
+     [
+      "3 bis unter 8",
+      "3 bis 7"
+     ],
+     [
+      "8 bis unter 10",
+      "8 bis 10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Wer Name und wichtigste Webseite besitzt, kann mitbestimmen, was als „das“ Netz gilt und was Nutzer sehen."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 9 → 9,0 Punkte (8 + (9 − 8) / (10 − 8) × (10 − 8))"
+   ],
+   [
+    "li",
+    "Ethereum: Wert 6 → 5,4 Punkte (3 + (6 − 3) / (8 − 3) × (7 − 3))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Markenrechte sind von Land zu Land verschieden und wurden nicht überall geprüft."
+   ],
+   [
+    "h",
+    "B4 Treasury und Upgrade-Schlüssel"
+   ],
+   [
+    "p",
+    "Gibt es eine Kasse oder einen Upgrade-Schlüssel mit Macht über das Protokoll, und wie viele unabhängige Personen halten ihn?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Die Zahl der unabhängigen Personen, die unterschreiben, um Geld des Protokolls zu bewegen oder seine Regeln zu ändern. Spenden- und Community-Kassen ohne diese Macht zählen nicht."
+   ],
+   [
+    "li",
+    "Gibt es keinen solchen Schlüssel, steht „k. A.“."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (unabhängige Unterzeichner)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 5",
+      "1 bis 3"
+     ],
+     [
+      "5 bis unter 10",
+      "4 bis 7"
+     ],
+     [
+      "ab 10",
+      "8"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Ein Schlüssel, der Verträge ändern oder eine Kasse bewegen kann, ist direkte Kontrolle, egal wie viele Nodes es gibt."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "p",
+    "Bei allen acht Netzen steht „k. A.“, deshalb gibt es hier kein Beispiel."
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Keines der acht Netze hat heute einen solchen Schlüssel, B4 ändert deshalb derzeit keine Note. Wichtig wird es bei Protokollen, die mit dem Rechner geprüft werden."
+   ],
+   [
+    "h",
+    "B5 Eingriffe in Guthaben und Kette"
+   ],
+   [
+    "p",
+    "Wurden Guthaben bewusst eingefroren oder verschoben, gültige Zahlungen rückgängig gemacht, die laufende Kette angehalten oder verworfen, und kann eine einzelne Stelle das?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Der Wert folgt aus einer von Hand gepflegten Liste datierter Ereignisse mit Quelle. Der niedrigste gefundene Fall zählt."
+   ],
+   [
+    "li",
+    "10: kein belegter Eingriff."
+   ],
+   [
+    "li",
+    "6: ein kleiner Kreis, aber nur Coins aus einem Fehler oder Angriff, oder ohne belegten Verlust für ehrliche Nutzer, oder ein Neustart, der alle Guthaben behält; oder ein Hard Fork, dem alle folgen mussten, verschob Guthaben, die nach dem Code gültig waren."
+   ],
+   [
+    "li",
+    "3: Ein kleiner Kreis machte gültige Zahlungen rückgängig oder hielt bewusst die ganze laufende Kette an."
+   ],
+   [
+    "li",
+    "0: Eine einzelne Stelle kann anhalten oder einfrieren. Dann ist die Gesamtnote auf 1,0 begrenzt."
+   ],
+   [
+    "li",
+    "Angriffe von außen zählen nicht."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (Punkte, 0 bis 10)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 1",
+      "0 bis 1"
+     ],
+     [
+      "1 bis unter 6",
+      "1 bis 6"
+     ],
+     [
+      "6 bis unter 10",
+      "6 bis 10"
+     ],
+     [
+      "10 bis unter 11",
+      "10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Ein früherer Eingriff zeigt, dass ein Eingriff möglich ist."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 3 → 3,0 Punkte (1 + (3 − 1) / (6 − 1) × (6 − 1))"
+   ],
+   [
+    "li",
+    "Dogecoin: Wert 10 → 10,0 Punkte"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Alte Ereignisse wiegen so viel wie neue; in der Hälfte der Spannen-Durchläufe zählen nur die letzten zehn Jahre. „Nichts gefunden“ beruht nur auf englischen Quellen. Manche Fälle sind Grenzfälle und so gekennzeichnet."
+   ],
+   [
+    "h",
+    "B6 Erzwungene Umstiege"
+   ],
+   [
+    "p",
+    "Wie oft mussten alle auf neue Regeln umsteigen?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Zwei Zahlen, jede in Punkte umgerechnet und gemittelt."
+   ],
+   [
+    "li",
+    "Erstens: Eingriffe seit dem Start, also ein geändertes Verfahren, sich über Blöcke zu einigen oder sie zu schürfen, ein geänderter Ausgabeplan oder eine neue Verbrennung, oder eine Spaltung im Streit. Ein Vorfall zählt einmal."
+   ],
+   [
+    "li",
+    "Zweitens: geplante Regeländerungen, die alle Betreiber binden, per Hard Fork oder Abstimmung, je fünf Jahre."
+   ],
+   [
+    "li",
+    "Punkte für n Änderungen: unter 1 gibt es 10. Von 1 bis unter 2: 8 − (n − 1). Von 2 bis unter 4: 6 − (n − 2). Ab 4: 3 − (n − 4) / 3, mindestens aber 1."
+   ],
+   [
+    "li",
+    "Eingefrorene oder verschobene Guthaben zählen hier nicht als Eingriff, sie zählen in B5. Ein Hard Fork zählt trotzdem in der zweiten Zahl mit, auch wenn er ein Eingriff war oder Guthaben verschob. Der Start eines Netzes ist keine Regeländerung, auch wenn er als Abspaltung begann."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (Punkte, 0 bis 10)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 3",
+      "0 bis 3"
+     ],
+     [
+      "3 bis unter 6",
+      "3 bis 6"
+     ],
+     [
+      "6 bis unter 8",
+      "6 bis 8"
+     ],
+     [
+      "8 bis unter 10",
+      "8 bis 10"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Jede erzwungene Änderung braucht jemanden, der sie plant, und eine Mehrheit, die folgt. Wo das oft geschieht, gibt eine kleine Gruppe den Takt vor."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 10 → 10,0 Punkte"
+   ],
+   [
+    "li",
+    "Ethereum: Wert 2,11 → 2,1 Punkte (0 + (2,11 − 0) / (3 − 0) × (3 − 0))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Änderungen, die alte Programme ignorieren können (Soft Forks), werden nicht gezählt. Breit beschlossene Änderungen zählen wie umstrittene. Die Jahre zählen bis zum 26. Dezember 2026."
+   ],
+   [
+    "h",
+    "Fairness: Start und Verteilung"
+   ],
+   [
+    "h",
+    "C1 Fairness des Starts / Premine"
+   ],
+   [
+    "p",
+    "Welcher Anteil der Coins wurde vor dem öffentlichen Start erzeugt, zugeteilt oder verkauft?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Prozent der Menge beim Start, die an Team, Geldgeber, Stiftung gingen. Coins aus einem öffentlichen Verkauf, an dem alle teilnehmen konnten, zählen nicht (Ethereum 2014). Ein Netz, das ein bestehendes Kontobuch übernahm, zählt 0, wenn nichts für ein Team dazukam."
+   ],
+   [
+    "li",
+    "Eine Ausnahme beruht auf einer Einschätzung: Bei Kaspa war vor dem Start ein Vorsprung beim Mining angekündigt. Er zählt wie eine Vorab-Zuteilung (30 %). Die zweite Lesart von 3 % geht in die Spanne ein."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (% vorab zugeteilt)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 5",
+      "10 bis 9"
+     ],
+     [
+      "5 bis unter 25",
+      "8 bis 6"
+     ],
+     [
+      "25 bis unter 50",
+      "5 bis 3"
+     ],
+     [
+      "50 bis 100",
+      "2 bis 0"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Coins, die vergeben werden, bevor alle mitmachen können, sind ein Vorsprung an Geld und Einfluss."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 0 → 10,0 Punkte (10 + (0 − 0) / (5 − 0) × (9 − 10))"
+   ],
+   [
+    "li",
+    "Kaspa: Wert 30 → 4,6 Punkte (5 + (30 − 25) / (50 − 25) × (3 − 5))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Der Wert für Kaspa beruht auf einer Ankündigung, nicht auf einem gemessenen Anteil, und ist deshalb strittig."
+   ],
+   [
+    "h",
+    "C2 Token-Konzentration"
+   ],
+   [
+    "p",
+    "Wie viel der Menge liegt bei Insidern (Team, Geldgeber, Stiftung)?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Prozent der heutigen Menge, nach dem, was Insider belegt erhalten haben. Wo das unsicher ist, gehen weitere Lesarten in die Spanne ein (Ethereum, Kaspa)."
+   ],
+   [
+    "li",
+    "Coins, die nach denselben Regeln wie bei allen geschürft oder gekauft wurden, zählen nicht."
+   ],
+   [
+    "li",
+    "Eine Ausnahme: Kaspa steht bei 25 %. Das ist eine Einschätzung, die einen angenommenen Vorteil früher Miner mit Investorengeld einbezieht; belegt sind höchstens 3 %."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (% bei Insidern)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 20",
+      "10 bis 8"
+     ],
+     [
+      "20 bis unter 40",
+      "7 bis 5"
+     ],
+     [
+      "40 bis unter 60",
+      "4 bis 2"
+     ],
+     [
+      "60 bis 100",
+      "2 bis 0"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Große Bestände bei wenigen Insidern bedeuten Einfluss auf Kurs, Finanzierung und Abstimmungen."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "li",
+    "Bitcoin: Wert 0 → 10,0 Punkte (10 + (0 − 0) / (20 − 0) × (8 − 10))"
+   ],
+   [
+    "li",
+    "Kaspa: Wert 25 → 6,5 Punkte (7 + (25 − 20) / (40 − 20) × (5 − 7))"
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Was Insider heute halten, ist bei keinem der acht Netze gemessen. Die Werte sind Einschätzungen."
+   ],
+   [
+    "h",
+    "C3 Kontrolle über die Governance"
+   ],
+   [
+    "p",
+    "Falls Coin-Besitzer abstimmen: Welchen Anteil der Stimmen haben Insider?"
+   ],
+   [
+    "h",
+    "So wird gezählt"
+   ],
+   [
+    "li",
+    "Prozent der Stimmen bei Team, Geldgebern und Stiftung. 100, wenn eine Stelle allein entscheidet."
+   ],
+   [
+    "li",
+    "„k. A.“, wenn es keine Abstimmung gibt und niemand die Regeln allein ändern kann, weil jeder Betreiber eine Änderung übernehmen muss."
+   ],
+   [
+    "h",
+    "Vom Wert zu den Punkten"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert (% der Stimmen bei Insidern)",
+      "Punkte"
+     ],
+     [
+      "0 bis unter 20",
+      "10 bis 8"
+     ],
+     [
+      "20 bis unter 40",
+      "7 bis 5"
+     ],
+     [
+      "40 bis unter 60",
+      "4 bis 2"
+     ],
+     [
+      "60 bis 100",
+      "2 bis 0"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Warum so"
+   ],
+   [
+    "p",
+    "Eine Abstimmung ist wenig wert, wenn die Insider die Mehrheit haben."
+   ],
+   [
+    "h",
+    "Beispiel"
+   ],
+   [
+    "p",
+    "Bei allen acht Netzen steht „k. A.“, deshalb gibt es hier kein Beispiel."
+   ],
+   [
+    "h",
+    "Was offen bleibt"
+   ],
+   [
+    "p",
+    "Keines der acht Netze stimmt nach Token ab, C3 ändert hier deshalb keine Note."
+   ],
+   [
+    "p",
+    "Heute ohne Wert: A4 Kaspa, Ethereum Classic; B4 bei allen acht; C3 bei allen acht."
+   ],
+   [
+    "h",
+    "Regeln, die überall gelten"
+   ],
+   [
+    "li",
+    "Jeder Wert hat Grund und Stand. Zahlen haben auch eine Quelle. Die Projektseite zeigt alle 14, und genau aus diesen Einträgen wird gerechnet."
+   ],
+   [
+    "li",
+    "Drei Arten von Werten. Gemessen (Zahlen und Anteile), belegt (datierte Ereignisse und Zuteilungen) und Einschätzung. So ist zu sehen, wie viel an einem Urteil hängt."
+   ],
+   [
+    "li",
+    "„k. A.“ zählt nicht mit. Manchmal gibt es das Gefragte nicht, etwa keinen Schlüssel. Manchmal fehlt eine verlässliche Quelle. Dann steht „k. A.“ (keine Angabe), das Kriterium zählt nicht im Durchschnitt, und die anderen der Gruppe wiegen mehr. Wo „nichts gefunden“ selbst ein Wert ist (B5, B3, C2), steht das beim Kriterium."
+   ],
+   [
+    "li",
+    "Ein Ergebnis kann unvollständig sein. Im Rechner und in der Fragevorlage für eine KI (Prompt) gilt ein Ergebnis erst als vollständig, wenn jede Gruppe mindestens die Hälfte ihrer Kriterien hat."
+   ],
+   [
+    "li",
+    "Tägliche Messungen haben Grenzen. Täglich kommen A1, A2 und A5 bei Bitcoin und Litecoin sowie A5 bei Dogecoin und Bitcoin Cash. Ein Messtag zu den Pools zählt nur, wenn höchstens 10 % der Blöcke keinem bekannten Pool gehören. Ein gemessener Wert gilt höchstens 14 Tage. Danach gilt der von Hand gepflegte Wert."
+   ],
+   [
+    "li",
+    "Zahlen aus zweiter Hand sind gekennzeichnet. Bei Zahlen von anderen Stellen steht die Herkunft. Jeder Wert zeigt seinen Stand, so sind alte Zahlen zu erkennen."
+   ],
+   [
+    "li",
+    "B5 und B6 bewerten dieselbe Tat nicht zweimal. Eingefrorene oder verschobene Guthaben zählen in B5 und sind in B6 kein Eingriff. Ein Hard Fork zählt trotzdem bei den Regeländerungen in B6, egal was er bewirkt hat. Ein Vorfall samt Reparatur ist ein Eingriff."
+   ],
+   [
+    "li",
+    "Kill-Switch: Eine Stelle kann alles anhalten. Kann eine einzelne Stelle anhalten oder einfrieren (B5 unter 1 Punkt), ist der Gesamtscore höchstens 1,0. Keines der acht Netze ist betroffen."
+   ],
+   [
+    "h",
+    "Die Spanne"
+   ],
+   [
+    "p",
+    "Eine einzelne Kommazahl sieht genauer aus, als sie ist. Deshalb bekommt jedes Netz die Spanne, in der sich sein Score bewegt."
+   ],
+   [
+    "p",
+    "Der Score wird 20.000-mal mit festem Startwert (20261226) gerechnet, damit auch andere auf dieselben Zahlen kommen. In jedem Durchlauf:"
+   ],
+   [
+    "li",
+    "Gewichte: Chain 0,3 bis 0,5, Control 0,3 bis 0,5, Fairness 0,1 bis 0,3, auf die Summe 1 gebracht."
+   ],
+   [
+    "li",
+    "Tabellen: Aus den Punkten s eines Kriteriums wird 10 × (s/10)^k, k zwischen 0,7 und 1,4. Es wird für jedes Kriterium neu gezogen und gilt für alle Netze gleich. So werden strengere und mildere Tabellen nachgestellt."
+   ],
+   [
+    "li",
+    "Einschätzungen B1, B2, B3: Der Wert wird um bis zu 1 nach oben oder unten verschoben und bleibt zwischen 0 und 10."
+   ],
+   [
+    "li",
+    "Strittige Werte, in jedem Durchlauf jeder für sich gezogen: Monero A1 = 2 oder 3, A2 = 92 oder 76; Dogecoin A2 = 96 oder 83; Bitcoin Cash A1 = 3 oder 4, A2 = 83 oder 59; Kaspa A1 = 2 oder 3, A2 = 91 oder 71, C1 = 30 oder 3, C2 = 25 oder 10 oder 30; Ethereum A1 = 3 oder 10 oder 1 oder 4, A2 = 66 oder 40, C2 = 10 oder 5 oder 20."
+   ],
+   [
+    "li",
+    "B5: In der Hälfte der Durchläufe zählen nur Ereignisse seit dem 26. Dez. 2016."
+   ],
+   [
+    "p",
+    "Die vier Werte bei Ethereum A1 sind: mehr als die Hälfte (nur bekannte Anbieter 3, alle 10) und mehr als ein Drittel (nur bekannte 1, alle 4)."
+   ],
+   [
+    "p",
+    "Die Spanne lässt die äußersten Ergebnisse weg (5. bis 95. Perzentil): Einer von zwanzig Durchläufen liegt darunter, einer von zwanzig darüber. A liegt klar vor B, wenn A in mindestens 95 % der Durchläufe höher liegt. Zwei Spannen können sich überlappen und ein Netz trotzdem klar vorn liegen, weil sich beide mit den Gewichten gemeinsam bewegen."
+   ],
+   [
+    "p",
+    "Heute liegt Bitcoin klar vor jedem der anderen sieben. Das ist ein Ergebnis der Kriterien und kann sich mit neuen Werten oder einer neuen Version ändern."
+   ],
+   [
+    "p",
+    "Allein nach den Chain-Kriterien liegt Ethereum (5,6) vor Bitcoin (4,7), vor allem wegen A3: Ethereum hat mehrere unabhängige Programme, Bitcoin praktisch eines."
+   ],
+   [
+    "li",
+    "Bitcoin: 6,3–7,6"
+   ],
+   [
+    "li",
+    "Dogecoin: 5,5–6,7"
+   ],
+   [
+    "li",
+    "Monero: 5,5–6,7"
+   ],
+   [
+    "li",
+    "Litecoin: 5,2–6,4"
+   ],
+   [
+    "li",
+    "Ethereum: 5,2–6,3"
+   ],
+   [
+    "li",
+    "Bitcoin Cash: 4,4–5,7"
+   ],
+   [
+    "li",
+    "Kaspa: 4,3–5,7"
+   ],
+   [
+    "li",
+    "Ethereum Classic: 4,3–5,4"
+   ],
+   [
+    "h",
+    "Selbst nachrechnen"
+   ],
+   [
+    "p",
+    "Alle Werte, Tabellen und Einstellungen stehen in scores.json. Ein kurzes Programm rechnet daraus jede Spanne neu, ohne Code dieser Seite: recompute.mjs (node recompute.mjs). Der Code der Seite ist offen: range.ts, events.ts (die Ereignisse hinter B5 und B6)."
+   ],
+   [
+    "h",
+    "Warum diese Gewichte und Gruppen"
+   ],
+   [
+    "p",
+    "Chain und Control zählen gleich viel (je 40 %), weil beide nötig sind. Ein breit verteiltes Netz bedeutet wenig, wenn eine Stelle die Regeln ändern kann; offene Regeln bedeuten wenig, wenn zwei Pools die Blöcke erzeugen."
+   ],
+   [
+    "p",
+    "Fairness zählt weniger (20 %), weil der Start einmal war. Er wirkt aber nach: Wer zuerst Coins bekam, hat oft bis heute Geld und Einfluss."
+   ],
+   [
+    "p",
+    "Innerhalb einer Gruppe zählen alle Kriterien gleich viel. Auch das ist eine Festlegung: Nichts belegt, dass eines genau doppelt so wichtig wäre wie ein anderes."
+   ],
+   [
+    "p",
+    "Der Deckel bei 1,0 gilt, weil ein Schalter, mit dem eine Stelle das Netz anhalten kann, alles andere überwiegt. Ein Ausfall durch einen Fehler ist kein solcher Schalter. Pausenschlüssel in Smart Contracts, dokumentierte Notstopps, ein Rat, der die Kette allein anhalten kann, und ein einzelner Sequencer sind es."
+   ],
+   [
+    "h",
+    "Was das nicht zeigt"
+   ],
+   [
+    "p",
+    "Dezentralisierung ist nicht Qualität. Kurs, Marktwert, gebundenes Geld, Tempo, Bedienbarkeit und der Ruf eines Teams bleiben bewusst außen vor."
+   ],
+   [
+    "li",
+    "B1 bis B3 und C2, bei einigen Netzen auch A3 und bei Kaspa C1, sind Einschätzungen einer einzigen Person, ebenso die Einstufung der B5-Ereignisse. Ein zweiter Bewerter hat sie nicht geprüft, ein unabhängiges Gutachten gibt es nicht."
+   ],
+   [
+    "li",
+    "A1 unterscheidet die acht Netze kaum. Bei A3 hebt sich nur Ethereum ab. B4 und C3 haben bei keinem Netz einen Wert."
+   ],
+   [
+    "li",
+    "Die Daten sind verschieden alt und verschieden gemessen."
+   ],
+   [
+    "li",
+    "Gezeigt wird der heutige Stand, nicht die Entwicklung."
+   ],
+   [
+    "li",
+    "Keine Anlageberatung."
+   ],
+   [
+    "p",
+    "Einwände und Antworten · Wer hat die Schlüssel?"
+   ],
+   [
+    "h",
+    "Versionen"
+   ],
+   [
+    "p",
+    "Regeln ändern sich nur als neue Version mit Datum und Begründung. Messwerte laufen weiter und neue Ereignisse kommen dazu, eine Spanne kann sich also bewegen, ohne dass sich eine Regel ändert."
+   ],
+   [
+    "p",
+    "Alle Versionen: was sich wann und warum geändert hat, ab 0.2 mit altem Wortlaut"
+   ],
+   [
+    "p",
+    "Formel und Kriterien stehen unter CC BY 4.0. Wer sie nutzt, nennt die Quelle so:"
+   ],
+   [
+    "p",
+    "Dreier-DeFi-Score von Steve Dreier (Dreier Labs), https://notsodefi.com/de/methodology, CC BY 4.0"
+   ]
+  ]
+ },
+ "criteria": [
+  {
+   "id": "A1",
+   "name": {
+    "en": "Nakamoto Coefficient",
+    "de": "Nakamoto-Koeffizient"
+   },
+   "description": {
+    "en": "Number of independent entities that together hold more than half of the hash power or stake and could decide which blocks count. At proof of stake, more than one third is enough to stop finality; that reading goes into the range. Higher is better.",
+    "de": "Anzahl unabhängiger Beteiligter, die zusammen mehr als die Hälfte der Rechenleistung oder des Stakes halten und bestimmen könnten, welche Blöcke gelten. Bei Proof of Stake reicht schon mehr als ein Drittel, um die Bestätigung anzuhalten; diese Lesart geht in die Spanne ein. Höher ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (≥ 40)",
+      "de": "Hervorragend (≥ 40)"
+     },
+     "from": 40,
+     "below": null,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Very Good (30-39)",
+      "de": "Sehr gut (30–39)"
+     },
+     "from": 30,
+     "below": 40,
+     "points": [
+      9
+     ]
+    },
+    {
+     "label": {
+      "en": "Good (20-29)",
+      "de": "Gut (20–29)"
+     },
+     "from": 20,
+     "below": 30,
+     "points": [
+      7,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate (10-19)",
+      "de": "Mittel (10–19)"
+     },
+     "from": 10,
+     "below": 20,
+     "points": [
+      5,
+      6
+     ]
+    },
+    {
+     "label": {
+      "en": "Low (4-9)",
+      "de": "Niedrig (4–9)"
+     },
+     "from": 4,
+     "below": 10,
+     "points": [
+      3,
+      4
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (≤ 3)",
+      "de": "Kritisch (≤ 3)"
+     },
+     "from": 0,
+     "below": 4,
+     "points": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": {
+    "en": "Validator/Miner Concentration",
+    "de": "Konzentration bei Validatoren/Minern"
+   },
+   "description": {
+    "en": "Share of top 5 validators/miners in stake/hashrate. Lower concentration is better.",
+    "de": "Anteil der fünf größten Validatoren bzw. Miner an Stake oder Hashrate. Weniger Konzentration ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (< 25%)",
+      "de": "Hervorragend (< 25 %)"
+     },
+     "from": 0,
+     "below": 25,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Good (25-40%)",
+      "de": "Gut (25–40 %)"
+     },
+     "from": 25,
+     "below": 40,
+     "points": [
+      8,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate (40-60%)",
+      "de": "Mittel (40–60 %)"
+     },
+     "from": 40,
+     "below": 60,
+     "points": [
+      6,
+      4
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (> 60%)",
+      "de": "Kritisch (> 60 %)"
+     },
+     "from": 60,
+     "below": 101,
+     "points": [
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "name": {
+    "en": "Client Independence",
+    "de": "Unabhängigkeit der Clients"
+   },
+   "description": {
+    "en": "Number of independently developed full-node implementations. Measures resilience against single-codebase bugs and single-entity control.",
+    "de": "Anzahl unabhängig entwickelter Full-Node-Programme. Zeigt, wie widerstandsfähig das Netz gegen Fehler in einer einzigen Codebasis und gegen Kontrolle durch einen Beteiligten ist."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (≥ 3 clients, none > 70%)",
+      "de": "Hervorragend (≥ 3 Clients, keiner > 70 %)"
+     },
+     "from": 3,
+     "below": null,
+     "points": [
+      9,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Good (2 clients)",
+      "de": "Gut (2 Clients)"
+     },
+     "from": 2,
+     "below": 3,
+     "points": [
+      6,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (1 dominant client)",
+      "de": "Kritisch (1 dominanter Client)"
+     },
+     "from": 0,
+     "below": 2,
+     "points": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "name": {
+    "en": "Node Geography & Hosting",
+    "de": "Standorte und Hosting der Nodes"
+   },
+   "description": {
+    "en": "Geographic distribution of nodes and cloud hosting concentration. Lower cloud % is better.",
+    "de": "Geografische Verteilung der Nodes und Anteil von Cloud-Hosting. Ein niedriger Cloud-Anteil ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (< 40% cloud)",
+      "de": "Hervorragend (< 40 % Cloud)"
+     },
+     "from": 0,
+     "below": 40,
+     "points": [
+      10,
+      9
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate (40-70% cloud)",
+      "de": "Mittel (40–70 % Cloud)"
+     },
+     "from": 40,
+     "below": 70,
+     "points": [
+      8,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (> 70% cloud)",
+      "de": "Kritisch (> 70 % Cloud)"
+     },
+     "from": 70,
+     "below": 101,
+     "points": [
+      4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "name": {
+    "en": "Full Node Decentralization",
+    "de": "Verteilung der Full Nodes"
+   },
+   "description": {
+    "en": "Number of independent full nodes validating the chain. More nodes = harder to attack, better censorship resistance. For PoW chains, this is separate from miners. For PoS, validators often = nodes.",
+    "de": "Anzahl unabhängiger Full Nodes, die die Chain prüfen. Mehr Nodes machen Angriffe schwerer und Zensur schwieriger. Bei Proof-of-Work-Chains zählt das getrennt von den Minern. Bei Proof-of-Stake sind Validatoren meist zugleich Nodes."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (≥ 10,000 nodes)",
+      "de": "Hervorragend (≥ 10.000 Nodes)"
+     },
+     "from": 10000,
+     "below": null,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Very Good (5,000-10,000)",
+      "de": "Sehr gut (5.000–10.000)"
+     },
+     "from": 5000,
+     "below": 10000,
+     "points": [
+      8,
+      9
+     ]
+    },
+    {
+     "label": {
+      "en": "Good (1,000-5,000)",
+      "de": "Gut (1.000–5.000)"
+     },
+     "from": 1000,
+     "below": 5000,
+     "points": [
+      6,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate (500-1,000)",
+      "de": "Mittel (500–1.000)"
+     },
+     "from": 500,
+     "below": 1000,
+     "points": [
+      4,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Low (100-500)",
+      "de": "Niedrig (100–500)"
+     },
+     "from": 100,
+     "below": 500,
+     "points": [
+      2,
+      3
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (< 100 nodes)",
+      "de": "Kritisch (< 100 Nodes)"
+     },
+     "from": 0,
+     "below": 100,
+     "points": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "name": {
+    "en": "Corporate/Foundation Capture",
+    "de": "Zugriff durch Unternehmen oder Stiftung"
+   },
+   "description": {
+    "en": "Is there a dominant company/foundation controlling roadmap, marketing, and hiring? Can the project survive without them?",
+    "de": "Gibt es ein dominantes Unternehmen oder eine Stiftung, die Roadmap, Marketing und Einstellungen steuert? Kann das Projekt ohne sie bestehen?"
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "No corporate owner (Bitcoin-style)",
+      "de": "Kein Unternehmen als Eigentümer (wie Bitcoin)"
+     },
+     "from": 9,
+     "below": 10,
+     "points": [
+      9,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Multiple orgs, none dominant",
+      "de": "Mehrere Organisationen, keine dominant"
+     },
+     "from": 6,
+     "below": 9,
+     "points": [
+      6,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "One entity controls de facto",
+      "de": "Faktisch hat eine Stelle die Kontrolle"
+     },
+     "from": 2,
+     "below": 6,
+     "points": [
+      2,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Run like a company with a boss",
+      "de": "Geführt wie eine Firma mit Chef"
+     },
+     "from": 0,
+     "below": 2,
+     "points": [
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "name": {
+    "en": "Repo/Protocol Ownership",
+    "de": "Eigentum an Repository und Protokoll"
+   },
+   "description": {
+    "en": "Distribution of merge rights in core repositories (clients, specs). More distributed is better.",
+    "de": "Verteilung der Merge-Rechte in den Kern-Repositories (Clients, Spezifikationen). Breiter verteilt ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Many maintainers from different orgs",
+      "de": "Viele Maintainer aus verschiedenen Organisationen"
+     },
+     "from": 8,
+     "below": 10,
+     "points": [
+      8,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Mix of company + community",
+      "de": "Mischung aus Unternehmen und Community"
+     },
+     "from": 5,
+     "below": 8,
+     "points": [
+      5,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "Almost only one company team",
+      "de": "Fast nur ein Unternehmensteam"
+     },
+     "from": 0,
+     "below": 5,
+     "points": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "name": {
+    "en": "Brand & Frontend Control",
+    "de": "Kontrolle über Marke und Frontend"
+   },
+   "description": {
+    "en": "Who owns brand, domains, main frontends, official wallets/apps? Decentralized ownership is better.",
+    "de": "Wem gehören Marke, Domains, wichtigste Frontends und offizielle Wallets oder Apps? Dezentral verteiltes Eigentum ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Brand in DAO/community + multiple frontends",
+      "de": "Marke in DAO/Community und mehrere Frontends"
+     },
+     "from": 8,
+     "below": 10,
+     "points": [
+      8,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Foundation holds brand & main frontend",
+      "de": "Stiftung hält Marke und wichtigstes Frontend"
+     },
+     "from": 3,
+     "below": 8,
+     "points": [
+      3,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "Single corporate frontend, no alternatives",
+      "de": "Ein einziges Firmen-Frontend, keine Alternativen"
+     },
+     "from": 0,
+     "below": 3,
+     "points": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "name": {
+    "en": "Treasury & Upgrade Keys",
+    "de": "Treasury und Upgrade-Schlüssel"
+   },
+   "description": {
+    "en": "Composition of treasury/upgrade multisigs and admin keys. More independent signers is better.",
+    "de": "Zusammensetzung der Treasury- und Upgrade-Multisigs und der Admin-Schlüssel. Mehr unabhängige Unterzeichner sind besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "≥ 10 independent signers",
+      "de": "≥ 10 unabhängige Unterzeichner"
+     },
+     "from": 10,
+     "below": null,
+     "points": [
+      8,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "5-9 signers, partly team/VC",
+      "de": "5–9 Unterzeichner, teils Team/VC"
+     },
+     "from": 5,
+     "below": 10,
+     "points": [
+      4,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "2-4 core dev/founder signers",
+      "de": "2–4 Unterzeichner aus Kernentwicklung/Gründern"
+     },
+     "from": 0,
+     "below": 5,
+     "points": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "name": {
+    "en": "Interventions in Balances and Chain",
+    "de": "Eingriffe in Guthaben und Kette"
+   },
+   "description": {
+    "en": "Have people deliberately frozen or moved balances, reversed valid payments, deliberately stopped the running chain, or discarded or restarted a chain? A restart that keeps all balances is not counted as a stop. Attacks from outside do not count. 0 if one single party can halt or freeze.",
+    "de": "Haben Menschen bewusst Guthaben gesperrt oder verschoben, gültige Zahlungen rückgängig gemacht, die laufende Kette bewusst angehalten, eine Kette verworfen oder neu gestartet? Ein Neustart, bei dem alle Guthaben erhalten bleiben, zählt nicht als Stopp. Angriffe von außen zählen nicht. 0, wenn eine Stelle allein anhalten oder einfrieren kann."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "No documented intervention",
+      "de": "Kein dokumentierter Eingriff"
+     },
+     "from": 10,
+     "below": 11,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Small circle with only bug or attacker coins, or a broad hard fork on valid balances",
+      "de": "Kleiner Kreis, nur Fehler- oder Angreifer-Coins, oder breiter Hard Fork auf gültige Guthaben"
+     },
+     "from": 6,
+     "below": 10,
+     "points": [
+      6,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Small circle reverses valid payments or stops the whole chain",
+      "de": "Kleiner Kreis macht gültige Zahlungen rückgängig oder hält die ganze Kette an"
+     },
+     "from": 1,
+     "below": 6,
+     "points": [
+      1,
+      6
+     ]
+    },
+    {
+     "label": {
+      "en": "Single party can halt or freeze",
+      "de": "Eine Stelle allein kann anhalten oder einfrieren"
+     },
+     "from": 0,
+     "below": 1,
+     "points": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "name": {
+    "en": "Forced Upgrades",
+    "de": "Erzwungene Umstiege"
+   },
+   "description": {
+    "en": "How often did the rules force everyone to move? Half: interventions since launch (consensus or proof of work changed, money schedule changed or burn introduced, split in dispute). Half: planned rule changes that bind all operators, by hard fork or by vote, per five years. 0 changes = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, falling to 1 at 10. A value below one change per five years counts as 0. Frozen or moved balances count in B5 only. The launch of a network is not a rule change, even if it started as a split from another chain.",
+    "de": "Wie oft haben die Regeln alle zum Umstieg gezwungen? Zur Hälfte Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit), zur Hälfte geplante Regeländerungen, die alle Betreiber binden, per Hard Fork oder per Abstimmung, je fünf Jahre. 0 Änderungen = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, fallend bis 1 bei 10. Ein Wert unter einer Änderung je fünf Jahre zählt als 0. Gesperrte oder verschobene Guthaben zählen nur in B5. Der Start eines Netzes ist keine Regeländerung, auch wenn es als Abspaltung von einer anderen Kette begann."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Hardly ever forced to switch",
+      "de": "Fast nie zum Umstieg gezwungen"
+     },
+     "from": 8,
+     "below": 10,
+     "points": [
+      8,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Rarely",
+      "de": "Selten"
+     },
+     "from": 6,
+     "below": 8,
+     "points": [
+      6,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Several times",
+      "de": "Mehrfach"
+     },
+     "from": 3,
+     "below": 6,
+     "points": [
+      3,
+      6
+     ]
+    },
+    {
+     "label": {
+      "en": "Again and again",
+      "de": "Immer wieder"
+     },
+     "from": 0,
+     "below": 3,
+     "points": [
+      0,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "name": {
+    "en": "Launch Fairness / Premine",
+    "de": "Fairness des Starts / Premine"
+   },
+   "description": {
+    "en": "Team/VC/Foundation premine and launch model (fair launch vs. sale/IDO). Less premine is better.",
+    "de": "Premine von Team, VC oder Stiftung und Startmodell (fairer Start oder Verkauf/IDO). Weniger Premine ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Fair launch, minimal premine (< 5%)",
+      "de": "Fairer Start, minimaler Premine (< 5 %)"
+     },
+     "from": 0,
+     "below": 5,
+     "points": [
+      10,
+      9
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate pre-allocation (5-25%)",
+      "de": "Mäßige Vorab-Zuteilung (5–25 %)"
+     },
+     "from": 5,
+     "below": 25,
+     "points": [
+      8,
+      6
+     ]
+    },
+    {
+     "label": {
+      "en": "High pre-allocation (25-50%)",
+      "de": "Hohe Vorab-Zuteilung (25–50 %)"
+     },
+     "from": 25,
+     "below": 50,
+     "points": [
+      5,
+      3
+     ]
+    },
+    {
+     "label": {
+      "en": "Majority pre-allocated (> 50%)",
+      "de": "Mehrheit vorab zugeteilt (> 50 %)"
+     },
+     "from": 50,
+     "below": 101,
+     "points": [
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "name": {
+    "en": "Token Concentration",
+    "de": "Token-Konzentration"
+   },
+   "description": {
+    "en": "Share of circulating supply held by insiders (team/VC/foundation). Less concentration is better.",
+    "de": "Anteil des umlaufenden Angebots, der bei Insidern (Team, VC, Stiftung) liegt. Weniger Konzentration ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Insider < 20% of supply",
+      "de": "Insider < 20 % des Angebots"
+     },
+     "from": 0,
+     "below": 20,
+     "points": [
+      10,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider 20-40%",
+      "de": "Insider 20–40 %"
+     },
+     "from": 20,
+     "below": 40,
+     "points": [
+      7,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider 40-60%",
+      "de": "Insider 40–60 %"
+     },
+     "from": 40,
+     "below": 60,
+     "points": [
+      4,
+      2
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider > 60%",
+      "de": "Insider > 60 %"
+     },
+     "from": 60,
+     "below": 101,
+     "points": [
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "name": {
+    "en": "Governance Control",
+    "de": "Kontrolle über die Governance"
+   },
+   "description": {
+    "en": "Share of governance voting power held by insiders. 100% if one company or foundation decides alone. N/A if there is no vote and nobody can change the rules alone, because every operator has to adopt a change. Less insider control is better.",
+    "de": "Anteil der Stimmrechte in der Governance, der bei Insidern liegt. 100 %, wenn eine Firma oder Stiftung allein entscheidet. „k. A.“, wenn es keine Abstimmung gibt und niemand die Regeln allein ändern kann, weil jeder Betreiber eine Änderung selbst übernehmen muss. Weniger Insider-Kontrolle ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Insider < 20% voting power",
+      "de": "Insider < 20 % der Stimmrechte"
+     },
+     "from": 0,
+     "below": 20,
+     "points": [
+      10,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider 20-40%",
+      "de": "Insider 20–40 %"
+     },
+     "from": 20,
+     "below": 40,
+     "points": [
+      7,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider 40-60%",
+      "de": "Insider 40–60 %"
+     },
+     "from": 40,
+     "below": 60,
+     "points": [
+      4,
+      2
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider > 60% or one party decides alone",
+      "de": "Insider > 60 % oder eine Stelle entscheidet allein"
+     },
+     "from": 60,
+     "below": 101,
+     "points": [
+      2,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "bitcoin",
+   "name": "Bitcoin",
+   "range": {
+    "low": 6.3,
+    "high": 7.6
+   },
+   "chain": 4.7,
+   "control": 7.1,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 3,
+     "score": 1.8,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Fewest mining pools that together found more than half of all blocks of the last seven days. Measured every day. Miners can switch pools at any time.",
+      "de": "Die kleinste Zahl von Mining-Pools, die zusammen mehr als die Hälfte aller Blöcke der letzten sieben Tage fanden. Täglich gemessen. Miner können den Pool jederzeit wechseln."
+     },
+     "sources": [
+      "https://mempool.space/mining"
+     ]
+    },
+    {
+     "id": "A2",
+     "value": 80,
+     "score": 2,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Share of the five largest mining pools in the blocks of the last seven days. Measured every day.",
+      "de": "Anteil der fünf größten Mining-Pools an den Blöcken der letzten sieben Tage. Täglich gemessen."
+     },
+     "sources": [
+      "https://mempool.space/mining"
+     ]
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "Bitcoin Core runs on 21,615 of 23,301 reachable nodes (92.8%). Bitcoin Knots has 7.1%, but builds on the Core code; the independent client btcd runs on 22 nodes. Only code bases of their own with at least 10% count.",
+      "de": "Bitcoin Core läuft auf 21.615 von 23.301 erreichbaren Nodes (92,8 %). Bitcoin Knots hat 7,1 %, baut aber auf dem Code von Core auf; der eigenständige Client btcd läuft auf 22 Nodes. Gezählt werden nur eigene Codebasen ab 10 %."
+     },
+     "sources": [
+      "https://coin.dance/nodes"
+     ]
+    },
+    {
+     "id": "A4",
+     "value": 53,
+     "score": 6.7,
+     "asOf": "2025-11",
+     "why": {
+      "en": "Share of reachable nodes with an IP address that run at hosting companies, from repeated network crawls in 2025. Nodes behind Tor hide their location and are not in this share.",
+      "de": "Anteil der erreichbaren Nodes mit IP-Adresse, die bei Hosting-Firmen laufen, aus wiederholten Messungen des Netzes im Jahr 2025. Nodes hinter Tor verbergen ihren Standort und fehlen in diesem Anteil."
+     },
+     "sources": [
+      "https://arxiv.org/abs/2511.15388"
+     ]
+    },
+    {
+     "id": "A5",
+     "value": 23082,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Publicly reachable full nodes, measured every day. Nodes that do not accept incoming connections are not counted, so the real number is higher.",
+      "de": "Öffentlich erreichbare Full Nodes, täglich gemessen. Nodes ohne eingehende Verbindungen fehlen, die wahre Zahl liegt also höher."
+     },
+     "sources": [
+      "https://bitnodes.io"
+     ]
+    },
+    {
+     "id": "B1",
+     "value": 10,
+     "score": 10,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "No company and no foundation owns the project. The founder left around 2010, development has gone on since with many sponsors.",
+      "de": "Keine Firma und keine Stiftung ist Eigentümer. Der Gründer zog sich um 2010 zurück, seither geht die Entwicklung mit vielen Geldgebern weiter."
+     },
+     "sources": [
+      "https://bitcoin.org/en/faq"
+     ]
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4,
+     "asOf": "2026-12-27",
+     "why": {
+      "en": "Only a handful of people can merge code into Bitcoin Core, the program behind more than 90% of the nodes: six in January 2026, one of them stepped down in February. The circle is small.",
+      "de": "Nur eine Handvoll Personen darf Code in Bitcoin Core übernehmen, dem Programm hinter mehr als 90 % der Nodes: sechs im Januar 2026, eine davon trat im Februar zurück. Der Kreis ist klein."
+     },
+     "sources": [
+      "https://insider.btcpp.dev/p/bitcoin-core-adds-new-maintainer",
+      "https://www.dlnews.com/articles/people-culture/gloria-zhao-steps-down-as-bitcoin-core-maintainer/",
+      "https://github.com/bitcoin/bitcoin"
+     ]
+    },
+    {
+     "id": "B3",
+     "value": 9,
+     "score": 9,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Nobody owns the brand, and there are many independent wallets and websites. There is no official app.",
+      "de": "Niemandem gehört die Marke, es gibt viele unabhängige Wallets und Webseiten. Eine offizielle App gibt es nicht."
+     },
+     "sources": [
+      "https://bitcoin.org/en/about-us",
+      "https://bitcoin.org/en/faq"
+     ]
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null,
+     "asOf": "2026-01-09",
+     "why": {
+      "en": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+      "de": "Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Den Hebel gibt es nicht, deshalb zählt das Kriterium nicht."
+     },
+     "sources": []
+    },
+    {
+     "id": "B5",
+     "value": 3,
+     "score": 3,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No admin key and no pause function. Documented interventions: 08/2010: a block that had created 184 billion coins was discarded; 03/2013: after an unplanned split, mining pools gave up one chain, including one large double spend.",
+      "de": "Kein Admin-Schlüssel und keine Pausenfunktion. Belegte Eingriffe: 08/2010: ein Block, der 184 Milliarden Coins erzeugt hatte, wurde verworfen; 03/2013: nach einer ungeplanten Spaltung gaben Mining-Pools eine Kette auf, samt einer großen Doppelzahlung."
+     },
+     "sources": [
+      "https://www.bitmex.com/blog/bitcoins-consensus-forks",
+      "https://bips.dev/50/"
+     ]
+    },
+    {
+     "id": "B6",
+     "value": 10,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Interventions since launch: 0. Planned hard forks: 1 in 18 years, 0.3 per five years. The value is the average of both on the same scale.",
+      "de": "Eingriffe seit dem Start: 0. Geplante Hard Forks: 1 in 18 Jahren, 0,3 je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala."
+     },
+     "sources": [
+      "https://www.bitmex.com/blog/bitcoins-consensus-forks",
+      "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp"
+     ]
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No coins were created or sold before the start. The early coins of the founder were mined under the same rules as everyone else's.",
+      "de": "Vor dem Start wurden keine Coins erzeugt oder verkauft. Die frühen Coins des Gründers entstanden durch Mining nach denselben Regeln wie bei allen anderen."
+     },
+     "sources": [
+      "https://bitcoin.org/bitcoin.pdf"
+     ]
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No team, investor or foundation was given a share. Large holdings exist, but they were mined or bought on the market.",
+      "de": "Weder Team noch Geldgeber noch Stiftung bekamen einen Anteil. Große Bestände gibt es, sie wurden aber geschürft oder am Markt gekauft."
+     },
+     "sources": [
+      "https://bitcoin.org/bitcoin.pdf"
+     ]
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null,
+     "asOf": "2026-01-09",
+     "why": {
+      "en": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+      "de": "Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen."
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "ethereum",
+   "name": "Ethereum",
+   "range": {
+    "low": 5.2,
+    "high": 6.3
+   },
+   "chain": 5.6,
+   "control": 4.4,
+   "fairness": 7.9,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 3,
+     "score": 1.8,
+     "asOf": "2026-11-06",
+     "why": {
+      "en": "Staking operators that together hold more than half of the attributed stake: Lido 21.8%, Binance 7.4%, ether.fi 4.0% (shares of the whole stake; of the attributed part together 55%). For 39.1% of the stake no operator is known; these shares are left out. Lido itself spreads its stake over many operators.",
+      "de": "Staking-Anbieter, die zusammen mehr als die Hälfte des zugeordneten Stakes halten: Lido 21,8 %, Binance 7,4 %, ether.fi 4,0 % (Anteile am gesamten Stake; am zugeordneten Teil zusammen 55 %). Bei 39,1 % des Stakes ist kein Anbieter bekannt, dieser Teil bleibt außen vor. Lido selbst verteilt seinen Stake auf viele Betreiber."
+     },
+     "sources": [
+      "https://katemgrey.substack.com/p/who-stakes-ethereum"
+     ]
+    },
+    {
+     "id": "A2",
+     "value": 66,
+     "score": 2.7,
+     "asOf": "2026-11-06",
+     "why": {
+      "en": "Share of the five largest staking operators in the attributed stake. Measured against the whole stake, including the unknown part, it is 40%.",
+      "de": "Anteil der fünf größten Staking-Anbieter am zugeordneten Stake. Gemessen am gesamten Stake samt unbekanntem Teil sind es 40 %."
+     },
+     "sources": [
+      "https://katemgrey.substack.com/p/who-stakes-ethereum"
+     ]
+    },
+    {
+     "id": "A3",
+     "value": 4,
+     "score": 9,
+     "asOf": "2026-12-15",
+     "why": {
+      "en": "Four independent execution clients reach 10%: Geth 58.2%, Nethermind 19.0%, Reth 11.9% of the blocks that name their client (about six in ten), and Besu exactly 10.0% (6.6% of the nodes). A client counts from 10% of the nodes or blocks. The best value on this list.",
+      "de": "Vier unabhängige Ausführungs-Clients erreichen 10 %: Geth 58,2 %, Nethermind 19,0 %, Reth 11,9 % der Blöcke, die ihren Client nennen (rund sechs von zehn), und Besu genau 10,0 % (6,6 % der Nodes). Ein Client zählt ab 10 % der Nodes oder Blöcke. Der beste Wert auf dieser Liste."
+     },
+     "sources": [
+      "https://blog.stake.fish/ethereum-client-diversity-2026/",
+      "https://ethernodes.org"
+     ]
+    },
+    {
+     "id": "A4",
+     "value": 64,
+     "score": 5.6,
+     "asOf": "2026-07",
+     "why": {
+      "en": "Share of nodes that run at hosting companies, from a study of the University of Cambridge.",
+      "de": "Anteil der Nodes bei Hosting-Firmen, aus einer Studie der Universität Cambridge."
+     },
+     "sources": [
+      "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/ethereum-after-the-merge-a-change-in-power/"
+     ]
+    },
+    {
+     "id": "A5",
+     "value": 8522,
+     "score": 8.7,
+     "asOf": "2026-07",
+     "why": {
+      "en": "Full nodes found by the Cambridge study. Ethernodes counts about as many (8,204).",
+      "de": "Full Nodes, die die Studie aus Cambridge gefunden hat. Ethernodes zählt ähnlich viele (8.204)."
+     },
+     "sources": [
+      "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/ethereum-after-the-merge-a-change-in-power/",
+      "https://ethernodes.org"
+     ]
+    },
+    {
+     "id": "B1",
+     "value": 4,
+     "score": 3.5,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "The Ethereum Foundation funds research and coordinates upgrades. By its own account it is neither owner nor ruler and cannot force protocol changes. In practice it funds and coordinates the upgrades that every client then ships; the rating is a judgement on that weight. In June 2026 it cut about 20% of its staff.",
+      "de": "Die Ethereum Foundation finanziert Forschung und stimmt Upgrades ab. Nach eigener Aussage ist sie weder Eigentümer noch Herrscher und kann Protokolländerungen nicht erzwingen. In der Praxis finanziert und koordiniert sie die Upgrades, die dann jeder Client ausliefert; die Note ist eine Einschätzung dieses Gewichts. Im Juni 2026 baute sie rund 20 % ihrer Stellen ab."
+     },
+     "sources": [
+      "https://ethereum.org/foundation/mandate/",
+      "https://blog.ethereum.org/2026/06/23/ef-structure"
+     ]
+    },
+    {
+     "id": "B2",
+     "value": 5,
+     "score": 5,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Several teams from different organizations maintain their own clients. Geth, the largest one, is maintained by a small team close to the foundation.",
+      "de": "Mehrere Teams aus verschiedenen Organisationen pflegen eigene Clients. Geth, der größte, wird von einem kleinen Team im Umfeld der Stiftung gepflegt."
+     },
+     "sources": [
+      "https://geth.ethereum.org/",
+      "https://github.com/ethereum/go-ethereum"
+     ]
+    },
+    {
+     "id": "B3",
+     "value": 6,
+     "score": 5.4,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "The foundation runs ethereum.org. Next to it there are many independent wallets, explorers and interfaces.",
+      "de": "Die Stiftung betreibt ethereum.org. Daneben gibt es viele unabhängige Wallets, Explorer und Oberflächen."
+     },
+     "sources": [
+      "https://ethereum.org/content/about/index.md",
+      "https://ethereum.org"
+     ]
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-24",
+     "why": {
+      "en": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+      "de": "Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Den Hebel gibt es nicht, deshalb zählt das Kriterium nicht."
+     },
+     "sources": []
+    },
+    {
+     "id": "B5",
+     "value": 6,
+     "score": 6,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No admin key and no pause function. Documented interventions: 07/2016: the DAO hard fork moved funds that were valid under the code.",
+      "de": "Kein Admin-Schlüssel und keine Pausenfunktion. Belegte Eingriffe: 07/2016: der DAO-Hard-Fork verschob Guthaben, die nach dem Code gültig waren."
+     },
+     "sources": [
+      "https://ethereum.org/history"
+     ]
+    },
+    {
+     "id": "B6",
+     "value": 2.11,
+     "score": 2.1,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Interventions since launch: 5 (block reward cut 2017, block reward cut 2019, fee burn 2021, proof of stake 2022, blob fee burn 2024). Planned hard forks: 19 in 11.4 years, 8.3 per five years. The value is the average of both on the same scale.",
+      "de": "Eingriffe seit dem Start: 5 (Belohnung gesenkt 2017, Belohnung gesenkt 2019, Gebührenverbrennung 2021, Proof of Stake 2022, Blob-Verbrennung 2024). Geplante Hard Forks: 19 in 11,4 Jahren, 8,3 je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala."
+     },
+     "sources": [
+      "https://github.com/ethereum/go-ethereum/blob/master/params/chainspecs/mainnet.json",
+      "https://ethereum.org/history"
+     ]
+    },
+    {
+     "id": "C1",
+     "value": 16.7,
+     "score": 6.8,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "12.0 of about 72 million ETH at the start went to the foundation and early contributors. The rest was sold in a public sale in 2014.",
+      "de": "12,0 von rund 72 Millionen ETH zum Start gingen an die Stiftung und frühe Mitwirkende. Der Rest wurde 2014 öffentlich verkauft."
+     },
+     "sources": [
+      "https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis"
+     ]
+    },
+    {
+     "id": "C2",
+     "value": 10,
+     "score": 9,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "The coins once given to the foundation and early contributors equal about 10% of today's supply. Many were sold since; the foundation itself holds well under 1%. How much insiders bought in the public sale is not known.",
+      "de": "Die einst an Stiftung und frühe Mitwirkende vergebenen Coins entsprechen rund 10 % der heutigen Menge. Viele wurden seither verkauft, die Stiftung selbst hält deutlich unter 1 %. Wie viel Insider beim öffentlichen Verkauf kauften, ist nicht bekannt."
+     },
+     "sources": [
+      "https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis"
+     ]
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-24",
+     "why": {
+      "en": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+      "de": "Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen."
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "litecoin",
+   "name": "Litecoin",
+   "range": {
+    "low": 5.2,
+    "high": 6.4
+   },
+   "chain": 2.9,
+   "control": 6.9,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 2,
+     "score": 1.5,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Fewest mining pools that together found more than half of the blocks of the last seven days. Read from the Litecoin blockchain every day. In December 2026 the two largest were F2Pool and AntPool.",
+      "de": "Die kleinste Zahl von Mining-Pools, die zusammen mehr als die Hälfte der Blöcke der letzten sieben Tage fanden. Täglich aus der Litecoin-Blockchain ausgelesen. Im Dezember 2026 waren F2Pool und AntPool die beiden größten."
+     },
+     "sources": [
+      "https://litecoinspace.org/api/v1/mining/pools/1w",
+      "https://www.litecoinpool.org/pools"
+     ]
+    },
+    {
+     "id": "A2",
+     "value": 90,
+     "score": 1.5,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Share of the five largest mining pools in the blocks of the last seven days. Blocks without a known pool (about 4% in December 2026) count in the total. Measured every day.",
+      "de": "Anteil der fünf größten Mining-Pools an den Blöcken der letzten sieben Tage. Blöcke ohne bekannten Pool (im Dezember 2026 rund 4 %) zählen in der Gesamtzahl mit. Täglich gemessen."
+     },
+     "sources": [
+      "https://litecoinspace.org/api/v1/mining/pools/1w",
+      "https://www.litecoinpool.org/pools"
+     ]
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Practically all nodes run Litecoin Core. An independent client with a share worth mentioning is not known.",
+      "de": "Praktisch alle Nodes laufen mit Litecoin Core. Ein eigenständiger Client mit nennenswertem Anteil ist nicht bekannt."
+     },
+     "sources": [
+      "https://blockchair.com/litecoin/nodes",
+      "https://github.com/litecoin-project/litecoin"
+     ]
+    },
+    {
+     "id": "A4",
+     "value": 75,
+     "score": 3.5,
+     "asOf": "2025-11",
+     "why": {
+      "en": "Share of reachable nodes that run at hosting companies, from network crawls in 2025.",
+      "de": "Anteil der erreichbaren Nodes bei Hosting-Firmen, aus Messungen des Netzes im Jahr 2025."
+     },
+     "sources": [
+      "https://arxiv.org/abs/2511.15388"
+     ]
+    },
+    {
+     "id": "A5",
+     "value": 863,
+     "score": 4.7,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Reachable full nodes, measured every day.",
+      "de": "Erreichbare Full Nodes, täglich gemessen."
+     },
+     "sources": [
+      "https://blockchair.com/litecoin/nodes"
+     ]
+    },
+    {
+     "id": "B1",
+     "value": 9,
+     "score": 9,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No company owns the network. The Litecoin Foundation supports it but has no power over the protocol.",
+      "de": "Keine Firma ist Eigentümer des Netzes. Die Litecoin Foundation unterstützt es, hat aber keine Macht über das Protokoll."
+     },
+     "sources": [
+      "https://app.blockworks.com/projects/litecoin/disclosures"
+     ]
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Almost all nodes run one program, Litecoin Core. The release notes of three recent versions each name at most three people, apart from the Bitcoin Core developers.",
+      "de": "Fast alle Nodes nutzen ein Programm, Litecoin Core. Die Versionshinweise dreier jüngerer Versionen nennen jeweils höchstens drei Personen, abgesehen von den Entwicklern von Bitcoin Core."
+     },
+     "sources": [
+      "https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.5.8",
+      "https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.5.6",
+      "https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.4",
+      "https://github.com/litecoin-project/litecoin"
+     ]
+    },
+    {
+     "id": "B3",
+     "value": 7,
+     "score": 6.2,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "The Litecoin Foundation holds the trademark. Wallets and services come from many independent providers.",
+      "de": "Die Litecoin Foundation hält die Marke. Wallets und Dienste kommen von vielen unabhängigen Anbietern."
+     },
+     "sources": [
+      "https://app.blockworks.com/projects/litecoin/disclosures"
+     ]
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-24",
+     "why": {
+      "en": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+      "de": "Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Den Hebel gibt es nicht, deshalb zählt das Kriterium nicht."
+     },
+     "sources": []
+    },
+    {
+     "id": "B5",
+     "value": 6,
+     "score": 6,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No admin key and no pause function. Documented interventions: 03/2026: after a flaw had been used to create about 85,000 coins, developers and mining pools froze the attacker’s coins.",
+      "de": "Kein Admin-Schlüssel und keine Pausenfunktion. Belegte Eingriffe: 03/2026: nachdem durch einen Fehler rund 85.000 Coins erzeugt worden waren, sperrten Entwickler und Mining-Pools die Coins des Angreifers."
+     },
+     "sources": [
+      "https://litecoin.com/news/litecoin-mweb-security-incident-postmortem"
+     ]
+    },
+    {
+     "id": "B6",
+     "value": 10,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Interventions since launch: 0. Planned hard forks: 0 in 15.2 years, 0 per five years. The value is the average of both on the same scale.",
+      "de": "Eingriffe seit dem Start: 0. Geplante Hard Forks: 0 in 15,2 Jahren, 0 je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala."
+     },
+     "sources": [
+      "https://github.com/litecoin-project/litecoin/blob/master/src/chainparams.cpp"
+     ]
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "No premine and no sale before the start in 2011.",
+      "de": "Kein Premine und kein Verkauf vor dem Start im Jahr 2011."
+     },
+     "sources": [
+      "https://app.blockworks.com/projects/litecoin/disclosures"
+     ]
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "No share was set aside for a team, investors or the foundation.",
+      "de": "Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert."
+     },
+     "sources": [
+      "https://app.blockworks.com/projects/litecoin/disclosures"
+     ]
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-24",
+     "why": {
+      "en": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+      "de": "Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen."
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "monero",
+   "name": "Monero",
+   "range": {
+    "low": 5.5,
+    "high": 6.7
+   },
+   "chain": 3.8,
+   "control": 6.1,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 2,
+     "score": 1.5,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8% (shares of the whole network; of the attributed part together 61%). 18.2% come from other or solo miners and are left out.",
+      "de": "Zwei Mining-Pools halten mehr als die Hälfte der zugeordneten Rechenleistung: SupportXMR 30,0 %, Nanopool 19,8 % (Anteile am ganzen Netz; am zugeordneten Teil zusammen 61 %). 18,2 % kommen von anderen oder einzelnen Minern und bleiben außen vor."
+     },
+     "sources": [
+      "https://xmrlist.com/tools/mining-pools"
+     ]
+    },
+    {
+     "id": "A2",
+     "value": 92,
+     "score": 1.4,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "Share of the five largest pools in the attributed hashrate. Measured against the whole network it is 76%. P2Pool, a pool without an operator, is one of the five.",
+      "de": "Anteil der fünf größten Pools an der zugeordneten Rechenleistung. Gemessen am ganzen Netz sind es 76 %. P2Pool, ein Pool ohne Betreiber, ist einer der fünf."
+     },
+     "sources": [
+      "https://xmrlist.com/tools/mining-pools"
+     ]
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "All nodes run monerod. A second, independent client (Cuprate) is still being developed.",
+      "de": "Alle Nodes laufen mit monerod. Ein zweiter, eigenständiger Client (Cuprate) ist noch in Entwicklung."
+     },
+     "sources": [
+      "https://github.com/Cuprate/cuprate"
+     ]
+    },
+    {
+     "id": "A4",
+     "value": 53,
+     "score": 6.7,
+     "asOf": "2026-02-24",
+     "why": {
+      "en": "Of the 2,972 reachable nodes outside the largest provider, 53% run at hosting companies. Another 13,482 nodes (82% of all) sit with one single provider; so many in one place count as one party and are left out here and in A5.",
+      "de": "Von den 2.972 erreichbaren Nodes außerhalb des größten Anbieters laufen 53 % bei Hosting-Firmen. Weitere 13.482 Nodes (82 % aller) stehen bei einem einzigen Anbieter; so viele an einem Ort gelten als ein Beteiligter und bleiben hier und in A5 außen vor."
+     },
+     "sources": [
+      "https://probelab.io/blog/peering-into-privacy-a-deep-dive-into-the-monero-network-topology/"
+     ]
+    },
+    {
+     "id": "A5",
+     "value": 2972,
+     "score": 6.5,
+     "asOf": "2026-02-24",
+     "why": {
+      "en": "Reachable nodes without the 13,482 at one single hosting company. So many nodes in one place are not independent of each other and would distort the count.",
+      "de": "Erreichbare Nodes ohne die 13.482 bei einer einzigen Hosting-Firma. So viele Nodes an einem Ort sind nicht unabhängig voneinander und würden die Zahl verzerren."
+     },
+     "sources": [
+      "https://probelab.io/blog/peering-into-privacy-a-deep-dive-into-the-monero-network-topology/"
+     ]
+    },
+    {
+     "id": "B1",
+     "value": 10,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No company and no foundation. Work is paid through public donations.",
+      "de": "Keine Firma und keine Stiftung. Bezahlt wird die Arbeit aus öffentlichen Spenden."
+     },
+     "sources": [
+      "https://ccs.getmonero.org"
+     ]
+    },
+    {
+     "id": "B2",
+     "value": 3,
+     "score": 2.8,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "A core team manages the domains, website and code repositories and signs releases. It is a closed group that can only be joined by invitation. The community has discussed this openly.",
+      "de": "Ein Kernteam verwaltet Domains, Webseite und Code-Repositorys und signiert Veröffentlichungen. Es ist eine geschlossene Gruppe, in die man nur auf Einladung kommt. Die Community hat das offen diskutiert."
+     },
+     "sources": [
+      "https://web.getmonero.org/community/workgroups/",
+      "https://www.getmonero.org/2018/03/01/core-team-announcement.html",
+      "https://github.com/monero-project/meta/issues/921"
+     ]
+    },
+    {
+     "id": "B3",
+     "value": 9,
+     "score": 9,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "The brand is treated as common property. Wallets come from many independent providers.",
+      "de": "Die Marke gilt als Gemeingut. Wallets kommen von vielen unabhängigen Anbietern."
+     },
+     "sources": [
+      "https://web.getmonero.org/downloads",
+      "https://www.getmonero.org"
+     ]
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null,
+     "asOf": "2026-01-09",
+     "why": {
+      "en": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+      "de": "Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Den Hebel gibt es nicht, deshalb zählt das Kriterium nicht."
+     },
+     "sources": []
+    },
+    {
+     "id": "B5",
+     "value": 6,
+     "score": 6,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No admin key and no pause function. Documented interventions: 09/2014: after an attack on the network, one side of the split chain was discarded (a borderline case).",
+      "de": "Kein Admin-Schlüssel und keine Pausenfunktion. Belegte Eingriffe: 09/2014: nach einem Angriff auf das Netz wurde eine Seite der gespaltenen Kette verworfen (Grenzfall)."
+     },
+     "sources": [
+      "https://beta.getmonero.org/resources/research-lab/pubs/MRL-0002.pdf"
+     ]
+    },
+    {
+     "id": "B6",
+     "value": 2.78,
+     "score": 2.8,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Interventions since launch: 5 (mining algorithm 04/2018, mining algorithm 10/2018, mining algorithm 03/2019, mining algorithm 11/2019, permanent emission added after launch). Planned hard forks: 11 in 12.7 years, 4.3 per five years. The value is the average of both on the same scale.",
+      "de": "Eingriffe seit dem Start: 5 (Mining-Verfahren 04/2018, Mining-Verfahren 10/2018, Mining-Verfahren 03/2019, Mining-Verfahren 11/2019, Dauerausgabe nach dem Start eingebaut). Geplante Hard Forks: 11 in 12,7 Jahren, 4,3 je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala."
+     },
+     "sources": [
+      "https://github.com/monero-project/monero/blob/master/src/hardforks/hardforks.cpp",
+      "https://github.com/monero-project/monero/blob/v0.8.8.6/src/cryptonote_config.h",
+      "https://github.com/monero-project/monero/blob/v0.9.0/src/cryptonote_config.h"
+     ]
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No premine and no sale before the start in 2014.",
+      "de": "Kein Premine und kein Verkauf vor dem Start im Jahr 2014."
+     },
+     "sources": [
+      "https://web.getmonero.org/resources/about/",
+      "https://www.getmonero.org"
+     ]
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No share was set aside. Holdings cannot be seen on the blockchain, so concentration today cannot be measured.",
+      "de": "Es wurde kein Anteil reserviert. Bestände sind auf der Blockchain nicht sichtbar, die heutige Konzentration lässt sich deshalb nicht messen."
+     },
+     "sources": [
+      "https://web.getmonero.org/resources/about/",
+      "https://www.getmonero.org"
+     ]
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null,
+     "asOf": "2026-01-09",
+     "why": {
+      "en": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+      "de": "Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen."
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "dogecoin",
+   "name": "Dogecoin",
+   "range": {
+    "low": 5.5,
+    "high": 6.7
+   },
+   "chain": 2.9,
+   "control": 7.5,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 2,
+     "score": 1.5,
+     "asOf": "2026-11-05",
+     "why": {
+      "en": "Two mining pools found more than half of the attributed blocks of one week: F2Pool and ViaBTC. Dogecoin is mined together with Litecoin, so the same pools dominate.",
+      "de": "Zwei Mining-Pools fanden mehr als die Hälfte der zugeordneten Blöcke einer Woche: F2Pool und ViaBTC. Dogecoin wird zusammen mit Litecoin geschürft, deshalb dominieren dieselben Pools."
+     },
+     "sources": [
+      "https://asicprofit.com/pools/DOGE"
+     ]
+    },
+    {
+     "id": "A2",
+     "value": 96,
+     "score": 1.2,
+     "asOf": "2026-11-05",
+     "why": {
+      "en": "Share of the five largest pools in the attributed blocks. 13.6% of the 5,037 blocks have no known pool; with them in the total it is 83%.",
+      "de": "Anteil der fünf größten Pools an den zugeordneten Blöcken. 13,6 % der 5.037 Blöcke haben keinen bekannten Pool; zählt man sie mit, sind es 83 %."
+     },
+     "sources": [
+      "https://asicprofit.com/pools/DOGE"
+     ]
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Practically all nodes run Dogecoin Core. An independent client with a share worth mentioning is not known.",
+      "de": "Praktisch alle Nodes laufen mit Dogecoin Core. Ein eigenständiger Client mit nennenswertem Anteil ist nicht bekannt."
+     },
+     "sources": [
+      "https://github.com/dogecoin/dogecoin/blob/master/src/clientversion.cpp",
+      "https://blockchair.com/dogecoin/nodes",
+      "https://github.com/dogecoin/dogecoin"
+     ]
+    },
+    {
+     "id": "A4",
+     "value": 61,
+     "score": 5.9,
+     "asOf": "2025-11",
+     "why": {
+      "en": "Share of reachable nodes that run at hosting companies, from network crawls in 2025.",
+      "de": "Anteil der erreichbaren Nodes bei Hosting-Firmen, aus Messungen des Netzes im Jahr 2025."
+     },
+     "sources": [
+      "https://arxiv.org/abs/2511.15388"
+     ]
+    },
+    {
+     "id": "A5",
+     "value": 435,
+     "score": 2.8,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Reachable full nodes, measured every day.",
+      "de": "Erreichbare Full Nodes, täglich gemessen."
+     },
+     "sources": [
+      "https://blockchair.com/dogecoin/nodes"
+     ]
+    },
+    {
+     "id": "B1",
+     "value": 9,
+     "score": 9,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "The founders left early and no company owns the network. The Dogecoin Foundation supports it but does not run it.",
+      "de": "Die Gründer gingen früh, keine Firma ist Eigentümer des Netzes. Die Dogecoin Foundation unterstützt es, betreibt es aber nicht."
+     },
+     "sources": [
+      "https://dogecoin.com"
+     ]
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Almost everybody uses one program. In 2022 a post in the project’s discussions said that two people had done about 95% of the review work of the past year.",
+      "de": "Fast alle nutzen ein Programm. 2022 hieß es in einem Beitrag in den Diskussionen des Projekts, zwei Personen hätten rund 95 % der Prüfarbeit des vergangenen Jahres erledigt."
+     },
+     "sources": [
+      "https://github.com/dogecoin/dogecoin/discussions/2861",
+      "https://github.com/dogecoin/dogecoin"
+     ]
+    },
+    {
+     "id": "B3",
+     "value": 7,
+     "score": 6.2,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "The Dogecoin Foundation owns the trademark; an exclusive licence for a company ended in October 2026. Wallets and services are independent. Until model 0.2 this said the brand belongs to nobody, which was wrong.",
+      "de": "Die Dogecoin Foundation besitzt die Marke; eine exklusive Lizenz für eine Firma endete im Oktober 2026. Wallets und Dienste sind unabhängig. Bis Modell 0.2 stand hier, die Marke gehöre niemandem. Das war falsch."
+     },
+     "sources": [
+      "https://cryptoticker.io/en/dogecoin-trademark-license-house-of-doge-ended-25-october-2026/"
+     ]
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-24",
+     "why": {
+      "en": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+      "de": "Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Den Hebel gibt es nicht, deshalb zählt das Kriterium nicht."
+     },
+     "sources": []
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No admin key and no pause function. No deliberate intervention in balances or in the chain was found; only English sources were searched.",
+      "de": "Kein Admin-Schlüssel und keine Pausenfunktion. Ein bewusster Eingriff in Guthaben oder Kette wurde nicht gefunden; gesucht wurde nur in englischen Quellen."
+     },
+     "sources": [
+      "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
+     ]
+    },
+    {
+     "id": "B6",
+     "value": 9,
+     "score": 9,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Interventions since launch: 1 (merged mining with Litecoin 2014). Planned hard forks: 2 in 13.1 years, 0.8 per five years. The value is the average of both on the same scale.",
+      "de": "Eingriffe seit dem Start: 1 (gemeinsames Mining mit Litecoin 2014). Geplante Hard Forks: 2 in 13,1 Jahren, 0,8 je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala."
+     },
+     "sources": [
+      "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
+     ]
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "No premine and no sale before the start in December 2013.",
+      "de": "Kein Premine und kein Verkauf vor dem Start im Dezember 2013."
+     },
+     "sources": [
+      "https://trezor.io/learn/supported-assets/other-cryptocurrencies/what-is-dogecoin"
+     ]
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "No share was set aside for a team, investors or the foundation. Some addresses hold a lot; who owns them is not known.",
+      "de": "Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert. Einige Adressen halten viel, wem sie gehören, ist nicht bekannt."
+     },
+     "sources": [
+      "https://trezor.io/learn/supported-assets/other-cryptocurrencies/what-is-dogecoin"
+     ]
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-24",
+     "why": {
+      "en": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+      "de": "Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen."
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "bitcoincash",
+   "name": "Bitcoin Cash",
+   "range": {
+    "low": 4.4,
+    "high": 5.7
+   },
+   "chain": 2.9,
+   "control": 4.7,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 3,
+     "score": 1.8,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "Three mining pools found more than half of the attributed blocks of the last seven days.",
+      "de": "Drei Mining-Pools fanden mehr als die Hälfte der zugeordneten Blöcke der letzten sieben Tage."
+     },
+     "sources": [
+      "https://asicprofit.com/pools/BCH"
+     ]
+    },
+    {
+     "id": "A2",
+     "value": 83,
+     "score": 1.9,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "Share of the five largest pools in the attributed blocks. 28.9% of the 1,020 blocks have no known pool; with them in the total it is 59%.",
+      "de": "Anteil der fünf größten Pools an den zugeordneten Blöcken. 28,9 % der 1.020 Blöcke haben keinen bekannten Pool; zählt man sie mit, sind es 59 %."
+     },
+     "sources": [
+      "https://asicprofit.com/pools/BCH"
+     ]
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "BCHN runs on 97.7% of 519 nodes. The independent client Knuth has 1.2%. Only clients with at least 10% count.",
+      "de": "BCHN läuft auf 97,7 % von 519 Nodes. Der eigenständige Client Knuth hat 1,2 %. Gezählt werden nur Clients ab 10 %."
+     },
+     "sources": [
+      "https://nodemap.cash"
+     ]
+    },
+    {
+     "id": "A4",
+     "value": 75,
+     "score": 3.5,
+     "asOf": "2025-11",
+     "why": {
+      "en": "Share of reachable nodes that run at hosting companies, from network crawls in 2025. The study measures Bitcoin Cash together with its offshoots.",
+      "de": "Anteil der erreichbaren Nodes bei Hosting-Firmen, aus Messungen des Netzes im Jahr 2025. Die Studie misst Bitcoin Cash zusammen mit seinen Abspaltungen."
+     },
+     "sources": [
+      "https://arxiv.org/abs/2511.15388"
+     ]
+    },
+    {
+     "id": "A5",
+     "value": 599,
+     "score": 4.2,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Reachable full nodes, measured every day.",
+      "de": "Erreichbare Full Nodes, täglich gemessen."
+     },
+     "sources": [
+      "https://blockchair.com/bitcoin-cash/nodes"
+     ]
+    },
+    {
+     "id": "B1",
+     "value": 7,
+     "score": 6.7,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Several independent teams, none in charge; funding comes mainly from voluntary donations. Assessment: a smaller base than Bitcoin’s.",
+      "de": "Mehrere unabhängige Teams, keines führt; das Geld kommt vor allem aus freiwilligen Spenden. Einschätzung: eine kleinere Basis als bei Bitcoin."
+     },
+     "sources": [
+      "https://blockworks.com/token-transparency/filing/bitcoin-cash",
+      "https://bchfaq.com/what-is-the-difference-between-bitcoin-and-bitcoin-cash-part-2/",
+      "https://bitcoincash.org"
+     ]
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "A small group maintains the program that most nodes run.",
+      "de": "Eine kleine Gruppe pflegt das Programm, das die meisten Nodes nutzen."
+     },
+     "sources": [
+      "https://cash.coin.dance/nodes",
+      "https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node"
+     ]
+    },
+    {
+     "id": "B3",
+     "value": 7,
+     "score": 6.2,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "The project website calls Bitcoin Cash a network without a single owner. No owner of the name is known; it has been disputed since the 2017 split.",
+      "de": "Die Projektseite nennt Bitcoin Cash ein Netz ohne einzelnen Eigentümer. Ein Eigentümer des Namens ist nicht bekannt; umstritten war er schon beim Split 2017."
+     },
+     "sources": [
+      "https://bitcoinmagazine.com/culture/bitcoin-cash-or-bcash-whats-name",
+      "https://bitcoincash.org"
+     ]
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-24",
+     "why": {
+      "en": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+      "de": "Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Den Hebel gibt es nicht, deshalb zählt das Kriterium nicht."
+     },
+     "sources": []
+    },
+    {
+     "id": "B5",
+     "value": 3,
+     "score": 3,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No admin key and no pause function. Documented interventions: 05/2019: two mining pools rewrote blocks and reversed payments.",
+      "de": "Kein Admin-Schlüssel und keine Pausenfunktion. Belegte Eingriffe: 05/2019: zwei Mining-Pools schrieben Blöcke neu und machten Zahlungen rückgängig."
+     },
+     "sources": [
+      "https://www.coindesk.com/bitcoin-cash-miners-undo-attackers-transactions-with-51-attack/"
+     ]
+    },
+    {
+     "id": "B6",
+     "value": 4.01,
+     "score": 4,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Interventions since launch: 2 (split 11/2018, split 11/2020). Planned hard forks: 13 in 9.4 years, 6.9 per five years. The value is the average of both on the same scale.",
+      "de": "Eingriffe seit dem Start: 2 (Spaltung 11/2018, Spaltung 11/2020). Geplante Hard Forks: 13 in 9,4 Jahren, 6,9 je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala."
+     },
+     "sources": [
+      "https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp"
+     ]
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Took over Bitcoin's ledger: whoever held Bitcoin in August 2017 got the same amount. No extra coins for a team.",
+      "de": "Übernahm den Bestand von Bitcoin: Wer im August 2017 Bitcoin hielt, bekam gleich viel. Keine zusätzlichen Coins für ein Team."
+     },
+     "sources": [
+      "https://fortune.com/2017/07/30/bitcoin-cash-fork/",
+      "https://bitcoincash.org"
+     ]
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No share was set aside for a team, investors or a foundation.",
+      "de": "Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert."
+     },
+     "sources": [
+      "https://fortune.com/2017/07/30/bitcoin-cash-fork/",
+      "https://bitcoincash.org"
+     ]
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-24",
+     "why": {
+      "en": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+      "de": "Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen."
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "kaspa",
+   "name": "Kaspa",
+   "range": {
+    "low": 4.3,
+    "high": 5.7
+   },
+   "chain": 2.6,
+   "control": 6.6,
+   "fairness": 5.6,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 2,
+     "score": 1.5,
+     "asOf": "2026-12-17",
+     "why": {
+      "en": "Two mining pools found more than half of the attributed blocks in the sample of one week: F2Pool and Humpool.",
+      "de": "Zwei Mining-Pools fanden mehr als die Hälfte der zugeordneten Blöcke in der Stichprobe einer Woche: F2Pool und Humpool."
+     },
+     "sources": [
+      "https://asicprofit.com/pools/KAS",
+      "https://miningboard.com/pool-stats/kaspa"
+     ]
+    },
+    {
+     "id": "A2",
+     "value": 91,
+     "score": 1.5,
+     "asOf": "2026-12-17",
+     "why": {
+      "en": "Share of the five largest pools in the attributed blocks. 21.4% of the 2,575 blocks in the sample have no known pool; with them in the total it is 71%.",
+      "de": "Anteil der fünf größten Pools an den zugeordneten Blöcken. 21,4 % der 2.575 Blöcke in der Stichprobe haben keinen bekannten Pool; zählt man sie mit, sind es 71 %."
+     },
+     "sources": [
+      "https://asicprofit.com/pools/KAS",
+      "https://miningboard.com/pool-stats/kaspa"
+     ]
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "One client: rusty-kaspa. The older Go version is marked as deprecated by its developers.",
+      "de": "Ein Client: rusty-kaspa. Die ältere Go-Version ist von ihren Entwicklern als überholt gekennzeichnet."
+     },
+     "sources": [
+      "https://github.com/kaspanet/kaspad"
+     ]
+    },
+    {
+     "id": "A4",
+     "value": null,
+     "score": null,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "No reliable measurement found. A gap is better than an estimate, so the criterion does not count until there is one.",
+      "de": "Keine verlässliche Messung gefunden. Lieber eine Lücke als eine Schätzung: Das Kriterium zählt erst, wenn es eine gibt."
+     },
+     "sources": []
+    },
+    {
+     "id": "A5",
+     "value": 692,
+     "score": 4.4,
+     "asOf": "2025-01",
+     "why": {
+      "en": "Active nodes in January 2025. A newer count was not found, and the source site did not answer on 27 December 2026.",
+      "de": "Aktive Nodes im Januar 2025. Eine neuere Zählung wurde nicht gefunden, und die Quellseite antwortete am 27. Dezember 2026 nicht."
+     },
+     "sources": [
+      "https://kaspanodes.com"
+     ]
+    },
+    {
+     "id": "B1",
+     "value": 8,
+     "score": 7.3,
+     "asOf": "2026-12-27",
+     "why": {
+      "en": "The founding company DAGlabs was dissolved. No company or foundation controls the network. Foundations such as the Kaspa Ecosystem Foundation (KEF), announced in March 2024, support development; according to a co-founder (February 2026), it has given grants to three core developers.",
+      "de": "Die Gründungsfirma DAGlabs wurde aufgelöst. Keine Firma oder Stiftung kontrolliert das Netz. Stiftungen wie die im März 2024 vorgestellte Kaspa Ecosystem Foundation (KEF) fördern die Entwicklung; laut einem Mitgründer (Februar 2026) gab sie Zuschüsse für drei Kernentwickler."
+     },
+     "sources": [
+      "https://app.blockworks.com/projects/kaspa/disclosures",
+      "https://wiki.kaspa.org/en/prehistory",
+      "https://bitcointalk.org/index.php?topic=5490039.0",
+      "https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402"
+     ]
+    },
+    {
+     "id": "B2",
+     "value": 5,
+     "score": 5,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "The code is open and dozens have contributed. Assessment, not measured: a small core does most of the work.",
+      "de": "Der Code ist offen, mitgewirkt haben Dutzende. Einschätzung, nicht gemessen: Ein kleiner Kern macht den Großteil der Arbeit."
+     },
+     "sources": [
+      "https://kaspa.org/about-kaspa/",
+      "https://blockworks.com/token-transparency/filing/kaspa",
+      "https://github.com/kaspanet/rusty-kaspa"
+     ]
+    },
+    {
+     "id": "B3",
+     "value": 8,
+     "score": 8,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No company owns the brand. There are several independent wallets.",
+      "de": "Keine Firma besitzt die Marke. Es gibt mehrere unabhängige Wallets."
+     },
+     "sources": [
+      "https://medium.com/kaspa-currency/kaspa-wallets-non-custodial-options-for-kas-798702bfbc74",
+      "https://kaspa.org"
+     ]
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "The protocol has no treasury and no upgrade keys. The community fund with four key holders (two must sign) pays for development, but has no power over the protocol. Until model 0.2 it was counted here by mistake.",
+      "de": "Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Die Community-Kasse mit vier Schlüsseln (zwei müssen unterschreiben) bezahlt Entwicklung, hat aber keine Macht über das Protokoll. Bis Modell 0.2 zählte sie hier irrtümlich mit."
+     },
+     "sources": [
+      "https://app.blockworks.com/projects/kaspa/disclosures"
+     ]
+    },
+    {
+     "id": "B5",
+     "value": 6,
+     "score": 6,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No admin key and no pause function. Documented interventions: 11/2021: the chain was restarted shortly after launch, keeping balances (a borderline case and weakly documented: date and cause only from an unofficial source; the code shows that today’s first block already carries balances).",
+      "de": "Kein Admin-Schlüssel und keine Pausenfunktion. Belegte Eingriffe: 11/2021: die Kette wurde kurz nach dem Start neu gestartet, die Guthaben blieben erhalten (Grenzfall und schwach belegt: Datum und Anlass nur aus inoffizieller Quelle; der Code zeigt, dass der heutige erste Block schon Guthaben mitbringt)."
+     },
+     "sources": [
+      "https://pow-protocol-university.web.app/kaspa-genesis-v3",
+      "https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/core/src/config/genesis.rs"
+     ]
+    },
+    {
+     "id": "B6",
+     "value": 6.54,
+     "score": 6.5,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Interventions since launch: 1 (new emission schedule 05/2022). Planned hard forks: 3 in 5.1 years, 2.9 per five years. The value is the average of both on the same scale.",
+      "de": "Eingriffe seit dem Start: 1 (neuer Ausgabeplan 05/2022). Geplante Hard Forks: 3 in 5,1 Jahren, 2,9 je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala."
+     },
+     "sources": [
+      "https://medium.com/kaspa-currency/the-chromatic-symphony-of-kaspa-3b1e72796977",
+      "https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/core/src/config/params.rs"
+     ]
+    },
+    {
+     "id": "C1",
+     "value": 30,
+     "score": 4.6,
+     "asOf": "2026-12-27",
+     "why": {
+      "en": "No premine. DAGlabs, funded by investors, mined for about five months after the start: at most 3% of the maximum supply according to the Kaspa wiki, which is run by the community. In December 2020, before the start, the founder had announced that the company would be the largest miner on day one and that Kaspa does not claim to be a fair launch. According to the wiki, the planned mining hardware never came and the company mined on rented computers. The announced head start is rated like an allocation in advance; by the plain share it would be 3. The same post announced a sale of rights to future coins before the start; an article published under Kaspa’s name and a Blockworks report state that there was no pre-sale; this is not independently verified.",
+      "de": "Kein Premine. Die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start etwa fünf Monate lang mit: laut dem von der Community geführten Kaspa-Wiki höchstens 3 % der maximalen Menge. Im Dezember 2020, vor dem Start, hatte der Gründer angekündigt, dass die Firma am ersten Tag der größte Miner sein werde und dass Kaspa keinen fairen Start beansprucht. Laut Wiki kam die geplante Mining-Hardware nie, die Firma schürfte auf gemieteten Rechnern. Der angekündigte Vorsprung wird wie eine Vorab-Zuteilung bewertet; nach dem reinen Anteil wären es 3. Derselbe Beitrag kündigte vor dem Start einen Verkauf von Rechten auf künftige Coins an; laut einem Beitrag unter dem Namen Kaspa und einem Bericht von Blockworks gab es ihn nicht. Unabhängig geprüft ist das nicht."
+     },
+     "sources": [
+      "https://medium.com/kaspa-currency/kaspas-fair-launch-7a6138446621",
+      "https://app.blockworks.com/projects/kaspa/disclosures",
+      "https://wiki.kaspa.org/en/prehistory",
+      "https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b"
+     ]
+    },
+    {
+     "id": "C2",
+     "value": 25,
+     "score": 6.5,
+     "asOf": "2026-12-27",
+     "why": {
+      "en": "Assessment, not measured. No share was reserved for insiders. The founding company DAGlabs raised about $8 million, mainly from Polychain Capital; the rating assumes that early miners with investor money and other insiders had an advantage. According to the Kaspa wiki, DAGlabs itself mined at most 3% of the maximum supply, which went to investors, former staff and advisers; this is not independently verified and does not cover the holdings of all early insiders. What they hold today is not known.",
+      "de": "Einschätzung, nicht gemessen. Für Insider wurde kein Anteil reserviert. Die Gründungsfirma DAGlabs sammelte rund 8 Mio. $ ein, vor allem von Polychain Capital; die Bewertung nimmt an, dass frühe Miner mit Investorengeld und andere Insider dadurch einen Vorteil hatten. DAGlabs selbst schürfte laut Kaspa-Wiki höchstens 3 % der maximalen Menge, die an Investoren, frühere Mitarbeiter und Berater ging; das ist nicht unabhängig geprüft und umfasst nicht die Bestände aller frühen Insider. Was sie heute halten, ist nicht bekannt."
+     },
+     "sources": [
+      "https://blockworks.com/token-transparency/filing/kaspa",
+      "https://app.blockworks.com/projects/kaspa/disclosures",
+      "https://wiki.kaspa.org/en/prehistory",
+      "https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b"
+     ]
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null,
+     "asOf": "2026-01-06",
+     "why": {
+      "en": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+      "de": "Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen."
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "etc",
+   "name": "Ethereum Classic",
+   "range": {
+    "low": 4.3,
+    "high": 5.4
+   },
+   "chain": 2,
+   "control": 6.5,
+   "fairness": 8,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 2,
+     "score": 1.5,
+     "asOf": "2026-12-12",
+     "why": {
+      "en": "Two mining pools found more than half of the blocks of one week: F2Pool 45.0%, 2Miners 38.4%.",
+      "de": "Zwei Mining-Pools fanden mehr als die Hälfte der Blöcke einer Woche: F2Pool 45,0 %, 2Miners 38,4 %."
+     },
+     "sources": [
+      "https://asicprofit.com/pools/ETC",
+      "https://miningboard.com/en/pool-stats/ethereum-classic"
+     ]
+    },
+    {
+     "id": "A2",
+     "value": 99,
+     "score": 1.1,
+     "asOf": "2026-12-12",
+     "why": {
+      "en": "Share of the five largest pools in 44,780 blocks. Only 0.4% of the blocks have no known pool.",
+      "de": "Anteil der fünf größten Pools an 44.780 Blöcken. Nur 0,4 % der Blöcke haben keinen bekannten Pool."
+     },
+     "sources": [
+      "https://asicprofit.com/pools/ETC",
+      "https://miningboard.com/en/pool-stats/ethereum-classic"
+     ]
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3,
+     "asOf": "2026-09-16",
+     "why": {
+      "en": "More than 90% of the reachable nodes run on the code base of core-geth.",
+      "de": "Mehr als 90 % der erreichbaren Nodes laufen auf der Codebasis von core-geth."
+     },
+     "sources": [
+      "https://classix.dev/260916-rogue-core-geth-release"
+     ]
+    },
+    {
+     "id": "A4",
+     "value": null,
+     "score": null,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "No reliable measurement found. A gap is better than an estimate, so the criterion does not count until there is one.",
+      "de": "Keine verlässliche Messung gefunden. Lieber eine Lücke als eine Schätzung: Das Kriterium zählt erst, wenn es eine gibt."
+     },
+     "sources": []
+    },
+    {
+     "id": "A5",
+     "value": 250,
+     "score": 2.4,
+     "asOf": "2025-12-28",
+     "why": {
+      "en": "Rough figure from the last review. A dated count was not found.",
+      "de": "Ungefährer Wert aus der letzten Prüfung. Eine Zählung mit Datum wurde nicht gefunden."
+     },
+     "sources": [
+      "https://etcnodes.org"
+     ]
+    },
+    {
+     "id": "B1",
+     "value": 7,
+     "score": 6.7,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Several small organizations support the network, none of them is in charge.",
+      "de": "Mehrere kleine Organisationen unterstützen das Netz, keine davon führt."
+     },
+     "sources": [
+      "https://ethereumclassic.org"
+     ]
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Almost everybody runs one program, Core-Geth, kept by a few core developers. It moved to a new repository in December 2026, and since September 2026 there has been an open dispute about which release line to run.",
+      "de": "Fast alle benutzen ein Programm, Core-Geth, gepflegt von wenigen Kernentwicklern. Es zog im Dezember 2026 in ein neues Repository um, und seit September 2026 wird offen gestritten, welche Versionsreihe man nutzen soll."
+     },
+     "sources": [
+      "https://ethereumclassic.com/build/clients",
+      "https://docs.coregeth.com/etc-cooperative-transition/",
+      "https://classix.dev/260916-rogue-core-geth-release"
+     ]
+    },
+    {
+     "id": "B3",
+     "value": 8,
+     "score": 8,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No single owner of the brand is known, websites and wallets are independent.",
+      "de": "Ein einzelner Eigentümer der Marke ist nicht bekannt, Webseiten und Wallets sind unabhängig."
+     },
+     "sources": [
+      "https://ethereumclassic.org"
+     ]
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "The protocol has no treasury today. An upgrade with a treasury (Olympia) is planned but not active. Until model 0.2 a value was entered here by mistake.",
+      "de": "Das Protokoll hat heute keine Kasse. Ein Upgrade mit Kasse (Olympia) ist geplant, aber nicht aktiv. Bis Modell 0.2 stand hier irrtümlich ein Wert."
+     },
+     "sources": [
+      "https://olympiatreasury.org/upgrade"
+     ]
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "No admin key and no pause function. No deliberate intervention in balances or in the chain was found; only English sources were searched.",
+      "de": "Kein Admin-Schlüssel und keine Pausenfunktion. Ein bewusster Eingriff in Guthaben oder Kette wurde nicht gefunden; gesucht wurde nur in englischen Quellen."
+     },
+     "sources": [
+      "https://ethereumclassic.org/knowledge/forks"
+     ]
+    },
+    {
+     "id": "B6",
+     "value": 4.29,
+     "score": 4.3,
+     "asOf": "2026-12-26",
+     "why": {
+      "en": "Interventions since launch: 2 (cap on the money supply 2017, new mining algorithm 2020). Planned hard forks: 12 in 11.4 years, 5.3 per five years. The value is the average of both on the same scale.",
+      "de": "Eingriffe seit dem Start: 2 (Obergrenze der Geldmenge 2017, neues Mining-Verfahren 2020). Geplante Hard Forks: 12 in 11,4 Jahren, 5,3 je fünf Jahre. Der Wert ist der Mittelwert aus beidem auf derselben Skala."
+     },
+     "sources": [
+      "https://ethereumclassic.org/knowledge/forks",
+      "https://github.com/etclabscore/core-geth/blob/master/params/config_classic.go"
+     ]
+    },
+    {
+     "id": "C1",
+     "value": 16.7,
+     "score": 6.8,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "Same start as Ethereum: 12.0 of about 72 million coins went to the foundation and early contributors, the rest was sold publicly in 2014.",
+      "de": "Gleicher Start wie Ethereum: 12,0 von rund 72 Millionen Coins gingen an die Stiftung und frühe Mitwirkende, der Rest wurde 2014 öffentlich verkauft."
+     },
+     "sources": [
+      "https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis"
+     ]
+    },
+    {
+     "id": "C2",
+     "value": 7.5,
+     "score": 9.3,
+     "asOf": "2026-12-22",
+     "why": {
+      "en": "The coins once given to the foundation and early contributors equal about 7.5% of today's supply of 159 million, counted as for Ethereum. How much insiders bought in the public sale is not known.",
+      "de": "Die einst an Stiftung und frühe Mitwirkende vergebenen Coins entsprechen rund 7,5 % der heutigen Menge von 159 Millionen, gerechnet wie bei Ethereum. Wie viel Insider beim öffentlichen Verkauf kauften, ist nicht bekannt."
+     },
+     "sources": [
+      "https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis",
+      "https://coingecko.com/coins/ethereum-classic"
+     ]
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null,
+     "asOf": "2025-12-28",
+     "why": {
+      "en": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+      "de": "Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen."
+     },
+     "sources": []
+    }
+   ]
+  }
+ ]
+}

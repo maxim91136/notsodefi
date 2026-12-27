@@ -6,7 +6,7 @@ import { Cite } from '@/components/missing';
 import { RangeChart } from '@/components/scores/RangeChart';
 import { RULES_DATE } from '@/components/scores/ModelStatus';
 import { Collapse } from '@/components/ui';
-import { getAllCriteria, getScoreFromMapping } from '@/lib/framework';
+import { getAllCriteria, getScoreFromMapping, isBounds, pointsOf } from '@/lib/framework';
 import type { Criterion } from '@/lib/framework';
 import { CLEAR, RUNS, SEED, WINDOW_START } from '@/lib/framework/range';
 import { evidenceFor, basisOf } from '@/lib/data/evidence';
@@ -19,6 +19,8 @@ import { fmtRange } from '@/lib/range-format';
 import { formatDate } from '@/lib/utils/formatting';
 import { CRITERIA_TEXT } from './criteria-text';
 import { BandTable, bandsOf, link, num } from './shared';
+import { CHANGES_12 } from './changes';
+import { bySlug } from '@/lib/archive';
 
 const CATEGORY = {
   chain: { en: 'Chain: the running network', de: 'Chain: das laufende Netz' },
@@ -42,8 +44,17 @@ function Example({ lang, c }: { lang: Lang; c: Criterion }) {
   const rated = projects
     .map((p) => ({ name: p.name, value: rawOf(p.id, c.id).rawValue }))
     .filter((x): x is { name: string; value: number } => typeof x.value === 'number');
+  const bounded = projects
+    .map((p) => ({ name: p.name, value: rawOf(p.id, c.id).rawValue }))
+    .flatMap((x) => (isBounds(x.value) ? [{ name: x.name, value: x.value }] : []));
+  const boundsLines = bounded.map((x) => (
+    <li key={x.name}>
+      {x.name}: {de ? 'nur Grenzen belegt' : 'only bounds documented'} ({x.value.map((v) => num(lang, v)).join(' / ')}) → <strong>{fmt1(lang, pointsOf(x.value, c)!)} {de ? 'Punkte' : 'points'}</strong>
+      <span className="text-white/55"> ({de ? 'Mittel aus' : 'average of'} {x.value.map((v) => fmt1(lang, getScoreFromMapping(v, c.mappings))).join(' / ')})</span>
+    </li>
+  ));
   if (rated.length === 0) {
-    return <p>{de ? 'Bei allen acht Netzen steht „k. A.“, deshalb gibt es hier kein Beispiel.' : 'All eight networks are N/A here, so there is no example.'}</p>;
+    return bounded.length ? <ul className="list-disc space-y-1 pl-6">{boundsLines}</ul> : <p>{de ? 'Bei keinem der acht Netze gibt es hier einen Wert, deshalb gibt es kein Beispiel.' : 'None of the eight networks has a value here, so there is no example.'}</p>;
   }
   // Bitcoin first as the familiar case; then the network that differs most from it.
   const first = rated.find((x) => x.name === 'Bitcoin') ?? rated[0];
@@ -66,6 +77,7 @@ function Example({ lang, c }: { lang: Lang; c: Criterion }) {
     <ul className="list-disc space-y-1 pl-6">
       {line(first)}
       {other.name !== first.name && points(other.value) !== points(first.value) && line(other)}
+      {boundsLines}
     </ul>
   );
 }
@@ -111,7 +123,6 @@ export function Methodology({ lang }: { lang: Lang }) {
   const btcRange = ratings().bitcoin;
   const s = btc.scores;
   const top = lead();
-  const chain = [...projects].sort((a, b) => b.scores.chainScore - a.scores.chainScore);
   const contents: [string, string][] = [
     ['short', t('In short', 'Kurz gesagt')],
     ['terms', t('Terms', 'Begriffe')],
@@ -119,6 +130,7 @@ export function Methodology({ lang }: { lang: Lang }) {
     ['criteria', t('The 14 criteria', 'Die 14 Kriterien')],
     ['rules', t('Rules that apply everywhere', 'Regeln, die überall gelten')],
     ['range', t('The range', 'Die Spanne')],
+    ['changes', t('What 1.2 changes', 'Was 1.2 ändert')],
     ['weights', t('Why these weights', 'Warum diese Gewichte')],
     ['limits', t('What this does not show', 'Was das nicht zeigt')],
     ['versions', t('Versions', 'Versionen')],
@@ -126,14 +138,21 @@ export function Methodology({ lang }: { lang: Lang }) {
   const rules: [string, string, string, string][] = [
     ['Every value has a reason and a date.', 'Numbers also have a source. The project page shows all 14, and the score is calculated from exactly these entries.', 'Jeder Wert hat Grund und Stand.', 'Zahlen haben auch eine Quelle. Die Projektseite zeigt alle 14, und genau aus diesen Einträgen wird gerechnet.'],
     ['Three kinds of values.', 'Measured (counts and shares), documented (dated events and allocations) and judgement. So a reader sees how much rests on an opinion.', 'Drei Arten von Werten.', 'Gemessen (Zahlen und Anteile), belegt (datierte Ereignisse und Zuteilungen) und Einschätzung. So ist zu sehen, wie viel an einem Urteil hängt.'],
-    ['N/A is left out.', 'Sometimes the thing asked about does not exist, such as a key. Sometimes there is no reliable source. Then the criterion is N/A (not available) and left out of the average, and the others of that group weigh more. Where “nothing found” is itself a value (B5, B3, C2), the criterion says so.', '„k. A.“ zählt nicht mit.', 'Manchmal gibt es das Gefragte nicht, etwa keinen Schlüssel. Manchmal fehlt eine verlässliche Quelle. Dann steht „k. A.“ (keine Angabe), das Kriterium zählt nicht im Durchschnitt, und die anderen der Gruppe wiegen mehr. Wo „nichts gefunden“ selbst ein Wert ist (B5, B3, C2), steht das beim Kriterium.'],
-    ['A result can be incomplete.', 'In the calculator and in the ready-made question for an AI (the prompt) a result counts as complete only if every group has at least half of its criteria.', 'Ein Ergebnis kann unvollständig sein.', 'Im Rechner und in der Fragevorlage für eine KI (Prompt) gilt ein Ergebnis erst als vollständig, wenn jede Gruppe mindestens die Hälfte ihrer Kriterien hat.'],
+    ['Three states.', 'A criterion has a value, does not apply or is unknown. “Does not apply” needs a source that shows that the thing asked about does not exist, such as a key. “Unknown” means that no reliable source was found. “N/A” used to mix the two.', 'Drei Zustände.', 'Ein Kriterium hat einen Wert, trifft nicht zu oder ist unbekannt. „Trifft nicht zu“ braucht eine Quelle, die zeigt, dass es das Gefragte nicht gibt, etwa keinen Schlüssel. „Unbekannt“ heißt, dass keine verlässliche Quelle gefunden wurde. „k. A.“ vermischte bisher beides.'],
+    ['What is unknown is not counted.', 'It brings no points and costs none: the criterion is left out of the average, and the others of that group weigh more. It stays visible, because a gap in the data says nothing about the network, in either direction. Where “nothing found” is itself a value (B5), the criterion says so.', 'Unbekanntes zählt nicht mit.', 'Es bringt keine Punkte und kostet keine: Das Kriterium zählt nicht im Durchschnitt, die anderen der Gruppe wiegen mehr. Es steht sichtbar da, denn eine Datenlücke sagt nichts über das Netz aus, in keine Richtung. Wo „nichts gefunden“ selbst ein Wert ist (B5), steht das beim Kriterium.'],
+    ['Only bounds documented.', 'Then all documented bounds go into the range with the same chance, and the single score is the average of their points. A lower bound without a documented upper bound is unknown.', 'Nur Grenzen belegt.', 'Dann gehen alle belegten Grenzen mit gleicher Wahrscheinlichkeit in die Spanne ein, und die einzelne Note ist das Mittel ihrer Noten. Eine Untergrenze ohne belegte Obergrenze gilt als unbekannt.'],
+    ['A result can be incomplete.', 'It counts as complete only if in every group at least half of the criteria that apply are known.', 'Ein Ergebnis kann unvollständig sein.', 'Vollständig ist es nur, wenn in jeder Gruppe mindestens die Hälfte der zutreffenden Kriterien bekannt ist.'],
     ['Daily measurements have limits.', 'Daily values are A1, A2 and A5 for Bitcoin and Litecoin and A5 for Dogecoin and Bitcoin Cash. A day of pool data counts only if at most 10% of the blocks have no known pool. A measured value counts for at most 14 days. After that, the value kept by hand is used.', 'Tägliche Messungen haben Grenzen.', 'Täglich kommen A1, A2 und A5 bei Bitcoin und Litecoin sowie A5 bei Dogecoin und Bitcoin Cash. Ein Messtag zu den Pools zählt nur, wenn höchstens 10 % der Blöcke keinem bekannten Pool gehören. Ein gemessener Wert gilt höchstens 14 Tage. Danach gilt der von Hand gepflegte Wert.'],
     ['Second-hand figures say so.', 'A figure published by somebody else says where it comes from. Every value shows its date, so that old figures can be seen.', 'Zahlen aus zweiter Hand sind gekennzeichnet.', 'Bei Zahlen von anderen Stellen steht die Herkunft. Jeder Wert zeigt seinen Stand, so sind alte Zahlen zu erkennen.'],
     ['B5 and B6 do not judge the same act twice.', 'Frozen or moved balances count in B5 and are not an intervention in B6. A hard fork still counts among the rule changes of B6, whatever it did. One incident with its repairs is one intervention.', 'B5 und B6 bewerten dieselbe Tat nicht zweimal.', 'Eingefrorene oder verschobene Guthaben zählen in B5 und sind in B6 kein Eingriff. Ein Hard Fork zählt trotzdem bei den Regeländerungen in B6, egal was er bewirkt hat. Ein Vorfall samt Reparatur ist ein Eingriff.'],
     ['Kill switch: one party can stop everything.', 'If one single party can halt or freeze (B5 below 1 point), the total is at most 1.0. None of the eight networks is affected.', 'Kill-Switch: Eine Stelle kann alles anhalten.', 'Kann eine einzelne Stelle anhalten oder einfrieren (B5 unter 1 Punkt), ist der Gesamtscore höchstens 1,0. Keines der acht Netze ist betroffen.'],
   ];
-  const na = (id: string) => projects.filter((p) => rawOf(p.id, id).score === null).map((p) => p.name);
+  const without = (raw: null | 'unknown') =>
+    criteria
+      .map((c) => ({ id: c.id, names: projects.filter((p) => rawOf(p.id, c.id).rawValue === raw).map((p) => p.name) }))
+      .filter((x) => x.names.length > 0)
+      .map((x) => `${x.id} ${x.names.length === projects.length ? t('for all eight', 'bei allen acht') : x.names.join(', ')}`)
+      .join('; ') || t('none', 'keines');
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -148,6 +167,8 @@ export function Methodology({ lang }: { lang: Lang }) {
       <p className="mb-6 rounded-md border border-[#e8b85a]/40 px-4 py-3 text-white/85">
         <strong>{t(`This is model 1.2, rules of ${formatDate(RULES_DATE, lang)}.`, `Hier steht Modell 1.2, Regeln vom ${formatDate(RULES_DATE, lang)}.`)}</strong>{' '}
         {t('The model is not finished; findings are collected and come as a new version. Earlier versions stay readable, from 0.2 on in full: ', 'Das Modell ist nicht fertig; Funde werden gesammelt und kommen als neue Version. Frühere Versionen bleiben nachlesbar, ab 0.2 im vollen Wortlaut: ')}
+        <Link className={link} href={href('/methodology/v1-1')}>{t('model 1.1', 'Modell 1.1')}</Link>
+        {', '}
         <Link className={link} href={href('/methodology/v1-0')}>{t('model 1.0', 'Modell 1.0')}</Link>
         {', '}
         <Link className={link} href={href('/methodology/versions')}>{t('all versions and what changed', 'alle Versionen und was sich geändert hat')}</Link>.
@@ -208,8 +229,8 @@ export function Methodology({ lang }: { lang: Lang }) {
                 return (
                   <tr key={c.id} className="border-b border-white/10">
                     <td className="py-1 pr-2"><a className="hover:underline" href="#criteria">{c.id}</a> {c.name}</td>
-                    <td className="py-1 pr-2 text-right font-mono">{typeof row.rawValue === 'number' ? num(lang, row.rawValue) : '–'}</td>
-                    <td className="py-1 pr-2 text-right font-mono">{row.score === null ? t('N/A', 'k. A.') : fmt1(lang, row.score)}</td>
+                    <td className="py-1 pr-2 text-right font-mono">{typeof row.rawValue === 'number' ? num(lang, row.rawValue) : isBounds(row.rawValue) ? row.rawValue.map((v) => num(lang, v)).join(' / ') : '–'}</td>
+                    <td className="py-1 pr-2 text-right font-mono">{row.score === null ? '–' : fmt1(lang, row.score)}</td>
                     <td className="hidden py-1 text-white/60 sm:table-cell">{BASIS[basisOf(c.id, e)][lang]}</td>
                   </tr>
                 );
@@ -219,8 +240,8 @@ export function Methodology({ lang }: { lang: Lang }) {
         </div>
         <p>
           {t(
-            `Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}. 0.4 × ${fmt1(lang, s.chainScore)} + 0.4 × ${fmt1(lang, s.controlScore)} + 0.2 × ${fmt1(lang, s.fairnessScore)} = ${fmt1(lang, s.totalScore)}. N/A is left out of the average. The calculation uses unrounded numbers, so the last digit can differ by 0.1 when recalculated from the rounded ones.`,
-            `Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}. 0,4 × ${fmt1(lang, s.chainScore)} + 0,4 × ${fmt1(lang, s.controlScore)} + 0,2 × ${fmt1(lang, s.fairnessScore)} = ${fmt1(lang, s.totalScore)}. „k. A.“ zählt nicht in den Durchschnitt. Gerechnet wird ungerundet; wer mit den gerundeten Zahlen nachrechnet, kann um 0,1 abweichen.`,
+            `Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}. 0.4 × ${fmt1(lang, s.chainScore)} + 0.4 × ${fmt1(lang, s.controlScore)} + 0.2 × ${fmt1(lang, s.fairnessScore)} = ${fmt1(lang, s.totalScore)}. A criterion without points is left out of the average; several values mean that only bounds are documented. The calculation uses unrounded numbers, so the last digit can differ by 0.1 when recalculated from the rounded ones.`,
+            `Chain ${fmt1(lang, s.chainScore)}, Control ${fmt1(lang, s.controlScore)}, Fairness ${fmt1(lang, s.fairnessScore)}. 0,4 × ${fmt1(lang, s.chainScore)} + 0,4 × ${fmt1(lang, s.controlScore)} + 0,2 × ${fmt1(lang, s.fairnessScore)} = ${fmt1(lang, s.totalScore)}. Ein Kriterium ohne Punkte zählt nicht in den Durchschnitt; mehrere Werte heißen, dass nur Grenzen belegt sind. Gerechnet wird ungerundet; wer mit den gerundeten Zahlen nachrechnet, kann um 0,1 abweichen.`,
           )}
         </p>
         <p>
@@ -231,9 +252,9 @@ export function Methodology({ lang }: { lang: Lang }) {
 
       <Section id="criteria" title={t('The 14 criteria', 'Die 14 Kriterien')}>
         <p>
-          {t('Open a criterion to see how it is counted, its table, why it is counted that way, an example and what stays open. Where a table says “8 to 7”, the points move evenly from 8 at the start of the band to 7 at its end. A value beyond the last band gets that band’s end number. At the border between two bands the points can jump.', 'Ein Kriterium öffnen zeigt: wie gezählt wird, die Tabelle, den Grund, ein Beispiel und was offen bleibt. Steht in einer Tabelle „8 bis 7“, gleiten die Punkte gleichmäßig von 8 am Anfang der Stufe auf 7 am Ende. Ein Wert über der letzten Stufe bekommt deren Endzahl. An der Grenze zwischen zwei Stufen können die Punkte springen.')}
+          {t('Open a criterion to see how it is counted, its table, why it is counted that way, an example and what stays open. Where a table says “8 to 7”, the points move evenly from 8 at the start of the band to 7 at its end. A value beyond the last band gets that band’s end number. At the border between two bands the points can jump. Where a band reaches up to 100%, the code calculates with 101 as its end, so that 100 is still inside.', 'Ein Kriterium öffnen zeigt: wie gezählt wird, die Tabelle, den Grund, ein Beispiel und was offen bleibt. Steht in einer Tabelle „8 bis 7“, gleiten die Punkte gleichmäßig von 8 am Anfang der Stufe auf 7 am Ende. Ein Wert über der letzten Stufe bekommt deren Endzahl. An der Grenze zwischen zwei Stufen können die Punkte springen. Reicht eine Stufe bis 100 %, rechnet der Code mit 101 als Ende, damit 100 noch dazugehört.')}
         </p>
-        <p>{t('A judgement (B1 to B3, C2, in some cases A3 and C1) is also a value that the table turns into points, so value and points can differ a little.', 'Auch eine Einschätzung (B1 bis B3, C2, teils A3 und C1) ist ein Wert, aus dem die Tabelle Punkte macht. Wert und Punkte können deshalb etwas voneinander abweichen.')}</p>
+        <p>{t('A count or judgement (B1 to B3, C2, in some cases A3 and C1) is also a value that the table turns into points, so value and points can differ.', 'Auch eine Zählung oder Einschätzung (B1 bis B3, C2, teils A3 und C1) ist ein Wert, aus dem die Tabelle Punkte macht. Wert und Punkte können deshalb voneinander abweichen.')}</p>
         {(['chain', 'control', 'fairness'] as const).map((cat) => (
           <div key={cat}>
             <h3 className="mb-1 mt-4 text-xl text-white">{CATEGORY[cat][lang]}</h3>
@@ -241,8 +262,7 @@ export function Methodology({ lang }: { lang: Lang }) {
           </div>
         ))}
         <p className="text-sm text-white/65">
-          {t('Without a value today: ', 'Heute ohne Wert: ')}
-          {criteria.filter((c) => na(c.id).length > 0).map((c) => `${c.id} ${na(c.id).length === projects.length ? t('for all eight', 'bei allen acht') : na(c.id).join(', ')}`).join('; ')}.
+          {t('Does not apply today: ', 'Trifft heute nicht zu: ')}{without(null)}. {t('Unknown today: ', 'Heute unbekannt: ')}{without('unknown')}.
         </p>
       </Section>
 
@@ -259,26 +279,20 @@ export function Methodology({ lang }: { lang: Lang }) {
         <ul className="list-disc space-y-1 pl-6">
           <li>{t('Weights: Chain 0.3 to 0.5, Control 0.3 to 0.5, Fairness 0.1 to 0.3, scaled to a sum of 1.', 'Gewichte: Chain 0,3 bis 0,5, Control 0,3 bis 0,5, Fairness 0,1 bis 0,3, auf die Summe 1 gebracht.')}</li>
           <li>{t('Tables: the points s of a criterion become 10 × (s/10)^k, k between 0.7 and 1.4. It is drawn separately for each criterion and is the same for all networks. This mimics stricter or milder tables.', 'Tabellen: Aus den Punkten s eines Kriteriums wird 10 × (s/10)^k, k zwischen 0,7 und 1,4. Es wird für jedes Kriterium neu gezogen und gilt für alle Netze gleich. So werden strengere und mildere Tabellen nachgestellt.')}</li>
-          <li>{t('Judgements B1, B2, B3: the value is moved by up to 1 up or down, staying within 0 to 10.', 'Einschätzungen B1, B2, B3: Der Wert wird um bis zu 1 nach oben oder unten verschoben und bleibt zwischen 0 und 10.')}</li>
+          <li>{t('B1, B2, B3: the value is also moved by up to 1 up or down, staying within 0 to 10, because what counts involves judgement.', 'B1, B2, B3: Der Wert wird zusätzlich um bis zu 1 nach oben oder unten verschoben und bleibt zwischen 0 und 10, weil beim Zählen auch geurteilt wird.')}</li>
           <li>
             {t('Second readings. What stands in one bracket belongs together, each run draws one of the values: ', 'Zweite Lesarten. Was in einer Klammer steht, gehört zusammen, je Durchlauf wird einer der Werte gezogen: ')}
             {projects.map((p) => ({ name: p.name, groups: secondReadings(p) })).filter((x) => x.groups.length).map((x) => `${x.name} ${x.groups.map((g) => `(${g.map(({ id, values }) => `${id} = ${values.map((v) => num(lang, v)).join(' / ')}`).join(', ')})`).join(', ')}`).join('; ')}.
           </li>
           <li>{t(`B5: in half of the runs only events since ${formatDate(WINDOW_START, lang)} count.`, `B5: In der Hälfte der Durchläufe zählen nur Ereignisse seit dem ${formatDate(WINDOW_START, lang)}.`)}</li>
         </ul>
-        <p>{t('The four values of Ethereum A1 are: more than half (known providers only 3, all 10) and more than one third (known only 1, all 4).', 'Die vier Werte bei Ethereum A1 sind: mehr als die Hälfte (nur bekannte Anbieter 3, alle 10) und mehr als ein Drittel (nur bekannte 1, alle 4).')}</p>
+        <p>{t('Values that rest on the same facts are drawn together, A1 with A2 and C1 with C2 where the same founders’ mining is meant. Mixed readings would describe a network that does not exist. At Ethereum the pair A1 and A2 has four readings: more than half or more than one third of the stake, each over known providers only or over all stake.', 'Werte, die auf denselben Tatsachen beruhen, werden gemeinsam gezogen, A1 mit A2 und C1 mit C2, wo dasselbe Schürfen der Gründer gemeint ist. Gemischte Lesarten beschrieben ein Netz, das es nicht gibt. Bei Ethereum hat das Paar A1 und A2 vier Lesarten: mehr als die Hälfte oder mehr als ein Drittel des Stakes, jeweils nur über bekannte Anbieter oder über den ganzen Stake.')}</p>
         <p>{t(`The range leaves out the most extreme results (5th to 95th percentile): one run in twenty lies below it, one in twenty above. A is clearly ahead of B if A scores higher in at least ${CLEAR * 100}% of the runs. Two ranges can overlap and one network still be clearly ahead, because both move together with the weights.`, `Die Spanne lässt die äußersten Ergebnisse weg (5. bis 95. Perzentil): Einer von zwanzig Durchläufen liegt darunter, einer von zwanzig darüber. A liegt klar vor B, wenn A in mindestens ${CLEAR * 100} % der Durchläufe höher liegt. Zwei Spannen können sich überlappen und ein Netz trotzdem klar vorn liegen, weil sich beide mit den Gewichten gemeinsam bewegen.`)}</p>
         {top && (
           <p>
             {t(`Today ${projects.find((p) => p.id === top.id)!.name} is clearly ahead of each of the other seven. It is an outcome of the criteria and can change with new values or a new version.`, `Heute liegt ${projects.find((p) => p.id === top.id)!.name} klar vor jedem der anderen sieben. Das ist ein Ergebnis der Kriterien und kann sich mit neuen Werten oder einer neuen Version ändern.`)}
           </p>
         )}
-        <p>
-          {t(
-            `On the chain criteria alone ${chain[0].name} (${fmt1(lang, chain[0].scores.chainScore)}) is ahead of ${chain[1].name} (${fmt1(lang, chain[1].scores.chainScore)}), mainly because of A3: Ethereum has several independent programs, Bitcoin practically one.`,
-            `Allein nach den Chain-Kriterien liegt ${chain[0].name} (${fmt1(lang, chain[0].scores.chainScore)}) vor ${chain[1].name} (${fmt1(lang, chain[1].scores.chainScore)}), vor allem wegen A3: Ethereum hat mehrere unabhängige Programme, Bitcoin praktisch eines.`,
-          )}
-        </p>
         <ul className="list-disc space-y-1 pl-6 text-sm">
           {byRange().map((p) => <li key={p.id}>{p.name}: <span className="font-mono">{fmtRange(lang, p.range)}</span></li>)}
         </ul>
@@ -296,6 +310,32 @@ export function Methodology({ lang }: { lang: Lang }) {
         </p>
       </Section>
 
+      <Section id="changes" title={t('What 1.2 changes compared with 1.1, and why', 'Was 1.2 gegenüber 1.1 ändert und warum')}>
+        <ul className="list-disc space-y-2 pl-6">
+          {CHANGES_12.map((c) => <li key={c.en[0]}><strong>{c[lang][0]}</strong> {c[lang][1]}</li>)}
+        </ul>
+        <p>{t('Formula, weights, the tables of A1 to A5 and C1 to C3, the kill switch and the way the range is drawn from 20,000 runs stay as they were.', 'Formel, Gewichte, die Stufen von A1 bis A5 und C1 bis C3, der Kill-Switch und die Bildung der Spanne aus 20.000 Durchläufen bleiben.')}</p>
+        <table className="w-full max-w-md text-sm">
+          <thead>
+            <tr className="border-b border-white/20 text-white/60">
+              <th className="py-1 pr-3 text-left font-normal">{t('Network', 'Netz')}</th>
+              <th className="py-1 pr-3 text-right font-normal">1.1</th>
+              <th className="py-1 text-right font-normal">1.2</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byRange().map((p) => (
+              <tr key={p.id} className="border-b border-white/10">
+                <td className="py-1 pr-3">{p.name}</td>
+                <td className="whitespace-nowrap py-1 pr-3 text-right font-mono text-white/60">{fmtRange(lang, bySlug('v1-1')!.projects.find((x) => x.id === p.id)!.range!)}</td>
+                <td className="whitespace-nowrap py-1 text-right font-mono">{fmtRange(lang, p.range)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p><Link className={link} href={href('/methodology/v1-1')}>{t('Read model 1.1 in full', 'Modell 1.1 vollständig lesen')}</Link></p>
+      </Section>
+
       <Section id="weights" title={t('Why these weights and groups', 'Warum diese Gewichte und Gruppen')}>
         <p>{t('Chain and Control count equally (40% each), because both are necessary. A widely spread network means little if one body can change its rules; open rules mean little if two pools produce the blocks.', 'Chain und Control zählen gleich viel (je 40 %), weil beide nötig sind. Ein breit verteiltes Netz bedeutet wenig, wenn eine Stelle die Regeln ändern kann; offene Regeln bedeuten wenig, wenn zwei Pools die Blöcke erzeugen.')}</p>
         <p>{t('Fairness counts less (20%), because the start happened once. It still matters: who got coins first often still shapes who has money and influence.', 'Fairness zählt weniger (20 %), weil der Start einmal war. Er wirkt aber nach: Wer zuerst Coins bekam, hat oft bis heute Geld und Einfluss.')}</p>
@@ -306,8 +346,9 @@ export function Methodology({ lang }: { lang: Lang }) {
       <Section id="limits" title={t('What this does not show', 'Was das nicht zeigt')}>
         <p>{t('Decentralization is not quality. Price, market value, locked money, speed, usability and the reputation of a team are left out on purpose.', 'Dezentralisierung ist nicht Qualität. Kurs, Marktwert, gebundenes Geld, Tempo, Bedienbarkeit und der Ruf eines Teams bleiben bewusst außen vor.')}</p>
         <ul className="list-disc space-y-1 pl-6">
-          <li>{t('B1 to B3 and C2, also A3 for some networks and C1 for Kaspa, are judgements of a single person, and so is the classing of the B5 events. No second rater has checked them, and there is no independent review.', 'B1 bis B3 und C2, bei einigen Netzen auch A3 und bei Kaspa C1, sind Einschätzungen einer einzigen Person, ebenso die Einstufung der B5-Ereignisse. Ein zweiter Bewerter hat sie nicht geprüft, ein unabhängiges Gutachten gibt es nicht.')}</li>
-          <li>{t('A1 barely tells the eight networks apart. On A3 only Ethereum stands out. B4 and C3 have no value for any network.', 'A1 unterscheidet die acht Netze kaum. Bei A3 hebt sich nur Ethereum ab. B4 und C3 haben bei keinem Netz einen Wert.')}</li>
+          <li>{t('What counts in B1 to B3, C1 and C2, and how the B5 events are classed, is decided by one person. No second rater has checked it, and there is no independent review.', 'Was in B1 bis B3, C1 und C2 zählt und wie die B5-Ereignisse eingestuft sind, entscheidet eine Person. Ein zweiter Bewerter hat das nicht geprüft, ein unabhängiges Gutachten gibt es nicht.')}</li>
+          <li>{t('A1 counts pool names, B2 counts who takes code in, B6 does not see soft forks. Each of them shows a part of the question.', 'A1 zählt Poolnamen, B2 zählt, wer Code übernimmt, B6 sieht keine Soft Forks. Jedes zeigt einen Teil der Frage.')}</li>
+          <li>{t('A criterion without a value changes the weight of the others in its group. The page shows which ones are missing.', 'Ein Kriterium ohne Wert verschiebt das Gewicht auf die anderen seiner Gruppe. Die Seite zeigt, welche fehlen.')}</li>
           <li>{t('The data are of different ages and measured in different ways.', 'Die Daten sind verschieden alt und verschieden gemessen.')}</li>
           <li>{t('It shows the state today, not where a network is going.', 'Gezeigt wird der heutige Stand, nicht die Entwicklung.')}</li>
           <li>{t('Not financial advice.', 'Keine Anlageberatung.')}</li>
