@@ -73,3 +73,22 @@ test("events: every event carries a German title", () => {
   for (const e of events) assert.ok(e.titleDe && e.titleDe !== e.title, e.kind);
   assert.match(events.find((e) => e.kind === "nakamoto-network" && e.tone === "worse").titleDe, /Nur noch 2 Pools/);
 });
+
+test("events: nothing is compared across the break in the Bitcoin node series, one neutral note instead", () => {
+  const brk = { from: "2026-01-02", to: "2026-01-03" };
+  const ev = detectEvents(
+    [
+      day("2026-01-01"),
+      day("2026-01-02", { ni: 50, count: 9000 }),
+      day("2026-01-03", { ni: 20, count: 21000, nn: 2 }),
+      day("2026-01-04", { ni: 36, top: "OVH", nn: 2 }),
+      day("2026-01-05", { ni: 40, top: "OVH", nn: 2 }),
+    ],
+    brk,
+  );
+  assert.deepEqual(ev.map((e) => [e.date, e.kind, e.tone]), [
+    ["2026-01-05", "nakamoto-infra", "better"],
+    ["2026-01-03", "nakamoto-network", "worse"],
+    ["2026-01-02", "source-break", "neutral"],
+  ]);
+});
