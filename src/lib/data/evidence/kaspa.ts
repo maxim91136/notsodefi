@@ -93,8 +93,8 @@ export const kaspaEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-26',
     why: {
-      en: 'No company owns the brand. There are several independent wallets.',
-      de: 'Keine Firma besitzt die Marke. Es gibt mehrere unabhängige Wallets.',
+      en: 'No registered trademark claimed for the network was found. Who runs the main site is not documented here, which costs one point.',
+      de: 'Eine eingetragene Marke, die jemand für das Netz beansprucht, wurde nicht gefunden. Wer die Hauptseite betreibt, ist hier nicht belegt; das kostet einen Punkt.',
     },
     sources: [
       { label: 'Kaspa, wallets', url: 'https://medium.com/kaspa-currency/kaspa-wallets-non-custodial-options-for-kas-798702bfbc74' },
