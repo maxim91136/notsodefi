@@ -1,0 +1,2428 @@
+{
+ "version": "0.2",
+ "date": "2026-12-10",
+ "commit": "0289add",
+ "text": {
+  "en": [
+   [
+    "h",
+    "Methodology"
+   ],
+   [
+    "p",
+    "The reasoning behind the Dreier DeFi Score, the scoring model of NotSoDeFi.com by Steve Dreier (Dreier Labs)."
+   ],
+   [
+    "h",
+    "Summary"
+   ],
+   [
+    "p",
+    "Formula: Dreier DeFi Score = 0.4 × Chain + 0.4 × Control + 0.2 × Fairness"
+   ],
+   [
+    "p",
+    "Kill Switch Cap: B5 = 0 caps the Dreier DeFi Score at 1.0"
+   ],
+   [
+    "p",
+    "Current #1: Bitcoin has the highest Dreier DeFi Score"
+   ],
+   [
+    "p",
+    "Formula and criteria are licensed CC BY 4.0. If you use them, credit the source like this:"
+   ],
+   [
+    "p",
+    "Dreier DeFi Score by Steve Dreier (Dreier Labs), https://notsodefi.com/methodology, CC BY 4.0"
+   ],
+   [
+    "h",
+    "Why 40/40/20?"
+   ],
+   [
+    "p",
+    "Chain Score (40%) measures technical decentralization – can the network survive attacks? This is fundamental: without a resilient network, nothing else matters."
+   ],
+   [
+    "p",
+    "Control Score (40%) measures governance decentralization – who actually controls the protocol? A technically decentralized network means nothing if one entity can change the rules, halt the chain, or steal funds through upgrades."
+   ],
+   [
+    "p",
+    "Fairness Score (20%) measures launch and distribution fairness. This matters less for ongoing decentralization but reflects the project’s values and long-term incentive alignment. A 70% VC premine creates different dynamics than a fair launch."
+   ],
+   [
+    "p",
+    "Chain and Control are equally weighted because both are necessary conditions for decentralization. Fairness is weighted lower because it is a one-time historical fact that affects but does not determine ongoing decentralization."
+   ],
+   [
+    "h",
+    "Why Cap at 1.0 for Kill Switches?"
+   ],
+   [
+    "p",
+    "If a project has an architectural kill switch (B5=0), it is fundamentally not decentralized, regardless of how well it scores on other criteria."
+   ],
+   [
+    "p",
+    "B5=0 applies to:"
+   ],
+   [
+    "li",
+    "Smart contract pause functions (admin keys)"
+   ],
+   [
+    "li",
+    "Documented emergency stops (explicit “safe mode”)"
+   ],
+   [
+    "li",
+    "Governance with halt authority (a foundation or council can stop the chain by design)"
+   ],
+   [
+    "li",
+    "Centralized sequencers (L2s where one entity controls transaction inclusion)"
+   ],
+   [
+    "p",
+    "B5=0 does not apply to:"
+   ],
+   [
+    "li",
+    "Bug-crashes (unintentional outages)"
+   ],
+   [
+    "li",
+    "Coordinated restarts after crashes"
+   ],
+   [
+    "li",
+    "Low validator concentration (assessed separately in B1 and B3)"
+   ],
+   [
+    "p",
+    "A bug-crash is technical immaturity. A kill switch is architectural centralization. Different problems, different scores. The uncapped score is shown for transparency."
+   ],
+   [
+    "h",
+    "Why These 14 Criteria?"
+   ],
+   [
+    "p",
+    "The criteria were selected because they are measurable, meaningful, and resistant to gaming. Each criterion captures a distinct aspect of decentralization that cannot be easily faked."
+   ],
+   [
+    "h",
+    "Chain Score (A1-A5)"
+   ],
+   [
+    "li",
+    "A1: Nakamoto Coefficient - Number of independent entities that would need to collude to compromise the system."
+   ],
+   [
+    "li",
+    "A2: Validator/Miner Concentration - Share of top 5 validators/miners in stake/hashrate."
+   ],
+   [
+    "li",
+    "A3: Client Independence - Number of independently developed full-node implementations."
+   ],
+   [
+    "li",
+    "A4: Node Geography & Hosting - Geographic distribution of nodes and cloud hosting concentration."
+   ],
+   [
+    "li",
+    "A5: Full Node Decentralization - Number of independent full nodes validating the chain."
+   ],
+   [
+    "h",
+    "Control Score (B1-B6)"
+   ],
+   [
+    "li",
+    "B1: Corporate/Foundation Capture - Is there a dominant company/foundation controlling roadmap, marketing, and hiring? Can the project survive without them?."
+   ],
+   [
+    "li",
+    "B2: Repo/Protocol Ownership - Distribution of merge rights in core repositories (clients, specs)."
+   ],
+   [
+    "li",
+    "B3: Brand & Frontend Control - Who owns brand, domains, main frontends, official wallets/apps? Decentralized ownership is better."
+   ],
+   [
+    "li",
+    "B4: Treasury & Upgrade Keys - Composition of treasury/upgrade multisigs and admin keys."
+   ],
+   [
+    "li",
+    "B5: Admin Halt Capability - Can a single entity or small group unilaterally halt, freeze, or censor the chain? This is a critical centralization risk."
+   ],
+   [
+    "li",
+    "B6: Protocol Immutability - Has the protocol made fundamental rule changes (consensus mechanism, monetary policy, contentious forks)? Immutable rules are a core property of decentralization."
+   ],
+   [
+    "h",
+    "Fairness Score (C1-C3)"
+   ],
+   [
+    "li",
+    "C1: Launch Fairness / Premine - Team/VC/Foundation premine and launch model (fair launch vs."
+   ],
+   [
+    "li",
+    "C2: Token Concentration - Share of circulating supply held by insiders (team/VC/foundation)."
+   ],
+   [
+    "li",
+    "C3: Governance Control - Share of governance voting power held by insiders."
+   ],
+   [
+    "h",
+    "Scoring Rubric"
+   ],
+   [
+    "p",
+    "Each criterion is scored 0-10. Within each category, all criteria are equally weighted. Here is what the scores mean:"
+   ],
+   [
+    "table",
+    [
+     [
+      "Score",
+      "Meaning"
+     ],
+     [
+      "0",
+      "Fully centralized / Single point of failure"
+     ],
+     [
+      "1-3",
+      "Highly centralized / Few entities dominate"
+     ],
+     [
+      "4-6",
+      "Moderately decentralized / Some concentration"
+     ],
+     [
+      "7-9",
+      "Highly decentralized / Well distributed"
+     ],
+     [
+      "10",
+      "Maximum decentralization / No single point of control"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Category Weights"
+   ],
+   [
+    "li",
+    "Chain Score: A1-A5 equally weighted (each 20% of Chain Score)"
+   ],
+   [
+    "li",
+    "Control Score: B1-B6 equally weighted (each ~16.7% of Control Score)"
+   ],
+   [
+    "li",
+    "Fairness Score: C1-C3 equally weighted (each ~33.3% of Fairness Score)"
+   ],
+   [
+    "p",
+    "N/A values (criteria that do not apply to a consensus type) are excluded from the average."
+   ],
+   [
+    "h",
+    "Example Calculation"
+   ],
+   [
+    "p",
+    "Project with Chain=7.5, Control=6.0, Fairness=8.0:Dreier DeFi Score = 0.4 × 7.5 + 0.4 × 6.0 + 0.2 × 8.0 = 3.0 + 2.4 + 1.6 = 7.0"
+   ],
+   [
+    "h",
+    "The Project with the Highest Dreier DeFi Score"
+   ],
+   [
+    "p",
+    "Bitcoin currently has the highest Dreier DeFi Score. This is an outcome of the criteria, not a predetermined choice. Key characteristics that contribute to its Dreier DeFi Score:"
+   ],
+   [
+    "li",
+    "No premine, no VC allocation, no foundation treasury (C1, C2)"
+   ],
+   [
+    "li",
+    "No documented halt or censorship capability (B5)"
+   ],
+   [
+    "li",
+    "Limited protocol changes since launch (B6)"
+   ],
+   [
+    "li",
+    "Project continuity after founder departure"
+   ],
+   [
+    "p",
+    "Other projects may score higher as they evolve or as framework criteria are refined."
+   ],
+   [
+    "h",
+    "What Is Not Measured"
+   ],
+   [
+    "p",
+    "Decentralization is not the same as quality. The following are deliberately excluded:"
+   ],
+   [
+    "li",
+    "Price / Market Cap – Not a decentralization metric"
+   ],
+   [
+    "li",
+    "TVL – Measures adoption, not decentralization"
+   ],
+   [
+    "li",
+    "TPS / Performance – Often traded for centralization"
+   ],
+   [
+    "li",
+    "User Experience – Orthogonal to decentralization"
+   ],
+   [
+    "li",
+    "Team Reputation – Subjective and gameable"
+   ],
+   [
+    "p",
+    "This framework focuses on decentralization metrics only. Other factors may be relevant for different use cases."
+   ],
+   [
+    "h",
+    "Model versions"
+   ],
+   [
+    "p",
+    "Version 0.2, 10 December 2026. Two criteria are now taken from the daily measurements instead of a hand-kept value: A1 (Nakamoto coefficient of mining pools) and A2 (share of the top 5 pools). Both are computed from the block counts per pool of the last seven days (mempool.space; until 11 December 2026 Blockchain.info, which left too many blocks without a pool). A1 is the smallest number of pools whose combined share of all blocks is above 50 %. Blocks without a known pool count in the total."
+   ],
+   [
+    "p",
+    "Why. Pool shares change from week to week. A value that is entered by hand is out of date within weeks, and the page then shows an old score next to fresh network figures. Measured values keep both in step."
+   ],
+   [
+    "p",
+    "Scope. For now this applies to Bitcoin only, because the daily data contains a full pool breakdown only for Bitcoin. All other criteria and all other projects stay hand-rated. A measured day counts only if at most 10 % of the blocks have no known pool (otherwise the shares come out too low), and a measured value counts for at most 14 days; if the daily data stops, the hand-kept value is used again. The mapping from value to score (the rubric above) is unchanged."
+   ],
+   [
+    "p",
+    "Version 0.1. All 14 criteria rated by hand from public sources."
+   ],
+   [
+    "h",
+    "Data Sources & Objectivity"
+   ],
+   [
+    "p",
+    "Only what is measurable is measured, and where judgment is required, it is documented transparently. Each criterion falls into one of two categories:"
+   ],
+   [
+    "h",
+    "Chain Score (A1-A5)"
+   ],
+   [
+    "p",
+    "Network metrics fetched daily via chain-specific APIs."
+   ],
+   [
+    "li",
+    "A1 – Nakamoto Coefficient"
+   ],
+   [
+    "li",
+    "A2 – Validator/Miner Concentration"
+   ],
+   [
+    "li",
+    "A3 – Client Independence"
+   ],
+   [
+    "li",
+    "A4 – Node Geography & Hosting"
+   ],
+   [
+    "li",
+    "A5 – Full Node Decentralization"
+   ],
+   [
+    "h",
+    "Control Score (B1-B6) - Expert Assessment"
+   ],
+   [
+    "p",
+    "Requires human judgment. No API can determine if a foundation can halt a chain. Each assessment is documented with sources and reasoning."
+   ],
+   [
+    "li",
+    "B1 – Corporate/Foundation capture – Who controls roadmap, hiring, marketing?"
+   ],
+   [
+    "li",
+    "B2 – Repo ownership – GitHub contributor analysis, merge rights distribution"
+   ],
+   [
+    "li",
+    "B3 – Brand & frontend control – Domain ownership, official apps, alternatives"
+   ],
+   [
+    "li",
+    "B4 – Treasury/upgrade keys – Multisig composition, signer independence"
+   ],
+   [
+    "li",
+    "B5 – Admin halt capability – Can anyone pause/freeze the chain?"
+   ],
+   [
+    "li",
+    "B6 – Protocol change history – Fundamental rule changes since launch"
+   ],
+   [
+    "h",
+    "Fairness Score (C1-C3) - Mixed"
+   ],
+   [
+    "p",
+    "Historical and current distribution data. Verifiable from tokenomics sources."
+   ],
+   [
+    "li",
+    "C1 – Premine % – Historical, verifiable (Messari, docs, blockchain explorers)"
+   ],
+   [
+    "li",
+    "C2 – Token concentration – Current insider holdings (on-chain data, Etherscan, etc.)"
+   ],
+   [
+    "li",
+    "C3 – Governance control – Voting power distribution (Snapshot, governance dashboards)"
+   ],
+   [
+    "h",
+    "N/A Values"
+   ],
+   [
+    "p",
+    "N/A values indicate genuine absence of a centralization vector (e.g., Bitcoin has no treasury because there is no foundation). Projects cannot score poorly on metrics that do not apply to them – this is intentional, as absence of control structures is itself a form of decentralization."
+   ],
+   [
+    "p",
+    "For expert assessments, each value includes:"
+   ],
+   [
+    "li",
+    "Source links with dates"
+   ],
+   [
+    "li",
+    "Reasoning for the specific score"
+   ],
+   [
+    "li",
+    "Known limitations or caveats"
+   ],
+   [
+    "li",
+    "Full documentation in the project source files"
+   ],
+   [
+    "p",
+    "No API can tell you if a foundation can halt a chain or if a team controls the brand. These require judgment – but that judgment is documented, sourced, and open to challenge."
+   ],
+   [
+    "h",
+    "Limitations"
+   ],
+   [
+    "p",
+    "This framework is an approximation. Decentralization is a spectrum, not a binary. Some caveats:"
+   ],
+   [
+    "li",
+    "Data is updated periodically – snapshots, not real-time"
+   ],
+   [
+    "li",
+    "Some criteria require manual assessment (brand ownership, governance dynamics)"
+   ],
+   [
+    "li",
+    "New attack vectors may emerge that our criteria do not capture"
+   ],
+   [
+    "li",
+    "The Dreier DeFi Score reflects the current state, not trajectory or potential"
+   ],
+   [
+    "p",
+    "Use this as one input among many when evaluating projects. Not financial advice."
+   ]
+  ],
+  "de": [
+   [
+    "h",
+    "Methodik"
+   ],
+   [
+    "p",
+    "Die Überlegungen hinter dem Dreier-DeFi-Score, dem Bewertungsmodell von NotSoDeFi.com, entwickelt von Steve Dreier (Dreier Labs)."
+   ],
+   [
+    "h",
+    "Kurzfassung"
+   ],
+   [
+    "p",
+    "Formel: Dreier-DeFi-Score = 0,4 × Chain + 0,4 × Control + 0,2 × Fairness"
+   ],
+   [
+    "p",
+    "Kill-Switch-Deckel: B5 = 0 begrenzt den Dreier-DeFi-Score auf 1,0"
+   ],
+   [
+    "p",
+    "Derzeit Platz 1: Bitcoin hat den höchsten Dreier-DeFi-Score"
+   ],
+   [
+    "p",
+    "Formel und Kriterien stehen unter CC BY 4.0. Wer sie nutzt, nennt die Quelle so:"
+   ],
+   [
+    "p",
+    "Dreier-DeFi-Score von Steve Dreier (Dreier Labs), https://notsodefi.com/de/methodology, CC BY 4.0"
+   ],
+   [
+    "h",
+    "Warum 40/40/20?"
+   ],
+   [
+    "p",
+    "Chain Score (40 %) misst die technische Dezentralisierung: Übersteht das Netz Angriffe? Das ist die Grundlage. Ohne ein widerstandsfähiges Netz zählt alles andere nicht."
+   ],
+   [
+    "p",
+    "Control Score (40 %) misst die Dezentralisierung der Kontrolle: Wer steuert das Protokoll tatsächlich? Ein technisch dezentrales Netz bedeutet wenig, wenn eine einzelne Stelle die Regeln ändern, die Chain anhalten oder über Upgrades Gelder abziehen kann."
+   ],
+   [
+    "p",
+    "Fairness Score (20 %) misst die Fairness von Start und Verteilung. Das wiegt für die laufende Dezentralisierung weniger, zeigt aber die Werte des Projekts und die langfristigen Anreize. Ein Premine von 70 % für Risikokapital schafft andere Verhältnisse als ein fairer Start."
+   ],
+   [
+    "p",
+    "Chain und Control zählen gleich viel, weil beide notwendige Bedingungen für Dezentralisierung sind. Fairness zählt weniger, weil sie eine einmalige Tatsache der Vergangenheit ist, die die laufende Dezentralisierung beeinflusst, aber nicht bestimmt."
+   ],
+   [
+    "h",
+    "Warum der Deckel bei 1,0 für Kill-Switches?"
+   ],
+   [
+    "p",
+    "Hat ein Projekt einen Kill-Switch in der Architektur (B5 = 0), ist es grundsätzlich nicht dezentral, egal wie gut es bei den anderen Kriterien abschneidet."
+   ],
+   [
+    "p",
+    "B5 = 0 gilt für:"
+   ],
+   [
+    "li",
+    "Pausenfunktionen in Smart Contracts (Admin-Schlüssel)"
+   ],
+   [
+    "li",
+    "Dokumentierte Notstopps (ausdrücklicher „Safe Mode“)"
+   ],
+   [
+    "li",
+    "Governance mit Recht zum Anhalten (eine Stiftung oder ein Rat kann die Chain nach Konzept stoppen)"
+   ],
+   [
+    "li",
+    "Zentrale Sequencer (L2s, bei denen eine Stelle bestimmt, welche Transaktionen aufgenommen werden)"
+   ],
+   [
+    "p",
+    "B5 = 0 gilt nicht für:"
+   ],
+   [
+    "li",
+    "Abstürze durch Fehler (ungewollte Ausfälle)"
+   ],
+   [
+    "li",
+    "Abgestimmte Neustarts nach Abstürzen"
+   ],
+   [
+    "li",
+    "Geringe Vielfalt bei den Validatoren (wird getrennt in B1 und B3 bewertet)"
+   ],
+   [
+    "p",
+    "Ein Absturz durch einen Fehler ist technische Unreife. Ein Kill-Switch ist zentralisierte Architektur. Andere Probleme, andere Einordnung. Der Wert ohne Deckel wird zur Transparenz mit angezeigt."
+   ],
+   [
+    "h",
+    "Warum diese 14 Kriterien?"
+   ],
+   [
+    "p",
+    "Die Kriterien wurden ausgewählt, weil sie messbar, aussagekräftigund schwer zu manipulieren sind. Jedes Kriterium erfasst einen eigenen Aspekt von Dezentralisierung, der sich nicht leicht vortäuschen lässt."
+   ],
+   [
+    "h",
+    "Chain Score (A1–A5)"
+   ],
+   [
+    "li",
+    "A1: Nakamoto-Koeffizient – Anzahl unabhängiger Beteiligter, die zusammenarbeiten müssten, um das System zu übernehmen."
+   ],
+   [
+    "li",
+    "A2: Konzentration bei Validatoren/Minern – Anteil der fünf größten Validatoren bzw."
+   ],
+   [
+    "li",
+    "A3: Unabhängigkeit der Clients – Anzahl unabhängig entwickelter Full-Node-Programme."
+   ],
+   [
+    "li",
+    "A4: Standorte und Hosting der Nodes – Geografische Verteilung der Nodes und Anteil von Cloud-Hosting."
+   ],
+   [
+    "li",
+    "A5: Verteilung der Full Nodes – Anzahl unabhängiger Full Nodes, die die Chain prüfen."
+   ],
+   [
+    "h",
+    "Control Score (B1–B6)"
+   ],
+   [
+    "li",
+    "B1: Zugriff durch Unternehmen oder Stiftung – Gibt es ein dominantes Unternehmen oder eine Stiftung, die Roadmap, Marketing und Einstellungen steuert? Kann das Projekt ohne sie bestehen?."
+   ],
+   [
+    "li",
+    "B2: Eigentum an Repository und Protokoll – Verteilung der Merge-Rechte in den Kern-Repositories (Clients, Spezifikationen)."
+   ],
+   [
+    "li",
+    "B3: Kontrolle über Marke und Frontend – Wem gehören Marke, Domains, wichtigste Frontends und offizielle Wallets oder Apps? Dezentral verteiltes Eigentum ist besser."
+   ],
+   [
+    "li",
+    "B4: Treasury und Upgrade-Schlüssel – Zusammensetzung der Treasury- und Upgrade-Multisigs und der Admin-Schlüssel."
+   ],
+   [
+    "li",
+    "B5: Möglichkeit, das Netz anzuhalten – Kann eine einzelne Stelle oder eine kleine Gruppe die Chain im Alleingang anhalten, einfrieren oder zensieren? Das ist ein kritisches Zentralisierungsrisiko."
+   ],
+   [
+    "li",
+    "B6: Unveränderlichkeit des Protokolls – Hat das Protokoll grundlegende Regeln geändert (Konsensverfahren, Geldpolitik, umstrittene Forks)? Unveränderliche Regeln sind eine Kerneigenschaft von Dezentralisierung."
+   ],
+   [
+    "h",
+    "Fairness Score (C1–C3)"
+   ],
+   [
+    "li",
+    "C1: Fairness des Starts / Premine – Premine von Team, VC oder Stiftung und Startmodell (fairer Start oder Verkauf/IDO)."
+   ],
+   [
+    "li",
+    "C2: Token-Konzentration – Anteil des umlaufenden Angebots, der bei Insidern (Team, VC, Stiftung) liegt."
+   ],
+   [
+    "li",
+    "C3: Kontrolle über die Governance – Anteil der Stimmrechte in der Governance, der bei Insidern liegt."
+   ],
+   [
+    "h",
+    "Bewertungsraster"
+   ],
+   [
+    "p",
+    "Jedes Kriterium wird von 0 bis 10 bewertet. Innerhalb einer Kategorie zählen alle Kriterien gleich viel. Das bedeuten die Werte:"
+   ],
+   [
+    "table",
+    [
+     [
+      "Wert",
+      "Bedeutung"
+     ],
+     [
+      "0",
+      "Vollständig zentralisiert / einzelner Ausfallpunkt"
+     ],
+     [
+      "1–3",
+      "Stark zentralisiert / wenige Beteiligte dominieren"
+     ],
+     [
+      "4–6",
+      "Mäßig dezentral / gewisse Konzentration"
+     ],
+     [
+      "7–9",
+      "Stark dezentral / gut verteilt"
+     ],
+     [
+      "10",
+      "Maximale Dezentralisierung / keine einzelne Kontrollstelle"
+     ]
+    ]
+   ],
+   [
+    "h",
+    "Gewichte der Kategorien"
+   ],
+   [
+    "li",
+    "Chain Score: A1–A5 gleich gewichtet (je 20 % des Chain Score)"
+   ],
+   [
+    "li",
+    "Control Score: B1–B6 gleich gewichtet (je rund 16,7 % des Control Score)"
+   ],
+   [
+    "li",
+    "Fairness Score: C1–C3 gleich gewichtet (je rund 33,3 % des Fairness Score)"
+   ],
+   [
+    "p",
+    "Werte mit „k. A.“ (Kriterien, die für ein Konsensverfahren nicht gelten) fließen nicht in den Durchschnitt ein."
+   ],
+   [
+    "h",
+    "Rechenbeispiel"
+   ],
+   [
+    "p",
+    "Projekt mit Chain = 7,5, Control = 6,0, Fairness = 8,0:Dreier-DeFi-Score = 0,4 × 7,5 + 0,4 × 6,0 + 0,2 × 8,0 = 3,0 + 2,4 + 1,6 = 7,0"
+   ],
+   [
+    "h",
+    "Das Projekt mit dem höchsten Dreier-DeFi-Score"
+   ],
+   [
+    "p",
+    "Bitcoin hat derzeit den höchsten Dreier-DeFi-Score. Das ist ein Ergebnis der Kriterien, keine vorab getroffene Entscheidung. Diese Eigenschaften tragen dazu bei:"
+   ],
+   [
+    "li",
+    "Kein Premine, keine Zuteilung an Risikokapital, keine Stiftungskasse (C1, C2)"
+   ],
+   [
+    "li",
+    "Keine dokumentierte Möglichkeit zum Anhalten oder Zensieren (B5)"
+   ],
+   [
+    "li",
+    "Wenige Änderungen am Protokoll seit dem Start (B6)"
+   ],
+   [
+    "li",
+    "Das Projekt lief nach dem Ausscheiden des Gründers weiter"
+   ],
+   [
+    "p",
+    "Andere Projekte können höher bewertet werden, wenn sie sich weiterentwickeln oder die Kriterien des Modells verfeinert werden."
+   ],
+   [
+    "h",
+    "Was nicht gemessen wird"
+   ],
+   [
+    "p",
+    "Dezentralisierung ist nicht dasselbe wie Qualität. Bewusst nicht gemessen werden:"
+   ],
+   [
+    "li",
+    "Kurs / Marktkapitalisierung – keine Kennzahl für Dezentralisierung"
+   ],
+   [
+    "li",
+    "TVL – misst Nutzung, nicht Dezentralisierung"
+   ],
+   [
+    "li",
+    "TPS / Leistung – wird oft gegen Zentralisierung getauscht"
+   ],
+   [
+    "li",
+    "Bedienbarkeit – unabhängig von Dezentralisierung"
+   ],
+   [
+    "li",
+    "Ruf des Teams – subjektiv und manipulierbar"
+   ],
+   [
+    "p",
+    "Das Modell konzentriert sich ausschließlich auf Kennzahlen der Dezentralisierung. Für andere Zwecke können andere Faktoren wichtig sein."
+   ],
+   [
+    "h",
+    "Modellversionen"
+   ],
+   [
+    "p",
+    "Version 0.2, 10. Dezember 2026. Zwei Kriterien kommen jetzt aus den täglichen Messungen statt aus einem von Hand gepflegten Wert: A1 (Nakamoto-Koeffizient der Mining-Pools) und A2 (Anteil der fünf größten Pools). Beide werden aus den Blockzahlen je Pool der letzten sieben Tage berechnet (mempool.space; bis 11. Dezember 2026 Blockchain.info, das zu viele Blöcke keinem Pool zuordnete). A1 ist die kleinste Zahl von Pools, die zusammen mehr als 50 % aller Blöcke haben. Blöcke ohne bekannten Pool zählen in der Gesamtzahl mit."
+   ],
+   [
+    "p",
+    "Warum. Pool-Anteile ändern sich von Woche zu Woche. Ein von Hand eingetragener Wert ist nach wenigen Wochen veraltet, und die Seite zeigt dann eine alte Wertung neben frischen Netzwerkzahlen. Gemessene Werte halten beides im Gleichschritt."
+   ],
+   [
+    "p",
+    "Geltungsbereich. Vorerst gilt das nur für Bitcoin, weil die Tagesdaten nur dort die vollständige Pool-Aufteilung enthalten. Alle anderen Kriterien und alle anderen Projekte bleiben von Hand bewertet. Ein Messtag zählt nur, wenn höchstens 10 % der Blöcke keinem bekannten Pool zugeordnet sind (sonst fallen die Anteile zu niedrig aus), und ein gemessener Wert gilt höchstens 14 Tage; bricht die tägliche Messung ab, gilt wieder der von Hand gepflegte Wert. Die Zuordnung von Wert zu Note (das Raster oben) ist unverändert."
+   ],
+   [
+    "p",
+    "Version 0.1. Alle 14 Kriterien von Hand anhand öffentlicher Quellen bewertet."
+   ],
+   [
+    "h",
+    "Datenquellen und Objektivität"
+   ],
+   [
+    "p",
+    "Gemessen wird nur, was sich messen lässt. Wo ein Urteil nötig ist, wird es offen dokumentiert. Jedes Kriterium gehört zu einer von zwei Gruppen:"
+   ],
+   [
+    "h",
+    "Chain Score (A1–A5)"
+   ],
+   [
+    "p",
+    "Netzwerkzahlen, die täglich über Schnittstellen der jeweiligen Chain abgerufen werden."
+   ],
+   [
+    "li",
+    "A1 – Nakamoto-Koeffizient"
+   ],
+   [
+    "li",
+    "A2 – Konzentration bei Validatoren/Minern"
+   ],
+   [
+    "li",
+    "A3 – Unabhängigkeit der Clients"
+   ],
+   [
+    "li",
+    "A4 – Standorte und Hosting der Nodes"
+   ],
+   [
+    "li",
+    "A5 – Verteilung der Full Nodes"
+   ],
+   [
+    "h",
+    "Control Score (B1–B6) – Einschätzung durch Fachleute"
+   ],
+   [
+    "p",
+    "Dafür braucht es menschliches Urteil. Keine Schnittstelle kann sagen, ob eine Stiftung eine Chain anhalten kann. Jede Einschätzung ist mit Quellen und Begründung dokumentiert."
+   ],
+   [
+    "li",
+    "B1 – Zugriff durch Unternehmen oder Stiftung – Wer steuert Roadmap, Einstellungen, Marketing?"
+   ],
+   [
+    "li",
+    "B2 – Eigentum am Repository – Analyse der GitHub-Beitragenden, Verteilung der Merge-Rechte"
+   ],
+   [
+    "li",
+    "B3 – Kontrolle über Marke und Frontend – Domain-Eigentum, offizielle Apps, Alternativen"
+   ],
+   [
+    "li",
+    "B4 – Treasury- und Upgrade-Schlüssel – Zusammensetzung der Multisig, Unabhängigkeit der Unterzeichner"
+   ],
+   [
+    "li",
+    "B5 – Möglichkeit, das Netz anzuhalten – Kann jemand die Chain pausieren oder einfrieren?"
+   ],
+   [
+    "li",
+    "B6 – Änderungen am Protokoll – Grundlegende Regeländerungen seit dem Start"
+   ],
+   [
+    "h",
+    "Fairness Score (C1–C3) – gemischt"
+   ],
+   [
+    "p",
+    "Historische und aktuelle Verteilungsdaten. Überprüfbar anhand von Tokenomics-Quellen."
+   ],
+   [
+    "li",
+    "C1 – Premine in % – historisch, überprüfbar (Messari, Dokumentation, Blockchain-Explorer)"
+   ],
+   [
+    "li",
+    "C2 – Token-Konzentration – aktuelle Bestände der Insider (On-Chain-Daten, Etherscan usw.)"
+   ],
+   [
+    "li",
+    "C3 – Kontrolle über die Governance – Verteilung der Stimmrechte (Snapshot, Governance-Dashboards)"
+   ],
+   [
+    "h",
+    "Werte mit „k. A.“"
+   ],
+   [
+    "p",
+    "„k. A.“ steht dafür, dass es einen Zentralisierungshebel gar nicht gibt (Bitcoin hat zum Beispiel keine Kasse, weil es keine Stiftung gibt). Ein Projekt kann bei Kriterien, die für es nicht gelten, nicht schlecht abschneiden. Das ist Absicht, denn fehlende Kontrollstrukturen sind selbst eine Form von Dezentralisierung."
+   ],
+   [
+    "p",
+    "Bei Einschätzungen durch Fachleute gehören zu jedem Wert:"
+   ],
+   [
+    "li",
+    "Quellenlinks mit Datum"
+   ],
+   [
+    "li",
+    "Die Begründung für die jeweilige Wertung"
+   ],
+   [
+    "li",
+    "Bekannte Grenzen und Vorbehalte"
+   ],
+   [
+    "li",
+    "Die vollständige Dokumentation in den Quelldateien der Projekte (auf Englisch)"
+   ],
+   [
+    "p",
+    "Keine Schnittstelle sagt dir, ob eine Stiftung eine Chain anhalten kann oder ob ein Team die Marke kontrolliert. Das braucht ein Urteil. Dieses Urteil ist aber dokumentiert, mit Quellen belegt und kann angefochten werden."
+   ],
+   [
+    "h",
+    "Grenzen"
+   ],
+   [
+    "p",
+    "Das Modell ist eine Annäherung. Dezentralisierung ist ein Spektrum, kein Entweder-oder. Einige Vorbehalte:"
+   ],
+   [
+    "li",
+    "Die Daten werden regelmäßig aktualisiert – Momentaufnahmen, keine Echtzeit"
+   ],
+   [
+    "li",
+    "Manche Kriterien brauchen eine manuelle Einschätzung (Eigentum an der Marke, Dynamik der Governance)"
+   ],
+   [
+    "li",
+    "Es können neue Angriffswege entstehen, die die Kriterien nicht erfassen"
+   ],
+   [
+    "li",
+    "Der Dreier-DeFi-Score zeigt den heutigen Stand, nicht die Entwicklung oder das Potenzial"
+   ],
+   [
+    "p",
+    "Nutze das als eine Informationsquelle unter vielen, wenn du Projekte bewertest. Keine Anlageberatung."
+   ]
+  ]
+ },
+ "criteria": [
+  {
+   "id": "A1",
+   "name": {
+    "en": "Nakamoto Coefficient",
+    "de": "Nakamoto-Koeffizient"
+   },
+   "description": {
+    "en": "Number of independent entities that would need to collude to compromise the system. Higher is better.",
+    "de": "Anzahl unabhängiger Beteiligter, die zusammenarbeiten müssten, um das System zu übernehmen. Höher ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (>= 40)",
+      "de": "Hervorragend (≥ 40)"
+     },
+     "from": 40,
+     "below": null,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Very Good (30-39)",
+      "de": "Sehr gut (30–39)"
+     },
+     "from": 30,
+     "below": 40,
+     "points": [
+      9
+     ]
+    },
+    {
+     "label": {
+      "en": "Good (20-29)",
+      "de": "Gut (20–29)"
+     },
+     "from": 20,
+     "below": 30,
+     "points": [
+      7,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate (10-19)",
+      "de": "Mittel (10–19)"
+     },
+     "from": 10,
+     "below": 20,
+     "points": [
+      5,
+      6
+     ]
+    },
+    {
+     "label": {
+      "en": "Low (4-9)",
+      "de": "Niedrig (4–9)"
+     },
+     "from": 4,
+     "below": 10,
+     "points": [
+      3,
+      4
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (<= 3)",
+      "de": "Kritisch (≤ 3)"
+     },
+     "from": 0,
+     "below": 4,
+     "points": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": {
+    "en": "Validator/Miner Concentration",
+    "de": "Konzentration bei Validatoren/Minern"
+   },
+   "description": {
+    "en": "Share of top 5 validators/miners in stake/hashrate. Lower concentration is better.",
+    "de": "Anteil der fünf größten Validatoren bzw. Miner an Stake oder Hashrate. Weniger Konzentration ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (< 25%)",
+      "de": "Hervorragend (< 25 %)"
+     },
+     "from": 0,
+     "below": 25,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Good (25-40%)",
+      "de": "Gut (25–40 %)"
+     },
+     "from": 25,
+     "below": 40,
+     "points": [
+      8,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate (40-60%)",
+      "de": "Mittel (40–60 %)"
+     },
+     "from": 40,
+     "below": 60,
+     "points": [
+      6,
+      4
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (> 60%)",
+      "de": "Kritisch (> 60 %)"
+     },
+     "from": 60,
+     "below": 101,
+     "points": [
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "name": {
+    "en": "Client Independence",
+    "de": "Unabhängigkeit der Clients"
+   },
+   "description": {
+    "en": "Number of independently developed full-node implementations. Measures resilience against single-codebase bugs and single-entity control.",
+    "de": "Anzahl unabhängig entwickelter Full-Node-Programme. Zeigt, wie widerstandsfähig das Netz gegen Fehler in einer einzigen Codebasis und gegen Kontrolle durch einen Beteiligten ist."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (>= 3 clients, none > 70%)",
+      "de": "Hervorragend (≥ 3 Clients, keiner > 70 %)"
+     },
+     "from": 3,
+     "below": null,
+     "points": [
+      9,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Good (2 clients)",
+      "de": "Gut (2 Clients)"
+     },
+     "from": 2,
+     "below": 3,
+     "points": [
+      6,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (1 dominant client)",
+      "de": "Kritisch (1 dominanter Client)"
+     },
+     "from": 0,
+     "below": 2,
+     "points": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "name": {
+    "en": "Node Geography & Hosting",
+    "de": "Standorte und Hosting der Nodes"
+   },
+   "description": {
+    "en": "Geographic distribution of nodes and cloud hosting concentration. Lower cloud % is better.",
+    "de": "Geografische Verteilung der Nodes und Anteil von Cloud-Hosting. Ein niedriger Cloud-Anteil ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (< 40% cloud)",
+      "de": "Hervorragend (< 40 % Cloud)"
+     },
+     "from": 0,
+     "below": 40,
+     "points": [
+      10,
+      9
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate (40-70% cloud)",
+      "de": "Mittel (40–70 % Cloud)"
+     },
+     "from": 40,
+     "below": 70,
+     "points": [
+      8,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (> 70% cloud)",
+      "de": "Kritisch (> 70 % Cloud)"
+     },
+     "from": 70,
+     "below": 101,
+     "points": [
+      4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "name": {
+    "en": "Full Node Decentralization",
+    "de": "Verteilung der Full Nodes"
+   },
+   "description": {
+    "en": "Number of independent full nodes validating the chain. More nodes = harder to attack, better censorship resistance. For PoW chains, this is separate from miners. For PoS, validators often = nodes.",
+    "de": "Anzahl unabhängiger Full Nodes, die die Chain prüfen. Mehr Nodes machen Angriffe schwerer und Zensur schwieriger. Bei Proof-of-Work-Chains zählt das getrennt von den Minern. Bei Proof-of-Stake sind Validatoren meist zugleich Nodes."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Excellent (>= 10,000 nodes)",
+      "de": "Hervorragend (≥ 10.000 Nodes)"
+     },
+     "from": 10000,
+     "below": null,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Very Good (5,000-10,000)",
+      "de": "Sehr gut (5.000–10.000)"
+     },
+     "from": 5000,
+     "below": 10000,
+     "points": [
+      8,
+      9
+     ]
+    },
+    {
+     "label": {
+      "en": "Good (1,000-5,000)",
+      "de": "Gut (1.000–5.000)"
+     },
+     "from": 1000,
+     "below": 5000,
+     "points": [
+      6,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate (500-1,000)",
+      "de": "Mittel (500–1.000)"
+     },
+     "from": 500,
+     "below": 1000,
+     "points": [
+      4,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Low (100-500)",
+      "de": "Niedrig (100–500)"
+     },
+     "from": 100,
+     "below": 500,
+     "points": [
+      2,
+      3
+     ]
+    },
+    {
+     "label": {
+      "en": "Critical (< 100 nodes)",
+      "de": "Kritisch (< 100 Nodes)"
+     },
+     "from": 0,
+     "below": 100,
+     "points": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "name": {
+    "en": "Corporate/Foundation Capture",
+    "de": "Zugriff durch Unternehmen oder Stiftung"
+   },
+   "description": {
+    "en": "Is there a dominant company/foundation controlling roadmap, marketing, and hiring? Can the project survive without them?",
+    "de": "Gibt es ein dominantes Unternehmen oder eine Stiftung, die Roadmap, Marketing und Einstellungen steuert? Kann das Projekt ohne sie bestehen?"
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "No corporate owner (Bitcoin-style)",
+      "de": "Kein Unternehmen als Eigentümer (wie Bitcoin)"
+     },
+     "from": 9,
+     "below": 11,
+     "points": [
+      9,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Multiple orgs, none dominant",
+      "de": "Mehrere Organisationen, keine dominant"
+     },
+     "from": 6,
+     "below": 9,
+     "points": [
+      6,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "One entity controls de facto",
+      "de": "Eine Stelle kontrolliert faktisch"
+     },
+     "from": 2,
+     "below": 6,
+     "points": [
+      2,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Full \"CEO chain\"",
+      "de": "Volle „CEO-Kette“"
+     },
+     "from": 0,
+     "below": 2,
+     "points": [
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "name": {
+    "en": "Repo/Protocol Ownership",
+    "de": "Eigentum an Repository und Protokoll"
+   },
+   "description": {
+    "en": "Distribution of merge rights in core repositories (clients, specs). More distributed is better.",
+    "de": "Verteilung der Merge-Rechte in den Kern-Repositories (Clients, Spezifikationen). Breiter verteilt ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Many maintainers from different orgs",
+      "de": "Viele Maintainer aus verschiedenen Organisationen"
+     },
+     "from": 8,
+     "below": 11,
+     "points": [
+      8,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Mix of company + community",
+      "de": "Mischung aus Unternehmen und Community"
+     },
+     "from": 5,
+     "below": 8,
+     "points": [
+      5,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "Almost only one company team",
+      "de": "Fast nur ein Unternehmensteam"
+     },
+     "from": 0,
+     "below": 5,
+     "points": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "name": {
+    "en": "Brand & Frontend Control",
+    "de": "Kontrolle über Marke und Frontend"
+   },
+   "description": {
+    "en": "Who owns brand, domains, main frontends, official wallets/apps? Decentralized ownership is better.",
+    "de": "Wem gehören Marke, Domains, wichtigste Frontends und offizielle Wallets oder Apps? Dezentral verteiltes Eigentum ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Brand in DAO/community + multiple frontends",
+      "de": "Marke in DAO/Community und mehrere Frontends"
+     },
+     "from": 8,
+     "below": 11,
+     "points": [
+      8,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Foundation holds brand & main frontend",
+      "de": "Stiftung hält Marke und wichtigstes Frontend"
+     },
+     "from": 3,
+     "below": 8,
+     "points": [
+      3,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "Single corporate frontend, no alternatives",
+      "de": "Ein einziges Firmen-Frontend, keine Alternativen"
+     },
+     "from": 0,
+     "below": 3,
+     "points": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "name": {
+    "en": "Treasury & Upgrade Keys",
+    "de": "Treasury und Upgrade-Schlüssel"
+   },
+   "description": {
+    "en": "Composition of treasury/upgrade multisigs and admin keys. More independent signers is better.",
+    "de": "Zusammensetzung der Treasury- und Upgrade-Multisigs und der Admin-Schlüssel. Mehr unabhängige Unterzeichner sind besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": ">= 10 independent signers",
+      "de": "≥ 10 unabhängige Unterzeichner"
+     },
+     "from": 10,
+     "below": null,
+     "points": [
+      8,
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "5-9 signers, partly team/VC",
+      "de": "5–9 Unterzeichner, teils Team/VC"
+     },
+     "from": 5,
+     "below": 10,
+     "points": [
+      4,
+      7
+     ]
+    },
+    {
+     "label": {
+      "en": "2-4 core dev/founder signers",
+      "de": "2–4 Unterzeichner aus Kernentwicklung/Gründern"
+     },
+     "from": 0,
+     "below": 5,
+     "points": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "name": {
+    "en": "Admin Halt Capability",
+    "de": "Möglichkeit, das Netz anzuhalten"
+   },
+   "description": {
+    "en": "Can a single entity or small group unilaterally halt, freeze, or censor the chain? This is a critical centralization risk.",
+    "de": "Kann eine einzelne Stelle oder eine kleine Gruppe die Chain im Alleingang anhalten, einfrieren oder zensieren? Das ist ein kritisches Zentralisierungsrisiko."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "No halt capability - truly unstoppable",
+      "de": "Keine Möglichkeit zum Anhalten, wirklich nicht aufzuhalten"
+     },
+     "from": 9,
+     "below": 11,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Emergency halt requires broad consensus",
+      "de": "Notstopp braucht breiten Konsens"
+     },
+     "from": 5,
+     "below": 9,
+     "points": [
+      5,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Foundation/team can coordinate halt",
+      "de": "Stiftung oder Team kann einen Stopp abstimmen"
+     },
+     "from": 1,
+     "below": 5,
+     "points": [
+      1,
+      4
+     ]
+    },
+    {
+     "label": {
+      "en": "Single entity can halt/freeze chain",
+      "de": "Eine einzelne Stelle kann die Chain anhalten oder einfrieren"
+     },
+     "from": 0,
+     "below": 1,
+     "points": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "name": {
+    "en": "Protocol Immutability",
+    "de": "Unveränderlichkeit des Protokolls"
+   },
+   "description": {
+    "en": "Has the protocol made fundamental rule changes (consensus mechanism, monetary policy, contentious forks)? Immutable rules are a core property of decentralization.",
+    "de": "Hat das Protokoll grundlegende Regeln geändert (Konsensverfahren, Geldpolitik, umstrittene Forks)? Unveränderliche Regeln sind eine Kerneigenschaft von Dezentralisierung."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "No fundamental changes - immutable rules (Bitcoin)",
+      "de": "Keine grundlegenden Änderungen, unveränderliche Regeln (Bitcoin)"
+     },
+     "from": 0,
+     "below": 1,
+     "points": [
+      10
+     ]
+    },
+    {
+     "label": {
+      "en": "Minor changes, no consensus/monetary changes",
+      "de": "Kleine Änderungen, nichts an Konsens oder Geldpolitik"
+     },
+     "from": 1,
+     "below": 2,
+     "points": [
+      7,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "1-2 major changes (fork or consensus change)",
+      "de": "1–2 große Änderungen (Fork oder Konsensänderung)"
+     },
+     "from": 2,
+     "below": 4,
+     "points": [
+      4,
+      6
+     ]
+    },
+    {
+     "label": {
+      "en": "Multiple major changes, \"move fast\" culture",
+      "de": "Mehrere große Änderungen, „move fast“-Kultur"
+     },
+     "from": 4,
+     "below": null,
+     "points": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "name": {
+    "en": "Launch Fairness / Premine",
+    "de": "Fairness des Starts / Premine"
+   },
+   "description": {
+    "en": "Team/VC/Foundation premine and launch model (fair launch vs. sale/IDO). Less premine is better.",
+    "de": "Premine von Team, VC oder Stiftung und Startmodell (fairer Start oder Verkauf/IDO). Weniger Premine ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Fair launch, minimal premine (< 5%)",
+      "de": "Fairer Start, minimaler Premine (< 5 %)"
+     },
+     "from": 0,
+     "below": 5,
+     "points": [
+      10,
+      9
+     ]
+    },
+    {
+     "label": {
+      "en": "Moderate pre-allocation (5-25%)",
+      "de": "Mäßige Vorab-Zuteilung (5–25 %)"
+     },
+     "from": 5,
+     "below": 25,
+     "points": [
+      8,
+      6
+     ]
+    },
+    {
+     "label": {
+      "en": "High pre-allocation (25-50%)",
+      "de": "Hohe Vorab-Zuteilung (25–50 %)"
+     },
+     "from": 25,
+     "below": 50,
+     "points": [
+      5,
+      3
+     ]
+    },
+    {
+     "label": {
+      "en": "Majority pre-allocated (> 50%)",
+      "de": "Mehrheit vorab zugeteilt (> 50 %)"
+     },
+     "from": 50,
+     "below": 101,
+     "points": [
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "name": {
+    "en": "Token Concentration",
+    "de": "Token-Konzentration"
+   },
+   "description": {
+    "en": "Share of circulating supply held by insiders (team/VC/foundation). Less concentration is better.",
+    "de": "Anteil des umlaufenden Angebots, der bei Insidern (Team, VC, Stiftung) liegt. Weniger Konzentration ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Insider < 20% of supply",
+      "de": "Insider < 20 % des Angebots"
+     },
+     "from": 0,
+     "below": 20,
+     "points": [
+      10,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider 20-40%",
+      "de": "Insider 20–40 %"
+     },
+     "from": 20,
+     "below": 40,
+     "points": [
+      7,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider 40-60%",
+      "de": "Insider 40–60 %"
+     },
+     "from": 40,
+     "below": 60,
+     "points": [
+      4,
+      2
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider > 60%",
+      "de": "Insider > 60 %"
+     },
+     "from": 60,
+     "below": 101,
+     "points": [
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "name": {
+    "en": "Governance Control",
+    "de": "Kontrolle über die Governance"
+   },
+   "description": {
+    "en": "Share of governance voting power held by insiders. 100% = no token governance (team decides everything). Less insider control is better.",
+    "de": "Anteil der Stimmrechte in der Governance, der bei Insidern liegt. 100 % bedeutet: keine Token-Governance, das Team entscheidet alles. Weniger Insider-Kontrolle ist besser."
+   },
+   "bands": [
+    {
+     "label": {
+      "en": "Insider < 20% voting power",
+      "de": "Insider < 20 % der Stimmrechte"
+     },
+     "from": 0,
+     "below": 20,
+     "points": [
+      10,
+      8
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider 20-40%",
+      "de": "Insider 20–40 %"
+     },
+     "from": 20,
+     "below": 40,
+     "points": [
+      7,
+      5
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider 40-60%",
+      "de": "Insider 40–60 %"
+     },
+     "from": 40,
+     "below": 60,
+     "points": [
+      4,
+      2
+     ]
+    },
+    {
+     "label": {
+      "en": "Insider > 60% or no governance",
+      "de": "Insider > 60 % oder keine Governance"
+     },
+     "from": 60,
+     "below": 101,
+     "points": [
+      2,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "bitcoin",
+   "name": "Bitcoin",
+   "total": 7.5,
+   "chain": 5.5,
+   "control": 8.3,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 3,
+     "score": 1.8
+    },
+    {
+     "id": "A2",
+     "value": 79,
+     "score": 2.1
+    },
+    {
+     "id": "A3",
+     "value": 2,
+     "score": 6
+    },
+    {
+     "id": "A4",
+     "value": 45,
+     "score": 7.5
+    },
+    {
+     "id": "A5",
+     "value": 25000,
+     "score": 10
+    },
+    {
+     "id": "B1",
+     "value": 10,
+     "score": 9.5
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4
+    },
+    {
+     "id": "B3",
+     "value": 9,
+     "score": 8.7
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10
+    },
+    {
+     "id": "B6",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C3",
+     "value": 0,
+     "score": 10
+    }
+   ]
+  },
+  {
+   "id": "ethereum",
+   "name": "Ethereum",
+   "total": 5.6,
+   "chain": 5.9,
+   "control": 5,
+   "fairness": 6.5,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 2,
+     "score": 1.5
+    },
+    {
+     "id": "A2",
+     "value": 65,
+     "score": 2.8
+    },
+    {
+     "id": "A3",
+     "value": 3,
+     "score": 9
+    },
+    {
+     "id": "A4",
+     "value": 60,
+     "score": 6
+    },
+    {
+     "id": "A5",
+     "value": 11000,
+     "score": 10
+    },
+    {
+     "id": "B1",
+     "value": 4,
+     "score": 3.5
+    },
+    {
+     "id": "B2",
+     "value": 5,
+     "score": 5
+    },
+    {
+     "id": "B3",
+     "value": 6,
+     "score": 5.4
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10
+    },
+    {
+     "id": "B6",
+     "value": 4,
+     "score": 1
+    },
+    {
+     "id": "C1",
+     "value": 20,
+     "score": 6.5
+    },
+    {
+     "id": "C2",
+     "value": 25,
+     "score": 6.5
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null
+    }
+   ]
+  },
+  {
+   "id": "litecoin",
+   "name": "Litecoin",
+   "total": 6.3,
+   "chain": 3.7,
+   "control": 7.1,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 3,
+     "score": 1.8
+    },
+    {
+     "id": "A2",
+     "value": 89,
+     "score": 1.6
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3
+    },
+    {
+     "id": "A4",
+     "value": 45,
+     "score": 7.5
+    },
+    {
+     "id": "A5",
+     "value": 900,
+     "score": 4.8
+    },
+    {
+     "id": "B1",
+     "value": 9,
+     "score": 9
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4
+    },
+    {
+     "id": "B3",
+     "value": 7,
+     "score": 6.2
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10
+    },
+    {
+     "id": "B6",
+     "value": 1,
+     "score": 7
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C3",
+     "value": 0,
+     "score": 10
+    }
+   ]
+  },
+  {
+   "id": "monero",
+   "name": "Monero",
+   "total": 6.6,
+   "chain": 4.6,
+   "control": 7,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 2,
+     "score": 1.5
+    },
+    {
+     "id": "A2",
+     "value": 82,
+     "score": 1.9
+    },
+    {
+     "id": "A3",
+     "value": 2,
+     "score": 6
+    },
+    {
+     "id": "A4",
+     "value": 50,
+     "score": 7
+    },
+    {
+     "id": "A5",
+     "value": 2500,
+     "score": 6.4
+    },
+    {
+     "id": "B1",
+     "value": 10,
+     "score": 9.5
+    },
+    {
+     "id": "B2",
+     "value": 3,
+     "score": 2.8
+    },
+    {
+     "id": "B3",
+     "value": 9,
+     "score": 8.7
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10
+    },
+    {
+     "id": "B6",
+     "value": 2,
+     "score": 4
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C3",
+     "value": 0,
+     "score": 10
+    }
+   ]
+  },
+  {
+   "id": "dogecoin",
+   "name": "Dogecoin",
+   "total": 6.3,
+   "chain": 3.2,
+   "control": 7.5,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 3,
+     "score": 1.8
+    },
+    {
+     "id": "A2",
+     "value": 89,
+     "score": 1.6
+    },
+    {
+     "id": "A3",
+     "value": 1,
+     "score": 3
+    },
+    {
+     "id": "A4",
+     "value": 50,
+     "score": 7
+    },
+    {
+     "id": "A5",
+     "value": 400,
+     "score": 2.8
+    },
+    {
+     "id": "B1",
+     "value": 9,
+     "score": 9
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4
+    },
+    {
+     "id": "B3",
+     "value": 8,
+     "score": 8
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10
+    },
+    {
+     "id": "B6",
+     "value": 1,
+     "score": 7
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C3",
+     "value": 0,
+     "score": 10
+    }
+   ]
+  },
+  {
+   "id": "bitcoincash",
+   "name": "Bitcoin Cash",
+   "total": 6.4,
+   "chain": 4.8,
+   "control": 6.3,
+   "fairness": 10,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 2,
+     "score": 1.5
+    },
+    {
+     "id": "A2",
+     "value": 49,
+     "score": 5.1
+    },
+    {
+     "id": "A3",
+     "value": 2,
+     "score": 6
+    },
+    {
+     "id": "A4",
+     "value": 50,
+     "score": 7
+    },
+    {
+     "id": "A5",
+     "value": 700,
+     "score": 4.4
+    },
+    {
+     "id": "B1",
+     "value": 7,
+     "score": 6.7
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4
+    },
+    {
+     "id": "B3",
+     "value": 7,
+     "score": 6.2
+    },
+    {
+     "id": "B4",
+     "value": null,
+     "score": null
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10
+    },
+    {
+     "id": "B6",
+     "value": 3,
+     "score": 5
+    },
+    {
+     "id": "C1",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C2",
+     "value": 0,
+     "score": 10
+    },
+    {
+     "id": "C3",
+     "value": 0,
+     "score": 10
+    }
+   ]
+  },
+  {
+   "id": "kaspa",
+   "name": "Kaspa",
+   "total": 6,
+   "chain": 5.6,
+   "control": 6.6,
+   "fairness": 5.6,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 5,
+     "score": 3.2
+    },
+    {
+     "id": "A2",
+     "value": 55,
+     "score": 4.5
+    },
+    {
+     "id": "A3",
+     "value": 4,
+     "score": 9
+    },
+    {
+     "id": "A4",
+     "value": 50,
+     "score": 7
+    },
+    {
+     "id": "A5",
+     "value": 700,
+     "score": 4.4
+    },
+    {
+     "id": "B1",
+     "value": 8,
+     "score": 7.3
+    },
+    {
+     "id": "B2",
+     "value": 5,
+     "score": 5
+    },
+    {
+     "id": "B3",
+     "value": 8,
+     "score": 8
+    },
+    {
+     "id": "B4",
+     "value": 7,
+     "score": 5.2
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10
+    },
+    {
+     "id": "B6",
+     "value": 2,
+     "score": 4
+    },
+    {
+     "id": "C1",
+     "value": 30,
+     "score": 4.6
+    },
+    {
+     "id": "C2",
+     "value": 25,
+     "score": 6.5
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null
+    }
+   ]
+  },
+  {
+   "id": "etc",
+   "name": "Ethereum Classic",
+   "total": 5.8,
+   "chain": 4.8,
+   "control": 5.8,
+   "fairness": 7.8,
+   "criteria": [
+    {
+     "id": "A1",
+     "value": 4,
+     "score": 3
+    },
+    {
+     "id": "A2",
+     "value": 55,
+     "score": 4.5
+    },
+    {
+     "id": "A3",
+     "value": 2,
+     "score": 6
+    },
+    {
+     "id": "A4",
+     "value": 40,
+     "score": 8
+    },
+    {
+     "id": "A5",
+     "value": 250,
+     "score": 2.4
+    },
+    {
+     "id": "B1",
+     "value": 7,
+     "score": 6.7
+    },
+    {
+     "id": "B2",
+     "value": 4,
+     "score": 3.4
+    },
+    {
+     "id": "B3",
+     "value": 8,
+     "score": 8
+    },
+    {
+     "id": "B4",
+     "value": 8,
+     "score": 5.8
+    },
+    {
+     "id": "B5",
+     "value": 10,
+     "score": 10
+    },
+    {
+     "id": "B6",
+     "value": 9,
+     "score": 1
+    },
+    {
+     "id": "C1",
+     "value": 15,
+     "score": 7
+    },
+    {
+     "id": "C2",
+     "value": 15,
+     "score": 8.5
+    },
+    {
+     "id": "C3",
+     "value": null,
+     "score": null
+    }
+   ]
+  }
+ ]
+}
