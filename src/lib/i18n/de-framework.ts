@@ -16,7 +16,7 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   A1: {
     name: 'Nakamoto-Koeffizient',
     description:
-      'Anzahl unabhängiger Beteiligter, die zusammen mehr als die Hälfte der Rechenleistung oder des Stakes halten und bestimmen könnten, welche Blöcke gelten. Bei Proof of Stake reicht schon mehr als ein Drittel, um die Bestätigung anzuhalten; diese Lesart geht in die Spanne ein. Höher ist besser.',
+      'Anzahl unabhängiger Beteiligter, die zusammen mehr als die Hälfte der Rechenleistung oder des Stakes halten und bestimmen könnten, welche Blöcke gelten. Bei Proof of Stake reicht schon mehr als ein Drittel, um die Bestätigung anzuhalten; diese Lesart geht in die Spanne ein. Ein Pool ohne Betreiber, bei dem die Miner Blöcke unter sich aufteilen, zählt nicht als Beteiligter. Höher ist besser.',
     labels: [
       'Hervorragend (≥ 40)',
       'Sehr gut (30–39)',
@@ -29,7 +29,7 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   A2: {
     name: 'Konzentration bei Validatoren/Minern',
     description:
-      'Anteil der fünf größten Validatoren bzw. Miner an Stake oder Hashrate. Weniger Konzentration ist besser.',
+      'Anteil der fünf größten Mining-Pools oder Staking-Anbieter an Rechenleistung oder Stake. In der Spanne gilt immer dieselbe Lesart wie bei A1. Weniger Konzentration ist besser.',
     labels: ['Hervorragend (< 25 %)', 'Gut (25–40 %)', 'Mittel (40–60 %)', 'Kritisch (> 60 %)'],
   },
   A3: {
@@ -64,38 +64,38 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   B1: {
     name: 'Zugriff durch Unternehmen oder Stiftung',
     description:
-      'Gibt es ein dominantes Unternehmen oder eine Stiftung, die Roadmap, Marketing und Einstellungen steuert? Kann das Projekt ohne sie bestehen?',
+      'Wie viele Hebel hat eine Organisation oder geschlossene Gruppe in der Hand? (1) Sie bezahlt die Leute, die Code in das meistbenutzte Programm übernehmen. (2) Sie führt den Fahrplan oder den Entscheidungsweg. (3) Sie hält die Kasse des Projekts. Start bei 10, minus 2 je Hebel, minus 1, wenn er nur teilweise (mindestens ein Drittel, oder Fahrplan ohne Entscheidungsweg) oder nur teilweise belegt in einer Hand liegt. Unter 4 nur, wenn eine Organisation die Regeln nachweislich allein ändern oder durchsetzen kann.',
     labels: [
-      'Kein Unternehmen als Eigentümer (wie Bitcoin)',
-      'Mehrere Organisationen, keine dominant',
-      'Faktisch hat eine Stelle die Kontrolle',
-      'Geführt wie eine Firma mit Chef',
+      'Kein Hebel oder einer nur teilweise',
+      'Ein oder zwei Hebel in einer Hand',
+      'Fast alle oder alle drei Hebel in einer Hand',
+      'Eine Organisation kann die Regeln allein ändern',
     ],
   },
   B2: {
     name: 'Eigentum an Repository und Protokoll',
     description:
-      'Verteilung der Merge-Rechte in den Kern-Repositories (Clients, Spezifikationen). Breiter verteilt ist besser.',
+      'Wie viele Personen haben in den letzten zwölf Monaten Code in den Hauptzweig des meistbenutzten Programms übernommen? Gezählt wird doppelt: nach Köpfen (1 Person = 2, 3 = 4, 7 = 6, ab 10 = 8, dazwischen gleitend) und nach der wirksamen Zahl, die kleiner ist, wenn eine Person das meiste übernimmt. Der Wert ist das Mittel aus beiden. Wer sie bezahlt, zählt in B1, weitere Programme zählen in A3.',
     labels: [
-      'Viele Maintainer aus verschiedenen Organisationen',
-      'Mischung aus Unternehmen und Community',
-      'Fast nur ein Unternehmensteam',
+      '10 oder mehr Personen',
+      'Etwa 5 bis 9 Personen',
+      'Weniger als etwa 5 Personen',
     ],
   },
   B3: {
     name: 'Kontrolle über Marke und Frontend',
     description:
-      'Wem gehören Marke, Domains, wichtigste Frontends und offizielle Wallets oder Apps? Dezentral verteiltes Eigentum ist besser.',
+      'Wem gehören Name und Hauptseite? Start bei 9, minus 2, wenn eine Organisation die Marke eingetragen hat und für das Netz beansprucht, minus 1, wenn eine Organisation, eine geschlossene Gruppe oder ein unbekannter Betreiber die Hauptseite betreibt. Unter 6 nur, wenn Name und alle wesentlichen Zugänge einer Organisation gehören.',
     labels: [
-      'Marke in DAO/Community und mehrere Frontends',
-      'Stiftung hält Marke und wichtigstes Frontend',
-      'Ein einziges Firmen-Frontend, keine Alternativen',
+      'Name nicht für eine Organisation eingetragen',
+      'Eine Organisation hält die Marke oder mehr',
+      'Name und alle Zugänge gehören einer Organisation',
     ],
   },
   B4: {
     name: 'Treasury und Upgrade-Schlüssel',
     description:
-      'Zusammensetzung der Treasury- und Upgrade-Multisigs und der Admin-Schlüssel. Mehr unabhängige Unterzeichner sind besser.',
+      'Wer hält die Schlüssel zu einer Kasse oder zu Upgrades mit Macht über das Protokoll? Zählt nicht mit, wenn eine Quelle zeigt, dass es solche Schlüssel nicht gibt. Mehr unabhängige Unterzeichner sind besser.',
     labels: [
       '≥ 10 unabhängige Unterzeichner',
       '5–9 Unterzeichner, teils Team/VC',
@@ -109,13 +109,13 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   },
   B6: {
     name: 'Erzwungene Umstiege',
-    description: 'Wie oft haben die Regeln alle zum Umstieg gezwungen? Zur Hälfte Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit), zur Hälfte geplante Regeländerungen, die alle Betreiber binden, per Hard Fork oder per Abstimmung, je fünf Jahre. 0 Änderungen = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, fallend bis 1 bei 10. Ein Wert unter einer Änderung je fünf Jahre zählt als 0. Gesperrte oder verschobene Guthaben zählen nur in B5. Der Start eines Netzes ist keine Regeländerung, auch wenn es als Abspaltung von einer anderen Kette begann.',
+    description: 'Wie oft haben die Regeln alle zum Umstieg gezwungen? Zur Hälfte Eingriffe seit dem Start (Konsens oder Arbeitsnachweis geändert, Ausgabeplan geändert oder Verbrennung eingeführt, Spaltung im Streit), zur Hälfte geplante Regeländerungen, die alle Betreiber binden, per Hard Fork oder per Abstimmung, je fünf Jahre. 0 Änderungen = 10, 1 = 8, 2 = 6, 3 = 5, 4 = 3, fallend bis 1 bei 10. Ein Wert unter einer Änderung je fünf Jahre zählt als 0. Gesperrte oder verschobene Guthaben zählen nur in B5. Der Start eines Netzes ist keine Regeländerung, auch wenn es als Abspaltung von einer anderen Kette begann. Eine Spaltung im Streit zählt für die Seite, die ihre Regeln geändert hat. Soft Forks zählen bei keinem Netz.',
     labels: ['Fast nie zum Umstieg gezwungen', 'Selten', 'Mehrfach', 'Immer wieder'],
   },
   C1: {
     name: 'Fairness des Starts / Premine',
     description:
-      'Premine von Team, VC oder Stiftung und Startmodell (fairer Start oder Verkauf/IDO). Weniger Premine ist besser.',
+      'Anteil der Coins, die vor dem öffentlichen Start für Team, Investoren oder Stiftung erzeugt, zugeteilt oder verkauft wurden. Es zählt nur, was getan wurde, nicht was angekündigt war. Haben Gründer am Anfang selbst geschürft, geht dieser Vorsprung in die Spanne ein. Weniger ist besser.',
     labels: [
       'Fairer Start, minimaler Premine (< 5 %)',
       'Mäßige Vorab-Zuteilung (5–25 %)',
@@ -126,13 +126,13 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   C2: {
     name: 'Token-Konzentration',
     description:
-      'Anteil des umlaufenden Angebots, der bei Insidern (Team, VC, Stiftung) liegt. Weniger Konzentration ist besser.',
+      'Anteil am heutigen Angebot, der nachweislich an Gründer, Gründungsfirma, Team, Investoren oder Stiftung ging, durch Zuteilung oder eigenes Schürfen. Sind nur Grenzen belegt, gehen alle in die Spanne ein. Weniger ist besser.',
     labels: ['Insider < 20 % des Angebots', 'Insider 20–40 %', 'Insider 40–60 %', 'Insider > 60 %'],
   },
   C3: {
     name: 'Kontrolle über die Governance',
     description:
-      'Anteil der Stimmrechte in der Governance, der bei Insidern liegt. 100 %, wenn eine Firma oder Stiftung allein entscheidet. „k. A.“, wenn es keine Abstimmung gibt und niemand die Regeln allein ändern kann, weil jeder Betreiber eine Änderung selbst übernehmen muss. Weniger Insider-Kontrolle ist besser.',
+      'Anteil der Stimmrechte in der Governance, der bei Insidern liegt. 100 %, wenn eine Firma oder Stiftung allein entscheidet. Trifft nicht zu, wenn es keine Abstimmung gibt und niemand die Regeln allein ändern kann, weil jeder Betreiber eine Änderung selbst übernehmen muss. Weniger Insider-Kontrolle ist besser.',
     labels: [
       'Insider < 20 % der Stimmrechte',
       'Insider 20–40 %',

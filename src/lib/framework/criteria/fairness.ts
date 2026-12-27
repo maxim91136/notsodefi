@@ -12,7 +12,7 @@ export const fairnessCriteria: Criterion[] = [
     id: 'C1',
     name: 'Launch Fairness / Premine',
     description:
-      'Team/VC/Foundation premine and launch model (fair launch vs. sale/IDO). Less premine is better.',
+      'Share of coins created, allocated or sold for the team, investors or a foundation before the public launch. Only what was done counts, not what was announced. Where founders mined on their own at the start, that head start goes into the range. Less is better.',
     category: 'fairness',
     // NOTE: Scores are [high, low] because lower premine % = higher score
     mappings: [
@@ -30,7 +30,7 @@ export const fairnessCriteria: Criterion[] = [
     id: 'C2',
     name: 'Token Concentration',
     description:
-      'Share of circulating supply held by insiders (team/VC/foundation). Less concentration is better.',
+      'Share of today\'s supply that demonstrably went to founders, founding company, team, investors or foundation, by allocation or by their own mining. If only bounds are documented, all of them go into the range. Less is better.',
     category: 'fairness',
     // NOTE: Scores are [high, low] because lower concentration % = higher score
     mappings: [
@@ -48,7 +48,7 @@ export const fairnessCriteria: Criterion[] = [
     id: 'C3',
     name: 'Governance Control',
     description:
-      'Share of governance voting power held by insiders. 100% if one company or foundation decides alone. N/A if there is no vote and nobody can change the rules alone, because every operator has to adopt a change. Less insider control is better.',
+      'Share of governance voting power held by insiders. 100% if one company or foundation decides alone. Does not apply if there is no vote and nobody can change the rules alone, because every operator has to adopt a change. Less insider control is better.',
     category: 'fairness',
     // NOTE: Scores are [high, low] because lower insider control % = higher score
     mappings: [

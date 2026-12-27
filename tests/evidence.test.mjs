@@ -16,7 +16,9 @@ test('all projects have evidence for all 14 criteria, in both languages, with a 
     assert.ok(e, at);
     assert.ok(e.why.en.length > 20 && e.why.de.length > 20, at);
     assert.match(e.asOf, /^20\d\d-\d\d(-\d\d)?$/, at);
-    assert.equal(e.value === null, e.kind === 'na', `${at}: a gap is marked as a gap`);
+    assert.equal(e.value === null && !e.bounds, e.kind === 'na' || e.kind === 'unknown', `${at}: a gap is marked as a gap`);
+    if (e.kind === 'na') assert.ok(e.sources.length > 0, `${at}: "does not apply" needs a source`);
+    if (e.bounds) assert.ok(e.value === null && e.bounds.length > 1 && e.sources.length > 0, `${at}: bounds`);
     for (const s of e.sources) assert.match(s.url, /^https:\/\//, at);
     assert.doesNotMatch(`${e.why.en} ${e.why.de}`, /\b(scam|fraud|Betrug|we|wir)\b/i, at);
   });
@@ -30,7 +32,7 @@ test('measured and old figures always name a source', () => {
 
 test('the score is calculated from the evidence', () => {
   each((p, c, e) => {
-    assert.equal(p.scores.criterionScores.find((s) => s.criterionId === c.id).rawValue, e.value, `${p.id} ${c.id}`);
+    assert.equal(p.scores.criterionScores.find((s) => s.criterionId === c.id).rawValue, e.kind === 'unknown' ? 'unknown' : (e.bounds ?? e.value), `${p.id} ${c.id}`);
   });
 });
 

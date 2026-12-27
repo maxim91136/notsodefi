@@ -27,7 +27,7 @@ test('values above the last band count as the last band, empty fields as no band
 });
 
 test('clearing a field removes the value (B5 must not fall to 0 and trip the kill switch)', () => {
-  const v = withValue(withValue({}, 'B5', 10), 'B5', null);
+  const v = withValue(withValue({}, 'B5', 10), 'B5', undefined);
   assert.deepEqual(v, {});
   assert.equal(calculateProjectScores(v).killSwitchActive, false);
   assert.deepEqual(withValue({ A1: 3 }, 'A1', NaN), {});
@@ -36,9 +36,47 @@ test('clearing a field removes the value (B5 must not fall to 0 and trip the kil
 
 test('completeness needs half of the criteria in every category', () => {
   const all = getAllCriteria();
-  assert.deepEqual(completeness({}, all), { rated: 0, total: 14, enough: false });
+  assert.deepEqual(completeness({}, all), { rated: 0, total: 14, unknown: 0, open: 14, enough: false });
   assert.equal(completeness({ A1: 1, A2: 1, A3: 1, B1: 1, B2: 1, B3: 1, C1: 1 }, all).enough, false);
   assert.equal(completeness({ A1: 1, A2: 1, A3: 1, B1: 1, B2: 1, B3: 1, C1: 1, C2: 1 }, all).enough, true);
+  // What does not apply is not asked for, unknown is a missing value.
+  const ab = { A1: 1, A2: 1, A3: 1, B1: 1, B2: 1, B3: 1 };
+  assert.equal(completeness({ ...ab, C1: 1, C3: null }, all).enough, true);
+  assert.equal(completeness({ ...ab, C1: 1, C2: 'unknown', C3: 'unknown' }, all).enough, false);
+  assert.equal(completeness({ ...ab, C1: null, C2: null, C3: null }, all).enough, false);
+  assert.deepEqual(completeness({ ...ab, C1: [3, 9], C2: 'unknown', C3: null }, all), { rated: 7, total: 13, unknown: 1, open: 5, enough: true });
+});
+
+test('unknown and "does not apply" bring no points and cost none', () => {
+  const values = { A1: 3, A2: 66, B1: 8, C1: 0 };
+  const total = calculateProjectScores(values).totalScore;
+  assert.equal(calculateProjectScores({ ...values, A4: 'unknown', B5: 'unknown', C3: null }).totalScore, total);
+  assert.equal(calculateProjectScores({ B5: 'unknown' }).killSwitchActive, false);
+});
+
+test('documented bounds: the single score is the average of their points', () => {
+  const c2 = getAllCriteria().find((c) => c.id === 'C2');
+  const points = [3, 9, 30].map((v) => getScoreFromMapping(v, c2.mappings));
+  assert.equal(calculateProjectScores({ C2: [3, 9, 30] }).criterionScores[0].score, Math.round((points[0] + points[1] + points[2]) / 0.3) / 10);
+});
+
+test('B2 from a count: people and merges per person', async () => {
+  const { b2FromPeople, parseMerges, mergesFromHash } = await import('../src/lib/calculator.ts');
+  const { mergeValue, effectivePeople } = await import('../src/lib/framework/merges.ts');
+  assert.deepEqual([1, 2, 3, 5, 7, 10, 40].map(b2FromPeople), [2, 3, 4, 5, 6, 8, 8]);
+  assert.equal(b2FromPeople(0), undefined);
+  assert.equal(effectivePeople([10, 10, 10]).toFixed(6), '3.000000');
+  assert.deepEqual(mergeValue([5, 5, 5]), { value: 4, readings: [4, 4] });
+  // One person with nearly all merges: by heads 3, in effect 1
+  assert.equal(mergeValue([98, 1, 1]).readings[0], 4);
+  assert.ok(mergeValue([98, 1, 1]).readings[1] < 2.1);
+  assert.deepEqual(parseMerges('120, 30; 0 <b> 5'), [120, 30, 5]);
+  const all = getAllCriteria();
+  const values = { B2: mergeValue([120, 30, 5]).value };
+  const hash = `#${toHash(values, all, [120, 30, 5])}`;
+  assert.deepEqual(fromHash(hash, all), values);
+  assert.deepEqual(mergesFromHash(hash, values), [120, 30, 5]);
+  assert.deepEqual(mergesFromHash(hash, { B2: 8 }), []);
 });
 
 test('starting from a project reproduces its published score', () => {
@@ -57,6 +95,9 @@ test('a shared link carries the values and nothing else', () => {
   const values = { A1: 3, A2: 66.5, B5: 0 };
   assert.equal(toHash(values, all), 'A1=3&A2=66.5&B5=0');
   assert.deepEqual(fromHash(`#${toHash(values, all)}`, all), values);
+  const states = { A1: 3, A4: 'unknown', C2: [3, 9, 30], C3: null };
+  assert.equal(toHash(states, all), 'A1=3&A4=u&C2=3_9_30&C3=n');
+  assert.deepEqual(fromHash(`#${toHash(states, all)}`, all), states);
   assert.deepEqual(fromHash('#A1=-3&A2=1e9&A3=<b>&X1=4&A4=', all), {});
   assert.deepEqual(fromHash('', all), {});
 });

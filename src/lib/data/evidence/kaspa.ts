@@ -1,6 +1,7 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
+import { b2Evidence } from './readings';
 
 export const kaspaEvidence: ProjectEvidence = {
   A1: {
@@ -51,7 +52,7 @@ export const kaspaEvidence: ProjectEvidence = {
   },
   A4: {
     value: null,
-    kind: 'na',
+    kind: 'unknown',
     asOf: '2026-12-22',
     why: {
       en: 'No reliable measurement found. A gap is better than an estimate, so the criterion does not count until there is one.',
@@ -76,8 +77,8 @@ export const kaspaEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'The founding company DAGlabs was dissolved. No company or foundation controls the network. Foundations such as the Kaspa Ecosystem Foundation (KEF), announced in March 2024, support development; according to a co-founder (February 2026), it has given grants to three core developers.',
-      de: 'Die Gründungsfirma DAGlabs wurde aufgelöst. Keine Firma oder Stiftung kontrolliert das Netz. Stiftungen wie die im März 2024 vorgestellte Kaspa Ecosystem Foundation (KEF) fördern die Entwicklung; laut einem Mitgründer (Februar 2026) gab sie Zuschüsse für drei Kernentwickler.',
+      en: 'The founding company DAGlabs was dissolved, and no company or foundation controls the network. Two levers are held in part: the Kaspa Ecosystem Foundation, announced in March 2024, has given grants to three core developers according to a co-founder (February 2026), and a community fund with four key holders (two must sign) pays for development.',
+      de: 'Die Gründungsfirma DAGlabs wurde aufgelöst, keine Firma oder Stiftung kontrolliert das Netz. Zwei Hebel liegen zum Teil in einer Hand: Die im März 2024 vorgestellte Kaspa Ecosystem Foundation gab laut einem Mitgründer (Februar 2026) Zuschüsse für drei Kernentwickler, und eine Community-Kasse mit vier Schlüsseln (zwei müssen unterschreiben) bezahlt Entwicklung.',
     },
     sources: [
       { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },
@@ -86,27 +87,14 @@ export const kaspaEvidence: ProjectEvidence = {
       { label: 'Yonatan Sompolinsky on funding, Feb 2026', url: 'https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402' },
     ],
   },
-  B2: {
-    value: 5,
-    kind: 'assessed',
-    asOf: '2026-12-26',
-    why: {
-      en: 'The code is open and dozens have contributed. Assessment, not measured: a small core does most of the work.',
-      de: 'Der Code ist offen, mitgewirkt haben Dutzende. Einschätzung, nicht gemessen: Ein kleiner Kern macht den Großteil der Arbeit.',
-    },
-    sources: [
-      { label: 'kaspa.org, about', url: 'https://kaspa.org/about-kaspa/' },
-      { label: 'Blockworks, Kaspa', url: 'https://blockworks.com/token-transparency/filing/kaspa' },
-      { label: 'rusty-kaspa repository', url: 'https://github.com/kaspanet/rusty-kaspa' },
-    ],
-  },
+  B2: b2Evidence('kaspa', [{ label: 'rusty-kaspa, pull requests', url: 'https://github.com/kaspanet/rusty-kaspa/pulls?q=is%3Apr+is%3Amerged' }]),
   B3: {
     value: 8,
     kind: 'assessed',
     asOf: '2026-12-26',
     why: {
-      en: 'No company owns the brand. There are several independent wallets.',
-      de: 'Keine Firma besitzt die Marke. Es gibt mehrere unabhängige Wallets.',
+      en: 'No registered trademark claimed for the network was found. Who runs the main site is not documented here, which costs one point.',
+      de: 'Eine eingetragene Marke, die jemand für das Netz beansprucht, wurde nicht gefunden. Wer die Hauptseite betreibt, ist hier nicht belegt; das kostet einen Punkt.',
     },
     sources: [
       { label: 'Kaspa, wallets', url: 'https://medium.com/kaspa-currency/kaspa-wallets-non-custodial-options-for-kas-798702bfbc74' },
@@ -128,34 +116,34 @@ export const kaspaEvidence: ProjectEvidence = {
   B5: b5Evidence('kaspa'),
   B6: b6Evidence('kaspa'),
   C1: {
-    value: 30,
+    value: 0,
     kind: 'assessed',
     basis: 'judgement',
     asOf: '2026-12-27',
     why: {
-      en: 'No premine. DAGlabs, funded by investors, mined for about five months after the start: at most 3% of the maximum supply according to the Kaspa wiki, which is run by the community. In December 2020, before the start, the founder had announced that the company would be the largest miner on day one and that Kaspa does not claim to be a fair launch. According to the wiki, the planned mining hardware never came and the company mined on rented computers. The announced head start is rated like an allocation in advance; by the plain share it would be 3. The same post announced a sale of rights to future coins before the start; an article published under Kaspa’s name and a Blockworks report state that there was no pre-sale; this is not independently verified.',
-      de: 'Kein Premine. Die von Investoren finanzierte Firma DAGlabs schürfte nach dem Start etwa fünf Monate lang mit: laut dem von der Community geführten Kaspa-Wiki höchstens 3 % der maximalen Menge. Im Dezember 2020, vor dem Start, hatte der Gründer angekündigt, dass die Firma am ersten Tag der größte Miner sein werde und dass Kaspa keinen fairen Start beansprucht. Laut Wiki kam die geplante Mining-Hardware nie, die Firma schürfte auf gemieteten Rechnern. Der angekündigte Vorsprung wird wie eine Vorab-Zuteilung bewertet; nach dem reinen Anteil wären es 3. Derselbe Beitrag kündigte vor dem Start einen Verkauf von Rechten auf künftige Coins an; laut einem Beitrag unter dem Namen Kaspa und einem Bericht von Blockworks gab es ihn nicht. Unabhängig geprüft ist das nicht.',
+      en: 'What was done counts, not what was announced: there were no pre-created coins at launch. In December 2020 the founder had announced that the founding company would be the largest miner on day one. The second reading counts what this company mined itself after the start: at most 3% of the maximum supply according to the community wiki, not independently verified.',
+      de: 'Es zählt, was getan wurde, nicht, was angekündigt war: Zum Start gab es keine vorab erzeugten Coins. Im Dezember 2020 hatte der Gründer angekündigt, dass die Gründungsfirma am ersten Tag der größte Miner sein werde. In der zweiten Lesart zählt, was diese Firma nach dem Start selbst schürfte: laut dem Wiki der Community höchstens 3 % der maximalen Menge, unabhängig geprüft ist das nicht.',
     },
     sources: [
-      { label: 'Kaspa, fair launch', url: 'https://medium.com/kaspa-currency/kaspas-fair-launch-7a6138446621' },
-      { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },
-      { label: 'Kaspa wiki, prehistory', url: 'https://wiki.kaspa.org/en/prehistory' },
-      { label: 'Yonatan Sompolinsky on the launch, Dec 2020', url: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b' },
+      { label: 'Proof of the first block', url: 'https://github.com/kaspagang/kaspad-py-explorer/blob/main/src/genesis_proof.ipynb' },
+      { label: 'kaspa.org, history', url: 'https://kaspa.org/lore' },
+      { label: 'Kaspa wiki, prehistory (community)', url: 'https://wiki.kaspa.org/en/prehistory' },
+      { label: 'Announcement by the founder, Dec 2020', url: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b' },
     ],
   },
   C2: {
-    value: 25,
+    value: null,
+    bounds: [3, 9, 30],
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'Assessment, not measured. No share was reserved for insiders. The founding company DAGlabs raised about $8 million, mainly from Polychain Capital; the rating assumes that early miners with investor money and other insiders had an advantage. According to the Kaspa wiki, DAGlabs itself mined at most 3% of the maximum supply, which went to investors, former staff and advisers; this is not independently verified and does not cover the holdings of all early insiders. What they hold today is not known.',
-      de: 'Einschätzung, nicht gemessen. Für Insider wurde kein Anteil reserviert. Die Gründungsfirma DAGlabs sammelte rund 8 Mio. $ ein, vor allem von Polychain Capital; die Bewertung nimmt an, dass frühe Miner mit Investorengeld und andere Insider dadurch einen Vorteil hatten. DAGlabs selbst schürfte laut Kaspa-Wiki höchstens 3 % der maximalen Menge, die an Investoren, frühere Mitarbeiter und Berater ging; das ist nicht unabhängig geprüft und umfasst nicht die Bestände aller frühen Insider. Was sie heute halten, ist nicht bekannt.',
+      en: 'An insider share is not documented, only bounds. At most 3%: mined by the founding company (community figure, not independently verified). About 9%: together with three large holders whose role is open. About 30%: everything mined until May 2022, the upper bound, as a share of today\'s supply (own calculation from the emission schedule). All three go into the range alike.',
+      de: 'Ein Insideranteil ist nicht belegt, nur Grenzen. Höchstens 3 %: von der Gründungsfirma geschürft (Angabe der Community, nicht unabhängig geprüft). Rund 9 %: zusammen mit drei großen Haltern, deren Rolle offen ist. Rund 30 %: alles, was bis Mai 2022 überhaupt geschürft wurde, die Obergrenze, gemessen an der heutigen Menge (eigene Rechnung aus dem Ausgabeplan). Alle drei gehen gleichberechtigt in die Spanne ein.',
     },
     sources: [
-      { label: 'Blockworks, Kaspa filing', url: 'https://blockworks.com/token-transparency/filing/kaspa' },
-      { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },
-      { label: 'Kaspa wiki, prehistory', url: 'https://wiki.kaspa.org/en/prehistory' },
-      { label: 'Yonatan Sompolinsky on the launch, Dec 2020', url: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b' },
+      { label: 'Kaspa wiki, prehistory (community)', url: 'https://wiki.kaspa.org/en/prehistory' },
+      { label: 'Bitcoin Takeover, interview on Kaspa (transcript)', url: 'https://bitcoin-takeover.com/transcripts/s16-e45-shai-wyborski-on-bitcoin-kaspa-proof-of-work-research/' },
+      { label: 'Kaspa, emission schedule', url: 'https://medium.com/kaspa-currency/tokenomics-emission-and-mining-6653cc473a7a' },
     ],
   },
   C3: noTokenVotes('2026-01-06'),

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Recalculates every NotSoDeFi score from the published inputs and rules, without any code of the site.
 //   node recompute.mjs                  reads https://notsodefi.com/scores.json
-//   node recompute.mjs scores.json      reads a saved copy
+//   node recompute.mjs scores.json      reads a saved copy, also of /scores-1.1.json or /scores-1.0.json
 // Needs Node 18 or newer, no packages. The rules are explained on https://notsodefi.com/methodology
 
 /** Points for a value: inside a band the points move evenly from the first to the second number. */
@@ -35,9 +35,26 @@ function hash(s) {
   return h >>> 0;
 }
 
-/** The 5th and 95th percentile of the total over all runs. */
+/** B2 since model 1.2, from the number of merges per person: once by heads, once by 1 / sum of the squared shares. */
+export function mergeReadings(merges, curve) {
+  const total = merges.reduce((a, b) => a + b, 0);
+  const at = (people) => {
+    if (people <= curve[0][0]) return curve[0][1];
+    for (let i = 1; i < curve.length; i++) {
+      const [x0, y0] = curve[i - 1];
+      const [x1, y1] = curve[i];
+      if (people <= x1) return y0 + ((people - x0) / (x1 - x0)) * (y1 - y0);
+    }
+    return curve[curve.length - 1][1];
+  };
+  return [merges.length, 1 / merges.reduce((a, b) => a + (b / total) ** 2, 0)].map((n) => Math.round(at(n) * 100) / 100);
+}
+
+/** The 5th and 95th percentile of the total over all runs. Also reads the files of models 1.0 and 1.1. */
 export function range(project, rules) {
   const values = Object.fromEntries(project.criteria.map((c) => [c.id, c.value]));
+  const bounds = Object.fromEntries(project.criteria.map((c) => [c.id, c.bounds]));
+  const old = rules.alternatives;
   const shared = generator(rules.seed);
   const own = generator(rules.seed ^ hash(project.id));
   const totals = new Float64Array(rules.runs);
@@ -48,19 +65,22 @@ export function range(project, rules) {
     const weight = Object.fromEntries(categories.map((c) => [c, between(shared, rules.weights[c])]));
     const exponent = rules.criteria.map(() => between(shared, rules.exponent));
     const recentOnly = shared() < rules.recentShare;
+    const read = old ? {} : Object.assign({}, ...project.readings.map((sets) => sets[Math.floor(own() * sets.length)]));
     const sum = {};
     const count = {};
     let halted = false;
 
     rules.criteria.forEach((c, i) => {
+      // Not counted: what does not apply (null) and what is unknown (null too, see state).
       let value = values[c.id] ?? null;
-      if (rules.judgements.includes(c.id)) {
+      if (value !== null || bounds[c.id]) value = read[c.id] ?? value ?? bounds[c.id][Math.floor(own() * bounds[c.id].length)];
+      if (rules.judgements.includes(c.id) && (old || value !== null)) {
         const move = (own() * 2 - 1) * rules.judgementShift;
         if (value !== null) value = Math.min(10, Math.max(0, value + move));
       }
-      const alternatives = rules.alternatives[project.id]?.[c.id];
+      const alternatives = old?.[project.id]?.[c.id];
       if (alternatives) value = alternatives[Math.floor(own() * alternatives.length)];
-      if (c.id === 'B5' && recentOnly) value = project.b5Recent;
+      if (c.id === 'B5' && recentOnly && project.b5Recent !== undefined) value = project.b5Recent;
       const p = points(value, c.bands);
       if (p === null) return;
       if (c.id === 'B5' && p < 1) halted = true;

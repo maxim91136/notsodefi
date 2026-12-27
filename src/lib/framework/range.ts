@@ -1,14 +1,10 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 /**
  * Model 1.0: a range instead of one number, and no places.
- * Model 1.1 (rules of 27 December 2026) adds two counting disputes for A1 and A2 to ALTERNATIVES:
  *
- *   - unknown providers: the value shown counts the attributed part only; the second reading counts the whole
- *     and lets the unknown part belong to nobody
- *   - A1 at proof of stake: the value shown is "more than half"; "more than one third" (enough to stop
- *     finality) is the second reading
- *
- * Bitcoin and Litecoin are measured daily on the whole already (unknown about 4% or less), so they have one reading.
+ * Model 1.2 (rules of 27 December 2026) draws second readings as whole sets (`readings`): values that rest on the
+ * same distribution or the same attribution change together in a run, never one without the other. Where
+ * only bounds are documented, every bound has the same chance in a run. What is unknown is not counted.
  *
  * A single number depends on settings that reasonable people would make differently. So the score is
  * calculated RUNS times while these settings are varied, with a fixed start value (SEED), so that anyone
@@ -17,7 +13,7 @@
  *   - weights: Chain 0.3 to 0.5, Control 0.3 to 0.5, Fairness 0.1 to 0.3, then scaled to a sum of 1
  *   - scale: every criterion score s becomes 10 × (s/10)^k with k from 0.7 to 1.4 (same k for all networks)
  *   - judgements B1 to B3: the value is moved by up to 1 point either way
- *   - disputed inputs: the alternatives listed in ALTERNATIVES
+ *   - disputed inputs: the sets passed as `readings`
  *   - B5: with all events since launch, or only those of the last ten years
  *
  * The range is the 5th to the 95th percentile. A is clearly ahead of B if A scores higher than B in at
@@ -27,22 +23,16 @@
  * first calculation and dropped after its result was seen: it put Litecoin behind although its range
  * almost matched that of Dogecoin, one group higher, and it could not be explained in plain words.
  */
-import { getAllCriteria, getScoreFromMapping } from './scoring';
+import { getAllCriteria, getScoreFromMapping, isBounds, pointsOf } from './scoring';
+import type { RawValue } from './types';
 
 export const SEED = 20261226;
 export const RUNS = 20_000;
 export const CLEAR = 0.95;
 export const WINDOW_START = '2016-12-26';
 
-/** Inputs where the sources allow more than one value; the first one is the value shown on the site. */
-export const ALTERNATIVES: Record<string, Record<string, number[]>> = {
-  monero: { A1: [2, 3], A2: [92, 76] },
-  dogecoin: { A2: [96, 83] },
-  bitcoincash: { A1: [3, 4], A2: [83, 59] },
-  kaspa: { A1: [2, 3], A2: [91, 71], C1: [30, 3], C2: [25, 10, 30] },
-  // A1: half attributed (shown), half whole, third attributed, third whole
-  ethereum: { A1: [3, 10, 1, 4], A2: [66, 40], C2: [10, 5, 20] },
-};
+/** Values of one or more criteria that belong together. */
+export type Reading = Record<string, number>;
 
 /** The settings of a run, as published in /scores.json so that anyone can recalculate. */
 export const SETTINGS = {
@@ -56,7 +46,9 @@ export const SETTINGS = {
 
 export interface RangeInput {
   id: string;
-  values: Record<string, number | null | undefined>;
+  values: Record<string, RawValue | undefined>;
+  /** Second readings: every group is drawn once per run, every set in it with the same chance. */
+  readings?: Reading[][];
   /** B5 if only events since WINDOW_START counted. */
   b5Recent?: number;
 }
@@ -89,7 +81,7 @@ const JITTER: readonly string[] = SETTINGS.judgements;
 const CATEGORY = ['chain', 'control', 'fairness'] as const;
 
 /** All totals of one network, one per run (not rounded). */
-export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS, weights?: Record<(typeof CATEGORY)[number], number>): Float64Array {
+export function simulate({ id, values, b5Recent, readings = [] }: RangeInput, runs = RUNS, weights?: Record<(typeof CATEGORY)[number], number>): Float64Array {
   const criteria = getAllCriteria();
   const shared = rng(SEED);
   const own = rng(SEED ^ hash(id));
@@ -98,7 +90,7 @@ export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS, weig
   // Score of each fixed input, looked up once; only varied inputs are mapped again in every run.
   const fixed = criteria.map((c) => {
     const v = values[c.id];
-    return v === null || v === undefined ? null : getScoreFromMapping(v, c.mappings);
+    return v === undefined ? null : pointsOf(v, c);
   });
 
   for (let r = 0; r < runs; r++) {
@@ -111,17 +103,18 @@ export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS, weig
     const sum = { chain: 0, control: 0, fairness: 0 };
     const count = { chain: 0, control: 0, fairness: 0 };
     let halted = false;
+    const read: Reading = Object.assign({}, ...readings.map((sets) => sets[Math.floor(own() * sets.length)]));
 
     criteria.forEach((c, i) => {
+      const raw = values[c.id];
       let score = fixed[i];
-      if (JITTER.includes(c.id)) {
-        const move = (own() * 2 - 1) * SETTINGS.judgementShift;
-        const v = values[c.id];
-        if (v !== null && v !== undefined) score = getScoreFromMapping(Math.min(10, Math.max(0, v + move)), c.mappings);
+      if (typeof raw === 'number' || isBounds(raw)) {
+        const value = read[c.id] ?? (isBounds(raw) ? raw[Math.floor(own() * raw.length)] : raw);
+        if (JITTER.includes(c.id)) {
+          const move = (own() * 2 - 1) * SETTINGS.judgementShift;
+          score = getScoreFromMapping(Math.min(10, Math.max(0, value + move)), c.mappings);
+        } else if (value !== raw) score = getScoreFromMapping(value, c.mappings);
       }
-      // The first alternative is the shown value. A value changed in the calculator has no second reading.
-      const alt = ALTERNATIVES[id]?.[c.id];
-      if (alt && alt[0] === values[c.id]) score = getScoreFromMapping(alt[Math.floor(own() * alt.length)], c.mappings);
       if (c.id === 'B5' && recent && b5Recent !== undefined) score = getScoreFromMapping(b5Recent, c.mappings);
       if (score === null) return;
       if (c.id === 'B5' && score < 1) halted = true;

@@ -5,15 +5,18 @@
  * and its reason can never drift apart.
  */
 
+import type { RawValue } from '@/lib/framework/types';
+
 /**
  * measured: a published count or share; assessed: a documented judgement;
  * documented: dated events or allocations with a source (yes or no, counted);
- * dated: a real figure, but older than a year or without a date of its own; na: does not apply or no reliable source.
+ * dated: a real figure, but older than a year or without a date of its own; na: does not apply, shown by a source;
+ * unknown: applies, but no reliable source was found (not counted either, but shown as a gap).
  */
-export type EvidenceKind = 'measured' | 'documented' | 'assessed' | 'dated' | 'na';
+export type EvidenceKind = 'measured' | 'documented' | 'assessed' | 'dated' | 'na' | 'unknown';
 
 /** What a value rests on, as shown to readers. */
-export type Basis = 'measured' | 'documented' | 'judgement' | 'na';
+export type Basis = 'measured' | 'documented' | 'judgement' | 'na' | 'unknown';
 
 export interface EvidenceSource {
   label: string;
@@ -21,10 +24,13 @@ export interface EvidenceSource {
 }
 
 export interface Evidence {
+  /** null for the kinds na and unknown, and where only bounds are documented */
   value: number | null;
+  /** Documented bounds instead of one value: all go into the range alike, the single score is the average of their points. */
+  bounds?: readonly number[];
   kind: EvidenceKind;
   /** Overrides the basis that follows from criterion and kind. */
-  basis?: 'judgement';
+  basis?: 'judgement' | 'measured';
   /** ISO date of the data or, for judgements, of the last review. */
   asOf: string;
   why: { en: string; de: string };
@@ -35,8 +41,8 @@ export interface Evidence {
 
 export type ProjectEvidence = Record<string, Evidence>;
 
-export function rawValues(e: ProjectEvidence): Record<string, number | null> {
-  return Object.fromEntries(Object.entries(e).map(([id, x]) => [id, x.value]));
+export function rawValues(e: ProjectEvidence): Record<string, RawValue> {
+  return Object.fromEntries(Object.entries(e).map(([id, x]) => [id, x.kind === 'unknown' ? 'unknown' : (x.bounds ?? x.value)]));
 }
 
 /** All links of a project once, in the order of the criteria. */
@@ -48,31 +54,42 @@ export function sourceUrls(e: ProjectEvidence): string[] {
 // Entries that are the same for several networks
 // ---------------------------------------------------------------------------
 
-export const noTreasury = (asOf: string, sources: EvidenceSource[] = []): Evidence => ({
-  value: null,
-  kind: 'na',
-  asOf,
-  why: {
-    en: 'The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.',
-    de: 'Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Den Hebel gibt es nicht, deshalb zählt das Kriterium nicht.',
-  },
-  sources,
-});
+/** "Does not apply" needs a source that shows it; without one the criterion is unknown. Neither is counted. */
+const noLever = (asOf: string, sources: EvidenceSource[], shown: Evidence['why'], open: Evidence['why']): Evidence =>
+  sources.length ? { value: null, kind: 'na', asOf, why: shown, sources } : { value: null, kind: 'unknown', asOf, why: open, sources };
 
-export const noTokenVotes = (asOf: string): Evidence => ({
-  value: null,
-  kind: 'na',
-  asOf,
-  why: {
-    en: 'There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.',
-    de: 'Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen.',
-  },
-  sources: [],
-});
+export const noTreasury = (asOf: string, sources: EvidenceSource[] = []): Evidence =>
+  noLever(
+    asOf,
+    sources,
+    {
+      en: 'The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.',
+      de: 'Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Den Hebel gibt es nicht, deshalb zählt das Kriterium nicht.',
+    },
+    {
+      en: 'No treasury and no upgrade keys with power over the protocol were found, but no source that rules them out either.',
+      de: 'Eine Kasse oder Upgrade-Schlüssel mit Macht über das Protokoll wurden nicht gefunden, aber auch keine Quelle, die sie ausschließt.',
+    },
+  );
+
+export const noTokenVotes = (asOf: string, sources: EvidenceSource[] = []): Evidence =>
+  noLever(
+    asOf,
+    sources,
+    {
+      en: 'There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.',
+      de: 'Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen.',
+    },
+    {
+      en: 'No votes by token were found, but no source that rules them out either.',
+      de: 'Eine Abstimmung nach Token wurde nicht gefunden, aber auch keine Quelle, die sie ausschließt.',
+    },
+  );
 
 /** Measured (chain figures), documented (dated events and allocations) or judgement. */
 export function basisOf(id: string, e: Evidence): Basis {
-  if (e.value === null) return 'na';
+  if (e.kind === 'unknown') return 'unknown';
+  if (e.kind === 'na') return 'na';
   if (e.basis) return e.basis;
   if (id.startsWith('A')) return e.kind === 'assessed' ? 'judgement' : 'measured';
   return id === 'B5' || id === 'B6' || id === 'C1' ? 'documented' : 'judgement';

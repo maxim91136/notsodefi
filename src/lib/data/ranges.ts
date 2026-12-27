@@ -2,16 +2,19 @@
 /** Ranges of the listed networks. Calculated once, on first use. */
 import { projects } from './projects';
 import { b5Value } from './evidence/events';
-import { rate, simulate, rangeOfRuns, WINDOW_START, type Lead, type Range, type RangeInput, type Rated } from '@/lib/framework/range';
-import type { Project } from '@/lib/framework';
+import { readingsOf } from './evidence/readings';
+import { rate, simulate, rangeOfRuns, WINDOW_START, type Lead, type Range, type RangeInput, type Rated, type Reading } from '@/lib/framework/range';
+import { isBounds, type Project, type RawValue } from '@/lib/framework';
 import { mid } from '@/lib/range-format';
 
 export type { Lead, Range, Rated };
 
 export function inputOf(p: Project): RangeInput {
+  const values = Object.fromEntries(p.scores.criterionScores.map((c) => [c.criterionId, c.rawValue]));
   return {
     id: p.id,
-    values: Object.fromEntries(p.scores.criterionScores.map((c) => [c.criterionId, typeof c.rawValue === 'number' ? c.rawValue : null])),
+    values,
+    readings: readingsOf(p.id, values.A1),
     b5Recent: b5Value(p.id, WINDOW_START),
   };
 }
@@ -33,16 +36,31 @@ export function rangesForWeights(weights: { chain: number; control: number; fair
   return Object.fromEntries(projects.map((p) => [p.id, rangeOfRuns(simulate(inputOf(p), runs, weights))]));
 }
 
+/** Second readings of a network for display: one list per group that is drawn together, bounds included. */
+export function secondReadings(p: Project): { id: string; values: readonly number[] }[][] {
+  const { values, readings = [] } = inputOf(p);
+  const groups = readings.map((sets) => Object.keys(sets[0]).map((id) => ({ id, values: sets.map((set) => set[id]) })));
+  const grouped = new Set(groups.flat().map((g) => g.id));
+  const bounds = Object.entries(values).flatMap(([id, v]) => (isBounds(v) && !grouped.has(id) ? [[{ id, values: v }]] : []));
+  return [...groups, ...bounds];
+}
+
+/** Readings without the criteria that no longer have the value they belong to. */
+function keep(readings: Reading[][], same: (id: string) => boolean): Reading[][] {
+  return readings.map((sets) => sets.map((set) => Object.fromEntries(Object.entries(set).filter(([id]) => same(id)))));
+}
+
 /**
  * Range of values entered in the calculator. Exactly the values of a listed network give exactly its range.
  * For a variant of a listed network its unchanged values keep their second readings, so that both ranges compare.
+ * `own` holds the reader's own second readings (B2 by heads and by shares).
  */
-export function rangeOfValues(values: Record<string, number>, variantOf?: string): Range {
-  const listed = projects.map(inputOf).find((i) => {
-    const own = Object.entries(i.values).filter(([, v]) => v !== null);
-    return own.length === Object.keys(values).length && own.every(([id, v]) => values[id] === v);
-  });
+export function rangeOfValues(values: Record<string, RawValue>, variantOf?: string, own: Reading[][] = []): Range {
+  const inputs = projects.map(inputOf);
+  const same = (i: RangeInput) => (id: string) => String(values[id]) === String(i.values[id]);
+  const listed = inputs.find((i) => Object.keys(values).length === Object.keys(i.values).length && Object.keys(i.values).every(same(i)));
   if (listed) return rangeOfRuns(simulate(listed));
-  const start = projects.map(inputOf).find((i) => i.id === variantOf);
-  return rangeOfRuns(simulate(start ? { id: start.id, values, b5Recent: values.B5 === start.values.B5 ? start.b5Recent : undefined } : { id: 'own', values }));
+  const start = inputs.find((i) => i.id === variantOf);
+  if (!start) return rangeOfRuns(simulate({ id: 'own', values, readings: own }));
+  return rangeOfRuns(simulate({ id: start.id, values, readings: [...keep(start.readings!, same(start)), ...own], b5Recent: same(start)('B5') ? start.b5Recent : undefined }));
 }

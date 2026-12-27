@@ -1,6 +1,7 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
+import { b2Evidence } from './readings';
 
 export const etcEvidence: ProjectEvidence = {
   A1: {
@@ -51,7 +52,7 @@ export const etcEvidence: ProjectEvidence = {
   },
   A4: {
     value: null,
-    kind: 'na',
+    kind: 'unknown',
     asOf: '2026-12-22',
     why: {
       en: 'No reliable measurement found. A gap is better than an estimate, so the criterion does not count until there is one.',
@@ -60,50 +61,38 @@ export const etcEvidence: ProjectEvidence = {
     sources: [],
   },
   A5: {
-    value: 250,
-    kind: 'dated',
-    asOf: '2025-12-28',
+    value: 387,
+    kind: 'measured',
+    asOf: '2026-12-27',
     why: {
-      en: 'Rough figure from the last review. A dated count was not found.',
-      de: 'Ungefährer Wert aus der letzten Prüfung. Eine Zählung mit Datum wurde nicht gefunden.',
+      en: 'Nodes counted on 27 December 2026.',
+      de: 'Nodes laut Zählung vom 27. Dezember 2026.',
     },
     sources: [
-      { label: 'etcnodes.org', url: 'https://etcnodes.org' },
+      { label: 'etcnodes.com', url: 'https://etcnodes.com' },
     ],
   },
   B1: {
-    value: 7,
+    value: 8,
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'Several small organizations support the network, none of them is in charge.',
-      de: 'Mehrere kleine Organisationen unterstützen das Netz, keine davon führt.',
+      en: 'The ETC Cooperative paid developers, owned the repository of the most used program and published a roadmap. In July 2026 its closure was a topic of the developer call, and on 6 December 2026 it wound down. Both levers, payment and roadmap, still count in part.',
+      de: 'Die ETC Cooperative bezahlte Entwickler, besaß das Repository des meistbenutzten Programms und veröffentlichte einen Fahrplan. Im Juli 2026 war ihr Ende Thema der Entwicklerrunde, am 6. Dezember 2026 stellte sie die Arbeit ein. Beide Hebel, Bezahlung und Fahrplan, zählen noch zum Teil.',
     },
     sources: [
-      { label: 'ethereumclassic.org', url: 'https://ethereumclassic.org' },
-    ],
-  },
-  B2: {
-    value: 4,
-    kind: 'assessed',
-    asOf: '2026-12-26',
-    why: {
-      en: 'Almost everybody runs one program, Core-Geth, kept by a few core developers. It moved to a new repository in December 2026, and since September 2026 there has been an open dispute about which release line to run.',
-      de: 'Fast alle benutzen ein Programm, Core-Geth, gepflegt von wenigen Kernentwicklern. Es zog im Dezember 2026 in ein neues Repository um, und seit September 2026 wird offen gestritten, welche Versionsreihe man nutzen soll.',
-    },
-    sources: [
-      { label: 'ethereumclassic.com, clients', url: 'https://ethereumclassic.com/build/clients' },
       { label: 'Core-Geth, ETC Cooperative transition', url: 'https://docs.coregeth.com/etc-cooperative-transition/' },
-      { label: 'Classix, report on the September 2026 release', url: 'https://classix.dev/260916-rogue-core-geth-release' },
+      { label: 'Ethereum Classic developer call, 24 July 2026', url: 'https://cc.ethereumclassic.org/calls/57' },
     ],
   },
+  B2: b2Evidence('etc', [{ label: 'Core-Geth repository', url: 'https://gitlab.com/ethereumclassic/core-geth' }]),
   B3: {
     value: 8,
     kind: 'assessed',
     asOf: '2026-12-26',
     why: {
-      en: 'No single owner of the brand is known, websites and wallets are independent.',
-      de: 'Ein einzelner Eigentümer der Marke ist nicht bekannt, Webseiten und Wallets sind unabhängig.',
+      en: 'No registered trademark claimed for the network was found. Who runs the main site is not documented here, which costs one point.',
+      de: 'Eine eingetragene Marke, die jemand für das Netz beansprucht, wurde nicht gefunden. Wer die Hauptseite betreibt, ist hier nicht belegt; das kostet einen Punkt.',
     },
     sources: [
       { label: 'ethereumclassic.org', url: 'https://ethereumclassic.org' },
@@ -148,5 +137,7 @@ export const etcEvidence: ProjectEvidence = {
       { label: 'CoinGecko, supply of ETC', url: 'https://coingecko.com/coins/ethereum-classic' },
     ],
   },
-  C3: noTokenVotes('2025-12-28'),
+  C3: noTokenVotes('2026-12-27', [
+    { label: 'ECIP-1000, process for rule changes', url: 'https://ecips.ethereumclassic.org/ECIPs/ecip-1000' },
+  ]),
 };

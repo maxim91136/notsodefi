@@ -1,6 +1,7 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
+import { b2Evidence } from './readings';
 
 export const bitcoinEvidence: ProjectEvidence = {
   A1: {
@@ -8,11 +9,12 @@ export const bitcoinEvidence: ProjectEvidence = {
     kind: 'measured',
     asOf: '2026-12-22',
     why: {
-      en: 'Fewest mining pools that together found more than half of all blocks of the last seven days. Measured every day. Miners can switch pools at any time.',
-      de: 'Die kleinste Zahl von Mining-Pools, die zusammen mehr als die Hälfte aller Blöcke der letzten sieben Tage fanden. Täglich gemessen. Miner können den Pool jederzeit wechseln.',
+      en: 'Fewest mining pools that together found more than half of all blocks of the last seven days. Measured every day. Miners can switch pools at any time. Several pools use the block templates of another pool; read as one party, the number drops by one. No current share is documented, so this reading only goes into the range.',
+      de: 'Die kleinste Zahl von Mining-Pools, die zusammen mehr als die Hälfte aller Blöcke der letzten sieben Tage fanden. Täglich gemessen. Miner können den Pool jederzeit wechseln. Mehrere Pools verwenden die Blockvorlagen eines anderen Pools; als ein Beteiligter gelesen, sinkt die Zahl um eins. Ein aktueller Anteil ist nicht belegt, deshalb geht diese Lesart nur in die Spanne ein.',
     },
     sources: [
       { label: 'mempool.space, blocks per pool, 7 days', url: 'https://mempool.space/mining' },
+      { label: 'b10c, mining centralization, April 2025', url: 'https://b10c.me/blog/015-bitcoin-mining-centralization/' },
     ],
   },
   A2: {
@@ -64,31 +66,19 @@ export const bitcoinEvidence: ProjectEvidence = {
     ],
   },
   B1: {
-    value: 10,
-    kind: 'assessed',
-    asOf: '2026-12-22',
-    why: {
-      en: 'No company and no foundation owns the project. The founder left around 2010, development has gone on since with many sponsors.',
-      de: 'Keine Firma und keine Stiftung ist Eigentümer. Der Gründer zog sich um 2010 zurück, seither geht die Entwicklung mit vielen Geldgebern weiter.',
-    },
-    sources: [
-      { label: 'bitcoin.org, who owns Bitcoin?', url: 'https://bitcoin.org/en/faq' },
-    ],
-  },
-  B2: {
-    value: 4,
+    value: 9,
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'Only a handful of people can merge code into Bitcoin Core, the program behind more than 90% of the nodes: six in January 2026, one of them stepped down in February. The circle is small.',
-      de: 'Nur eine Handvoll Personen darf Code in Bitcoin Core übernehmen, dem Programm hinter mehr als 90 % der Nodes: sechs im Januar 2026, eine davon trat im Februar zurück. Der Kreis ist klein.',
+      en: 'One organisation funds two of the five people who can merge code today: one lever in part. None leads a roadmap for the network or holds a treasury.',
+      de: 'Eine Organisation bezahlt zwei der fünf Personen, die heute Code übernehmen können: ein Hebel zum Teil. Keine führt einen Fahrplan für das Netz oder hält eine Kasse.',
     },
     sources: [
-      { label: 'Bitcoin++ Insider, new maintainer', url: 'https://insider.btcpp.dev/p/bitcoin-core-adds-new-maintainer' },
-      { label: 'DL News, maintainer steps down, Feb 2026', url: 'https://www.dlnews.com/articles/people-culture/gloria-zhao-steps-down-as-bitcoin-core-maintainer/' },
-      { label: 'Bitcoin Core repository', url: 'https://github.com/bitcoin/bitcoin' },
+      { label: 'Brink, programs', url: 'https://brink.dev/programs' },
+      { label: 'bitcoin.org, FAQ', url: 'https://bitcoin.org/en/faq' },
     ],
   },
+  B2: b2Evidence('bitcoin', [{ label: 'Bitcoin Core repository', url: 'https://github.com/bitcoin/bitcoin' }]),
   B3: {
     value: 9,
     kind: 'assessed',
@@ -102,32 +92,42 @@ export const bitcoinEvidence: ProjectEvidence = {
       { label: 'bitcoin.org, who owns Bitcoin?', url: 'https://bitcoin.org/en/faq' },
     ],
   },
-  B4: noTreasury('2026-01-09'),
+  B4: noTreasury('2026-12-27', [
+    { label: 'bitcoin.org, FAQ', url: 'https://bitcoin.org/en/faq' },
+  ]),
   B5: b5Evidence('bitcoin'),
   B6: b6Evidence('bitcoin'),
   C1: {
     value: 0,
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'No coins were created or sold before the start. The early coins of the founder were mined under the same rules as everyone else\'s.',
-      de: 'Vor dem Start wurden keine Coins erzeugt oder verkauft. Die frühen Coins des Gründers entstanden durch Mining nach denselben Regeln wie bei allen anderen.',
+      en: 'No coins were created or sold before the start. In the second reading the coins the founder probably mined at the start count as a head start (see C2).',
+      de: 'Vor dem Start wurden keine Coins erzeugt oder verkauft. In der zweiten Lesart zählen die Coins, die der Gründer am Anfang vermutlich selbst schürfte, als Vorsprung (siehe C2).',
     },
     sources: [
       { label: 'Bitcoin whitepaper', url: 'https://bitcoin.org/bitcoin.pdf' },
+      { label: 'Bitcoin Magazine on the BitMEX Research estimate', url: 'https://bitcoinmagazine.com/business/new-research-claims-satoshi-mined-far-fewer-bitcoins-previously-thought' },
     ],
   },
   C2: {
-    value: 0,
+    value: null,
+    bounds: [5.5, 3, 0],
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'No team, investor or foundation was given a share. Large holdings exist, but they were mined or bought on the market.',
-      de: 'Weder Team noch Geldgeber noch Stiftung bekamen einen Anteil. Große Bestände gibt es, sie wurden aber geschürft oder am Markt gekauft.',
+      en: 'No share was set aside for a team, investors or a foundation. How much the founder mined is only estimated: about one million coins (5.5% of today\'s supply) in the older estimate, 600,000 to 700,000 (about 3%) in the newer one; hard evidence is missing (0%). All three readings go into the range alike.',
+      de: 'Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert. Wie viel der Gründer selbst schürfte, ist nur geschätzt: rund eine Million Coins (5,5 % der heutigen Menge) nach der älteren, 600.000 bis 700.000 (rund 3 %) nach der neueren Schätzung; ein harter Beleg fehlt (0 %). Alle drei Lesarten gehen gleichberechtigt in die Spanne ein.',
+    },
+    secondHand: {
+      en: 'The estimates come from a report on the research, not from the blockchain itself.',
+      de: 'Die Schätzungen stammen aus einem Bericht über die Untersuchung, nicht aus der Blockchain selbst.',
     },
     sources: [
-      { label: 'Bitcoin whitepaper', url: 'https://bitcoin.org/bitcoin.pdf' },
+      { label: 'Bitcoin Magazine on the BitMEX Research estimate', url: 'https://bitcoinmagazine.com/business/new-research-claims-satoshi-mined-far-fewer-bitcoins-previously-thought' },
     ],
   },
-  C3: noTokenVotes('2026-01-09'),
+  C3: noTokenVotes('2026-12-27', [
+    { label: 'bitcoin.org, FAQ', url: 'https://bitcoin.org/en/faq' },
+  ]),
 };

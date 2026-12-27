@@ -1,6 +1,7 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
+import { b2Evidence } from './readings';
 
 export const moneroEvidence: ProjectEvidence = {
   A1: {
@@ -8,8 +9,8 @@ export const moneroEvidence: ProjectEvidence = {
     kind: 'measured',
     asOf: '2026-12-22',
     why: {
-      en: 'Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8% (shares of the whole network; of the attributed part together 61%). 18.2% come from other or solo miners and are left out.',
-      de: 'Zwei Mining-Pools halten mehr als die Hälfte der zugeordneten Rechenleistung: SupportXMR 30,0 %, Nanopool 19,8 % (Anteile am ganzen Netz; am zugeordneten Teil zusammen 61 %). 18,2 % kommen von anderen oder einzelnen Minern und bleiben außen vor.',
+      en: 'Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8% (shares of the whole network; of the attributed part together about 75%). Other or solo miners (18.2%) and P2Pool, a pool without an operator, count as unattributed, about a third of the network together. Measured against the whole network it takes three pools.',
+      de: 'Zwei Mining-Pools halten mehr als die Hälfte der zugeordneten Rechenleistung: SupportXMR 30,0 %, Nanopool 19,8 % (Anteile am ganzen Netz; am zugeordneten Teil zusammen rund 75 %). Andere und einzelne Miner (18,2 %) und P2Pool, ein Pool ohne Betreiber, gelten als nicht zugeordnet, zusammen rund ein Drittel des Netzes. Gemessen am ganzen Netz braucht es drei Pools.',
     },
     secondHand: {
       en: 'The pools report these figures themselves. Monero blocks do not show who found them.',
@@ -17,15 +18,16 @@ export const moneroEvidence: ProjectEvidence = {
     },
     sources: [
       { label: 'XMR List, mining pools', url: 'https://xmrlist.com/tools/mining-pools' },
+      { label: 'P2Pool, no pool admin', url: 'https://github.com/SChernykh/p2pool' },
     ],
   },
   A2: {
-    value: 92,
+    value: 97,
     kind: 'measured',
     asOf: '2026-12-22',
     why: {
-      en: 'Share of the five largest pools in the attributed hashrate. Measured against the whole network it is 76%. P2Pool, a pool without an operator, is one of the five.',
-      de: 'Anteil der fünf größten Pools an der zugeordneten Rechenleistung. Gemessen am ganzen Netz sind es 76 %. P2Pool, ein Pool ohne Betreiber, ist einer der fünf.',
+      en: 'Share of the five largest pools in the attributed hashrate. Measured against the whole network it is 64%. P2Pool has no operator, so it is not a party and counts as unattributed.',
+      de: 'Anteil der fünf größten Pools an der zugeordneten Rechenleistung. Gemessen am ganzen Netz sind es 64 %. P2Pool hat keinen Betreiber, ist deshalb kein Beteiligter und gilt als nicht zugeordnet.',
     },
     secondHand: {
       en: 'The pools report these figures themselves. Monero blocks do not show who found them.',
@@ -33,6 +35,7 @@ export const moneroEvidence: ProjectEvidence = {
     },
     sources: [
       { label: 'XMR List, mining pools', url: 'https://xmrlist.com/tools/mining-pools' },
+      { label: 'P2Pool, no pool admin', url: 'https://github.com/SChernykh/p2pool' },
     ],
   },
   A3: {
@@ -72,45 +75,35 @@ export const moneroEvidence: ProjectEvidence = {
     ],
   },
   B1: {
-    value: 10,
+    value: 8,
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'No company and no foundation. Work is paid through public donations.',
-      de: 'Keine Firma und keine Stiftung. Bezahlt wird die Arbeit aus öffentlichen Spenden.',
+      en: 'A closed group, joined by invitation only, stewards the infrastructure and the general fund: one lever. It is unpaid and leads no roadmap; work is paid through public donations.',
+      de: 'Eine geschlossene Gruppe, der man nur auf Einladung beitritt, verwaltet die Infrastruktur und die allgemeine Kasse: ein Hebel. Bezahlt wird sie nicht, und einen Fahrplan führt sie nicht; Arbeit wird aus öffentlichen Spenden bezahlt.',
     },
     sources: [
+      { label: 'getmonero.org, team', url: 'https://web.getmonero.org/community/team/' },
+      { label: 'getmonero.org, general fund, 2019', url: 'https://getmonero.org/2019/12/03/core-team-general-fund.html' },
       { label: 'Community Crowdfunding System', url: 'https://ccs.getmonero.org' },
     ],
   },
-  B2: {
-    value: 3,
-    kind: 'assessed',
-    asOf: '2026-12-26',
-    why: {
-      en: 'A core team manages the domains, website and code repositories and signs releases. It is a closed group that can only be joined by invitation. The community has discussed this openly.',
-      de: 'Ein Kernteam verwaltet Domains, Webseite und Code-Repositorys und signiert Veröffentlichungen. Es ist eine geschlossene Gruppe, in die man nur auf Einladung kommt. Die Community hat das offen diskutiert.',
-    },
-    sources: [
-      { label: 'getmonero.org, workgroups', url: 'https://web.getmonero.org/community/workgroups/' },
-      { label: 'Core Team announcement, 2018', url: 'https://www.getmonero.org/2018/03/01/core-team-announcement.html' },
-      { label: 'Monero meta, issue 921', url: 'https://github.com/monero-project/meta/issues/921' },
-    ],
-  },
+  B2: b2Evidence('monero', [{ label: 'Monero repository', url: 'https://github.com/monero-project/monero' }]),
   B3: {
-    value: 9,
+    value: 8,
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'The brand is treated as common property. Wallets come from many independent providers.',
-      de: 'Die Marke gilt als Gemeingut. Wallets kommen von vielen unabhängigen Anbietern.',
+      en: 'The same closed group manages the domains and the main site. No registered trademark claimed for the network was found.',
+      de: 'Domains und Hauptseite verwaltet dieselbe geschlossene Gruppe. Eine eingetragene Marke, die jemand für das Netz beansprucht, wurde nicht gefunden.',
     },
     sources: [
-      { label: 'getmonero.org, downloads', url: 'https://web.getmonero.org/downloads' },
-      { label: 'getmonero.org', url: 'https://www.getmonero.org' },
+      { label: 'getmonero.org, team', url: 'https://web.getmonero.org/community/team/' },
     ],
   },
-  B4: noTreasury('2026-01-09'),
+  B4: noTreasury('2026-12-27', [
+    { label: 'getmonero.org, FAQ', url: 'https://web.getmonero.org/get-started/faq/' },
+  ]),
   B5: b5Evidence('monero'),
   B6: b6Evidence('monero'),
   C1: {
@@ -139,5 +132,7 @@ export const moneroEvidence: ProjectEvidence = {
       { label: 'getmonero.org', url: 'https://www.getmonero.org' },
     ],
   },
-  C3: noTokenVotes('2026-01-09'),
+  C3: noTokenVotes('2026-12-27', [
+    { label: 'getmonero.org, FAQ', url: 'https://web.getmonero.org/get-started/faq/' },
+  ]),
 };

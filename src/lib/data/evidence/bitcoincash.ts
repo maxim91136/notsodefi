@@ -1,6 +1,7 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
+import { b2Evidence } from './readings';
 
 export const bitcoincashEvidence: ProjectEvidence = {
   A1: {
@@ -72,46 +73,33 @@ export const bitcoincashEvidence: ProjectEvidence = {
     ],
   },
   B1: {
-    value: 7,
+    value: 8,
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'Several independent teams, none in charge; funding comes mainly from voluntary donations. Assessment: a smaller base than Bitcoin’s.',
-      de: 'Mehrere unabhängige Teams, keines führt; das Geld kommt vor allem aus freiwilligen Spenden. Einschätzung: eine kleinere Basis als bei Bitcoin.',
+      en: 'The most used client has its own fund (three of five signatures) that pays its developers: two levers in part. No organisation leads the decision process.',
+      de: 'Das meistgenutzte Programm hat eine eigene Kasse (drei von fünf Unterschriften), die seine Entwickler bezahlt: zwei Hebel zum Teil. Den Entscheidungsweg führt keine Organisation.',
     },
     sources: [
-      { label: 'Blockworks, Bitcoin Cash', url: 'https://blockworks.com/token-transparency/filing/bitcoin-cash' },
-      { label: 'Bitcoin Cash FAQ (community)', url: 'https://bchfaq.com/what-is-the-difference-between-bitcoin-and-bitcoin-cash-part-2/' },
-      { label: 'bitcoincash.org', url: 'https://bitcoincash.org' },
+      { label: 'Bitcoin Cash Node, fund announcement, June 2026', url: 'https://bitcoincashnode.org/en/newsroom/BCHN_multisig_and_ft_announcement' },
     ],
   },
-  B2: {
-    value: 4,
-    kind: 'assessed',
-    asOf: '2026-12-26',
-    why: {
-      en: 'A small group maintains the program that most nodes run.',
-      de: 'Eine kleine Gruppe pflegt das Programm, das die meisten Nodes nutzen.',
-    },
-    sources: [
-      { label: 'coin.dance, BCH nodes', url: 'https://cash.coin.dance/nodes' },
-      { label: 'BCHN repository', url: 'https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node' },
-    ],
-  },
+  B2: b2Evidence('bitcoincash', [{ label: 'Bitcoin Cash Node repository', url: 'https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node' }]),
   B3: {
-    value: 7,
+    value: 8,
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'The project website calls Bitcoin Cash a network without a single owner. No owner of the name is known; it has been disputed since the 2017 split.',
-      de: 'Die Projektseite nennt Bitcoin Cash ein Netz ohne einzelnen Eigentümer. Ein Eigentümer des Namens ist nicht bekannt; umstritten war er schon beim Split 2017.',
+      en: 'No registered trademark claimed for the network was found. Who runs the main site is not stated there, which costs one point.',
+      de: 'Eine eingetragene Marke, die jemand für das Netz beansprucht, wurde nicht gefunden. Wer die Hauptseite betreibt, steht dort nicht; das kostet einen Punkt.',
     },
     sources: [
-      { label: 'Bitcoin Magazine on the name, 2017', url: 'https://bitcoinmagazine.com/culture/bitcoin-cash-or-bcash-whats-name' },
       { label: 'bitcoincash.org', url: 'https://bitcoincash.org' },
     ],
   },
-  B4: noTreasury('2025-12-24'),
+  B4: noTreasury('2026-12-27', [
+    { label: 'Bitcoin Cash, process for rule changes', url: 'https://bitcoincashresearch.org/t/chip-2021-02-cash-improvement-process/1992' },
+  ]),
   B5: b5Evidence('bitcoincash'),
   B6: b6Evidence('bitcoincash'),
   C1: {
@@ -119,8 +107,8 @@ export const bitcoincashEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-26',
     why: {
-      en: 'Took over Bitcoin\'s ledger: whoever held Bitcoin in August 2017 got the same amount. No extra coins for a team.',
-      de: 'Übernahm den Bestand von Bitcoin: Wer im August 2017 Bitcoin hielt, bekam gleich viel. Keine zusätzlichen Coins für ein Team.',
+      en: 'Took over Bitcoin\'s ledger: whoever held Bitcoin in August 2017 got the same amount. No extra coins for a team. In the second reading the coins the Bitcoin founder probably mined at the start count as a head start (see C2).',
+      de: 'Übernahm den Bestand von Bitcoin: Wer im August 2017 Bitcoin hielt, bekam gleich viel. Keine zusätzlichen Coins für ein Team. In der zweiten Lesart zählen die Coins, die der Gründer von Bitcoin am Anfang vermutlich selbst schürfte, als Vorsprung (siehe C2).',
     },
     sources: [
       { label: 'Fortune, the 2017 split', url: 'https://fortune.com/2017/07/30/bitcoin-cash-fork/' },
@@ -128,17 +116,24 @@ export const bitcoincashEvidence: ProjectEvidence = {
     ],
   },
   C2: {
-    value: 0,
+    value: null,
+    bounds: [5.5, 3, 0],
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'No share was set aside for a team, investors or a foundation.',
-      de: 'Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert.',
+      en: 'The balances were inherited from Bitcoin, including the coins its founder mined. How much that founder mined is only estimated: about one million coins (5.5% of today\'s supply) in the older estimate, 600,000 to 700,000 (about 3%) in the newer one; hard evidence is missing (0%). All three readings go into the range alike.',
+      de: 'Die Bestände wurden von Bitcoin geerbt, auch die Coins, die dessen Gründer schürfte. Wie viel dieser selbst schürfte, ist nur geschätzt: rund eine Million Coins (5,5 % der heutigen Menge) nach der älteren, 600.000 bis 700.000 (rund 3 %) nach der neueren Schätzung; ein harter Beleg fehlt (0 %). Alle drei Lesarten gehen gleichberechtigt in die Spanne ein.',
+    },
+    secondHand: {
+      en: 'The estimates come from a report on the research, not from the blockchain itself.',
+      de: 'Die Schätzungen stammen aus einem Bericht über die Untersuchung, nicht aus der Blockchain selbst.',
     },
     sources: [
+      { label: 'Bitcoin Magazine on the BitMEX Research estimate', url: 'https://bitcoinmagazine.com/business/new-research-claims-satoshi-mined-far-fewer-bitcoins-previously-thought' },
       { label: 'Fortune, the 2017 split', url: 'https://fortune.com/2017/07/30/bitcoin-cash-fork/' },
-      { label: 'bitcoincash.org', url: 'https://bitcoincash.org' },
     ],
   },
-  C3: noTokenVotes('2025-12-24'),
+  C3: noTokenVotes('2026-12-27', [
+    { label: 'Bitcoin Cash, process for rule changes', url: 'https://bitcoincashresearch.org/t/chip-2021-02-cash-improvement-process/1992' },
+  ]),
 };

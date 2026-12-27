@@ -1,6 +1,7 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
+import { b2Evidence } from './readings';
 
 export const litecoinEvidence: ProjectEvidence = {
   A1: {
@@ -69,43 +70,33 @@ export const litecoinEvidence: ProjectEvidence = {
   B1: {
     value: 9,
     kind: 'assessed',
-    asOf: '2026-12-26',
+    asOf: '2026-12-27',
     why: {
-      en: 'No company owns the network. The Litecoin Foundation supports it but has no power over the protocol.',
-      de: 'Keine Firma ist Eigentümer des Netzes. Die Litecoin Foundation unterstützt es, hat aber keine Macht über das Protokoll.',
+      en: 'The Litecoin Foundation lists Litecoin developers in its team and collects donations, but has no power over the protocol: one lever in part.',
+      de: 'Die Litecoin Foundation führt Litecoin-Entwickler in ihrem Team und sammelt Spenden, hat aber keine Macht über das Protokoll: ein Hebel zum Teil.',
     },
     sources: [
+      { label: 'Litecoin Foundation', url: 'https://litecoin.com/litecoin-foundation' },
       { label: 'Blockworks, Litecoin disclosures', url: 'https://app.blockworks.com/projects/litecoin/disclosures' },
     ],
   },
-  B2: {
-    value: 4,
-    kind: 'assessed',
-    asOf: '2026-12-26',
-    why: {
-      en: 'Almost all nodes run one program, Litecoin Core. The release notes of three recent versions each name at most three people, apart from the Bitcoin Core developers.',
-      de: 'Fast alle Nodes nutzen ein Programm, Litecoin Core. Die Versionshinweise dreier jüngerer Versionen nennen jeweils höchstens drei Personen, abgesehen von den Entwicklern von Bitcoin Core.',
-    },
-    sources: [
-      { label: 'Release notes 0.21.5.8', url: 'https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.5.8' },
-      { label: 'Release notes 0.21.5.6', url: 'https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.5.6' },
-      { label: 'Release notes 0.21.4', url: 'https://newreleases.io/project/github/litecoin-project/litecoin/release/v0.21.4' },
-      { label: 'Litecoin Core repository', url: 'https://github.com/litecoin-project/litecoin' },
-    ],
-  },
+  B2: b2Evidence('litecoin', [{ label: 'Litecoin Core repository', url: 'https://github.com/litecoin-project/litecoin' }]),
   B3: {
-    value: 7,
+    value: 6,
     kind: 'assessed',
-    asOf: '2026-12-22',
+    asOf: '2026-12-27',
     why: {
-      en: 'The Litecoin Foundation holds the trademark. Wallets and services come from many independent providers.',
-      de: 'Die Litecoin Foundation hält die Marke. Wallets und Dienste kommen von vielen unabhängigen Anbietern.',
+      en: 'The trademark is registered to the Litecoin Foundation. The main site carries its name but does not say who runs it.',
+      de: 'Die Marke ist auf die Litecoin Foundation eingetragen. Die Hauptseite trägt ihren Namen, nennt den Betreiber aber nicht ausdrücklich.',
     },
     sources: [
-      { label: 'Blockworks, Litecoin disclosures', url: 'https://app.blockworks.com/projects/litecoin/disclosures' },
+      { label: 'US trademark 6633205', url: 'https://trademarks.justia.com/905/76/litecoin-90576703.html' },
+      { label: 'litecoin.com', url: 'https://litecoin.com' },
     ],
   },
-  B4: noTreasury('2025-12-24'),
+  B4: noTreasury('2026-12-27', [
+    { label: 'litecoin.com, what is Litecoin?', url: 'https://litecoin.com/what-is-litecoin' },
+  ]),
   B5: b5Evidence('litecoin'),
   B6: b6Evidence('litecoin'),
   C1: {
@@ -132,5 +123,7 @@ export const litecoinEvidence: ProjectEvidence = {
       { label: 'Blockworks, Litecoin disclosures', url: 'https://app.blockworks.com/projects/litecoin/disclosures' },
     ],
   },
-  C3: noTokenVotes('2025-12-24'),
+  C3: noTokenVotes('2026-12-27', [
+    { label: 'litecoin.com, what is Litecoin?', url: 'https://litecoin.com/what-is-litecoin' },
+  ]),
 };
