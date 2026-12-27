@@ -60,7 +60,7 @@ export default function TermsPage() {
           <p>
             The methodology, formula, criteria and project analyses are licensed CC BY 4.0 (attribution required, commercial
             use allowed); the code is licensed MIT. Details are in the repository. The NotSoDeFi name and visual identity are
-            not covered. Results you create yourself with the calculator or the AI prompt are your own statements, not
+            not covered. Results you create with your own values in the calculator or with the AI prompt are your own statements, not
             NotSoDeFi ratings.
           </p>
         </section>

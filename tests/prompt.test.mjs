@@ -73,3 +73,11 @@ test('prompt starts with the search and ends the escape hatch', () => {
   assert.match(de, /überhaupt nicht im Web suchen kannst.*gib keine Werte an\.$/);
   assert.match(en, /cannot search the web at all.*give no values\.$/);
 });
+
+test('for a listed network the prompt links the rating but gives no number', () => {
+  const url = 'https://notsodefi.com/projects/bitcoin';
+  for (const lang of ['de', 'en']) {
+    assert.ok(scorePrompt(lang, 'Bitcoin (BTC)', url).includes(url));
+    assert.ok(!scorePrompt(lang, 'Another coin').includes('/projects/'));
+  }
+});

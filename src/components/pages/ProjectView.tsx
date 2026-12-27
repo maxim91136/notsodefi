@@ -53,7 +53,7 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
               {project.auto && (de
                 ? `${joinList(project.auto.criteria, 'und')} ${project.auto.criteria.length > 1 ? 'kommen' : 'kommt'} täglich aus Messungen (Stand ${formatDate(project.auto.date, lang)}). `
                 : `${joinList(project.auto.criteria, 'and')} ${project.auto.criteria.length > 1 ? 'come' : 'comes'} from daily measurements (as of ${formatDate(project.auto.date, lang)}). `)}
-              {de ? 'Beobachtung auf Datenbasis, keine Beschuldigung. ' : 'Data-driven observation, not an accusation. '}
+              {de ? 'Bewertung von NotSoDeFi nach öffentlichen Quellen, keine Beschuldigung. ' : 'Rating by NotSoDeFi from public sources, not an accusation. '}
               <a href="https://github.com/maxim91136/notsodefi/issues" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">
                 {de ? 'Fehler melden' : 'Report an error'}
               </a>

@@ -53,7 +53,7 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">About the Dreier DeFi Score</h2>
           <p className="mb-4">
-            The Dreier DeFi Score on NotSoDeFi reflects the methodology&rsquo;s assessment of decentralization factors. It does not
+            The Dreier DeFi Score on NotSoDeFi rates how decentralized a project is under the methodology. It does not
             represent:
           </p>
           <ul className="space-y-2 list-disc pl-6 mb-4">
@@ -71,8 +71,9 @@ export default function DisclaimerPage() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">Calculator and AI Prompt</h2>
           <p className="mb-4">
-            With the calculator and the AI prompt, anyone can assess a project with the methodology themselves. They are a
-            tool, not a NotSoDeFi rating.
+            With the calculator and the AI prompt, anyone can rate a project with the methodology themselves. NotSoDeFi
+            rates only the listed networks: with their unchanged values the calculator shows the NotSoDeFi rating. Any other result
+            is yours and not a NotSoDeFi rating.
           </p>
           <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>The calculator runs only in your browser. Inputs and results are not stored, not transmitted and not seen by NotSoDeFi.</li>

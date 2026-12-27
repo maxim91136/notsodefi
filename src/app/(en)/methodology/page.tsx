@@ -28,6 +28,9 @@ export default function MethodologyPage() {
       <p className="text-white/60 mb-8">
         The reasoning behind the <strong className="text-white/85">Dreier DeFi Score</strong>, the scoring model of NotSoDeFi.com by Steve Dreier (Dreier Labs).
       </p>
+      <p className="mb-8 border-l-[3px] border-[#e8b85a] pl-4 text-xl leading-snug text-[#ffe2a0]">
+        Every measurement is a judgement. NotSoDeFi puts its judgement in the open.
+      </p>
 
       {/* Summary */}
       <Card className="mb-8">

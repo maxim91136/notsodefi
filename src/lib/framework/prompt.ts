@@ -19,8 +19,11 @@ function weight(n: number, lang: Lang): string {
   return lang === 'de' ? String(n).replace('.', ',') : String(n);
 }
 
-/** The full prompt text in one language. Without a name the reader fills in the placeholder. */
-export function scorePrompt(lang: Lang, coin = ''): string {
+/**
+ * The full prompt text in one language. Without a name the reader fills in the placeholder.
+ * For a listed network `rating` is the page of its rating. The prompt gives no number, so the AI is not steered towards it.
+ */
+export function scorePrompt(lang: Lang, coin = '', rating?: string): string {
   const de = lang === 'de';
   const crit = getAllCriteria().map((c) => localizeCriterion(c, lang));
   const lines: string[] = [];
@@ -107,6 +110,7 @@ export function scorePrompt(lang: Lang, coin = ''): string {
       'Ausgabe (rechne die drei Kategoriewerte aus, BEVOR du eine Zahl an den Anfang schreibst; oben und unten steht dieselbe Zahl): zuerst der Dreier-DeFi-Score mit Spanne, dann eine Tabelle (Kriterium, Rohwert, Wert, Kennzeichen, Quelle mit Abrufdatum), die drei Kategoriewerte, den Dreier-DeFi-Score (oder „unvollständig“) und die drei schwächsten Punkte.',
       'Schreib jede Quelle als vollständige URL in die Tabelle (https://…), nackt und jede nur einmal, mehrere durch ein Leerzeichen getrennt. Kein Markdown-Link, kein HTML (auch kein <br>).',
       'Schreib dazu: „Eigene Einschätzung mit dem Dreier-DeFi-Score von Steve Dreier (Dreier Labs): KI-Schätzung aus öffentlichen Quellen, keine Bewertung von NotSoDeFi.“',
+      ...(rating ? [`NotSoDeFi bewertet ${name} selbst. Rechne unabhängig davon und übernimm keine Werte von dort. Schreib nur ans Ende: „Die Bewertung von NotSoDeFi zum Vergleich: ${rating}“`] : []),
       `Setz ganz unten diese Quellenangabe (Formel und Kriterien stehen unter CC BY 4.0, die Namensnennung ist Pflicht): „${citation('de')}“`,
       '',
       'Nur falls du überhaupt nicht im Web suchen kannst: Sag das im ersten Satz und gib keine Werte an.',
@@ -126,6 +130,7 @@ export function scorePrompt(lang: Lang, coin = ''): string {
       'Output (work out the three category scores BEFORE you write any number at the top; top and bottom show the same number): first the Dreier DeFi Score with its range, then a table (criterion, raw value, score, mark, source with access date), the three category scores, the Dreier DeFi Score (or "incomplete") and the three weakest points.',
       'Write every source as a full URL in the table (https://…), bare and each only once, several separated by a space. No Markdown link, no HTML (no <br> either).',
       'Add: "Own assessment using the Dreier DeFi Score by Steve Dreier (Dreier Labs): an AI estimate from public sources, not a NotSoDeFi rating."',
+      ...(rating ? [`NotSoDeFi rates ${name} itself. Calculate independently and take no values from there. Only add at the end: "The NotSoDeFi rating for comparison: ${rating}"`] : []),
       `At the very end, add this credit line (formula and criteria are licensed CC BY 4.0, attribution is required): "${citation('en')}"`,
       '',
       'Only if you cannot search the web at all: say so in your first sentence and give no values.',

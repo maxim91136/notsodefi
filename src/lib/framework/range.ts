@@ -119,8 +119,9 @@ export function simulate({ id, values, b5Recent }: RangeInput, runs = RUNS, weig
         const v = values[c.id];
         if (v !== null && v !== undefined) score = getScoreFromMapping(Math.min(10, Math.max(0, v + move)), c.mappings);
       }
+      // The first alternative is the shown value. A value changed in the calculator has no second reading.
       const alt = ALTERNATIVES[id]?.[c.id];
-      if (alt) score = getScoreFromMapping(alt[Math.floor(own() * alt.length)], c.mappings);
+      if (alt && alt[0] === values[c.id]) score = getScoreFromMapping(alt[Math.floor(own() * alt.length)], c.mappings);
       if (c.id === 'B5' && recent && b5Recent !== undefined) score = getScoreFromMapping(b5Recent, c.mappings);
       if (score === null) return;
       if (c.id === 'B5' && score < 1) halted = true;
