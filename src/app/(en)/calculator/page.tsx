@@ -113,8 +113,8 @@ export default function CalculatorPage() {
       </div>
       <p className="mb-4 -mt-2 text-xs text-white/55">
         {de
-          ? 'Getestet am 26.12.2026 (Fassung zu Modell 1.0) mit Gemini in der Standardeinstellung: Die KI sucht damit im Web. Bei anderen KIs die Websuche einschalten. Prüf die Quellen, nicht jede belegt die genannte Zahl.'
-          : 'Tested on 26 December 2026 (version for model 1.0) with Gemini in its default setting: the AI searches the web with it. With other assistants, switch web search on. Check the sources, not every one backs the number it gives.'}
+          ? 'Getestet am 27.12.2026 mit Gemini in der Standardeinstellung: Die KI sucht damit im Web. Bei anderen KIs die Websuche einschalten. Prüf die Quellen, nicht jede belegt die genannte Zahl, und rechne die Note im Rechner nach, die KI kann sich verrechnen.'
+          : 'Tested on 27 December 2026 with Gemini in its default setting: the AI searches the web with it. With other assistants, switch web search on. Check the sources, not every one backs the number it gives, and check the score in the calculator, an AI can miscalculate.'}
       </p>
 
       <div className="mb-6 flex flex-col gap-3 rounded-sm border border-white/15 p-4 sm:flex-row sm:items-end sm:justify-between">
