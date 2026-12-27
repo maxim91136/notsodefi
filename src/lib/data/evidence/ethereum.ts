@@ -36,12 +36,12 @@ export const ethereumEvidence: ProjectEvidence = {
     ],
   },
   A3: {
-    value: 3,
+    value: 4,
     kind: 'measured',
     asOf: '2026-12-15',
     why: {
-      en: 'Three independent execution clients clearly above 10%: Geth 58.2%, Nethermind 19.0%, Reth 11.9% of the blocks that name their client (about six in ten). Besu is at the limit with 10.0% and has only 6.6% of the nodes, so it is left out. The best value on this list.',
-      de: 'Drei unabhängige Ausführungs-Clients liegen klar über 10 %: Geth 58,2 %, Nethermind 19,0 %, Reth 11,9 % der Blöcke, die ihren Client nennen (rund sechs von zehn). Besu liegt mit 10,0 % an der Grenze und stellt nur 6,6 % der Nodes, zählt also nicht mit. Der beste Wert auf dieser Liste.',
+      en: 'Four independent execution clients reach 10%: Geth 58.2%, Nethermind 19.0%, Reth 11.9% of the blocks that name their client (about six in ten), and Besu exactly 10.0% (6.6% of the nodes). A client counts from 10% of the nodes or blocks. The best value on this list.',
+      de: 'Vier unabhängige Ausführungs-Clients erreichen 10 %: Geth 58,2 %, Nethermind 19,0 %, Reth 11,9 % der Blöcke, die ihren Client nennen (rund sechs von zehn), und Besu genau 10,0 % (6,6 % der Nodes). Ein Client zählt ab 10 % der Nodes oder Blöcke. Der beste Wert auf dieser Liste.',
     },
     sources: [
       { label: 'stake.fish, client diversity Dec 8–15, 2026', url: 'https://blog.stake.fish/ethereum-client-diversity-2026/' },

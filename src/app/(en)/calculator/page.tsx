@@ -343,7 +343,10 @@ function CriteriaForm({
               <div className="grid flex-1 gap-1" role="group" aria-label={`${criterion.name}: ${de ? 'Stufen' : 'bands'}`}>
                 {criterion.mappings.map((m) => {
                   const hit = inBand(values[criterion.id], m, criterion.mappings);
-                  const sc = Array.isArray(m.score)
+                  // A band without an upper end has one number: the score of its start.
+                  const sc = Array.isArray(m.score) && !Number.isFinite(m.max)
+                    ? fmt1(lang, m.score[0])
+                    : Array.isArray(m.score)
                     ? `${fmt1(lang, Math.min(...m.score))}–${fmt1(lang, Math.max(...m.score))}`
                     : fmt1(lang, m.score);
                   return (

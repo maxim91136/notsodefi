@@ -257,8 +257,8 @@ export default function MethodologyPage() {
         <div className="space-y-4 text-white/80">
           <p>
             <strong>Version 1.1, rules of 27 December 2026.</strong> Two counting disputes go into the range (unknown providers;
-            at proof of stake the one-third threshold), and B6 counts rule changes by vote like hard forks. No value shown
-            for one of the eight networks changed. Details above.
+            at proof of stake the one-third threshold), and B6 counts rule changes by vote like hard forks. No score of a criterion
+            changed; one input did (Ethereum A3, Besu counts). Details above.
           </p>
           <p>
             <strong>Version 1.0, frozen on 26 December 2026.</strong> A range per network instead of a single number; B5 and B6

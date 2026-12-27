@@ -255,7 +255,8 @@ export default function MethodologyPageDe() {
           <p>
             <strong>Version 1.1, Regeln vom 27. Dezember 2026.</strong> Zwei strittige Zählweisen gehen in die Spanne ein
             (unbekannte Anbieter; bei Proof of Stake die Schwelle von einem Drittel), und B6 zählt Regeländerungen per
-            Abstimmung wie Hard Forks. Bei den acht Netzen hat sich kein gezeigter Wert geändert. Einzelheiten oben.
+            Abstimmung wie Hard Forks. Keine Kriteriennote hat sich
+            geändert, ein Eingangswert schon (Ethereum A3, Besu zählt). Einzelheiten oben.
           </p>
           <p>
             <strong>Version 1.0, eingefroren am 26. Dezember 2026.</strong> Eine Spanne je Netz statt einer Zahl; B5 und B6

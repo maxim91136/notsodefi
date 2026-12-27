@@ -5,7 +5,7 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Model 1.1 (rules of 27 December 2026)
-- Unknown providers (A1, A2) and, at proof of stake, the one-third threshold (A1) go into the range as second readings. B6 counts rule changes by vote like hard forks. No value shown for a network changed. Ranges: Ethereum 5.1–6.0 → 5.2–6.3, Monero and Dogecoin 5.5–6.6 → 5.5–6.7, Bitcoin Cash 4.3–5.5 → 4.4–5.7, Kaspa 4.3–5.6 → 4.3–5.7, others unchanged. 1.1 does not separate the networks better than 1.0.
+- Unknown providers (A1, A2) and, at proof of stake, the one-third threshold (A1) go into the range as second readings. B6 counts rule changes by vote like hard forks. One input changed without changing a score (Ethereum A3 3 → 4: Besu reaches 10%). Ranges: Ethereum 5.1–6.0 → 5.2–6.3, Monero and Dogecoin 5.5–6.6 → 5.5–6.7, Bitcoin Cash 4.3–5.5 → 4.4–5.7, Kaspa 4.3–5.6 → 4.3–5.7, others unchanged. 1.1 does not separate the networks better than 1.0.
 - New page “Who has the keys?” (/keys): the evidence behind B2 to B6 per network, who decided on interventions where documented, and the cost of a node and of taking part (shown, not scored).
 - Calculator and AI prompt ask how a network is secured first; the prompt asks for cost of entry and who holds the keys.
 
