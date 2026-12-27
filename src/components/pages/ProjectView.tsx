@@ -15,6 +15,7 @@ import { fmtRange, mid } from '@/lib/range-format';
 import { ModelStatus } from '@/components/scores/ModelStatus';
 import { RangeChart } from '@/components/scores/RangeChart';
 import { localizeProject } from '@/lib/i18n/de-projects';
+import { CONSENSUS, ConsensusChip } from '@/components/projects/Consensus';
 
 const joinList = (items: string[], and: string) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`;
@@ -48,6 +49,11 @@ export function ProjectView({ project: base, lang }: { project: Project; lang: L
               {project.symbol && <Badge>{project.symbol}</Badge>}
             </div>
             <p className="mt-4 text-white/60 max-w-2xl">{project.description}</p>
+            {(project.consensusType === 'pow' || project.consensusType === 'pos') && (
+              <p className="mt-3 text-sm text-white/70 max-w-2xl">
+                <ConsensusChip type={project.consensusType} /> {CONSENSUS[project.consensusType].power[lang]}
+              </p>
+            )}
             <p className="mt-3 text-sm text-white/70 max-w-2xl">{answerSentence(project, lang)}</p>
             <p className="mt-4 text-sm text-white/60 max-w-2xl">
               {project.auto && (de
