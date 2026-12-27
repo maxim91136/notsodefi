@@ -15,7 +15,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
     A1: {
       asks: 'How many independent parties does it take to have more than half of the block production?',
       counted: [
-        'At proof of work the parties are mining pools: the fewest pools that together found more than half of the blocks. At proof of stake they are staking providers: the fewest that together hold more than half of the stake.',
+        'With proof of work the parties are mining pools: the fewest pools that together found more than half of the blocks. With proof of stake they are staking providers: the fewest that together hold more than half of the stake.',
         'A pool without an operator, where the miners share blocks among themselves (P2Pool), is not a party: nobody decides there for the others. It counts as part of the blocks with no known party.',
         'Where part of the blocks or the stake belongs to no known party, the shares can be read on the known part only or on the whole. If both readings are open, both go into the range, each run with the same one for A1 and A2.',
         'At proof of stake, more than one third is already enough to stop blocks from becoming final. That count goes into the range too.',
@@ -46,7 +46,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
     A4: {
       asks: 'What share of the reachable nodes runs at hosting companies?',
       counted: [
-        'Percent of the reachable nodes with an IP address that sit in data centres. Nodes behind Tor hide their location and are left out.',
+        'Percent of the reachable nodes with an IP address that sit in data centers. Nodes behind Tor hide their location and are left out.',
         'Nodes that the cited measurement itself marks as surveillance or fake do not count. The newest measurement counts; a second one with another value from the last two years goes into the range.',
         'If more than half of all nodes sit with one single company, they count as one party and are left out here and in A5.',
         'Without a reliable measurement the criterion is unknown.',
@@ -67,17 +67,17 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'How many levers over the network does one organisation or closed group hold?',
       counted: [
         'Three levers: it pays the people who merge code into the most used program; it leads the roadmap or the decision process; it holds the treasury of the project.',
-        'Start at 10. Minus 2 for each lever in one hand. Minus 1 if it is held only in part (at least a third, or the roadmap without the decision process) or only partly documented.',
-        'This goes down to 4. Below 4 only if one organisation can demonstrably change or enforce the rules of the network alone.',
+        'Start at 10. Minus 2 for each lever in one hand. Minus 1 if it is held only in part (for example it pays at least a third of these people, or leads the roadmap but not the decision process) or only partly documented.',
+        'Counting levers goes no lower than 4. Below 4 only if one organisation can demonstrably change or enforce the rules of the network alone.',
         'Trademark and website count only in B3, who merges code only in B2.',
       ],
       why: 'Whoever pays the developers, sets the plan or holds the money can change the direction, without holding a single key. A count of levers can be checked by others; an overall impression cannot.',
       open: 'What counts as a lever and whether it is documented is still decided by one person. No second rater has checked it.',
     },
     B2: {
-      asks: 'How many people take code into the program that most nodes run?',
+      asks: 'How many people merge code into the program that most nodes run?',
       counted: [
-        'Counted are the people who took code into the main branch of the most used program within twelve months, from the public history of the code. Only numbers are used, no names.',
+        'Counted are the people who merged code into the main branch of the most used program within twelve months, from the public history of the code. Only numbers are used, no names.',
         'Counted twice. By heads: the number of people. By shares: the effective number, 1 divided by the sum of the squared shares. If one person does nearly everything, it is close to 1.',
         'Each number gives a value: 1 person 2, 3 people 4, 7 people 6, 10 or more 8, with straight lines in between. The value shown is the average of both; in the range each run takes one of the two.',
         'Further programs count only in A3, who pays the people only in B1.',
@@ -88,8 +88,8 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
     B3: {
       asks: 'Who owns the name and the main website of the network?',
       counted: [
-        'Start at 9. Minus 2 if an organisation has registered the trademark and claims it for the network. Minus 1 if one organisation, closed group or unknown operator runs the main website.',
-        'This goes down to 6. Below 6 only if the name and all essential ways of access belong to one organisation.',
+        'Start at 9. Minus 2 if an organisation has registered the trademark and claims it for the network. Minus 1 if one organisation, closed group or unknown operator runs the main website. An unidentified operator counts, because it is an observed fact that nobody can be named.',
+        'Counting goes no lower than 6. Below 6 only if the name and all essential ways of access belong to one organisation.',
       ],
       why: 'Whoever owns the name and the main website can decide what counts as “the” network and what users see. Both can be looked up.',
       open: 'Trademark ownership differs by country and was not checked everywhere. Wallets and other websites are not counted.',
@@ -132,7 +132,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
     C1: {
       asks: 'What share of the coins was created, allocated or sold to insiders before the public start?',
       counted: [
-        'Percent of the supply at the start that went to team, investors or foundation. Coins from a public sale open to everyone do not count (Ethereum 2014). A network that copied an existing ledger counts 0 if nothing was added for a team.',
+        'Percent of the supply at the start that went to team, investors or foundation. Coins from a public sale open to everyone do not count (Ethereum 2014). A network that copied an existing ledger inherits its start (Ethereum Classic from Ethereum); anything added for a team comes on top.',
         'Only what was done counts. Announcements do not count.',
         'What founders or the founding company demonstrably mined themselves at the start goes into the range as a head start. It is read the same way in C1 and C2 within one run.',
       ],
@@ -143,7 +143,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'How much of today’s supply demonstrably went to insiders?',
       counted: [
         'What went to founders, founding company, team, investors or foundation, by allocation or by their own mining, as a percent of today’s supply.',
-        'If only bounds are documented, all of them go into the range with the same chance, and the single score is the average of their points. A lower bound without a documented upper bound is unknown.',
+        'If only bounds are documented, all of them go into the range with the same chance, and the points shown are the average of the points for each bound. A lower bound without a documented upper bound is unknown.',
         'Coins bought on the market or mined later under the same rules as everyone else do not count.',
       ],
       why: 'Large holdings in few insider hands mean influence on price, funding and votes.',
@@ -215,8 +215,8 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'Wie viele Hebel über das Netz hält eine einzelne Organisation oder geschlossene Gruppe?',
       counted: [
         'Drei Hebel: Sie bezahlt die Leute, die im meistbenutzten Programm Code übernehmen; sie führt den Fahrplan oder den Entscheidungsweg; sie hält die Kasse des Projekts.',
-        'Start bei 10. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (mindestens ein Drittel, oder Fahrplan ohne Entscheidungsweg) oder nur teilweise belegt ist.',
-        'So reicht die Zählung bis 4. Unter 4 geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
+        'Start bei 10. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (zum Beispiel bezahlt sie mindestens ein Drittel dieser Leute, oder führt den Fahrplan, aber nicht den Entscheidungsweg) oder nur teilweise belegt ist.',
+        'Weiter als bis 4 geht die Zählung der Hebel nicht. Unter 4 geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
         'Marke und Webseite zählen nur in B3, wer Code übernimmt nur in B2.',
       ],
       why: 'Wer die Entwickler bezahlt, den Plan vorgibt oder das Geld hält, kann die Richtung ändern, auch ohne einen einzigen Schlüssel. Eine Zählung von Hebeln können andere nachprüfen, einen Gesamteindruck nicht.',
@@ -236,8 +236,8 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
     B3: {
       asks: 'Wem gehören Name und wichtigste Webseite des Netzes?',
       counted: [
-        'Start bei 9. Minus 2, wenn eine Organisation die Marke eingetragen hat und für das Netz beansprucht. Minus 1, wenn eine Organisation, eine geschlossene Gruppe oder ein unbekannter Betreiber die Hauptseite betreibt.',
-        'So reicht die Zählung bis 6. Unter 6 geht es nur, wenn Name und alle wesentlichen Zugänge einer Organisation gehören.',
+        'Start bei 9. Minus 2, wenn eine Organisation die Marke eingetragen hat und für das Netz beansprucht. Minus 1, wenn eine Organisation, eine geschlossene Gruppe oder ein unbekannter Betreiber die Hauptseite betreibt. Ein nicht erkennbarer Betreiber zählt, weil es eine Beobachtung ist, dass sich niemand benennen lässt.',
+        'Weiter als bis 6 geht die Zählung nicht. Unter 6 geht es nur, wenn Name und alle wesentlichen Zugänge einer Organisation gehören.',
       ],
       why: 'Wer Name und wichtigste Webseite besitzt, kann mitbestimmen, was als „das“ Netz gilt und was Nutzer sehen. Beides lässt sich nachschlagen.',
       open: 'Markenrechte sind von Land zu Land verschieden und wurden nicht überall geprüft. Wallets und weitere Webseiten werden nicht gezählt.',
@@ -280,7 +280,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
     C1: {
       asks: 'Welcher Anteil der Coins wurde vor dem öffentlichen Start erzeugt, zugeteilt oder an Insider verkauft?',
       counted: [
-        'Prozent der Menge beim Start, die an Team, Geldgeber oder Stiftung gingen. Coins aus einem öffentlichen Verkauf, an dem alle teilnehmen konnten, zählen nicht (Ethereum 2014). Ein Netz, das ein bestehendes Kontobuch übernahm, zählt 0, wenn nichts für ein Team dazukam.',
+        'Prozent der Menge beim Start, die an Team, Geldgeber oder Stiftung gingen. Coins aus einem öffentlichen Verkauf, an dem alle teilnehmen konnten, zählen nicht (Ethereum 2014). Ein Netz, das ein bestehendes Kontobuch übernahm, erbt dessen Start (Ethereum Classic von Ethereum); was für ein Team dazukam, zählt zusätzlich.',
         'Es zählt nur, was getan wurde. Ankündigungen zählen nicht.',
         'Was Gründer oder Gründungsfirma am Anfang nachweislich selbst geschürft haben, geht als Vorsprung in die Spanne ein. Innerhalb eines Durchlaufs wird das in C1 und C2 gleich gelesen.',
       ],
@@ -291,7 +291,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'Wie viel der heutigen Menge ging nachweislich an Insider?',
       counted: [
         'Was an Gründer, Gründungsfirma, Team, Geldgeber oder Stiftung ging, durch Zuteilung oder eigenes Schürfen, in Prozent der heutigen Menge.',
-        'Sind nur Grenzen belegt, gehen alle mit gleicher Wahrscheinlichkeit in die Spanne ein, und die einzelne Note ist das Mittel ihrer Noten. Eine Untergrenze ohne belegte Obergrenze gilt als unbekannt.',
+        'Sind nur Grenzen belegt, gehen alle mit gleicher Wahrscheinlichkeit in die Spanne ein, und die angezeigten Punkte sind das Mittel der Punkte aller Grenzen. Eine Untergrenze ohne belegte Obergrenze gilt als unbekannt.',
         'Am Markt gekaufte oder später nach denselben Regeln wie bei allen geschürfte Coins zählen nicht.',
       ],
       why: 'Große Bestände bei wenigen Insidern bedeuten Einfluss auf Kurs, Finanzierung und Abstimmungen.',

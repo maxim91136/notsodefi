@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { localePath, type Lang } from '@/lib/i18n';
 import { CopyLink } from '@/components/ui/CopyLink';
 import { RUNS } from '@/lib/framework/range';
+import { maxTotal } from '@/lib/framework/maximum';
 
 /** Largest move of a range end when one criterion is left out (checked in tests/objections.test.mjs). */
 export const LEFT_OUT = 0.6;
@@ -73,6 +74,17 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
   ];
 
   const model: Objection[] = [
+    {
+      id: 'ten',
+      q: t('“Can a network get a 10 at all?”', '„Kann ein Netz überhaupt eine 10 bekommen?“'),
+      a: (
+        <p>
+          {t(`No. The human factor is always there: people write the code and merge it. The 10 is the upper end of the scale, much as absolute zero is the lower end of temperature: never reached, and yet part of the scale. With every criterion known, the rules allow at most ${num(Math.round(maxTotal() * 10) / 10)}. `, `Nein. Der Faktor Mensch ist immer dabei: Menschen schreiben den Code und übernehmen ihn. Die 10 ist das obere Ende der Skala, so wie der absolute Nullpunkt das untere Ende der Temperatur ist: nie erreicht, und doch Teil der Skala. Sind alle Kriterien bekannt, lassen die Regeln höchstens ${num(Math.round(maxTotal() * 10) / 10)} zu. `)}
+          {own('/methodology#ten', t('How this is calculated', 'So ist das gerechnet'))}
+        </p>
+      ),
+      open: t('Where the limits of B2, B3 and A3 lie is a setting of the model. Only that a limit below 10 follows from people being involved is the idea behind it.', 'Wo genau die Grenzen bei B2, B3 und A3 liegen, ist eine Festlegung des Modells. Der Gedanke dahinter ist nur, dass mit Menschen die volle Zahl nicht erreicht wird.'),
+    },
     {
       id: 'selection',
       q: t('“Whoever picks the criteria picks the result.”', '„Wer die Kriterien auswählt, bestimmt das Ergebnis.“'),
