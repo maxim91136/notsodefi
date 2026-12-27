@@ -138,7 +138,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     {
       id: 'pow-pos',
       q: t('“Proof of work and proof of stake cannot be compared.”', '„Proof of Work und Proof of Stake lassen sich nicht vergleichen.“'),
-      a: <p>{t('The question of who decides can be asked of both. At proof of stake a second threshold goes into the range (more than one third).', 'Die Frage, wer entscheidet, lässt sich an beide stellen. Bei Proof of Stake geht eine zweite Schwelle (mehr als ein Drittel) in die Spanne ein.')}</p>,
+      a: <p>{t('This is not apples against oranges. Both are asked the same question: how many would have to team up to control the network? Only the place to look differs, mining pools at proof of work, deposited coins (stake) at proof of stake. Every network is marked with its kind. At proof of stake a second threshold goes into the range (more than one third).', 'Das sind nicht Äpfel und Birnen. Beide bekommen dieselbe Frage: Wie viele müssten sich zusammentun, um das Netz zu kontrollieren? Nur der Ort der Antwort ist verschieden, bei Proof of Work die Mining-Pools, bei Proof of Stake die hinterlegten Coins (Stake). An jedem Netz steht seine Art. Bei Proof of Stake geht eine zweite Schwelle (mehr als ein Drittel) in die Spanne ein.')}</p>,
       open: t('Only one of the eight networks is proof of stake, so the model does not support a general verdict on one method against the other.', 'Nur eines der acht Netze arbeitet mit Proof of Stake. Ein allgemeines Urteil über die eine oder andere Methode trägt das Modell deshalb nicht.'),
     },
     {

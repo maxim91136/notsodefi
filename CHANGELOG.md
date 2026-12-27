@@ -6,6 +6,7 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ### Changed
 - Start page: one sentence next to the scale argument, on whom the score is for. No rule or score changes.
+- Every network is marked “Proof of Work” or “Proof of Stake”, with a sentence on where power lies there; the objection on comparing the two is answered in more detail. No rule or score changes.
 
 ### Model 1.2 (rules of 27 December 2026)
 - “N/A” is split into “does not apply” (only with a source) and “unknown”. Neither is counted: what is unknown brings no points and costs none. Every project page says how many of the criteria that apply are known. Where only bounds are documented, all of them go into the range and the single score is the average of their points.

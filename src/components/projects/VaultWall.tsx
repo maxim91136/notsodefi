@@ -5,6 +5,7 @@ import { fmtRange, mid } from '@/lib/range-format';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import { VaultDial } from '@/components/ui/VaultDial';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
+import { ConsensusChip, ConsensusLegend } from './Consensus';
 
 /**
  * The vault wall: every project is a vault, ordered by the middle of its range; above them all ranges on one scale.
@@ -40,6 +41,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
                   {p.symbol}
                   <span className="hidden sm:inline"> · {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}</span>
                 </span>
+                <span className="block mt-1.5"><ConsensusChip type={p.consensusType} /></span>
                 {s.killSwitchActive && <span className="block mt-1 text-xs text-amber-400/90">{de ? 'Kill-Switch' : 'kill switch'}</span>}
                 <span className="hidden sm:grid mt-2.5 gap-[5px] font-mono text-[11px] text-[#b9a684]">
                   {([
@@ -78,6 +80,7 @@ export function VaultWall({ lang = 'en' }: { lang?: Lang }) {
         </Link>
         </li>
       </ul>
+      <ConsensusLegend lang={lang} />
     </div>
   );
 }
