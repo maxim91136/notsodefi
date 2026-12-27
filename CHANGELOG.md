@@ -5,6 +5,7 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Added
+- Methodology rewritten for model 1.1 (EN and DE): every general rule and all 14 criteria with how they are counted, table, reason, worked example and what stays open. New pages: all versions with what changed and why (/methodology/versions) and the full wording, values and results of 0.2, 0.3 and 1.0 (/methodology/v0-2, v0-3, v1-0). No rule or score changes.
 - Page “Objections and answers” (/objections, EN and DE) with the strongest objections to the approach and to model 1.1, and a short note on top of the start page: without a scale there is no answer to “how decentralized?”. Each objection gives the answer first, then what stays open, and has its own link. No rule or score changes.
 
 ### Fixed
