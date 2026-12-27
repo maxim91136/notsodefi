@@ -16,7 +16,7 @@ const DESCRIPTION_DE: Record<string, string> = {
   monero:
     'Kryptowährung mit Fokus auf Privatsphäre, Proof-of-Work mit RandomX (CPU-freundlich). Fairer Start, kein Premine, von der Community betrieben.',
   kaspa:
-    'Proof-of-Work-BlockDAG mit GHOSTDAG-Konsens. Kein technischer Premine, aber beim Start wurden rund 3 % vom VC-finanzierten DAGlabs geschürft (8 Mio. $ von Polychain). Gründer Sompolinsky: „Kaspa is neither attempting nor pretending to be a fair launch coin“ (siehe Quellen).',
+    'Proof-of-Work-BlockDAG mit GHOSTDAG-Konsens. Kein technischer Premine, aber das von Investoren finanzierte DAGlabs (rund 8 Mio. $, vor allem von Polychain) schürfte nach dem Start laut Kaspa-Wiki bis zu 3 % der maximalen Menge. Gründer Sompolinsky im Dezember 2020, vor dem Start: „Kaspa is neither attempting nor pretending to be a fair launch coin“ (siehe Quellen).',
   etc:
     'Die ursprüngliche Ethereum-Chain, die nach dem DAO-Fork 2016 weiterlief. Hält an der Philosophie „Code is Law“ fest, mit unveränderlichem Ledger und Proof-of-Work-Konsens.',
 };
