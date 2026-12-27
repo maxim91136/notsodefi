@@ -92,7 +92,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     {
       id: 'overlap',
       q: t('“The ranges overlap. So the model says nothing.”', '„Die Spannen überlappen sich. Dann sagt das Modell nichts.“'),
-      a: <p>{t(`The overlap is a result. In ${clearPairs} of ${pairs} pairs one network is ahead of the other in at least ${pct} of the ${num(RUNS)} runs. In the remaining ${pairs - clearPairs} it is not, and the site says so instead of claiming an order.`, `Die Überlappung ist ein Ergebnis. In ${clearPairs} von ${pairs} Paaren liegt ein Netz in mindestens ${pct} der ${num(RUNS)} Durchläufe vor dem anderen. In den übrigen ${pairs - clearPairs} nicht, und das steht da, statt eine Reihenfolge zu behaupten.`)}</p>,
+      a: <p>{t(`Then these networks are similarly decentralized. That is a result too, and there is no reason to force them apart. In ${clearPairs} of ${pairs} pairs one network is ahead of the other in at least ${pct} of the ${num(RUNS)} runs. In the remaining ${pairs - clearPairs} it is not.`, `Dann sind diese Netze ähnlich dezentral. Auch das ist ein Ergebnis, und es gibt keinen Grund, sie künstlich zu trennen. In ${clearPairs} von ${pairs} Paaren liegt ein Netz in mindestens ${pct} der ${num(RUNS)} Durchläufe vor dem anderen. In den übrigen ${pairs - clearPairs} nicht.`)}</p>,
       open: t('Where two networks cannot be told apart, the model gives no order for them.', 'Wo sich zwei Netze nicht trennen lassen, liefert das Modell für sie keine Reihenfolge.'),
     },
     {
@@ -200,7 +200,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       q: t('“Three versions in two days. You keep turning the knobs until it fits.”', '„Drei Versionen in zwei Tagen. Ihr dreht, bis es passt.“'),
       a: (
         <p>
-          {t('Every version has a date and a reason, and 1.0 and 1.1 stay readable and can be recalculated. The step to 1.2 on 27 December 2026 moved ranges in both directions: Bitcoin and Monero down, Kaspa and Bitcoin Cash up. ', 'Jede Version hat Datum und Grund, 1.0 und 1.1 bleiben abrufbar und nachrechenbar. Der Schritt zu 1.2 am 27. Dezember 2026 hat Spannen in beide Richtungen bewegt: Bitcoin und Monero nach unten, Kaspa und Bitcoin Cash nach oben. ')}
+          {t('The model was improved because there was more to learn. What counts is whether it gets better, not how fast. Every version has a date and a reason, and 1.0 and 1.1 stay readable and can be recalculated. The step to 1.2 on 27 December 2026 moved ranges in both directions: Bitcoin and Monero down, Kaspa and Bitcoin Cash up. ', 'Das Modell wurde nachgebessert, weil es dazuzulernen gab. Es zählt, ob es besser wird, nicht wie schnell. Jede Version hat Datum und Grund, 1.0 und 1.1 bleiben abrufbar und nachrechenbar. Der Schritt zu 1.2 am 27. Dezember 2026 hat Spannen in beide Richtungen bewegt: Bitcoin und Monero nach unten, Kaspa und Bitcoin Cash nach oben. ')}
           {own('/methodology', t('Versions and reasons', 'Versionen und Gründe'))}
         </p>
       ),
