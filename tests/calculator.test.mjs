@@ -93,3 +93,22 @@ test('coin list: names and symbols only, alphabetical, searchable by either', as
   assert.deepEqual(matchCoins('sol').map(([n]) => n), ['Solana']);
   assert.equal(matchCoins('nichtdabei').length, 0);
 });
+
+test('the calculator says whose rating it shows', async () => {
+  const { whose } = await import('../src/lib/calculator.ts');
+  const rated = projects.map((p) => ({ id: p.id, name: p.name, symbol: p.symbol, values: valuesFromScores(p.scores.criterionScores) }));
+  for (const n of rated) {
+    // Unchanged, with or without the name, also after a trip through a shared link
+    assert.deepEqual(fromHash(toHash(n.values, getAllCriteria()), getAllCriteria()), n.values, n.id);
+    for (const coin of ['', n.name, n.name.toUpperCase(), n.symbol]) assert.deepEqual(whose(coin, n.values, null, rated), { kind: 'rating', network: n });
+    const changed = { ...n.values, B1: n.values.B1 - 1 };
+    assert.equal(whose('', changed, n.id, rated).kind, 'variant');
+    assert.equal(whose(n.name, changed, n.id, rated).kind, 'variant');
+    assert.deepEqual(whose(n.name, changed, null, rated), { kind: 'own', network: n });
+    // A shared link with changed values, or any other coin: never a rating of NotSoDeFi
+    assert.deepEqual(whose('', changed, null, rated), { kind: 'other' });
+    assert.deepEqual(whose('Another coin', n.values, n.id, rated), { kind: 'other' });
+  }
+  const [a, b] = rated;
+  assert.deepEqual(whose(b.name, a.values, a.id, rated), { kind: 'own', network: b });
+});

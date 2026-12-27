@@ -137,7 +137,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               </h2>
               <ol className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-3 wide-list">
                 {[
-                  [t('Rate 14 criteria', '14 Kriterien einschätzen'), t('One value per criterion, from public sources.', 'Für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
+                  [t('Rate 14 criteria', '14 Kriterien bewerten'), t('One value per criterion, from public sources.', 'Für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
                   [t('See the score at once', 'Score sofort sehen'), t('Same calculation as the vault wall, given as a range.', 'Dieselbe Rechnung wie die Tresorwand, als Spanne.')],
                   [t('Or let an AI draft it', 'Oder KI vorarbeiten lassen'), t('A ready-made prompt collects sources. Checking stays your job.', 'Ein fertiger Prompt sammelt Quellen. Prüfen bleibt deine Aufgabe.')],
                 ].map(([h, p], i) => (

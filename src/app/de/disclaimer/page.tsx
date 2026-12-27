@@ -56,7 +56,7 @@ export default function DisclaimerPageDe() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">Zum Dreier-DeFi-Score</h2>
           <p className="mb-4">
-            Der Dreier-DeFi-Score auf NotSoDeFi gibt die Einschätzung der Methodik zu Faktoren der Dezentralisierung wieder. Er steht
+            Der Dreier-DeFi-Score auf NotSoDeFi bewertet, wie dezentral ein Projekt nach der Methodik ist. Er steht
             nicht für:
           </p>
           <ul className="space-y-2 list-disc pl-6 mb-4">
@@ -74,8 +74,9 @@ export default function DisclaimerPageDe() {
         <section>
           <h2 className="text-xl font-bold text-white mb-4">Rechner und KI-Prompt</h2>
           <p className="mb-4">
-            Mit dem Rechner und dem KI-Prompt kann jede und jeder ein Projekt selbst nach der Methodik einschätzen. Das ist
-            ein Werkzeug, keine Bewertung von NotSoDeFi.
+            Mit dem Rechner und dem KI-Prompt kann jede und jeder ein Projekt selbst nach der Methodik bewerten. NotSoDeFi
+            bewertet nur die gelisteten Netze: Mit deren unveränderten Werten zeigt der Rechner die Bewertung von NotSoDeFi. Jedes andere Ergebnis
+            stammt von dir und ist keine Bewertung von NotSoDeFi.
           </p>
           <ul className="space-y-2 list-disc pl-6 mb-4">
             <li>Der Rechner läuft nur in deinem Browser. Eingaben und Ergebnisse werden nicht gespeichert, nicht übertragen und von NotSoDeFi nicht gesehen.</li>

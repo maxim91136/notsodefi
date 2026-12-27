@@ -68,7 +68,7 @@ export default function TermsPageDe() {
           <p>
             Methodik, Formel, Kriterien und Projektanalysen stehen unter CC BY 4.0 (Namensnennung Pflicht, auch kommerziell
             nutzbar), der Code unter der MIT-Lizenz; Einzelheiten im Repository. Name und Erscheinungsbild von NotSoDeFi sind
-            davon nicht erfasst. Ergebnisse, die du mit Rechner oder KI-Prompt selbst erstellst, sind deine eigenen Aussagen,
+            davon nicht erfasst. Ergebnisse, die du mit eigenen Werten im Rechner oder mit dem KI-Prompt erstellst, sind deine eigenen Aussagen,
             keine Bewertungen von NotSoDeFi.
           </p>
         </section>

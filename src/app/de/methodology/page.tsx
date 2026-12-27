@@ -25,6 +25,9 @@ export default function MethodologyPageDe() {
       <p className="text-white/60 mb-8">
         Die Überlegungen hinter dem <strong className="text-white/85">Dreier-DeFi-Score</strong>, dem Bewertungsmodell von NotSoDeFi.com, entwickelt von Steve Dreier (Dreier Labs).
       </p>
+      <p className="mb-8 border-l-[3px] border-[#e8b85a] pl-4 text-xl leading-snug text-[#ffe2a0]">
+        Jede Messung wertet. NotSoDeFi legt die Wertung offen.
+      </p>
 
       {/* Summary */}
       <Card className="mb-8">

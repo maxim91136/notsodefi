@@ -4,6 +4,12 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Calculator: the unchanged values of a rated network are now shown as what they are, the rating by NotSoDeFi. Changed values are “your variant”, own values for a rated network “your estimate”, both with the NotSoDeFi rating next to them. Results for any other coin stay the reader's own. The AI prompt for a rated network links the rating without giving the number. Changing one value of a rated network no longer drops the second readings of the others. No rule or score changes.
+
+### Added
+- Methodology: “Every measurement is a judgement. NotSoDeFi puts its judgement in the open.”
+
 ## [3.8.0] - 2026-12-27
 
 ### Model 1.1 (rules of 27 December 2026)

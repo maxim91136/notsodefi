@@ -33,11 +33,16 @@ export function rangesForWeights(weights: { chain: number; control: number; fair
   return Object.fromEntries(projects.map((p) => [p.id, rangeOfRuns(simulate(inputOf(p), runs, weights))]));
 }
 
-/** Range of values entered in the calculator. Exactly the values of a listed network give exactly its range. */
-export function rangeOfValues(values: Record<string, number>): Range {
+/**
+ * Range of values entered in the calculator. Exactly the values of a listed network give exactly its range.
+ * For a variant of a listed network its unchanged values keep their second readings, so that both ranges compare.
+ */
+export function rangeOfValues(values: Record<string, number>, variantOf?: string): Range {
   const listed = projects.map(inputOf).find((i) => {
     const own = Object.entries(i.values).filter(([, v]) => v !== null);
     return own.length === Object.keys(values).length && own.every(([id, v]) => values[id] === v);
   });
-  return rangeOfRuns(simulate(listed ?? { id: 'own', values }));
+  if (listed) return rangeOfRuns(simulate(listed));
+  const start = projects.map(inputOf).find((i) => i.id === variantOf);
+  return rangeOfRuns(simulate(start ? { id: start.id, values, b5Recent: values.B5 === start.values.B5 ? start.b5Recent : undefined } : { id: 'own', values }));
 }

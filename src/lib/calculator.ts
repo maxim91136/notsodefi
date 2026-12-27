@@ -96,3 +96,35 @@ export const NAME_MAX = 40;
 export function cleanName(raw: string): string {
   return raw.replace(/[\p{Cc}\p{Cf}\[\]<>]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
 }
+
+export interface RatedNetwork { id: string; name: string; symbol?: string; values: CalcValues }
+
+/** Exactly the same values, neither more nor fewer. */
+export function sameValues(a: CalcValues, b: CalcValues): boolean {
+  const ids = Object.keys(a);
+  return ids.length === Object.keys(b).length && ids.every((id) => a[id] === b[id]);
+}
+
+/** The listed network a typed name or ticker symbol stands for. */
+export function networkByName(coin: string, networks: RatedNetwork[]): RatedNetwork | undefined {
+  const c = coin.toLowerCase();
+  return c === '' ? undefined : networks.find((n) => n.name.toLowerCase() === c || n.symbol?.toLowerCase() === c);
+}
+
+/**
+ * Whose rating the calculator shows.
+ * rating: the unchanged values of a listed network, so it is the rating of NotSoDeFi.
+ * variant: the values of a listed network, changed. own: a listed network with the reader's own values.
+ * other: any other coin or no name; the result is the reader's own and says nothing about a rating of NotSoDeFi.
+ */
+export type Whose = { kind: 'rating' | 'variant' | 'own'; network: RatedNetwork } | { kind: 'other' };
+
+export function whose(coin: string, values: CalcValues, startedFrom: string | null, networks: RatedNetwork[]): Whose {
+  const named = networkByName(coin, networks);
+  if (coin !== '' && !named) return { kind: 'other' };
+  const equal = networks.find((n) => sameValues(values, n.values));
+  if (equal && (!named || named === equal)) return { kind: 'rating', network: equal };
+  const start = networks.find((n) => n.id === startedFrom);
+  if (named) return { kind: start === named ? 'variant' : 'own', network: named };
+  return start ? { kind: 'variant', network: start } : { kind: 'other' };
+}

@@ -14,9 +14,10 @@ import {
   getScoreFromMapping,
   CATEGORIES,
 } from '@/lib/framework';
-import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, type CalcValues } from '@/lib/calculator';
+import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, networkByName, whose, type CalcValues, type RatedNetwork } from '@/lib/calculator';
 import { getProjectsByScore } from '@/lib/data';
-import { rangeOfValues } from '@/lib/data/ranges';
+import { rangeOfValues, ratings } from '@/lib/data/ranges';
+import { MODEL_VERSION } from '@/lib/data/evidence';
 import { fmtRange, mid } from '@/lib/range-format';
 import { getScoreTextColor } from '@/lib/utils';
 import { ModelStatus } from '@/components/scores/ModelStatus';
@@ -26,6 +27,15 @@ import { MethodHint } from '@/components/calculator/MethodHint';
 import { scorePrompt } from '@/lib/framework/prompt';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
+/** The listed networks with their raw values, to tell a rating of NotSoDeFi from the reader's own result. */
+const RATED: RatedNetwork[] = getProjectsByScore().map((p) => ({ id: p.id, name: p.name, symbol: p.symbol, values: valuesFromScores(p.scores.criterionScores) }));
+
+/** The range takes 20,000 runs, so it follows the input with a short delay. */
+function useRange(values: CalcValues, variantOf?: string) {
+  const deferred = useDeferredValue(values);
+  return useMemo(() => rangeOfValues(deferred, variantOf), [deferred, variantOf]);
+}
+
 export default function CalculatorPage() {
   const lang = useLang();
   const de = lang === 'de';
@@ -34,13 +44,13 @@ export default function CalculatorPage() {
 
   const [name, setName] = useState('');
   const coin = cleanName(name);
-  const shownName = coin || (de ? 'Dein Coin' : 'Your coin');
 
   const chainCriteria = getCriteriaByCategory('chain');
   const controlCriteria = getCriteriaByCategory('control');
   const fairnessCriteria = getCriteriaByCategory('fairness');
 
   const [shared, setShared] = useState(false);
+  const [startedFrom, setStartedFrom] = useState<string | null>(null);
   useEffect(() => {
     const fromLink = fromHash(window.location.hash, getAllCriteria());
     if (Object.keys(fromLink).length === 0) return;
@@ -50,14 +60,21 @@ export default function CalculatorPage() {
   }, []);
 
   const handleChange = (id: string, value: number | null) => setValues((prev) => withValue(prev, id, value));
-  const projects = getProjectsByScore();
+  const load = (n: RatedNetwork) => {
+    setValues(n.values);
+    setStartedFrom(n.id);
+    setShared(false);
+    // A coin of one's own keeps its name: then the values are only a starting point.
+    if (!coin || networkByName(coin, RATED)) setName(n.name);
+  };
 
-  const ratedProject = projects.find((p) => p.name.toLowerCase() === coin.toLowerCase());
+  const named = networkByName(coin, RATED);
+  const owner = whose(coin, values, startedFrom, RATED);
+  const shownName = (owner.kind === 'other' ? coin : owner.network.name) || (de ? 'Dein Coin' : 'Your coin');
   const symbol = COIN_NAMES.find(([n]) => n.toLowerCase() === coin.toLowerCase())?.[1];
 
   const scores = calculateProjectScores(values);
-  const deferred = useDeferredValue(values);
-  const range = useMemo(() => rangeOfValues(deferred), [deferred]);
+  const range = useRange(values, owner.kind === 'variant' ? owner.network.id : undefined);
   const { rated, total, enough } = completeness(values, getAllCriteria());
   const hasAnyValue = rated > 0;
 
@@ -74,7 +91,11 @@ export default function CalculatorPage() {
 
       {shared && (
         <p className="mb-6 border-l-[3px] border-[#e8b85a] bg-[#e8b85a]/[0.06] px-5 py-4 text-[15px] text-[#d9c9a8]">
-          {de
+          {owner.kind === 'rating'
+            ? de
+              ? `Dieser Link enthält unverändert die Werte, mit denen NotSoDeFi ${owner.network.name} bewertet (Modell ${MODEL_VERSION}).`
+              : `This link holds, unchanged, the values with which NotSoDeFi rates ${owner.network.name} (model ${MODEL_VERSION}).`
+            : de
             ? 'Diese Werte kommen aus einem Link, den jemand geteilt hat. Sie sind keine Bewertung von NotSoDeFi. Prüf sie, bevor du ihnen traust.'
             : 'These values come from a link somebody shared. They are not a NotSoDeFi rating. Check them before you trust them.'}
         </p>
@@ -86,14 +107,17 @@ export default function CalculatorPage() {
         </label>
         <CoinPicker value={name} onChange={setName} de={de} />
         <p id="calc-name-note" className="mt-2 text-xs text-white/60">
-          {de ? 'Freiwillig. Die Liste ist nur eine Eingabehilfe und keine Bewertung. Der Name bleibt in deinem Browser und steht nicht im Link zum Teilen.' : 'Optional. The list is only an input aid and not a rating. The name stays in your browser and is not part of the share link.'}
+          {de ? 'Freiwillig. Die Liste ist eine Eingabehilfe, bewertet sind davon acht Netze. Der Name bleibt in deinem Browser und steht nicht im Link zum Teilen.' : 'Optional. The list is an input aid; eight of its networks are rated. The name stays in your browser and is not part of the share link.'}
         </p>
-        {ratedProject && (
-          <p className="mt-2 text-sm">
-            <Link href={localePath(lang, `/projects/${ratedProject.id}`)} className="text-[#e8b85a] underline hover:text-[#ffe2a0]">
-              {de ? `${ratedProject.name}: zur Bewertung von NotSoDeFi` : `${ratedProject.name}: see the NotSoDeFi rating`} →
-            </Link>
-          </p>
+        {named && (
+          <div className="mt-4 flex flex-col gap-3 border-t border-[#e8b85a]/25 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <NetworkRating network={named} lang={lang} />
+            {owner.kind !== 'rating' && (
+              <button type="button" onClick={() => load(named)} className="btn-ghost min-h-11 flex-none rounded-sm px-4 text-sm font-semibold">
+                {de ? 'Diese Werte laden' : 'Load these values'}
+              </button>
+            )}
+          </div>
         )}
       </div>
 
@@ -101,7 +125,7 @@ export default function CalculatorPage() {
 
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <CopyButton
-          text={scorePrompt(lang, symbol && symbol !== coin ? `${coin} (${symbol})` : coin)}
+          text={scorePrompt(lang, symbol && symbol !== coin ? `${coin} (${symbol})` : coin, named && `https://notsodefi.com${localePath(lang, `/projects/${named.id}`)}`)}
           label={de ? 'KI-Prompt kopieren' : 'Copy AI prompt'}
           done={de ? 'Kopiert' : 'Copied'}
         />
@@ -126,20 +150,20 @@ export default function CalculatorPage() {
           <select
             value=""
             onChange={(e) => {
-              const p = projects.find((x) => x.id === e.target.value);
-              if (p) setValues(valuesFromScores(p.scores.criterionScores));
+              const n = RATED.find((x) => x.id === e.target.value);
+              if (n) load(n);
             }}
             className="min-h-11 w-full rounded-sm border border-white/20 bg-[#1b140d] text-base text-white sm:w-72 sm:text-sm"
           >
             <option value="">{de ? 'Netz wählen …' : 'Choose a network …'}</option>
-            {projects.map((p) => (
+            {RATED.map((p) => (
               <option key={p.id} value={p.id}>{p.name}</option>
             ))}
           </select>
         </label>
         <button
           type="button"
-          onClick={() => { setValues({}); setName(''); }}
+          onClick={() => { setValues({}); setName(''); setStartedFrom(null); setShared(false); }}
           disabled={!hasAnyValue && !name}
           className="btn-ghost min-h-11 rounded-sm px-4 text-sm font-semibold disabled:opacity-40"
         >
@@ -183,7 +207,10 @@ export default function CalculatorPage() {
         {hasAnyValue && (
           <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-black/90 backdrop-blur px-4 py-3" aria-live="polite">
             <div className="flex items-center justify-between gap-3 text-sm">
-              <span className="min-w-0 truncate font-mono text-white/70">{shownName}</span>
+              <span className="min-w-0 font-mono text-white/70">
+                <span className="block truncate">{shownName}</span>
+                {(owner.kind === 'variant' || owner.kind === 'own') && <span className="block text-xs text-white/60">{ownLabel(owner.kind, de)}</span>}
+              </span>
               <span className="text-xs text-white/50">{rated} / {total}</span>
               <span className={`font-mono text-xl font-semibold ${getScoreTextColor(mid(range))}`}>{fmtRange(lang, range)}</span>
             </div>
@@ -212,11 +239,7 @@ export default function CalculatorPage() {
                         detail="small"
                         className="max-w-[220px] mx-auto"
                       />
-                      <p className="mt-3 text-center text-xs text-white/60">
-                        {de
-                          ? 'Deine Einschätzung mit dem NotSoDeFi-Baukasten, keine Bewertung von NotSoDeFi.'
-                          : 'Your estimate with the NotSoDeFi toolkit, not a NotSoDeFi rating.'}
-                      </p>
+                      <WhoseNote owner={owner} lang={lang} />
                     </div>
                     <p className="text-center text-sm text-white/70">
                       {de ? `${rated} von ${total} Kriterien bewertet.` : `${rated} of ${total} criteria rated.`}
@@ -267,6 +290,54 @@ export default function CalculatorPage() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+const ownLabel = (kind: 'variant' | 'own', de: boolean) =>
+  kind === 'variant' ? (de ? 'Deine Variante' : 'Your variant') : de ? 'Deine Einschätzung' : 'Your estimate';
+
+/** The published rating of a listed network, with a link to its page. */
+function NetworkRating({ network, lang }: { network: RatedNetwork; lang: Lang }) {
+  const de = lang === 'de';
+  return (
+    <p className="text-sm text-white/80">
+      {de ? `NotSoDeFi bewertet ${network.name} mit ` : `NotSoDeFi rates ${network.name} at `}
+      <strong className="whitespace-nowrap font-mono text-[#ffe2a0]">{fmtRange(lang, ratings()[network.id])}</strong>
+      {de ? ` von 10 (Modell ${MODEL_VERSION}). ` : ` out of 10 (model ${MODEL_VERSION}). `}
+      <Link href={localePath(lang, `/projects/${network.id}`)} className="text-[#e8b85a] underline hover:text-[#ffe2a0]">
+        {de ? 'Zur Bewertung' : 'See the rating'} →
+      </Link>
+    </p>
+  );
+}
+
+/** Says under the result whose rating it is. Results for other coins are never a statement of NotSoDeFi. */
+function WhoseNote({ owner, lang }: { owner: ReturnType<typeof whose>; lang: Lang }) {
+  const de = lang === 'de';
+  if (owner.kind === 'other') {
+    return (
+      <p className="mt-3 text-center text-xs text-white/60">
+        {de ? 'Deine Einschätzung mit dem NotSoDeFi-Baukasten, keine Bewertung von NotSoDeFi.' : 'Your estimate with the NotSoDeFi toolkit, not a NotSoDeFi rating.'}
+      </p>
+    );
+  }
+  if (owner.kind === 'rating') {
+    return (
+      <p className="mt-3 text-center text-sm text-[#ffe2a0]">
+        {de ? `Bewertung von NotSoDeFi, Modell ${MODEL_VERSION}` : `Rating by NotSoDeFi, model ${MODEL_VERSION}`}
+        <Link href={localePath(lang, `/projects/${owner.network.id}`)} className="mt-1 block text-[#e8b85a] underline hover:text-[#ffe2a0]">
+          {de ? 'Mit Begründung und Quellen' : 'With reasons and sources'} →
+        </Link>
+      </p>
+    );
+  }
+  return (
+    <div className="mt-3 text-center">
+      <p className="mb-2 text-sm font-semibold text-white">
+        {ownLabel(owner.kind, de)}
+      </p>
+      <NetworkRating network={owner.network} lang={lang} />
     </div>
   );
 }

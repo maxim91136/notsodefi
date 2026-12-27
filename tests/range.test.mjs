@@ -47,3 +47,14 @@ test('model 1.1: the first value of every disputed input is the one shown', asyn
     for (const [c, values] of Object.entries(criteria)) assert.equal(values[0], evidenceFor(id)[c].value, `${id} ${c}`);
   }
 });
+
+test('a variant keeps the second readings of the unchanged values, a changed value has none', () => {
+  const eth = projects.find((p) => p.id === 'ethereum');
+  const values = Object.fromEntries(Object.entries(inputOf(eth).values).filter(([, v]) => v !== null));
+  // A tiny change to a judgement barely moves the range of the variant
+  const near = rangeOfValues({ ...values, B1: values.B1 - 0.01 }, 'ethereum');
+  assert.ok(Math.abs(near.low - ratings().ethereum.low) <= 0.11 && Math.abs(near.high - ratings().ethereum.high) <= 0.11, JSON.stringify(near));
+  // A changed A1 counts as entered: more parties, higher range
+  const more = rangeOfValues({ ...values, A1: 40 }, 'ethereum');
+  assert.ok(more.low > ratings().ethereum.low);
+});
