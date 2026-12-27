@@ -71,11 +71,13 @@ export function completeness(values: CalcValues, criteria: Criterion[]): { rated
 }
 
 /** The values as the part behind the # of a link. It never reaches a server; nothing is stored. */
-export function toHash(values: CalcValues, criteria: Criterion[], merges: number[] = []): string {
+export function toHash(values: CalcValues, criteria: Criterion[], merges: number[] = [], variantOf?: string): string {
   const code = (v: RawValue) => (v === null ? 'n' : v === 'unknown' ? 'u' : isBounds(v) ? v.join('_') : v);
   const list = criteria.filter((c) => values[c.id] !== undefined).map((c) => `${c.id}=${code(values[c.id])}`);
   // The merges behind B2, so that the link gives the same range.
   if (merges.length) list.push(`p=${merges.join('.')}`);
+  // The rated network a variant started from: its unchanged values keep their second readings, so the range is the same.
+  if (variantOf) list.push(`v=${variantOf}`);
   // Since model 1.0 B6 is a score, before it was a count: the marker keeps old links from being misread.
   if (values.B6 !== undefined) list.push('m=1');
   return list.join('&');
@@ -90,7 +92,7 @@ export function fromHash(hash: string, criteria: Criterion[]): CalcValues {
     const v = params.get(c.id);
     if (v === 'u') out = withValue(out, c.id, 'unknown');
     else if (v === 'n') out = withValue(out, c.id, null);
-    else if (v !== null && /^\d{1,9}(\.\d{1,4})?(_\d{1,9}(\.\d{1,4})?){0,4}$/.test(v)) {
+    else if (v !== null && /^\d{1,9}(\.\d{1,17})?(_\d{1,9}(\.\d{1,17})?){0,4}$/.test(v)) {
       const numbers = v.split('_').map(Number);
       out = withValue(out, c.id, numbers.length > 1 ? numbers : numbers[0]);
     }
@@ -102,6 +104,12 @@ export function fromHash(hash: string, criteria: Criterion[]): CalcValues {
 export function mergesFromHash(hash: string, values: CalcValues): number[] {
   const merges = parseMerges(new URLSearchParams(hash.replace(/^#/, '')).get('p') ?? '');
   return merges.length && mergeValue(merges).value === values.B2 ? merges : [];
+}
+
+/** The rated network a linked variant started from; null in links without it (all before 27 December 2026) or with an unknown one. */
+export function startFromHash(hash: string, networks: RatedNetwork[]): string | null {
+  const id = new URLSearchParams(hash.replace(/^#/, '')).get('v');
+  return networks.find((n) => n.id === id)?.id ?? null;
 }
 
 /** Merges per person as typed or linked: "120, 30, 5". At most 200 people; zeros and anything else are ignored. */
