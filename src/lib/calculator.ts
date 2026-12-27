@@ -1,8 +1,10 @@
 /** Helpers of the calculator page: units, band values, completeness. Pure functions, tested. */
-import type { Criterion, ScoreMapping } from '@/lib/framework';
+import { isBounds, type Criterion, type RawValue, type ScoreMapping } from '@/lib/framework';
+import { mergeCurve, mergeValue } from '@/lib/framework/merges';
 import type { Lang } from '@/lib/i18n';
 
-export type CalcValues = Record<string, number>;
+/** Number, documented bounds, 'unknown' or null (does not apply). A missing entry is not answered yet. Only numbers and bounds count. */
+export type CalcValues = Record<string, RawValue>;
 
 const UNITS: Record<string, { en: string; de: string }> = {
   A1: { en: 'parties', de: 'Beteiligte' },
@@ -31,63 +33,90 @@ export function bandValue(m: ScoreMapping): number {
 }
 
 /** Is the value inside the band? Values above the last upper bound belong to the last band, as in the scoring. */
-export function inBand(value: number | undefined, m: ScoreMapping, all: ScoreMapping[]): boolean {
-  if (value === undefined) return false;
+export function inBand(value: RawValue | undefined, m: ScoreMapping, all: ScoreMapping[]): boolean {
+  if (typeof value !== 'number') return false;
   if (value >= m.min && value < m.max) return true;
   const last = all.reduce((a, b) => (b.min > a.min ? b : a));
   return m === last && value >= m.max;
 }
 
-/** Sets or clears one value; an emptied field counts as "not rated" and never as 0. */
-export function withValue(values: CalcValues, id: string, value: number | null): CalcValues {
+/** Sets one value, or clears it with undefined; an emptied field counts as "not answered" and never as 0. */
+export function withValue(values: CalcValues, id: string, value: RawValue | undefined): CalcValues {
   const next = { ...values };
-  if (value === null || !Number.isFinite(value) || value < 0) delete next[id];
+  if (value === undefined || (typeof value === 'number' && !(Number.isFinite(value) && value >= 0))) delete next[id];
   else next[id] = value;
   return next;
 }
 
-/** A result counts as complete enough when every category has at least half of its criteria (same rule as in the AI prompt). */
-export function completeness(values: CalcValues, criteria: Criterion[]): { rated: number; total: number; enough: boolean } {
+/**
+ * Complete enough when every category has a value for at least half of the criteria that apply (same rule as in the
+ * AI prompt). What does not apply is not asked for; unknown is a missing value. `open` counts what is not answered yet.
+ */
+export function completeness(values: CalcValues, criteria: Criterion[]): { rated: number; total: number; unknown: number; open: number; enough: boolean } {
   const cats = new Map<string, { rated: number; total: number }>();
   for (const c of criteria) {
     const e = cats.get(c.category) ?? { rated: 0, total: 0 };
-    e.total += 1;
-    if (values[c.id] !== undefined) e.rated += 1;
+    if (values[c.id] !== null) e.total += 1;
+    if (typeof values[c.id] === 'number' || isBounds(values[c.id])) e.rated += 1;
     cats.set(c.category, e);
   }
   const all = [...cats.values()];
   return {
     rated: all.reduce((n, e) => n + e.rated, 0),
-    total: criteria.length,
-    enough: all.every((e) => e.rated * 2 >= e.total),
+    total: all.reduce((n, e) => n + e.total, 0),
+    unknown: criteria.filter((c) => values[c.id] === 'unknown').length,
+    open: criteria.filter((c) => values[c.id] === undefined).length,
+    enough: all.every((e) => e.rated > 0 && e.rated * 2 >= e.total),
   };
 }
 
 /** The values as the part behind the # of a link. It never reaches a server; nothing is stored. */
-export function toHash(values: CalcValues, criteria: Criterion[]): string {
-  const list = criteria.filter((c) => values[c.id] !== undefined).map((c) => `${c.id}=${values[c.id]}`);
+export function toHash(values: CalcValues, criteria: Criterion[], merges: number[] = []): string {
+  const code = (v: RawValue) => (v === null ? 'n' : v === 'unknown' ? 'u' : isBounds(v) ? v.join('_') : v);
+  const list = criteria.filter((c) => values[c.id] !== undefined).map((c) => `${c.id}=${code(values[c.id])}`);
+  // The merges behind B2, so that the link gives the same range.
+  if (merges.length) list.push(`p=${merges.join('.')}`);
   // Since model 1.0 B6 is a score, before it was a count: the marker keeps old links from being misread.
   if (values.B6 !== undefined) list.push('m=1');
   return list.join('&');
 }
 
-/** Reads such a link defensively: unknown criteria and anything but plain non-negative numbers are ignored. */
+/** Reads such a link defensively: criteria that do not exist and anything but plain numbers, u and n are ignored. */
 export function fromHash(hash: string, criteria: Criterion[]): CalcValues {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   let out: CalcValues = {};
   for (const c of criteria) {
     if (c.id === 'B6' && params.get('m') !== '1') continue;
     const v = params.get(c.id);
-    if (v !== null && /^\d{1,9}(\.\d{1,4})?$/.test(v)) out = withValue(out, c.id, Number(v));
+    if (v === 'u') out = withValue(out, c.id, 'unknown');
+    else if (v === 'n') out = withValue(out, c.id, null);
+    else if (v !== null && /^\d{1,9}(\.\d{1,4})?(_\d{1,9}(\.\d{1,4})?){0,4}$/.test(v)) {
+      const numbers = v.split('_').map(Number);
+      out = withValue(out, c.id, numbers.length > 1 ? numbers : numbers[0]);
+    }
   }
   return out;
 }
 
-/** Raw values of a scored project as a starting point; criteria without a value stay empty. */
-export function valuesFromScores(criterionScores: { criterionId: string; rawValue: number | string | null }[]): CalcValues {
-  const out: CalcValues = {};
-  for (const s of criterionScores) if (typeof s.rawValue === 'number') out[s.criterionId] = s.rawValue;
-  return out;
+/** The merges in a link, only if they really give its B2. */
+export function mergesFromHash(hash: string, values: CalcValues): number[] {
+  const merges = parseMerges(new URLSearchParams(hash.replace(/^#/, '')).get('p') ?? '');
+  return merges.length && mergeValue(merges).value === values.B2 ? merges : [];
+}
+
+/** Merges per person as typed or linked: "120, 30, 5". At most 200 people; zeros and anything else are ignored. */
+export function parseMerges(text: string): number[] {
+  return (text.match(/\d{1,6}/g) ?? []).map(Number).filter((n) => n > 0).slice(0, 200);
+}
+
+/** B2 from the number of people alone, when it is not known who merged how much. */
+export function b2FromPeople(people: number): number | undefined {
+  return people >= 1 ? Math.round(mergeCurve(people) * 100) / 100 : undefined;
+}
+
+/** Raw values of a scored project as a starting point. */
+export function valuesFromScores(criterionScores: { criterionId: string; rawValue: RawValue }[]): CalcValues {
+  return Object.fromEntries(criterionScores.map((s) => [s.criterionId, s.rawValue]));
 }
 
 export const NAME_MAX = 40;
@@ -102,7 +131,7 @@ export interface RatedNetwork { id: string; name: string; symbol?: string; value
 /** Exactly the same values, neither more nor fewer. */
 export function sameValues(a: CalcValues, b: CalcValues): boolean {
   const ids = Object.keys(a);
-  return ids.length === Object.keys(b).length && ids.every((id) => a[id] === b[id]);
+  return ids.length === Object.keys(b).length && ids.every((id) => id in b && String(a[id]) === String(b[id]));
 }
 
 /** The listed network a typed name or ticker symbol stands for. */

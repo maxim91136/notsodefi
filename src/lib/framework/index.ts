@@ -17,6 +17,7 @@ export type {
   CriterionScore,
   Project,
   ProjectScores,
+  RawValue,
   ScoreMapping,
   Category,
   ConsensusType,
@@ -31,6 +32,8 @@ export { chainCriteria, controlCriteria, fairnessCriteria } from './criteria';
 // Scoring functions
 export {
   getScoreFromMapping,
+  isBounds,
+  pointsOf,
   calculateCategoryScore,
   calculateTotalScore,
   calculateProjectScores,

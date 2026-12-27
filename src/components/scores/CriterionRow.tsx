@@ -17,7 +17,8 @@ interface CriterionRowProps {
 
 /** The measured value in words, e.g. "79 % held by the top 5"; judgements say so instead of showing their input points. */
 function valueLine(id: string, e: Evidence, lang: Lang): string {
-  if (e.value === null) return KIND.na[lang];
+  if (e.bounds) return `${e.bounds.map((n) => n.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')).join(' / ')} ${unitOf(id, lang)} (${lang === 'de' ? 'belegte Grenzen' : 'documented bounds'})`;
+  if (e.value === null) return KIND[e.kind][lang];
   if (e.kind === 'assessed' && !id.startsWith('A') && id.startsWith('B')) return `${e.value.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')} ${lang === 'de' ? 'von 10 Punkten' : 'of 10 points'}`;
   if (id === 'B5' || id === 'B6') return `${KIND.documented[lang]}: ${lang === 'de' ? 'Wert' : 'value'} ${e.value.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')}`;
   let unit = unitOf(id, lang);
@@ -39,7 +40,7 @@ export function CriterionRow({ criterion: base, score, evidence, lang }: Criteri
         <span className="min-w-0 flex-1">
           <h4 className="text-[15px] font-medium leading-snug text-white">{criterion.name}</h4>
           {evidence && <span className="block text-sm leading-snug text-white/70">{valueLine(criterion.id, evidence, lang) !== BASIS[basisOf(criterion.id, evidence)][lang] && valueLine(criterion.id, evidence, lang)}{evidence.secondHand && (de ? ', Sekundärquelle' : ', secondary source')}</span>}
-          {evidence && evidence.value !== null && (
+          {evidence && (
             <span className="mt-0.5 flex items-center gap-1.5 text-xs text-white/55">
               <span aria-hidden="true" className={`h-2 w-2 rounded-[1px] ${BASIS[basisOf(criterion.id, evidence)].dot}`} />
               {BASIS[basisOf(criterion.id, evidence)][lang]}
@@ -47,7 +48,7 @@ export function CriterionRow({ criterion: base, score, evidence, lang }: Criteri
           )}
         </span>
         {value === null ? (
-          <span className="flex-none rounded-sm bg-white/5 px-2.5 py-0.5 font-mono text-white/60">{de ? 'k.\u00a0A.' : 'N/A'}</span>
+          <span className="flex-none rounded-sm bg-white/5 px-2.5 py-0.5 font-mono text-white/60">{evidence?.kind === 'unknown' ? '?' : '–'}</span>
         ) : (
           <span className={`flex-none rounded-sm px-2.5 py-0.5 font-mono font-bold ${getScoreBgColor(value)} ${getScoreTextColor(value)}`}>{fmt1(lang, value)}</span>
         )}

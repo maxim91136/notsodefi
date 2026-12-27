@@ -32,7 +32,7 @@ const HINTS: Record<Method, { label: [string, string]; lines: [string, string][]
   },
 };
 
-/** Model 1.1: what is counted depends on how a network is secured. Only a hint, it changes no number. */
+/** What is counted depends on how a network is secured. Only a hint, it changes no number. */
 export function MethodHint({ lang }: { lang: Lang }) {
   const i = lang === 'de' ? 1 : 0;
   const [method, setMethod] = useState<Method | null>(null);

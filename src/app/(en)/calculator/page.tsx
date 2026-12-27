@@ -11,13 +11,16 @@ import {
   getAllCriteria,
   getCriteriaByCategory,
   calculateProjectScores,
-  getScoreFromMapping,
+  isBounds,
+  pointsOf,
   CATEGORIES,
+  type RawValue,
 } from '@/lib/framework';
-import { bandValue, completeness, fromHash, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, networkByName, whose, type CalcValues, type RatedNetwork } from '@/lib/calculator';
+import { bandValue, b2FromPeople, completeness, fromHash, mergesFromHash, parseMerges, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, networkByName, whose, type CalcValues, type RatedNetwork } from '@/lib/calculator';
 import { getProjectsByScore } from '@/lib/data';
 import { rangeOfValues, ratings } from '@/lib/data/ranges';
 import { MODEL_VERSION } from '@/lib/data/evidence';
+import { mergeValue } from '@/lib/framework/merges';
 import { fmtRange, mid } from '@/lib/range-format';
 import { getScoreTextColor } from '@/lib/utils';
 import { ModelStatus } from '@/components/scores/ModelStatus';
@@ -31,9 +34,12 @@ import { fmt1, localePath, type Lang } from '@/lib/i18n';
 const RATED: RatedNetwork[] = getProjectsByScore().map((p) => ({ id: p.id, name: p.name, symbol: p.symbol, values: valuesFromScores(p.scores.criterionScores) }));
 
 /** The range takes 20,000 runs, so it follows the input with a short delay. */
-function useRange(values: CalcValues, variantOf?: string) {
+function useRange(values: CalcValues, variantOf: string | undefined, merges: number[]) {
   const deferred = useDeferredValue(values);
-  return useMemo(() => rangeOfValues(deferred, variantOf), [deferred, variantOf]);
+  return useMemo(
+    () => rangeOfValues(deferred, variantOf, merges.length ? [mergeValue(merges).readings.map((B2) => ({ B2 }))] : []),
+    [deferred, variantOf, merges],
+  );
 }
 
 export default function CalculatorPage() {
@@ -41,6 +47,8 @@ export default function CalculatorPage() {
   const de = lang === 'de';
   const CAT = de ? CATEGORIES_DE : CATEGORIES;
   const [values, setValues] = useState<CalcValues>({});
+  // The reader's own count behind B2; any other entry for B2 replaces it.
+  const [merges, setMerges] = useState<number[]>([]);
 
   const [name, setName] = useState('');
   const coin = cleanName(name);
@@ -56,12 +64,21 @@ export default function CalculatorPage() {
     if (Object.keys(fromLink).length === 0) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the hash exists only in the browser, after the first render
     setValues(fromLink);
+    setMerges(mergesFromHash(window.location.hash, fromLink));
     setShared(true);
   }, []);
 
-  const handleChange = (id: string, value: number | null) => setValues((prev) => withValue(prev, id, value));
+  const handleChange = (id: string, value: RawValue | undefined) => {
+    if (id === 'B2') setMerges([]);
+    setValues((prev) => withValue(prev, id, value));
+  };
+  const handleMerges = (list: number[]) => {
+    setMerges(list);
+    setValues((prev) => withValue(prev, 'B2', list.length ? mergeValue(list).value : undefined));
+  };
   const load = (n: RatedNetwork) => {
     setValues(n.values);
+    setMerges([]);
     setStartedFrom(n.id);
     setShared(false);
     // A coin of one's own keeps its name: then the values are only a starting point.
@@ -74,9 +91,9 @@ export default function CalculatorPage() {
   const symbol = COIN_NAMES.find(([n]) => n.toLowerCase() === coin.toLowerCase())?.[1];
 
   const scores = calculateProjectScores(values);
-  const range = useRange(values, owner.kind === 'variant' ? owner.network.id : undefined);
-  const { rated, total, enough } = completeness(values, getAllCriteria());
-  const hasAnyValue = rated > 0;
+  const range = useRange(values, owner.kind === 'variant' ? owner.network.id : undefined, merges);
+  const { rated, total, unknown, open, enough } = completeness(values, getAllCriteria());
+  const hasAnyValue = rated + unknown > 0;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -85,8 +102,8 @@ export default function CalculatorPage() {
       <ModelStatus lang={lang} className="mb-4" />
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sich sofort mit. Trifft ein Kriterium nicht zu oder fehlt dir die Quelle, lass es leer. Dann zählt es nicht.'
-          : 'Tap the band that fits each criterion, or enter the exact value. The result updates right away. If a criterion does not apply or you have no source, leave it empty. It then does not count.'}
+          ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sich sofort mit. Fehlt dir die Quelle, wähle „Unbekannt“: Das bringt keine Punkte und kostet keine. „Trifft nicht zu“ gilt nur, wenn ein Beleg zeigt, dass es den Hebel nicht gibt.'
+          : 'Tap the band that fits each criterion, or enter the exact value. The result updates right away. If you have no source, choose “Unknown”: it brings no points and costs none. “Does not apply” is only for a lever that a source shows does not exist.'}
       </p>
 
       {shared && (
@@ -163,7 +180,7 @@ export default function CalculatorPage() {
         </label>
         <button
           type="button"
-          onClick={() => { setValues({}); setName(''); setStartedFrom(null); setShared(false); }}
+          onClick={() => { setValues({}); setMerges([]); setName(''); setStartedFrom(null); setShared(false); }}
           disabled={!hasAnyValue && !name}
           className="btn-ghost min-h-11 rounded-sm px-4 text-sm font-semibold disabled:opacity-40"
         >
@@ -188,6 +205,8 @@ export default function CalculatorPage() {
             description={CAT.control.description}
             lang={lang}
             criteria={controlCriteria}
+            merges={merges}
+            onMerges={handleMerges}
             values={values}
             onChange={handleChange}
             color="purple"
@@ -242,10 +261,12 @@ export default function CalculatorPage() {
                       <WhoseNote owner={owner} lang={lang} />
                     </div>
                     <p className="text-center text-sm text-white/70">
-                      {de ? `${rated} von ${total} Kriterien bewertet.` : `${rated} of ${total} criteria rated.`}
+                      {de ? `${rated} von ${total} Kriterien mit Wert` : `${rated} of ${total} criteria with a value`}
+                      {unknown > 0 && (de ? `, ${unknown} unbekannt` : `, ${unknown} unknown`)}
+                      {open > 0 && (de ? `, ${open} noch offen` : `, ${open} still open`)}.
                       {!enough && (
                         <span className="mt-1 block text-yellow-400">
-                          {de ? 'Noch unvollständig: Jede Kategorie braucht mindestens die Hälfte ihrer Kriterien.' : 'Still incomplete: each category needs at least half of its criteria.'}
+                          {de ? 'Noch unvollständig: Jede Kategorie braucht für mindestens die Hälfte der zutreffenden Kriterien einen Wert.' : 'Still incomplete: each category needs a value for at least half of the criteria that apply.'}
                         </span>
                       )}
                     </p>
@@ -266,7 +287,7 @@ export default function CalculatorPage() {
                     </div>
                     <div className="text-center">
                       <CopyButton
-                        text={`https://notsodefi.com${de ? '/de' : ''}/calculator#${toHash(values, getAllCriteria())}`}
+                        text={`https://notsodefi.com${de ? '/de' : ''}/calculator#${toHash(values, getAllCriteria(), merges)}`}
                         label={de ? 'Link zu diesen Werten kopieren' : 'Copy a link to these values'}
                         done={de ? 'Kopiert' : 'Copied'}
                       />
@@ -348,6 +369,8 @@ function CriteriaForm({
   criteria,
   values,
   onChange,
+  merges,
+  onMerges,
   color,
   lang,
 }: {
@@ -355,8 +378,10 @@ function CriteriaForm({
   title: string;
   description: string;
   criteria: ReturnType<typeof getAllCriteria>;
-  values: Record<string, number>;
-  onChange: (id: string, value: number | null) => void;
+  values: CalcValues;
+  onChange: (id: string, value: RawValue | undefined) => void;
+  merges?: number[];
+  onMerges?: (merges: number[]) => void;
   color: 'blue' | 'purple' | 'green';
 }) {
   const de = lang === 'de';
@@ -381,19 +406,25 @@ function CriteriaForm({
         {criteria.map((base) => {
           const criterion = localizeCriterion(base, lang);
           const v = values[criterion.id];
-          const scored = v === undefined ? undefined : getScoreFromMapping(v, criterion.mappings);
+          const scored = v === undefined ? undefined : pointsOf(v, criterion);
           return (
           <details key={criterion.id} open={criterion.id === 'A1' || undefined} className="group border-b border-white/10 last:border-0">
             <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-2.5 hover:bg-white/5 [&::-webkit-details-marker]:hidden">
               <span className="w-7 flex-none font-mono text-sm text-white/60">{criterion.id}</span>
               <h3 id={`calc-${criterion.id}-name`} className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-white">{criterion.name}</h3>
-              {scored !== undefined && (
+              {scored === null && <span className="flex-none text-sm text-white/60">{v === null ? (de ? 'trifft nicht zu' : 'does not apply') : de ? 'unbekannt' : 'unknown'}</span>}
+              {scored !== undefined && scored !== null && (
                 <span className={`flex-none font-mono font-bold ${getScoreTextColor(scored)}`}>{fmt1(lang, scored)}</span>
               )}
               <span aria-hidden="true" className="w-4 flex-none text-center font-mono text-lg text-[#e8b85a] transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="space-y-3 pb-5">
             <p className="text-sm text-white/70">{criterion.description}</p>
+            {isBounds(v) && (
+              <p className="text-sm text-[#e8c477]">
+                {de ? 'Belegte Grenzen' : 'Documented bounds'}: {v.map((n) => n.toLocaleString(de ? 'de-DE' : 'en-US')).join(' / ')}. {de ? 'Es zählt das Mittel ihrer Noten.' : 'The average of their points counts.'}
+              </p>
+            )}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
               <div className="flex flex-none items-center gap-2 sm:w-40 sm:flex-col sm:items-start sm:gap-1">
                 <input
@@ -404,8 +435,8 @@ function CriteriaForm({
                   type="number"
                   min="0"
                   step="any"
-                  value={values[criterion.id] ?? ''}
-                  onChange={(e) => onChange(criterion.id, e.target.value === '' ? null : parseFloat(e.target.value))}
+                  value={typeof v === 'number' ? v : ''}
+                  onChange={(e) => onChange(criterion.id, e.target.value === '' ? undefined : parseFloat(e.target.value))}
                   className="min-h-11 w-28 rounded-sm border border-white/20 bg-[#1b140d] px-3 font-mono text-white"
                   placeholder="–"
                 />
@@ -425,7 +456,7 @@ function CriteriaForm({
                       key={m.min}
                       type="button"
                       aria-pressed={hit}
-                      onClick={() => onChange(criterion.id, hit ? null : bandValue(m))}
+                      onClick={() => onChange(criterion.id, hit ? undefined : bandValue(m))}
                       className={`flex min-h-11 items-center justify-between gap-3 rounded-sm border px-3 py-1 text-left text-sm transition-colors sm:min-h-8 ${
                         hit ? 'border-[#e8b85a] bg-[#e8b85a]/15 text-white' : 'border-white/10 text-white/80 hover:border-[#e8b85a]/60'
                       }`}
@@ -435,14 +466,70 @@ function CriteriaForm({
                     </button>
                   );
                 })}
+                <div className="grid grid-cols-2 gap-1">
+                  {([['unknown', de ? 'Unbekannt' : 'Unknown', de ? 'zählt nicht' : 'not counted'], [null, de ? 'Trifft nicht zu' : 'Does not apply', de ? 'zählt nicht' : 'not counted']] as const).map(([state, label, effect]) => (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={v === state}
+                      onClick={() => onChange(criterion.id, v === state ? undefined : state)}
+                      className={`flex min-h-11 flex-wrap items-center justify-between gap-x-3 rounded-sm border border-dashed px-3 py-1 text-left text-sm transition-colors sm:min-h-8 ${
+                        v === state ? 'border-[#e8b85a] bg-[#e8b85a]/15 text-white' : 'border-white/20 text-white/70 hover:border-[#e8b85a]/60'
+                      }`}
+                    >
+                      <span>{label}</span>
+                      <span className="flex-none font-mono text-xs tabular-nums">{effect}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
+            {criterion.id === 'B2' && onMerges && <MergeInput merges={merges ?? []} onMerges={onMerges} onPeople={(n) => onChange('B2', b2FromPeople(n))} de={de} />}
             </div>
           </details>
           );
         })}
       </CardContent>
     </Card>
+  );
+}
+
+/** B2 from a count: the merges per person, or only the number of people. */
+function MergeInput({ merges, onMerges, onPeople, de }: { merges: number[]; onMerges: (m: number[]) => void; onPeople: (n: number) => void; de: boolean }) {
+  const [text, setText] = useState<string | null>(null);
+  const [people, setPeople] = useState('');
+  const field = 'min-h-11 w-full rounded-sm border border-white/20 bg-[#1b140d] px-3 font-mono text-white';
+  return (
+    <div className="grid gap-3 border-l-2 border-[#e8b85a]/40 pl-4 text-sm text-white/80 sm:grid-cols-[8rem_1fr]">
+      <label className="grid content-start gap-1">
+        {de ? 'Personen' : 'People'}
+        <input
+          type="number"
+          inputMode="numeric"
+          min="1"
+          value={merges.length || people}
+          readOnly={merges.length > 0}
+          onChange={(e) => { setPeople(e.target.value); onPeople(Number(e.target.value)); }}
+          className={field}
+        />
+      </label>
+      <label className="grid content-start gap-1">
+        {de ? 'Oder Übernahmen je Person, durch Komma getrennt' : 'Or merges per person, separated by commas'}
+        <input
+          type="text"
+          inputMode="text"
+          value={text !== null && parseMerges(text).join() === merges.join() ? text : merges.join(', ')}
+          onChange={(e) => { setText(e.target.value); setPeople(''); onMerges(parseMerges(e.target.value)); }}
+          placeholder="120, 30, 5"
+          className={field}
+        />
+      </label>
+      <p className="text-xs text-white/60 sm:col-span-2">
+        {de
+          ? 'Gezählt wird, wer in den letzten zwölf Monaten Code in den Hauptzweig des meistbenutzten Programms übernahm. Mit den Übernahmen je Person zählt zur Hälfte, wie ungleich sie verteilt sind.'
+          : 'Count who took code into the main branch of the most used program within the last twelve months. With the merges per person, half of the value reflects how unevenly they are spread.'}
+      </p>
+    </div>
   );
 }
 

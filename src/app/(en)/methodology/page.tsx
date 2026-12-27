@@ -206,7 +206,7 @@ export default function MethodologyPage() {
               questions: How many does it take for more than half? How much do the five largest hold together? Both count.
             </p>
             <p className="text-white/60 italic">
-              N/A values (the criterion does not apply, or there is no reliable source) are excluded from the average.
+              Criteria that do not apply or are unknown are left out of the average. Unknown brings no points and costs none.
             </p>
           </div>
 
@@ -263,9 +263,14 @@ export default function MethodologyPage() {
       <Collapse title={"Model versions"}>
         <div className="space-y-4 text-white/80">
           <p>
+            <strong>Version 1.2, rules of 27 December 2026.</strong> Unknown and “does not apply” are kept apart; B1, B2 and B3 are
+            counted instead of estimated; A1 and A2 always use the same reading; C1 and C2 count only what was demonstrably done.
+            All eight networks were rated again. Details above.
+          </p>
+          <p>
             <strong>Version 1.1, rules of 27 December 2026.</strong> Two counting disputes go into the range (unknown providers;
             at proof of stake the one-third threshold), and B6 counts rule changes by vote like hard forks. No score of a criterion
-            changed; one input did (Ethereum A3, Besu counts). Details above.
+            changed; one input did (Ethereum A3, Besu counts).
           </p>
           <p>
             <strong>Version 1.0, frozen on 26 December 2026.</strong> A range per network instead of a single number; B5 and B6
@@ -326,9 +331,9 @@ export default function MethodologyPage() {
                 B5 and B6 are documented: they are calculated from dated events with sources.
               </p>
               <ul className="list-disc pl-6 space-y-1 text-sm">
-                <li><strong>B1</strong> – Corporate/Foundation capture – Who controls roadmap, hiring, marketing?</li>
-                <li><strong>B2</strong> – Repo ownership – Who maintains the code, who can merge?</li>
-                <li><strong>B3</strong> – Brand &amp; frontend control – Domain ownership, official apps, alternatives</li>
+                <li><strong>B1</strong> – Corporate/Foundation capture – Who pays, who leads the roadmap, who holds the treasury?</li>
+                <li><strong>B2</strong> – Repo ownership – How many people took code into the main program within twelve months?</li>
+                <li><strong>B3</strong> – Brand &amp; frontend control – Registered trademark, operator of the main website</li>
                 <li><strong>B4</strong> – Treasury/upgrade keys – Multisig composition, signer independence</li>
                 <li><strong>B5</strong> – Interventions in balances and chain – Were there deliberate ones, and can one party halt alone?</li>
                 <li><strong>B6</strong> – Forced upgrades – Interventions since launch and planned rule changes (hard fork or vote) per five years</li>
@@ -343,20 +348,19 @@ export default function MethodologyPage() {
               </p>
               <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>C1</strong> – Premine % – Historical, verifiable</li>
-                <li><strong>C2</strong> – Token concentration – Current insider holdings</li>
+                <li><strong>C2</strong> – Token concentration – What demonstrably went to insiders</li>
                 <li><strong>C3</strong> – Governance control – Voting power distribution</li>
               </ul>
             </div>
 
-            {/* N/A Values */}
+            {/* Not counted */}
             <div className="p-4 rounded-lg bg-white/5 border border-white/10">
-              <h3 className="text-lg font-semibold text-white/80 mb-3">N/A Values</h3>
+              <h3 className="text-lg font-semibold text-white/80 mb-3">What is not counted</h3>
               <p className="text-sm text-white/60">
-                N/A means that a centralization vector does not exist (e.g., Bitcoin has no
-                treasury because there is no foundation) or that there is no reliable source. Projects cannot score poorly on metrics that
-                do not apply to them – this is intentional, as absence of control structures is
-                itself a form of decentralization. The criterion
-                on the project page says which of the two applies.
+                “Does not apply” means that a source shows that the lever does not exist, for example no keys with power
+                over the protocol. “Unknown” means that no reliable source was found. Neither is counted, and the project
+                page says which of the two it is and how many of the criteria that apply are known. A result counts as
+                complete if every category has a value for at least half of the criteria that apply.
               </p>
             </div>
           </div>

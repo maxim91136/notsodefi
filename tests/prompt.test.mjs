@@ -12,7 +12,8 @@ for (const lang of ['en', 'de']) {
     for (const c of getAllCriteria()) assert.match(p, new RegExp(`^${c.id} \\(`, 'm'), c.id);
     assert.ok(p.includes(lang === 'de' ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'));
     assert.match(p, lang === 'de' ? /höchstens 1,0/ : /capped at 1\.0/);
-    assert.match(p, /N\/A/);
+    assert.match(p, lang === 'de' ? /bringt keine Punkte und kostet keine/ : /brings no points and costs none/);
+    assert.doesNotMatch(p, /N\/A/);
     assert.match(p, lang === 'de' ? /\[NAME DES COINS\]/ : /\[NAME OF THE COIN\]/);
     assert.match(p, lang === 'de' ? /keine Bewertung von NotSoDeFi/ : /not a NotSoDeFi rating/);
     assert.match(p, /Steve Dreier, Dreier Labs/);

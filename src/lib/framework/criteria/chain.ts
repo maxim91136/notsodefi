@@ -12,7 +12,7 @@ export const chainCriteria: Criterion[] = [
     id: 'A1',
     name: 'Nakamoto Coefficient',
     description:
-      'Number of independent entities that together hold more than half of the hash power or stake and could decide which blocks count. At proof of stake, more than one third is enough to stop finality; that reading goes into the range. Higher is better.',
+      'Number of independent entities that together hold more than half of the hash power or stake and could decide which blocks count. At proof of stake, more than one third is enough to stop finality; that reading goes into the range. A pool without an operator, where the miners share blocks among themselves, is not a party. Higher is better.',
     category: 'chain',
     mappings: [
       { min: 40, max: Infinity, score: 10, label: 'Excellent (≥ 40)' },
@@ -31,7 +31,7 @@ export const chainCriteria: Criterion[] = [
     id: 'A2',
     name: 'Validator/Miner Concentration',
     description:
-      'Share of top 5 validators/miners in stake/hashrate. Lower concentration is better.',
+      'Share of the top 5 mining pools or staking providers in hash power or stake. In the range it always uses the same reading as A1. Lower concentration is better.',
     category: 'chain',
     // NOTE: Scores are [high, low] because lower concentration % = higher score
     mappings: [

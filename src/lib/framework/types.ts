@@ -35,12 +35,19 @@ export interface Criterion {
   sources?: string[];
 }
 
+/**
+ * A raw value. A list holds documented bounds of a value that is not known exactly: all count the same.
+ * null: the criterion does not apply (a source shows that the lever does not exist).
+ * 'unknown': it applies, but no reliable source was found. Neither of the two is counted: what is unknown brings
+ * no points and costs none.
+ */
+export type RawValue = number | readonly number[] | 'unknown' | null;
+
 export interface CriterionScore {
   /** Reference to criterion ID */
   criterionId: string;
-  /** Raw input value (null = N/A, not applicable) */
-  rawValue: number | string | null;
-  /** Calculated score (0-10), null if N/A */
+  rawValue: RawValue;
+  /** Calculated score (0-10), null if the criterion does not apply or is unknown */
   score: number | null;
   /** Optional notes/explanation */
   notes?: string;

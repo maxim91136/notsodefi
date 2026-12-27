@@ -202,7 +202,7 @@ export default function MethodologyPageDe() {
               verschiedene Fragen: Wie viele braucht es für mehr als die Hälfte? Wie viel haben die fünf größten zusammen? Beide zählen.
             </p>
             <p className="text-white/60 italic">
-              Werte mit „k. A.“ (das Kriterium gilt nicht, oder es gibt keine verlässliche Quelle) fließen nicht in den Durchschnitt ein.
+              Kriterien, die nicht zutreffen oder unbekannt sind, fließen nicht in den Durchschnitt ein. Unbekanntes bringt keine Punkte und kostet keine.
             </p>
           </div>
 
@@ -260,10 +260,15 @@ export default function MethodologyPageDe() {
       <Collapse title={"Modellversionen"}>
         <div className="space-y-4 text-white/80">
           <p>
+            <strong>Version 1.2, Regeln vom 27. Dezember 2026.</strong> „Unbekannt“ und „trifft nicht zu“ sind getrennt; B1, B2 und B3
+            werden gezählt statt geschätzt; A1 und A2 nutzen immer dieselbe Lesart; bei C1 und C2 zählt nur, was nachweislich getan
+            wurde. Alle acht Netze wurden neu bewertet. Einzelheiten oben.
+          </p>
+          <p>
             <strong>Version 1.1, Regeln vom 27. Dezember 2026.</strong> Zwei strittige Zählweisen gehen in die Spanne ein
             (unbekannte Anbieter; bei Proof of Stake die Schwelle von einem Drittel), und B6 zählt Regeländerungen per
             Abstimmung wie Hard Forks. Keine Kriteriennote hat sich
-            geändert, ein Eingangswert schon (Ethereum A3, Besu zählt). Einzelheiten oben.
+            geändert, ein Eingangswert schon (Ethereum A3, Besu zählt).
           </p>
           <p>
             <strong>Version 1.0, eingefroren am 26. Dezember 2026.</strong> Eine Spanne je Netz statt einer Zahl; B5 und B6
@@ -324,9 +329,9 @@ export default function MethodologyPageDe() {
                 B5 und B6 sind belegt: Sie werden aus datierten Ereignissen mit Quellen berechnet.
               </p>
               <ul className="list-disc pl-6 space-y-1 text-sm">
-                <li><strong>B1</strong> – Zugriff durch Unternehmen oder Stiftung – Wer steuert Roadmap, Einstellungen, Marketing?</li>
-                <li><strong>B2</strong> – Eigentum am Repository – Wer pflegt den Code, wer darf Änderungen übernehmen?</li>
-                <li><strong>B3</strong> – Kontrolle über Marke und Frontend – Domain-Eigentum, offizielle Apps, Alternativen</li>
+                <li><strong>B1</strong> – Zugriff durch Unternehmen oder Stiftung – Wer bezahlt, wer führt den Fahrplan, wer hält die Kasse?</li>
+                <li><strong>B2</strong> – Eigentum am Repository – Wie viele Personen haben in zwölf Monaten Code ins Hauptprogramm übernommen?</li>
+                <li><strong>B3</strong> – Kontrolle über Marke und Frontend – eingetragene Marke, Betreiber der Hauptseite</li>
                 <li><strong>B4</strong> – Treasury- und Upgrade-Schlüssel – Zusammensetzung der Multisig, Unabhängigkeit der Unterzeichner</li>
                 <li><strong>B5</strong> – Eingriffe in Guthaben und Kette – Wurde bewusst eingegriffen, und kann eine Stelle allein anhalten?</li>
                 <li><strong>B6</strong> – Erzwungene Umstiege – Eingriffe seit dem Start und geplante Regeländerungen (Hard Fork oder Abstimmung) je fünf Jahre</li>
@@ -341,20 +346,19 @@ export default function MethodologyPageDe() {
               </p>
               <ul className="list-disc pl-6 space-y-1 text-sm">
                 <li><strong>C1</strong> – Premine in % – historisch, überprüfbar</li>
-                <li><strong>C2</strong> – Token-Konzentration – aktuelle Bestände der Insider</li>
+                <li><strong>C2</strong> – Token-Konzentration – was nachweislich an Insider ging</li>
                 <li><strong>C3</strong> – Kontrolle über die Governance – Verteilung der Stimmrechte</li>
               </ul>
             </div>
 
-            {/* N/A Values */}
+            {/* Not counted */}
             <div className="p-4 rounded-lg bg-white/5 border border-white/10">
-              <h3 className="text-lg font-semibold text-white/80 mb-3">Werte mit „k. A.“</h3>
+              <h3 className="text-lg font-semibold text-white/80 mb-3">Was nicht mitzählt</h3>
               <p className="text-sm text-white/60">
-                „k. A.“ heißt, dass es einen Zentralisierungshebel gar nicht gibt (Bitcoin hat zum Beispiel
-                keine Kasse, weil es keine Stiftung gibt) oder dass es keine verlässliche Quelle gibt. Ein Projekt kann bei Kriterien, die für es nicht gelten,
-                nicht schlecht abschneiden. Das ist Absicht, denn fehlende Kontrollstrukturen sind
-                selbst eine Form von Dezentralisierung.
-                Welcher Fall vorliegt, steht beim Kriterium auf der Projektseite.
+                „Trifft nicht zu“ heißt: Eine Quelle zeigt, dass es den Hebel nicht gibt, zum Beispiel keine Schlüssel mit
+                Macht über das Protokoll. „Unbekannt“ heißt: Es wurde keine verlässliche Quelle gefunden. Beides zählt nicht mit.
+                Welcher Fall vorliegt und wie viele der zutreffenden Kriterien bekannt sind, steht auf der Projektseite. Vollständig
+                genug ist ein Ergebnis, wenn in jeder Kategorie mindestens die Hälfte der zutreffenden Kriterien einen Wert hat.
               </p>
             </div>
           </div>

@@ -51,7 +51,7 @@ export const etcEvidence: ProjectEvidence = {
   },
   A4: {
     value: null,
-    kind: 'na',
+    kind: 'unknown',
     asOf: '2026-12-22',
     why: {
       en: 'No reliable measurement found. A gap is better than an estimate, so the criterion does not count until there is one.',

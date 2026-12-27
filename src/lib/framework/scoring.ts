@@ -9,6 +9,7 @@ import {
   type Criterion,
   type CriterionScore,
   type ProjectScores,
+  type RawValue,
   type ScoreMapping,
   SCORE_WEIGHTS,
 } from './types';
@@ -50,6 +51,15 @@ export function getScoreFromMapping(
   }
 
   return 0;
+}
+
+export const isBounds = (v: RawValue | undefined): v is readonly number[] => Array.isArray(v);
+
+/** Points of a raw value, for bounds the average of their points; null if the criterion does not apply or is unknown. */
+export function pointsOf(value: RawValue, criterion: Criterion): number | null {
+  if (value === null || value === 'unknown') return null;
+  const values = isBounds(value) ? value : [value];
+  return values.reduce((sum, v) => sum + getScoreFromMapping(v, criterion.mappings), 0) / values.length;
 }
 
 /**
@@ -97,10 +107,10 @@ const KILL_SWITCH_CAP = 1.0; // Harsh penalty: kill switch = fundamentally centr
 
 /**
  * Calculate all scores for a project from raw criterion values.
- * Values can be null to indicate N/A (not applicable).
+ * null (does not apply), 'unknown' and missing values are not counted.
  */
 export function calculateProjectScores(
-  rawValues: Record<string, number | null>
+  rawValues: Record<string, RawValue>
 ): ProjectScores {
   const criterionScores: CriterionScore[] = [];
   const scores: Record<string, number> = {};
@@ -111,19 +121,19 @@ export function calculateProjectScores(
   for (const criterion of allCriteria) {
     const rawValue = rawValues[criterion.id];
 
-    // Handle N/A values (null)
-    if (rawValue === null) {
+    // Does not apply or unknown: shown, not counted
+    if (rawValue === null || rawValue === 'unknown') {
       criterionScores.push({
         criterionId: criterion.id,
-        rawValue: null,
+        rawValue,
         score: null,
-        notes: 'N/A - Not applicable',
+        notes: rawValue === null ? 'Does not apply' : 'Unknown',
       });
       continue;
     }
 
     if (rawValue !== undefined) {
-      const score = getScoreFromMapping(rawValue, criterion.mappings);
+      const score = pointsOf(rawValue, criterion)!;
       scores[criterion.id] = score;
       criterionScores.push({
         criterionId: criterion.id,
