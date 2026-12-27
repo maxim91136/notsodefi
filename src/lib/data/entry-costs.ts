@@ -59,7 +59,7 @@ export const ENTRY: Record<string, EntryCost> = {
   },
   litecoin: {
     method: { en: 'Proof of work, Scrypt (mined together with Dogecoin)', de: 'Proof of Work, Scrypt (gemeinsam mit Dogecoin gemined)' },
-    node: { en: '4 to 8 GB memory, 250 GB disk', de: '4 bis 8 GB Arbeitsspeicher, 250 GB Platte', url: 'https://swiftnodes.io/docs/run-a-node/litecoin', secondary: true },
+    node: { en: 'at least 91 GB of disk for the full chain, less with a pruned chain; memory: no figure found', de: 'mindestens 91 GB Platte für die ganze Kette, gekürzt weniger; Arbeitsspeicher: keine Angabe gefunden', url: 'https://litecoin.com/learning-center/how-to-run-your-own-litecoin-node' },
     device: l9,
     participate: pool,
   },
@@ -77,7 +77,7 @@ export const ENTRY: Record<string, EntryCost> = {
   },
   monero: {
     method: { en: 'Proof of work, RandomX', de: 'Proof of Work, RandomX' },
-    node: { en: 'from 4 GB memory, about 105 GiB disk with a pruned chain', de: 'ab 4 GB Arbeitsspeicher, rund 105 GiB Platte mit gekürzter Kette', url: 'https://blog.monerica.com/articles/monero-node-requirements', secondary: true },
+    node: { en: '4 GB memory or more, 262.5 GiB disk or more with a pruned chain (recommended; the pruned chain is about 105 GiB today)', de: '4 GB Arbeitsspeicher oder mehr, 262,5 GiB Platte oder mehr mit gekürzter Kette (Empfehlung; die gekürzte Kette hat heute rund 105 GiB)', url: 'https://docs.getmonero.org/running-node/monerod-systemd/' },
     device: { name: 'Antminer X9 (1 MH/s)', price: 5298, watts: 2472, priceSource: 'https://www.asicminervalue.com/miners', priceDate: CHECKED },
     participate: { en: 'Ordinary computers can mine too. Blocks are found mostly through pools; P2Pool is a way to take part without a pool operator.', de: 'Auch normale Rechner können minen. Blöcke werden meist über Pools gefunden; mit P2Pool geht es ohne Pool-Betreiber.' },
   },
@@ -89,7 +89,7 @@ export const ENTRY: Record<string, EntryCost> = {
   },
   etc: {
     method: { en: 'Proof of work, Etchash', de: 'Proof of Work, Etchash' },
-    node: { en: '16 GB memory, 1 TB disk (recommended)', de: '16 GB Arbeitsspeicher, 1 TB Platte (Empfehlung)', url: 'https://rpcnode.dev/blog/etc-full-node-complete-guide', secondary: true },
+    node: { en: '16 GB memory or more, 500 GB disk (recommended; a synced node uses about 85 to 100 GB)', de: '16 GB Arbeitsspeicher oder mehr, 500 GB Platte (Empfehlung; eine fertige Node belegt rund 85 bis 100 GB)', url: 'https://ethereumclassic.org/blog/2026-10-15-run-your-own-etc-node-part-1-build-core-geth-from-source/' },
     device: { name: 'Antminer E11', price: 2199, watts: 2340, priceSource: 'https://asicmarketplace.com/product/bitmain-antminer-e11-etc-miner/', priceDate: '2026-12-15' },
     participate: pool,
   },
