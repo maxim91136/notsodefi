@@ -220,7 +220,7 @@ const T = {
       {
         h: "Where the data comes from",
         p: [
-          "Bitcoin nodes from bitnodes.io, mining pools and Lightning from mempool.space, Tor relays from the Tor Project’s Onionoo service, Nostr relays from public NIP-66 monitors, and IP-to-ASN lookups from Team Cymru. Everything is collected once a day and the code and data are open.",
+          "Bitcoin nodes from bitnodes.io (run by a new operator since 2026), mining pools and Lightning from mempool.space, Tor relays from the Tor Project’s Onionoo service, Nostr relays from public NIP-66 monitors, and IP-to-ASN lookups from Team Cymru. Everything is collected once a day and the code and data are open.",
         ],
       },
     ],
@@ -301,7 +301,7 @@ const T = {
       {
         h: "Woher die Daten kommen",
         p: [
-          "Bitcoin-Knoten von bitnodes.io, Mining-Pools und Lightning von mempool.space, Tor-Relays vom Onionoo-Dienst des Tor-Projekts, Nostr-Relays von öffentlichen NIP-66-Monitoren und die Zuordnung von IP zu ASN von Team Cymru. Alles wird einmal täglich gesammelt, Code und Daten sind offen.",
+          "Bitcoin-Knoten von bitnodes.io (seit 2026 mit neuem Betreiber), Mining-Pools und Lightning von mempool.space, Tor-Relays vom Onionoo-Dienst des Tor-Projekts, Nostr-Relays von öffentlichen NIP-66-Monitoren und die Zuordnung von IP zu ASN von Team Cymru. Alles wird einmal täglich gesammelt, Code und Daten sind offen.",
         ],
       },
     ],

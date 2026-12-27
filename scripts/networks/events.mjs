@@ -5,6 +5,10 @@
 // Rules are deliberately conservative: an event should be worth a visit.
 // Days whose Bitcoin node data was carried over (stale) never produce
 // Bitcoin hosting events; they produce one "data carried over" note instead.
+// Nothing is compared across a break at the source (source-break.mjs); the first
+// day of the break gets one neutral note.
+
+import { BREAK_EVENT, SOURCE_BREAK, crossesBreak } from "./source-break.mjs";
 
 /**
  * @typedef {{ count: number, nn: number, ni: number, hhi: number, stale?: boolean, top?: string, topShare?: number }} DayStats
@@ -39,9 +43,10 @@ function previousFresh(days, i, side) {
 
 /**
  * @param {Day[]} days oldest first
+ * @param {{ from: string, to: string } | null} [brk] break in the Bitcoin node series
  * @returns {Event[]} newest first
  */
-export function detectEvents(days) {
+export function detectEvents(days, brk = SOURCE_BREAK) {
   /** @type {Event[]} */
   const events = [];
 
@@ -111,8 +116,16 @@ export function detectEvents(days) {
       if (p < 0) continue;
       const prev = days[p][side];
 
+      if (side === "bitcoin" && crossesBreak(days[p].date, date, brk)) {
+        if (days[p].date < brk.from) {
+          events.push({ date, network: side, kind: "source-break", tone: "neutral", title: BREAK_EVENT.en, titleDe: BREAK_EVENT.de });
+        }
+        continue;
+      }
+
       // Small wobbles (12 <-> 13) are noise; report a jump of 2+ or a new 30-day extreme.
-      const niWindow = i >= 30 ? window(days, i, side, "ni", 30, true) : null;
+      const wide = i >= 30 && !(side === "bitcoin" && crossesBreak(days[i - 30].date, date, brk));
+      const niWindow = wide ? window(days, i, side, "ni", 30, true) : null;
       const niExtreme = niWindow !== null && (now.ni < niWindow.min || now.ni > niWindow.max);
       if (now.ni !== prev.ni && (Math.abs(now.ni - prev.ni) >= 2 || niExtreme)) {
         events.push({

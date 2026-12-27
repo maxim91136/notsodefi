@@ -53,8 +53,10 @@ function Line({ values, color, label }: { values: number[]; color: string; label
   );
 }
 
-function Change({ m, better, prevLabel, lang }: { m: MetricStats; better: 1 | -1; prevLabel: string | null; lang: Lang }) {
+function Change({ m, better, prevLabel, broken, lang }: { m: MetricStats; better: 1 | -1; prevLabel: string | null; broken: boolean; lang: Lang }) {
   const de = lang === "de";
+  if (m.prevAvg === null && prevLabel !== null && broken)
+    return <span className="report-change">{de ? `nicht mit ${prevLabel} vergleichbar` : `not comparable with ${prevLabel}`}</span>;
   if (m.prevAvg === null || prevLabel === null) return <span className="report-change">{de ? "erster Monat" : "first month"}</span>;
   const diff = Math.round((m.avg - m.prevAvg) * 10) / 10;
   if (diff === 0) return <span className="report-change">{de ? `gleich wie im ${prevLabel}` : `same as ${prevLabel}`}</span>;
@@ -117,7 +119,7 @@ function SideBlock({ r, side, lang }: { r: MonthReport; side: "bitcoin" | "tor";
               <tr key={row.key}>
                 <th scope="row">
                   {row.name(side, lang)}
-                  <Change m={m} better={row.better} prevLabel={prevLabel} lang={lang} />
+                  <Change m={m} better={row.better} prevLabel={prevLabel} broken={s.sourceBreak !== null} lang={lang} />
                 </th>
                 <td className="num report-avg" style={{ color }}>
                   {fmt(m.avg, lang, row.digits)}
@@ -140,7 +142,10 @@ function SideBlock({ r, side, lang }: { r: MonthReport; side: "bitcoin" | "tor";
 
       {s.topHosts.length > 0 && (
         <>
-          <h3>{de ? "Größte Hoster zum Monatsende" : "Largest hosting providers at month end"}</h3>
+          <h3>
+            {de ? "Größte Hoster" : "Largest hosting providers"}{" "}
+            {s.sourceBreak === "within" ? (de ? "am 24. Oktober" : "on 24 October") : de ? "zum Monatsende" : "at month end"}
+          </h3>
           <ol className="report-hosts">
             {s.topHosts.map((h) => {
               const d = Math.round((h.shareEnd - h.shareStart) * 10) / 10;

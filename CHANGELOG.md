@@ -7,6 +7,8 @@ All notable changes to the NotSoDeFi.com Framework.
 ### Fixed
 - Calculator: the unchanged values of a rated network are now shown as what they are, the rating by NotSoDeFi. Changed values are “your variant”, own values for a rated network “your estimate”, both with the NotSoDeFi rating next to them. Results for any other coin stay the reader's own. The AI prompt for a rated network links the rating without giving the number. Changing one value of a rated network no longer drops the second readings of the others. No rule or score changes.
 
+- Networks: the count of Bitcoin nodes jumped between 25 and 27 October 2026, probably because of a change at the source (bitnodes.io, run by a new operator since 2026); the cause is not proven. Trends, monthly reports, events and provider pages no longer compare Bitcoin node and hosting numbers across that break, and say so. No rule or score changes.
+
 ### Added
 - Methodology: “Every measurement is a judgement. NotSoDeFi puts its judgement in the open.”
 

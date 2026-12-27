@@ -147,3 +147,7 @@
 .nsp .trends .rail .seg + .seg {
   margin-top: 0;
 }
+
+.nsp .trends-network > .trend-hint {
+  margin: 0 0 14px;
+}

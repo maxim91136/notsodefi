@@ -8,6 +8,7 @@ import { useMemo, useState, type PointerEvent } from "react";
 import { COLOR_BITCOIN, COLOR_LIGHTNING, COLOR_NOSTR, COLOR_TOR } from "./colors";
 import type { HistoryDay, HistoryPoint, Side } from "./networkData";
 import Fold from "./Fold";
+import { BREAK_NOTE, SOURCE_BREAK, crossesBreak } from "../../scripts/networks/source-break.mjs";
 import { fmtInt, fmtShortDate, useLang, type Lang } from "./lang";
 import "./trends.css";
 
@@ -102,14 +103,14 @@ function series(history: HistoryDay[], side: TrendSide, metric: Metric): Point[]
   return out;
 }
 
-/** Value on or before `days` days before the last point, or null if history is too short. */
-function valueDaysAgo(points: Point[], days: number): number | null {
+/** Value on or before `days` days before the last point, or null if history is too short or broken in between. */
+function valueDaysAgo(points: Point[], days: number, breaks: boolean): number | null {
   if (points.length === 0) return null;
   const last = new Date(points[points.length - 1]!.date + "T00:00:00Z").getTime();
   const cutoff = last - days * 86_400_000;
   for (let i = points.length - 1; i >= 0; i--) {
     const t = new Date(points[i]!.date + "T00:00:00Z").getTime();
-    if (t <= cutoff) return points[i]!.value;
+    if (t <= cutoff) return breaks && crossesBreak(points[i]!.date, points[points.length - 1]!.date) ? null : points[i]!.value;
   }
   return null;
 }
@@ -270,6 +271,9 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
               <span className="trends-swatch" style={{ background: color }} />
               {name}
             </h3>
+            {side === "bitcoin" && visible.length > 0 && visible[0]!.date < SOURCE_BREAK.from && (
+              <p className="trend-hint">{BREAK_NOTE[lang]}</p>
+            )}
             <div className="trends-grid">
               {METRICS.map((m) => {
                 const all = series(history, side, m);
@@ -284,8 +288,8 @@ export default function Trends({ history }: { history: HistoryDay[] }) {
                     <div className="trend-top">
                     <div className="trend-value num">{fmt(now)}</div>
                     <div className="trend-deltas">
-                      <Delta now={now} then={valueDaysAgo(all, 7)} days={7} better={m.better} lang={lang} />
-                      <Delta now={now} then={valueDaysAgo(all, 30)} days={30} better={m.better} lang={lang} />
+                      <Delta now={now} then={valueDaysAgo(all, 7, side === "bitcoin" && m.skipStale)} days={7} better={m.better} lang={lang} />
+                      <Delta now={now} then={valueDaysAgo(all, 30, side === "bitcoin" && m.skipStale)} days={30} better={m.better} lang={lang} />
                     </div>
                     </div>
                     <Sparkline points={pts} color={color} label={`${name}, ${m.label(side, de)}`} lang={lang} />

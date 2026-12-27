@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { netMeta } from "../meta";
 import { NetShell } from "../NetShell";
 import { net, type Lang } from "../paths";
+import { BREAK_NOTE } from "../../../scripts/networks/source-break.mjs";
 import { fmtShare, loadHosts, type Host } from "./data";
 import "../reports/reports.css";
 import "./hosts.css";
@@ -132,8 +133,9 @@ function ShareChart({ h, lang, narrow = false }: { h: Host; lang: Lang; narrow?:
       </svg>
       <figcaption>
         {lang === "de"
-          ? "Anteil an Bitcoin-Knoten mit erkennbarem Hoster (orange) und an Tor-Relays (blau), ein Wert pro Tag. Lücken sind Tage, an denen sich die Bitcoin-Knotendaten nicht abrufen ließen."
-          : "Share of Bitcoin nodes with a visible host (amber) and of Tor relays (blue), one value per day. Gaps are days when Bitcoin node data could not be fetched."}
+          ? "Anteil an Bitcoin-Knoten mit erkennbarem Hoster (orange) und an Tor-Relays (blau), ein Wert pro Tag. Lücken sind Tage, an denen sich die Bitcoin-Knotendaten nicht abrufen ließen. "
+          : "Share of Bitcoin nodes with a visible host (amber) and of Tor relays (blue), one value per day. Gaps are days when Bitcoin node data could not be fetched. "}
+        {BREAK_NOTE[lang]}
       </figcaption>
     </figure>
   );

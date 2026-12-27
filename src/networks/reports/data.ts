@@ -12,6 +12,8 @@ export interface MetricStats {
 }
 
 export interface SideReport {
+  /** Break at the source of the Bitcoin node series: within this month (its numbers end before it) or before it (no comparison with the month before). */
+  sourceBreak: "within" | "before" | null;
   metrics: { ni: MetricStats; hhi: MetricStats; nn: MetricStats; count: MetricStats };
   topHosts: { asn: string; name: string; shareEnd: number; shareStart: number }[];
   series: { ni: number[]; hhi: number[]; nn: number[] };

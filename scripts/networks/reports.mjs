@@ -5,6 +5,10 @@
 // A month gets a report once it is over and has at least MIN_DAYS snapshots.
 // Days whose Bitcoin node data was carried over (stale) are left out of the
 // Bitcoin hosting numbers, exactly like the 7-day average on the site.
+// The same goes for days from a break at the source on, in the month it falls
+// into (source-break.mjs); the next month is not compared with the one before.
+
+import { BREAK_NOTE, SOURCE_BREAK } from "./source-break.mjs";
 
 export const MIN_DAYS = 7;
 
@@ -51,9 +55,13 @@ function shares(dist) {
   return out;
 }
 
-function sideReport(days, side, prevDays, nameOf) {
-  const hostingDays = days.filter((d) => !(side === "bitcoin" && d[side].stale));
-  const prevHosting = prevDays.filter((d) => !(side === "bitcoin" && d[side].stale));
+function sideReport(days, side, prevDays, nameOf, brk) {
+  const usable = (d) => !(side === "bitcoin" && d[side].stale);
+  const cut = side === "bitcoin" && brk !== null;
+  const splits = cut && days[0].date < brk.from && days[days.length - 1].date >= brk.from;
+  const hostingDays = days.filter((d) => usable(d) && !(splits && d.date >= brk.from));
+  const after = cut && days[0].date > brk.to && prevDays.some((d) => d.date <= brk.to);
+  const prevHosting = after ? [] : prevDays.filter(usable);
   const metric = (key, list) => stats(list.map((d) => d[side][key]));
   const prevAvg = (key, list) => {
     const s = metric(key, list);
@@ -83,6 +91,7 @@ function sideReport(days, side, prevDays, nameOf) {
   }
 
   return {
+    sourceBreak: splits ? "within" : after ? "before" : null,
     metrics,
     topHosts,
     series: {
@@ -167,8 +176,9 @@ function summarize(r) {
  * @param {(asn: string) => string} nameOf readable host name
  * @param {{ date: string }[]} events all detected events
  * @param {string} today ISO date of the latest snapshot; its month is still running
+ * @param {{ from: string, to: string } | null} [brk] break in the Bitcoin node series
  */
-export function buildReports(days, nameOf, events, today) {
+export function buildReports(days, nameOf, events, today, brk = SOURCE_BREAK) {
   const byMonth = new Map();
   for (const d of days) {
     const m = d.date.slice(0, 7);
@@ -198,12 +208,17 @@ export function buildReports(days, nameOf, events, today) {
       to: mdays[mdays.length - 1].date,
       staleDays: mdays.filter((d) => d.bitcoin.stale).length,
       previous: prevMonth && prevDays.length >= MIN_DAYS ? prevMonth : null,
-      bitcoin: sideReport(mdays, "bitcoin", prevMonth && prevDays.length >= MIN_DAYS ? prevDays : [], nameOf),
-      tor: sideReport(mdays, "tor", prevMonth && prevDays.length >= MIN_DAYS ? prevDays : [], nameOf),
+      bitcoin: sideReport(mdays, "bitcoin", prevMonth && prevDays.length >= MIN_DAYS ? prevDays : [], nameOf, brk),
+      tor: sideReport(mdays, "tor", prevMonth && prevDays.length >= MIN_DAYS ? prevDays : [], nameOf, null),
       events: events.filter((e) => e.date.startsWith(month)),
     };
     r.summary = summarize(r);
     r.summaryDe = summarizeDe(r);
+    if (r.bitcoin.sourceBreak) {
+      const split = r.bitcoin.sourceBreak === "within";
+      r.summary.push(BREAK_NOTE.en + (split ? " The Bitcoin hosting numbers of this month therefore end on 24 October." : ""));
+      r.summaryDe.push(BREAK_NOTE.de + (split ? " Die Bitcoin-Hosting-Zahlen dieses Monats enden deshalb am 24. Oktober." : ""));
+    }
     reports.push(r);
   }
   return reports.reverse();
