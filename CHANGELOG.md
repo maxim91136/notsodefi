@@ -13,6 +13,7 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ### Added
 - Methodology: “Every measurement is a judgement. NotSoDeFi puts its judgement in the open.”
+- Methodology: a note that A1 and A2 read the same shares but ask two different questions, and that both count. No rule or score changes.
 
 ## [3.8.0] - 2026-12-27
 

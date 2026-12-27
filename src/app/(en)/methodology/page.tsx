@@ -201,6 +201,10 @@ export default function MethodologyPage() {
               <li><strong>Control Score:</strong> B1-B6 equally weighted (each ~16.7% of Control Score)</li>
               <li><strong>Fairness Score:</strong> C1-C3 equally weighted (each ~33.3% of Fairness Score)</li>
             </ul>
+            <p>
+              A1 and A2 read the same shares of the mining pools (at proof of stake, of the staking providers) but ask two different
+              questions: How many does it take for more than half? How much do the five largest hold together? Both count.
+            </p>
             <p className="text-white/60 italic">
               N/A values (the criterion does not apply, or there is no reliable source) are excluded from the average.
             </p>

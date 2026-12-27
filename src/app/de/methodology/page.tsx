@@ -197,6 +197,10 @@ export default function MethodologyPageDe() {
               <li><strong>Control Score:</strong> B1–B6 gleich gewichtet (je rund 16,7 % des Control Score)</li>
               <li><strong>Fairness Score:</strong> C1–C3 gleich gewichtet (je rund 33,3 % des Fairness Score)</li>
             </ul>
+            <p>
+              A1 und A2 lesen dieselben Anteile der Mining-Pools (bei Proof of Stake der Staking-Anbieter), stellen aber zwei
+              verschiedene Fragen: Wie viele braucht es für mehr als die Hälfte? Wie viel haben die fünf größten zusammen? Beide zählen.
+            </p>
             <p className="text-white/60 italic">
               Werte mit „k. A.“ (das Kriterium gilt nicht, oder es gibt keine verlässliche Quelle) fließen nicht in den Durchschnitt ein.
             </p>
