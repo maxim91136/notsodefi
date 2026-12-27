@@ -67,7 +67,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'How many levers over the network does one organisation or closed group hold?',
       counted: [
         'Three levers: it pays the people who merge code into the most used program; it leads the roadmap or the decision process; it holds the treasury of the project.',
-        'Start at 10. Minus 2 for each lever in one hand. Minus 1 if it is held only in part (for example it pays at least a third of these people, or leads the roadmap but not the decision process) or only partly documented.',
+        'Start at 10. Minus 2 for each lever in one hand. Minus 1 if it is held only in part (for example it pays at least a third of these people, or leads the roadmap but not the decision process) or only partly documented. A treasury that several parties hold together with several keys counts only in part.',
         'Counting levers goes no lower than 4. Below 4 only if one organisation can demonstrably change or enforce the rules of the network alone.',
         'Trademark and website count only in B3, who merges code only in B2.',
       ],
@@ -80,10 +80,11 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
         'Counted are the people who merged code into the main branch of the most used program within twelve months, from the public history of the code. Only numbers are used, no names.',
         'Counted twice. By heads: the number of people. By shares: the effective number, 1 divided by the sum of the squared shares. If one person does nearly everything, it is close to 1.',
         'Each number gives a value: 1 person 2, 3 people 4, 7 people 6, 10 or more 8, with straight lines in between. The value shown is the average of both; in the range each run takes one of the two.',
+        'Where the public history does not show who merged, a sample is read from the single changes. The entry then says so and how large the sample is.',
         'Further programs count only in A3, who pays the people only in B1.',
       ],
       why: 'Code that few can change is a short path to changing the network, even though node operators still have to install it. Heads alone would hide that one person does nearly everything.',
-      open: 'Pressing the merge button is not the same as deciding: review happens before it and is not counted. Who has the right to merge but did not use it in those twelve months is not counted either.',
+      open: 'A sample shows at least how many people merge, not all of them. Pressing the merge button is not the same as deciding: review happens before it and is not counted. Who has the right to merge but did not use it in those twelve months is not counted either.',
     },
     B3: {
       asks: 'Who owns the name and the main website of the network?',
@@ -134,7 +135,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       counted: [
         'Percent of the supply at the start that went to team, investors or foundation. Coins from a public sale open to everyone do not count (Ethereum 2014). A network that copied an existing ledger inherits its start (Ethereum Classic from Ethereum); anything added for a team comes on top.',
         'Only what was done counts. Announcements do not count.',
-        'What founders or the founding company demonstrably mined themselves at the start goes into the range as a head start. It is read the same way in C1 and C2 within one run.',
+        'What founders or the founding company demonstrably mined themselves at the start goes into the range as a head start. Where how much that was is documented only in bounds (Bitcoin, and Bitcoin Cash, which inherited its balances), half of the runs count it in C1 with the same number as in C2, the other half count 0.',
       ],
       why: 'Coins handed out before anyone could take part give a head start in money and influence. What was done counts, not what was said.',
       open: 'Who mined the first blocks is often not known with certainty.',
@@ -215,7 +216,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'Wie viele Hebel über das Netz hält eine einzelne Organisation oder geschlossene Gruppe?',
       counted: [
         'Drei Hebel: Sie bezahlt die Leute, die im meistbenutzten Programm Code übernehmen; sie führt den Fahrplan oder den Entscheidungsweg; sie hält die Kasse des Projekts.',
-        'Start bei 10. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (zum Beispiel bezahlt sie mindestens ein Drittel dieser Leute, oder führt den Fahrplan, aber nicht den Entscheidungsweg) oder nur teilweise belegt ist.',
+        'Start bei 10. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (zum Beispiel bezahlt sie mindestens ein Drittel dieser Leute, oder führt den Fahrplan, aber nicht den Entscheidungsweg) oder nur teilweise belegt ist. Eine Kasse, die mehrere gemeinsam mit mehreren Schlüsseln halten, zählt nur zum Teil.',
         'Weiter als bis 4 geht die Zählung der Hebel nicht. Unter 4 geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
         'Marke und Webseite zählen nur in B3, wer Code übernimmt nur in B2.',
       ],
@@ -228,10 +229,11 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
         'Gezählt werden die Personen, die in zwölf Monaten Code in den Hauptzweig des meistbenutzten Programms übernommen haben, aus der öffentlichen Geschichte des Codes. Verwendet werden nur Zahlen, keine Namen.',
         'Zweimal gezählt. Nach Köpfen: die Zahl der Personen. Nach Anteilen: die wirksame Zahl, 1 geteilt durch die Summe der quadrierten Anteile. Macht eine Person fast alles, liegt sie nahe 1.',
         'Jede Zahl ergibt einen Wert: 1 Person 2, 3 Personen 4, 7 Personen 6, ab 10 sind es 8, dazwischen gerade Linien. Angezeigt wird das Mittel aus beiden; in der Spanne nimmt jeder Durchlauf eine der zwei.',
+        'Zeigt die öffentliche Geschichte nicht, wer übernommen hat, wird eine Stichprobe aus den einzelnen Änderungen gelesen. Der Eintrag sagt das dann und nennt die Größe der Stichprobe.',
         'Weitere Programme zählen nur in A3, wer die Personen bezahlt nur in B1.',
       ],
       why: 'Code, den nur wenige ändern können, ist ein kurzer Weg, das Netz zu ändern, auch wenn die Node-Betreiber ihn noch installieren müssen. Köpfe allein verdecken, dass eine Person fast alles macht.',
-      open: 'Den Knopf zum Übernehmen zu drücken ist nicht dasselbe wie zu entscheiden: Die Prüfung davor wird nicht gezählt. Wer das Recht hat, es in den zwölf Monaten aber nicht nutzte, zählt auch nicht.',
+      open: 'Eine Stichprobe zeigt, wie viele mindestens übernehmen, nicht alle. Den Knopf zum Übernehmen zu drücken ist nicht dasselbe wie zu entscheiden: Die Prüfung davor wird nicht gezählt. Wer das Recht hat, es in den zwölf Monaten aber nicht nutzte, zählt auch nicht.',
     },
     B3: {
       asks: 'Wem gehören Name und wichtigste Webseite des Netzes?',
@@ -282,7 +284,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       counted: [
         'Prozent der Menge beim Start, die an Team, Geldgeber oder Stiftung gingen. Coins aus einem öffentlichen Verkauf, an dem alle teilnehmen konnten, zählen nicht (Ethereum 2014). Ein Netz, das ein bestehendes Kontobuch übernahm, erbt dessen Start (Ethereum Classic von Ethereum); was für ein Team dazukam, zählt zusätzlich.',
         'Es zählt nur, was getan wurde. Ankündigungen zählen nicht.',
-        'Was Gründer oder Gründungsfirma am Anfang nachweislich selbst geschürft haben, geht als Vorsprung in die Spanne ein. Innerhalb eines Durchlaufs wird das in C1 und C2 gleich gelesen.',
+        'Was Gründer oder Gründungsfirma am Anfang nachweislich selbst geschürft haben, geht als Vorsprung in die Spanne ein. Ist nur in Grenzen belegt, wie viel das war (Bitcoin, und Bitcoin Cash, das dessen Guthaben erbte), zählt die Hälfte der Durchläufe es in C1 mit derselben Zahl wie in C2, die andere Hälfte 0.',
       ],
       why: 'Coins, die vergeben werden, bevor alle mitmachen können, sind ein Vorsprung an Geld und Einfluss. Es zählt, was getan wurde, nicht, was gesagt wurde.',
       open: 'Wer die ersten Blöcke geschürft hat, ist oft nicht sicher bekannt.',
