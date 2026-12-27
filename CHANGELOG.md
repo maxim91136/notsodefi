@@ -10,6 +10,7 @@ All notable changes to the NotSoDeFi.com Framework.
 - Networks: the count of Bitcoin nodes jumped between 25 and 27 October 2026, probably because of a change at the source (bitnodes.io, run by a new operator since 2026); the cause is not proven. Trends, monthly reports, events and provider pages no longer compare Bitcoin node and hosting numbers across that break, and say so. No rule or score changes.
 - Bitcoin B2: one of the six people who could merge code into Bitcoin Core stepped down in February 2026; the text still said six. The score is unchanged.
 - Kaspa C1 and C2: the 3% mined by DAGlabs is now given as “at most 3% of the maximum supply” with its source, the Kaspa wiki, which was missing. The statement that DAGlabs had more computing power than others is removed because the sources do not show it. The founder's post on the launch is from December 2020, not December 2021. The scores are unchanged.
+- Kaspa C2: the reason now names the original basis of the 25% again: about $8 million of investor money and an assumed advantage of early insiders. It stays an assessment; value and range are unchanged.
 
 ### Added
 - Methodology: “Every measurement is a judgement. NotSoDeFi puts its judgement in the open.”

@@ -146,10 +146,11 @@ export const kaspaEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'No share was reserved for insiders. According to the Kaspa wiki, the coins mined by DAGlabs, at most 3% of the maximum supply, went to investors, former staff and advisers; this is not independently verified. What early insiders hold today is not known. Rated with caution because the founding company had announced a head start in mining.',
-      de: 'Für Insider wurde kein Anteil reserviert. Laut Kaspa-Wiki gingen die von DAGlabs geschürften Coins, höchstens 3 % der maximalen Menge, an Investoren, frühere Mitarbeiter und Berater; unabhängig geprüft ist das nicht. Was frühe Beteiligte heute halten, ist nicht bekannt. Vorsichtig bewertet, weil die Gründungsfirma einen Vorsprung beim Mining angekündigt hatte.',
+      en: 'Assessment, not measured. No share was reserved for insiders. The founding company DAGlabs raised about $8 million, mainly from Polychain Capital; the rating assumes that early miners with investor money and other insiders had an advantage. According to the Kaspa wiki, DAGlabs itself mined at most 3% of the maximum supply, which went to investors, former staff and advisers; this is not independently verified and does not cover the holdings of all early insiders. What they hold today is not known.',
+      de: 'Einschätzung, nicht gemessen. Für Insider wurde kein Anteil reserviert. Die Gründungsfirma DAGlabs sammelte rund 8 Mio. $ ein, vor allem von Polychain Capital; die Bewertung nimmt an, dass frühe Miner mit Investorengeld und andere Insider dadurch einen Vorteil hatten. DAGlabs selbst schürfte laut Kaspa-Wiki höchstens 3 % der maximalen Menge, die an Investoren, frühere Mitarbeiter und Berater ging; das ist nicht unabhängig geprüft und umfasst nicht die Bestände aller frühen Insider. Was sie heute halten, ist nicht bekannt.',
     },
     sources: [
+      { label: 'Blockworks, Kaspa filing', url: 'https://blockworks.com/token-transparency/filing/kaspa' },
       { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },
       { label: 'Kaspa wiki, prehistory', url: 'https://wiki.kaspa.org/en/prehistory' },
       { label: 'Yonatan Sompolinsky on the launch, Dec 2020', url: 'https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b' },
