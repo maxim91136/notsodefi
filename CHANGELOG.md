@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- Start page: one sentence next to the scale argument, on whom the score is for. No rule or score changes.
+
 ### Model 1.2 (rules of 27 December 2026)
 - “N/A” is split into “does not apply” (only with a source) and “unknown”. Neither is counted: what is unknown brings no points and costs none. Every project page says how many of the criteria that apply are known. Where only bounds are documented, all of them go into the range and the single score is the average of their points.
 - A1 and A2 always use the same reading of the shares in a run. B1 (three levers), B2 (people who took code into the most used program within twelve months, by heads and by effective number) and B3 (trademark and main website) are counted by fixed rules. C1 and C2 count only what was demonstrably done, the founders’ own mining included.

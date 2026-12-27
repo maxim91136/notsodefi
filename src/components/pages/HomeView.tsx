@@ -49,6 +49,12 @@ export function HomeView({ lang }: { lang: Lang }) {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-3 sm:pt-5">
         <aside className="border-l-[3px] border-[#e8b85a] bg-[#e8b85a]/[0.07] px-4 py-3 sm:px-6 sm:py-4" aria-label={t('Why a score', 'Warum ein Score')}>
           <p className="font-display text-[25px] sm:text-[34px] leading-tight text-[#ffe2a0]">{t('How decentralized? No answer without a scale.', 'Wie dezentral? Ohne Skala keine Antwort.')}</p>
+          <p className="!max-w-none mt-2 text-[17px] sm:text-[20px] font-semibold leading-snug text-white">
+            {t(
+              'Research measures for researchers. NotSoDeFi translates it for everyone who has money in crypto or is thinking of putting it in.',
+              'Forschung misst für Forscher. NotSoDeFi übersetzt es für alle, die Geld in Krypto haben oder hineinstecken wollen.',
+            )}
+          </p>
           <p className="!max-w-none mt-1.5 text-[14px] sm:text-[16px] leading-snug text-[#e1d2b3]">
             {t(
               'As with temperature: without a scale there is only “warmer” or “colder”. That is already a judgement, just a rough one. A scale makes it precise and open to checking.',
