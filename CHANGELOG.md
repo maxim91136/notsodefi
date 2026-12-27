@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- Objections page: headings worded the way a critic would say them; three objections added (overlapping ranges, the choice of the eight networks, three versions in two days); gaps named more fully. Existing links unchanged; no rule or score changes.
+
 ### Fixed
 - Wording on the start page and the objections page: a scale makes a judgement “more precise”, not “precise”. No rule or score changes.
 
