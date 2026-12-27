@@ -1,7 +1,7 @@
 // A break in the Bitcoin node series: on 25 to 27 October 2026 the counts from
 // bitnodes.io jumped from one day to the next (nodes with a visible host 8,698 on
 // 24 October, 4,288 on 27 October, about 6,000 since). Two large hosts almost
-// vanished from the list at once while access providers stayed the same, and Tor
+// vanished from the list at once while access providers fell only by about a tenth, and Tor
 // did not move. That points to a change at the source; the cause is not proven.
 // Bitcoin hosting numbers before and after are therefore never compared.
 
