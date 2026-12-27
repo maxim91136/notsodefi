@@ -77,7 +77,8 @@ test('prompt starts with the search and ends the escape hatch', () => {
 test('for a listed network the prompt links the rating but gives no number', () => {
   const url = 'https://notsodefi.com/projects/bitcoin';
   for (const lang of ['de', 'en']) {
-    assert.ok(scorePrompt(lang, 'Bitcoin (BTC)', url).includes(url));
+    const quoted = scorePrompt(lang, 'Bitcoin (BTC)', url).match(/: (https:\/\/[^\s“"]+)[“"]$/m);
+    assert.equal(quoted?.[1], url);
     assert.ok(!scorePrompt(lang, 'Another coin').includes('/projects/'));
   }
 });
