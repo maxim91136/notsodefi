@@ -64,12 +64,12 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   B1: {
     name: 'Zugriff durch Unternehmen oder Stiftung',
     description:
-      'Wie viele Hebel hat eine Organisation oder geschlossene Gruppe in der Hand? (1) Sie bezahlt die Leute, die Code in das meistbenutzte Programm übernehmen. (2) Sie führt den Fahrplan oder den Entscheidungsweg. (3) Sie hält die Kasse des Projekts. Start bei 10, minus 2 je Hebel, minus 1, wenn er nur teilweise (mindestens ein Drittel, oder Fahrplan ohne Entscheidungsweg) oder nur teilweise belegt in einer Hand liegt.',
+      'Wie viele Hebel hat eine Organisation oder geschlossene Gruppe in der Hand? (1) Sie bezahlt die Leute, die Code in das meistbenutzte Programm übernehmen. (2) Sie führt den Fahrplan oder den Entscheidungsweg. (3) Sie hält die Kasse des Projekts. Start bei 10, minus 2 je Hebel, minus 1, wenn er nur teilweise (mindestens ein Drittel, oder Fahrplan ohne Entscheidungsweg) oder nur teilweise belegt in einer Hand liegt. Unter 4 nur, wenn eine Organisation die Regeln nachweislich allein ändern oder durchsetzen kann.',
     labels: [
       'Kein Hebel oder einer nur teilweise',
       'Ein oder zwei Hebel in einer Hand',
       'Fast alle oder alle drei Hebel in einer Hand',
-      'Unterhalb der Hebelzählung',
+      'Eine Organisation kann die Regeln allein ändern',
     ],
   },
   B2: {
@@ -85,11 +85,11 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   B3: {
     name: 'Kontrolle über Marke und Frontend',
     description:
-      'Wem gehören Name und Hauptseite? Start bei 9, minus 2, wenn eine Organisation die Marke eingetragen hat und für das Netz beansprucht, minus 1, wenn eine Organisation, eine geschlossene Gruppe oder ein unbekannter Betreiber die Hauptseite betreibt.',
+      'Wem gehören Name und Hauptseite? Start bei 9, minus 2, wenn eine Organisation die Marke eingetragen hat und für das Netz beansprucht, minus 1, wenn eine Organisation, eine geschlossene Gruppe oder ein unbekannter Betreiber die Hauptseite betreibt. Unter 6 nur, wenn Name und alle wesentlichen Zugänge einer Organisation gehören.',
     labels: [
       'Name nicht für eine Organisation eingetragen',
-      'Eine Organisation hält die Marke',
-      'Unterhalb der Zählung von Name und Hauptseite',
+      'Eine Organisation hält die Marke oder mehr',
+      'Name und alle Zugänge gehören einer Organisation',
     ],
   },
   B4: {

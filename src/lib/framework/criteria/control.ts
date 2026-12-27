@@ -12,13 +12,13 @@ export const controlCriteria: Criterion[] = [
     id: 'B1',
     name: 'Corporate/Foundation Capture',
     description:
-      'How many levers does one organisation or closed group hold? (1) It pays the people who merge code into the most used program. (2) It leads the roadmap or the decision process. (3) It holds the treasury of the project. Start at 10, minus 2 for each lever, minus 1 if it is held only in part (at least a third, or the roadmap without the decision process) or only partly documented.',
+      'How many levers does one organisation or closed group hold? (1) It pays the people who merge code into the most used program. (2) It leads the roadmap or the decision process. (3) It holds the treasury of the project. Start at 10, minus 2 for each lever, minus 1 if it is held only in part (at least a third, or the roadmap without the decision process) or only partly documented. Below 4 only if one organisation can demonstrably change or enforce the rules alone.',
     category: 'control',
     mappings: [
       { min: 9, max: 10, score: [9, 10], label: 'No lever, or one only in part' },
       { min: 6, max: 9, score: [6, 8], label: 'One or two levers in one hand' },
       { min: 2, max: 6, score: [2, 5], label: 'Nearly all or all three levers in one hand' },
-      { min: 0, max: 2, score: [0, 2], label: 'Below the count of levers' },
+      { min: 0, max: 2, score: [0, 2], label: 'One organisation can change the rules alone' },
     ],
     sources: [
       'https://fintechmagazine.com/articles/top-10-layer-1-blockchain-networks',
@@ -42,12 +42,12 @@ export const controlCriteria: Criterion[] = [
     id: 'B3',
     name: 'Brand & Frontend Control',
     description:
-      'Who owns the name and the main website? Start at 9, minus 2 if an organisation has registered the trademark and claims it for the network, minus 1 if one organisation, closed group or unknown operator runs the main website.',
+      'Who owns the name and the main website? Start at 9, minus 2 if an organisation has registered the trademark and claims it for the network, minus 1 if one organisation, closed group or unknown operator runs the main website. Below 6 only if the name and all essential ways of access belong to one organisation.',
     category: 'control',
     mappings: [
       { min: 8, max: 10, score: [8, 10], label: 'Name not registered to one organisation' },
-      { min: 3, max: 8, score: [3, 7], label: 'One organisation holds the trademark' },
-      { min: 0, max: 3, score: [1, 3], label: 'Below the count of name and website' },
+      { min: 3, max: 8, score: [3, 7], label: 'One organisation holds the trademark or more' },
+      { min: 0, max: 3, score: [1, 3], label: 'Name and all access belong to one organisation' },
     ],
     sources: [
       'https://cryptonews.net/news/defi/32174155/',
