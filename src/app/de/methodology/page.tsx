@@ -253,8 +253,13 @@ export default function MethodologyPageDe() {
       <Collapse title={"Modellversionen"}>
         <div className="space-y-4 text-white/80">
           <p>
+            <strong>Version 1.1, Regeln vom 27. Dezember 2026.</strong> Zwei strittige Zählweisen gehen in die Spanne ein
+            (unbekannte Anbieter; bei Proof of Stake die Schwelle von einem Drittel), und B6 zählt Regeländerungen per
+            Abstimmung wie Hard Forks. Bei den acht Netzen hat sich kein gezeigter Wert geändert. Einzelheiten oben.
+          </p>
+          <p>
             <strong>Version 1.0, eingefroren am 26. Dezember 2026.</strong> Eine Spanne je Netz statt einer Zahl; B5 und B6
-            werden aus datierten Ereignissen gerechnet. Funde werden gesammelt und kommen als Version 1.1 mit Datum und Begründung.
+            werden aus datierten Ereignissen gerechnet.
           </p>
           <ModelV3 lang="de" />
           <p>
@@ -316,7 +321,7 @@ export default function MethodologyPageDe() {
                 <li><strong>B3</strong> – Kontrolle über Marke und Frontend – Domain-Eigentum, offizielle Apps, Alternativen</li>
                 <li><strong>B4</strong> – Treasury- und Upgrade-Schlüssel – Zusammensetzung der Multisig, Unabhängigkeit der Unterzeichner</li>
                 <li><strong>B5</strong> – Eingriffe in Guthaben und Kette – Wurde bewusst eingegriffen, und kann eine Stelle allein anhalten?</li>
-                <li><strong>B6</strong> – Erzwungene Umstiege – Eingriffe seit dem Start und geplante Hard Forks je fünf Jahre</li>
+                <li><strong>B6</strong> – Erzwungene Umstiege – Eingriffe seit dem Start und geplante Regeländerungen (Hard Fork oder Abstimmung) je fünf Jahre</li>
               </ul>
             </div>
 

@@ -256,8 +256,13 @@ export default function MethodologyPage() {
       <Collapse title={"Model versions"}>
         <div className="space-y-4 text-white/80">
           <p>
+            <strong>Version 1.1, rules of 27 December 2026.</strong> Two counting disputes go into the range (unknown providers;
+            at proof of stake the one-third threshold), and B6 counts rule changes by vote like hard forks. No value shown
+            for one of the eight networks changed. Details above.
+          </p>
+          <p>
             <strong>Version 1.0, frozen on 26 December 2026.</strong> A range per network instead of a single number; B5 and B6
-            are calculated from dated events. Findings are collected and will come as version 1.1 with a date and a reason.
+            are calculated from dated events. 
           </p>
           <ModelV3 lang="en" />
           <p>
@@ -319,7 +324,7 @@ export default function MethodologyPage() {
                 <li><strong>B3</strong> – Brand &amp; frontend control – Domain ownership, official apps, alternatives</li>
                 <li><strong>B4</strong> – Treasury/upgrade keys – Multisig composition, signer independence</li>
                 <li><strong>B5</strong> – Interventions in balances and chain – Were there deliberate ones, and can one party halt alone?</li>
-                <li><strong>B6</strong> – Forced upgrades – Interventions since launch and planned hard forks per five years</li>
+                <li><strong>B6</strong> – Forced upgrades – Interventions since launch and planned rule changes (hard fork or vote) per five years</li>
               </ul>
             </div>
 

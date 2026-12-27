@@ -68,8 +68,8 @@ test('prompt starts with the search and ends the escape hatch', () => {
   assert.match(de, /^Suche jetzt im Web nach aktuellen Daten zu Testcoin/);
   assert.match(en, /^Search the web now for current data on Testcoin/);
   assert.match(en, /- Testcoin Nakamoto coefficient\n/);
-  assert.match(de, /Modell 1\.0 regelt diesen Fall nicht/);
-  assert.match(en, /model 1\.0 does not cover this case/);
+  assert.match(de, /A1 bis A5 die Chain darunter/);
+  assert.match(en, /A1 to A5 describe the chain underneath/);
   assert.match(de, /überhaupt nicht im Web suchen kannst.*gib keine Werte an\.$/);
   assert.match(en, /cannot search the web at all.*give no values\.$/);
 });

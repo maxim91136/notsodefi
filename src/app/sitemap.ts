@@ -20,6 +20,7 @@ const STATIC: [string, Freq, number][] = [
   ['/networks/embed', 'monthly', 0.4],
   ['/networks/share', 'daily', 0.4],
   ['/methodology', 'monthly', 0.8],
+  ['/keys', 'monthly', 0.8],
   ['/calculator', 'monthly', 0.7],
   ['/finder', 'monthly', 0.7],
   ['/history', 'daily', 0.7],

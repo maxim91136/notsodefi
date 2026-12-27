@@ -29,24 +29,26 @@ export interface Intervention {
   de: string;
   source: EvidenceSource;
   more?: EvidenceSource[];
+  /** Who decided, where documented. Shown, not scored. */
+  by?: { en: string; de: string };
 }
 
 const src = (label: string, url: string): EvidenceSource => ({ label, url });
 
 export const B5_EVENTS: Record<string, Intervention[]> = {
   bitcoin: [
-    { date: '2010-08-15', cls: 6, en: 'a block that had created 184 billion coins was discarded', de: 'ein Block, der 184 Milliarden Coins erzeugt hatte, wurde verworfen', source: src('BitMEX Research, consensus forks', 'https://www.bitmex.com/blog/bitcoins-consensus-forks') },
-    { date: '2013-03-12', cls: 3, en: 'after an unplanned split, mining pools gave up one chain, including one large double spend', de: 'nach einer ungeplanten Spaltung gaben Mining-Pools eine Kette auf, samt einer großen Doppelzahlung', source: src('BIP 50', 'https://bips.dev/50/') },
+    { date: '2010-08-15', cls: 6, en: 'a block that had created 184 billion coins was discarded', de: 'ein Block, der 184 Milliarden Coins erzeugt hatte, wurde verworfen', by: { en: 'a new client version, taken up by miners', de: 'eine neue Programmversion, von Minern übernommen' }, source: src('BitMEX Research, consensus forks', 'https://www.bitmex.com/blog/bitcoins-consensus-forks') },
+    { date: '2013-03-12', cls: 3, en: 'after an unplanned split, mining pools gave up one chain, including one large double spend', de: 'nach einer ungeplanten Spaltung gaben Mining-Pools eine Kette auf, samt einer großen Doppelzahlung', by: { en: 'mining pools', de: 'Mining-Pools' }, source: src('BIP 50', 'https://bips.dev/50/') },
   ],
   ethereum: [
-    { date: '2016-07-20', cls: 6, en: 'the DAO hard fork moved funds that were valid under the code', de: 'der DAO-Hard-Fork verschob Guthaben, die nach dem Code gültig waren', source: src('ethereum.org, history', 'https://ethereum.org/history') },
+    { date: '2016-07-20', cls: 6, en: 'the DAO hard fork moved funds that were valid under the code', de: 'der DAO-Hard-Fork verschob Guthaben, die nach dem Code gültig waren', by: { en: 'a vote by ether holders, then node operators and miners', de: 'eine Abstimmung der Ether-Halter, dann Node-Betreiber und Miner' }, source: src('ethereum.org, history', 'https://ethereum.org/history') },
   ],
   litecoin: [
-    { date: '2026-03-01', cls: 6, en: 'after a flaw had been used to create about 85,000 coins, developers and mining pools froze the attacker’s coins', de: 'nachdem durch einen Fehler rund 85.000 Coins erzeugt worden waren, sperrten Entwickler und Mining-Pools die Coins des Angreifers', source: src('litecoin.com, incident report', 'https://litecoin.com/news/litecoin-mweb-security-incident-postmortem') },
+    { date: '2026-03-01', cls: 6, en: 'after a flaw had been used to create about 85,000 coins, developers and mining pools froze the attacker’s coins', de: 'nachdem durch einen Fehler rund 85.000 Coins erzeugt worden waren, sperrten Entwickler und Mining-Pools die Coins des Angreifers', by: { en: 'developers and mining pools', de: 'Entwickler und Mining-Pools' }, source: src('litecoin.com, incident report', 'https://litecoin.com/news/litecoin-mweb-security-incident-postmortem') },
   ],
   dogecoin: [],
   bitcoincash: [
-    { date: '2019-05-15', cls: 3, en: 'two mining pools rewrote blocks and reversed payments', de: 'zwei Mining-Pools schrieben Blöcke neu und machten Zahlungen rückgängig', source: src('CoinDesk, miners undo transactions', 'https://www.coindesk.com/bitcoin-cash-miners-undo-attackers-transactions-with-51-attack/') },
+    { date: '2019-05-15', cls: 3, en: 'two mining pools rewrote blocks and reversed payments', de: 'zwei Mining-Pools schrieben Blöcke neu und machten Zahlungen rückgängig', by: { en: 'two mining pools', de: 'zwei Mining-Pools' }, source: src('CoinDesk, miners undo transactions', 'https://www.coindesk.com/bitcoin-cash-miners-undo-attackers-transactions-with-51-attack/') },
   ],
   monero: [
     { date: '2014-09-04', cls: 6, en: 'after an attack on the network, one side of the split chain was discarded (a borderline case)', de: 'nach einem Angriff auf das Netz wurde eine Seite der gespaltenen Kette verworfen (Grenzfall)', source: src('Monero Research Lab, MRL-0002', 'https://beta.getmonero.org/resources/research-lab/pubs/MRL-0002.pdf') },
