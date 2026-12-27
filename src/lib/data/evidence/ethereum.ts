@@ -8,8 +8,8 @@ export const ethereumEvidence: ProjectEvidence = {
     kind: 'measured',
     asOf: '2026-11-06',
     why: {
-      en: 'Staking operators that together hold more than half of the attributed stake: Lido 21.8%, Binance 7.4%, ether.fi 4.0%. For 39.1% of the stake no operator is known; these shares are left out. Lido itself spreads its stake over many operators.',
-      de: 'Staking-Anbieter, die zusammen mehr als die Hälfte des zugeordneten Stakes halten: Lido 21,8 %, Binance 7,4 %, ether.fi 4,0 %. Bei 39,1 % des Stakes ist kein Anbieter bekannt, dieser Teil bleibt außen vor. Lido selbst verteilt seinen Stake auf viele Betreiber.',
+      en: 'Staking operators that together hold more than half of the attributed stake: Lido 21.8%, Binance 7.4%, ether.fi 4.0% (shares of the whole stake; of the attributed part together 55%). For 39.1% of the stake no operator is known; these shares are left out. Lido itself spreads its stake over many operators.',
+      de: 'Staking-Anbieter, die zusammen mehr als die Hälfte des zugeordneten Stakes halten: Lido 21,8 %, Binance 7,4 %, ether.fi 4,0 % (Anteile am gesamten Stake; am zugeordneten Teil zusammen 55 %). Bei 39,1 % des Stakes ist kein Anbieter bekannt, dieser Teil bleibt außen vor. Lido selbst verteilt seinen Stake auf viele Betreiber.',
     },
     secondHand: {
       en: 'The assignment of stake to operators comes from the analyst hildobby on Dune. The share of Lido matches a direct reading of the blockchain (21.7%).',

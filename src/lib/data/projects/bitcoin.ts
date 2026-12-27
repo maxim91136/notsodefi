@@ -21,7 +21,7 @@ export const bitcoin: Project = {
   ...projectFields('bitcoin'),
   notes: [
     'Under the criteria of the model, Bitcoin is currently clearly ahead of all other listed networks.',
-    'Node count shows only publicly reachable nodes (current daily value in the history above). Actual total estimated 50–100k (non-listening, Tor, NAT).',
+    'Node count shows only publicly reachable nodes (current daily value in the history above). The real number is higher: nodes that accept no incoming connections are not counted.',
     'Pool concentration ≠ miner concentration. Miners can switch pools instantly.',
   ],
 };

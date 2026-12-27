@@ -56,6 +56,8 @@ Three scores, fourteen criteria. Projects with admin kill switches (B5=0) are ca
 
 **[Read the full methodology →](https://notsodefi.com/methodology)**
 
+Model 1.0 (frozen since 26 December 2026) states a range for each network. All inputs, sources and settings are in [scores.json](https://notsodefi.com/scores.json); [recompute.mjs](public/recompute.mjs) rebuilds every range with `node public/recompute.mjs`.
+
 | Score | Weight | What it measures |
 |-------|--------|------------------|
 | **Chain Score** | 40% | Technical/economic decentralization (Nakamoto Coefficient, validator concentration, client independence, node geography, full node count) |
