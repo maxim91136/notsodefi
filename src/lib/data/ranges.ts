@@ -4,7 +4,7 @@ import { projects } from './projects';
 import { b5Value } from './evidence/events';
 import { readingsOf } from './evidence/readings';
 import { rate, simulate, rangeOfRuns, WINDOW_START, type Lead, type Range, type RangeInput, type Rated, type Reading } from '@/lib/framework/range';
-import type { Project, RawValue } from '@/lib/framework';
+import { isBounds, type Project, type RawValue } from '@/lib/framework';
 import { mid } from '@/lib/range-format';
 
 export type { Lead, Range, Rated };
@@ -34,6 +34,15 @@ export function byRange(): (Project & { range: Rated })[] {
 /** Ranges under a visitor's own category weights (finder). Fewer runs, so that the sliders stay quick. */
 export function rangesForWeights(weights: { chain: number; control: number; fairness: number }, runs = 4000): Record<string, Range> {
   return Object.fromEntries(projects.map((p) => [p.id, rangeOfRuns(simulate(inputOf(p), runs, weights))]));
+}
+
+/** Second readings of a network for display: one list per group that is drawn together, bounds included. */
+export function secondReadings(p: Project): { id: string; values: readonly number[] }[][] {
+  const { values, readings = [] } = inputOf(p);
+  const groups = readings.map((sets) => Object.keys(sets[0]).map((id) => ({ id, values: sets.map((set) => set[id]) })));
+  const grouped = new Set(groups.flat().map((g) => g.id));
+  const bounds = Object.entries(values).flatMap(([id, v]) => (isBounds(v) && !grouped.has(id) ? [[{ id, values: v }]] : []));
+  return [...groups, ...bounds];
 }
 
 /** Readings without the criteria that no longer have the value they belong to. */
