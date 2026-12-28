@@ -75,12 +75,12 @@ export const dogecoinEvidence: ProjectEvidence = {
     ],
   },
   B1: {
-    value: 8,
+    value: 7,
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'The foundation publishes the roadmap and takes part in the developer fund (three of five signatures), without controlling it alone: two levers in part.',
-      de: 'Die Stiftung veröffentlicht den Fahrplan und ist an der Entwicklerkasse beteiligt (drei von fünf Unterschriften nötig), führt sie aber nicht allein: zwei Hebel zum Teil.',
+      en: 'The foundation publishes a roadmap but cannot enforce it. It takes part in the developer fund (5 million DOGE, set up on 31 December 2022): three of five signatures are needed, and in 2022 two of the five were held by board members of the foundation. Whether this is still so today is not documented. Two levers in part.',
+      de: 'Die Stiftung veröffentlicht einen Fahrplan, kann ihn aber nicht durchsetzen. An der Entwicklerkasse (5 Mio. DOGE, eingerichtet am 31. Dezember 2022) ist sie beteiligt: Drei von fünf Unterschriften sind nötig, zwei der fünf lagen 2022 bei Vorständen der Stiftung. Ob das heute noch so ist, ist nicht belegt. Zwei Hebel zum Teil.',
     },
     sources: [
       { label: 'Dogecoin Foundation, developer fund, Dec 2022', url: 'https://foundation.dogecoin.com/announcements/2022-12-31-corefund/' },

@@ -7,34 +7,34 @@ export const moneroEvidence: ProjectEvidence = {
   A1: {
     value: 2,
     kind: 'measured',
-    asOf: '2026-12-22',
+    asOf: '2026-12-27',
     why: {
-      en: 'Two mining pools hold more than half of the attributed hashrate: SupportXMR 30.0%, Nanopool 19.8% (shares of the whole network; of the attributed part together about 75%). Other or solo miners (18.2%) and P2Pool, a pool without an operator, count as unattributed, about a third of the network together. Measured against the whole network it takes three pools.',
-      de: 'Zwei Mining-Pools halten mehr als die Hälfte der zugeordneten Rechenleistung: SupportXMR 30,0 %, Nanopool 19,8 % (Anteile am ganzen Netz; am zugeordneten Teil zusammen rund 75 %). Andere und einzelne Miner (18,2 %) und P2Pool, ein Pool ohne Betreiber, gelten als nicht zugeordnet, zusammen rund ein Drittel des Netzes. Gemessen am ganzen Netz braucht es drei Pools.',
+      en: 'Two mining pools hold more than half of the attributed hashrate. Shares of the whole network: SupportXMR 26.3%, Nanopool 21.6%, HashVault 9.2%, C3Pool 6.6%, MoneroOcean 4.0%, HeroMiners 0.5%; P2Pool, a pool without an operator, 8.1%; other and solo miners 23.9%. Pools with an operator hold 68.0% together; of that part SupportXMR and Nanopool have 70%. Measured against the whole network it takes three pools (57%).',
+      de: 'Zwei Mining-Pools halten mehr als die Hälfte der zugeordneten Rechenleistung. Anteile am ganzen Netz: SupportXMR 26,3 %, Nanopool 21,6 %, HashVault 9,2 %, C3Pool 6,6 %, MoneroOcean 4,0 %, HeroMiners 0,5 %; P2Pool, ein Pool ohne Betreiber, 8,1 %; andere und einzelne Miner 23,9 %. Pools mit Betreiber halten zusammen 68,0 %; an diesem Teil haben SupportXMR und Nanopool 70 %. Gemessen am ganzen Netz braucht es drei Pools (57 %).',
     },
     secondHand: {
       en: 'The pools report these figures themselves. Monero blocks do not show who found them.',
       de: 'Die Pools melden diese Zahlen selbst. An den Blöcken ist bei Monero nicht zu sehen, wer sie gefunden hat.',
     },
     sources: [
-      { label: 'XMR List, mining pools', url: 'https://xmrlist.com/tools/mining-pools' },
+      { label: 'XMR List, mining pools (read Dec 27, 2026)', url: 'https://xmrlist.com/tools/mining-pools' },
       { label: 'P2Pool, no pool admin', url: 'https://github.com/SChernykh/p2pool' },
     ],
   },
   A2: {
-    value: 97,
+    value: 99,
     kind: 'measured',
-    asOf: '2026-12-22',
+    asOf: '2026-12-27',
     why: {
-      en: 'Share of the five largest pools in the attributed hashrate. Measured against the whole network it is 64%. P2Pool has no operator, so it is not a party and counts as unattributed.',
-      de: 'Anteil der fünf größten Pools an der zugeordneten Rechenleistung. Gemessen am ganzen Netz sind es 64 %. P2Pool hat keinen Betreiber, ist deshalb kein Beteiligter und gilt als nicht zugeordnet.',
+      en: 'Share of the five largest pools in the attributed hashrate (67.5 of 68.0 percentage points; all shares at A1). Measured against the whole network it is 68%. P2Pool has no operator, so it is not a party and counts as unattributed.',
+      de: 'Anteil der fünf größten Pools an der zugeordneten Rechenleistung (67,5 von 68,0 Prozentpunkten; alle Anteile bei A1). Gemessen am ganzen Netz sind es 68 %. P2Pool hat keinen Betreiber, ist deshalb kein Beteiligter und gilt als nicht zugeordnet.',
     },
     secondHand: {
       en: 'The pools report these figures themselves. Monero blocks do not show who found them.',
       de: 'Die Pools melden diese Zahlen selbst. An den Blöcken ist bei Monero nicht zu sehen, wer sie gefunden hat.',
     },
     sources: [
-      { label: 'XMR List, mining pools', url: 'https://xmrlist.com/tools/mining-pools' },
+      { label: 'XMR List, mining pools (read Dec 27, 2026)', url: 'https://xmrlist.com/tools/mining-pools' },
       { label: 'P2Pool, no pool admin', url: 'https://github.com/SChernykh/p2pool' },
     ],
   },
@@ -51,31 +51,31 @@ export const moneroEvidence: ProjectEvidence = {
     ],
   },
   A4: {
-    value: 53,
+    value: 54,
     kind: 'measured',
     asOf: '2026-02-24',
     why: {
-      en: 'Of the 2,972 reachable nodes outside the largest provider, 53% run at hosting companies. Another 13,482 nodes (82% of all) sit with one single provider; so many in one place count as one party and are left out here and in A5.',
-      de: 'Von den 2.972 erreichbaren Nodes außerhalb des größten Anbieters laufen 53 % bei Hosting-Firmen. Weitere 13.482 Nodes (82 % aller) stehen bei einem einzigen Anbieter; so viele an einem Ort gelten als ein Beteiligter und bleiben hier und in A5 außen vor.',
+      en: 'Of the 3,034 reachable nodes that count, 54% run at hosting companies. The measurement itself marks another 13,420 of the 16,454 reachable nodes as spy nodes, all at one provider; marked nodes count neither here nor in A5.',
+      de: 'Von den 3.034 erreichbaren Nodes, die zählen, laufen 54 % bei Hosting-Firmen. Die Messung selbst weist weitere 13.420 der 16.454 erreichbaren Nodes als Spionageknoten aus, alle bei einem Anbieter; gekennzeichnete Nodes zählen weder hier noch in A5.',
     },
     sources: [
       { label: 'ProbeLab, Monero network crawl, Feb 24, 2026', url: 'https://probelab.io/blog/peering-into-privacy-a-deep-dive-into-the-monero-network-topology/' },
     ],
   },
   A5: {
-    value: 2972,
+    value: 3034,
     kind: 'measured',
     asOf: '2026-02-24',
     why: {
-      en: 'Reachable nodes without the 13,482 at one single hosting company. So many nodes in one place are not independent of each other and would distort the count.',
-      de: 'Erreichbare Nodes ohne die 13.482 bei einer einzigen Hosting-Firma. So viele Nodes an einem Ort sind nicht unabhängig voneinander und würden die Zahl verzerren.',
+      en: 'Reachable nodes (16,454) without the 13,420 that the measurement itself marks as spy nodes. Such nodes do not make a network more independent.',
+      de: 'Erreichbare Nodes (16.454) ohne die 13.420, die die Messung selbst als Spionageknoten ausweist. Solche Nodes machen ein Netz nicht unabhängiger.',
     },
     sources: [
       { label: 'ProbeLab, Monero network crawl, Feb 24, 2026', url: 'https://probelab.io/blog/peering-into-privacy-a-deep-dive-into-the-monero-network-topology/' },
     ],
   },
   B1: {
-    value: 8,
+    value: 7,
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {

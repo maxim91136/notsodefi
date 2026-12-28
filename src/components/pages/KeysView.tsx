@@ -43,8 +43,8 @@ export function KeysView({ lang }: { lang: Lang }) {
       <ModelStatus lang={lang} className="mb-4" />
       <p className="mb-8 max-w-2xl text-white/70">
         {t(
-          'The central question of model 1.2, asked the same way for every rated network: who can stop it, change it or speak for it, and what does it cost to check or to take part? Nothing here is a new score.',
-          'Die zentrale Frage von Modell 1.2, für jedes bewertete Netz gleich gestellt: Wer kann es anhalten, ändern oder für es sprechen, und was kostet es, zu prüfen oder mitzubestimmen? Nichts hier ist eine neue Note.',
+          'The central question of the model, asked the same way for every rated network: who can stop it, change it or speak for it, and what does it cost to check or to take part? Nothing here is a new score.',
+          'Die zentrale Frage des Modells, für jedes bewertete Netz gleich gestellt: Wer kann es anhalten, ändern oder für es sprechen, und was kostet es, zu prüfen oder mitzubestimmen? Nichts hier ist eine neue Note.',
         )}
       </p>
 

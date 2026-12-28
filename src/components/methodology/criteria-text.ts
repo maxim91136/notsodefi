@@ -48,7 +48,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       counted: [
         'Percent of the reachable nodes with an IP address that sit in data centers. Nodes behind Tor hide their location and are left out.',
         'Nodes that the cited measurement itself marks as surveillance or fake do not count. The newest measurement counts; a second one with another value from the last two years goes into the range.',
-        'If more than half of all nodes sit with one single company, they count as one party and are left out here and in A5.',
+        'All other nodes count, also those at one very large hosting company. Leaving them out would raise the points the more a network depends on one company.',
         'Without a reliable measurement the criterion is unknown.',
       ],
       why: 'Nodes at few hosting companies can be switched off by their terms of use or by an order to the company.',
@@ -58,7 +58,8 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'How many full nodes check the chain themselves?',
       counted: [
         'Publicly reachable full nodes. Bitcoin, Litecoin, Dogecoin and Bitcoin Cash are measured daily.',
-        'Nodes marked as surveillance or fake and nodes set aside under A4 do not count.',
+        'Nodes marked as surveillance or fake do not count.',
+        'The nodes at the largest single hosting company count at most as many as all other nodes together. Where the largest hosting company is not known, nothing is cut. Today this changes no value of the eight networks.',
       ],
       why: 'Every full node checks the rules on its own. The more there are, the harder it is to push a change through or to filter payments unnoticed.',
       open: 'Nodes that accept no incoming connections are not seen, so the real number is higher. Sources count differently, and some figures are old or approximate; the date is on the project page.',
@@ -67,8 +68,9 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'How many levers over the network does one organisation or closed group hold?',
       counted: [
         'Three levers: it pays the people who merge code into the most used program; it leads the roadmap or the decision process; it holds the treasury of the project.',
-        'Start at 10. Minus 2 for each lever in one hand. Minus 1 if it is held only in part (for example it pays at least a third of these people, or leads the roadmap but not the decision process) or only partly documented. A treasury that several parties hold together with several keys counts only in part.',
-        'Counting levers goes no lower than 4. Below 4 only if one organisation can demonstrably change or enforce the rules of the network alone.',
+        'What counts is the strongest single organisation or closed group. Levers of separate groups are not added up unless a link between them is documented.',
+        'Start at 9, because people are always involved: someone pays, plans or keeps the money. Minus 2 for each lever in one hand. Minus 1 if it is held only in part (for example it pays at least a third of these people, or leads the roadmap but not the decision process) or only partly documented. A treasury that several parties hold together with several keys counts only in part.',
+        'Counting levers goes no lower than 3. Below 3 only if one organisation can demonstrably change or enforce the rules of the network alone.',
         'Trademark and website count only in B3, who merges code only in B2.',
       ],
       why: 'Whoever pays the developers, sets the plan or holds the money can change the direction, without holding a single key. A count of levers can be checked by others; an overall impression cannot.',
@@ -197,7 +199,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       counted: [
         'Prozent der erreichbaren Nodes mit IP-Adresse, die in Rechenzentren stehen. Nodes hinter Tor verbergen ihren Standort und fehlen.',
         'Nodes, die die zitierte Messung selbst als Überwachungs- oder Scheinknoten ausweist, zählen nicht. Es gilt die jüngste Messung; eine zweite mit anderem Wert aus den letzten zwei Jahren geht in die Spanne ein.',
-        'Steht mehr als die Hälfte aller Nodes bei einer einzigen Firma, gelten sie als ein Beteiligter und bleiben hier und in A5 außen vor.',
+        'Alle anderen Nodes zählen, auch die bei einer sehr großen Hosting-Firma. Blieben sie außen vor, gäbe es umso mehr Punkte, je stärker ein Netz an einer Firma hängt.',
         'Ohne verlässliche Messung ist das Kriterium unbekannt.',
       ],
       why: 'Nodes bei wenigen Hosting-Firmen lassen sich über deren Nutzungsbedingungen oder eine Anordnung an die Firma abschalten.',
@@ -207,7 +209,8 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'Wie viele Full Nodes prüfen die Kette selbst?',
       counted: [
         'Öffentlich erreichbare Full Nodes. Bitcoin, Litecoin, Dogecoin und Bitcoin Cash werden täglich gemessen.',
-        'Als Überwachungs- oder Scheinknoten ausgewiesene und bei A4 ausgenommene Nodes zählen nicht.',
+        'Als Überwachungs- oder Scheinknoten ausgewiesene Nodes zählen nicht.',
+        'Die Nodes bei der größten einzelnen Hosting-Firma zählen höchstens so viel wie alle übrigen Nodes zusammen. Ist die größte Hosting-Firma nicht bekannt, wird nichts gekürzt. Heute ändert das bei den acht Netzen keinen Wert.',
       ],
       why: 'Jeder Full Node prüft die Regeln selbst. Je mehr es sind, desto schwerer lässt sich eine Änderung durchdrücken oder eine Zahlung unbemerkt ausfiltern.',
       open: 'Nodes ohne eingehende Verbindungen sieht man nicht, die wahre Zahl liegt also höher. Die Quellen zählen verschieden, manche Zahlen sind alt oder nur ungefähr; der Stand steht auf der Projektseite.',
@@ -216,8 +219,9 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'Wie viele Hebel über das Netz hält eine einzelne Organisation oder geschlossene Gruppe?',
       counted: [
         'Drei Hebel: Sie bezahlt die Leute, die im meistbenutzten Programm Code übernehmen; sie führt den Fahrplan oder den Entscheidungsweg; sie hält die Kasse des Projekts.',
-        'Start bei 10. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (zum Beispiel bezahlt sie mindestens ein Drittel dieser Leute, oder führt den Fahrplan, aber nicht den Entscheidungsweg) oder nur teilweise belegt ist. Eine Kasse, die mehrere gemeinsam mit mehreren Schlüsseln halten, zählt nur zum Teil.',
-        'Weiter als bis 4 geht die Zählung der Hebel nicht. Unter 4 geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
+        'Es zählt die stärkste einzelne Organisation oder geschlossene Gruppe. Hebel getrennter Gruppen werden nicht zusammengezählt, solange keine Verbindung zwischen ihnen belegt ist.',
+        'Start bei 9, weil immer Menschen beteiligt sind: Jemand bezahlt, plant oder verwaltet das Geld. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (zum Beispiel bezahlt sie mindestens ein Drittel dieser Leute, oder führt den Fahrplan, aber nicht den Entscheidungsweg) oder nur teilweise belegt ist. Eine Kasse, die mehrere gemeinsam mit mehreren Schlüsseln halten, zählt nur zum Teil.',
+        'Weiter als bis 3 geht die Zählung der Hebel nicht. Unter 3 geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
         'Marke und Webseite zählen nur in B3, wer Code übernimmt nur in B2.',
       ],
       why: 'Wer die Entwickler bezahlt, den Plan vorgibt oder das Geld hält, kann die Richtung ändern, auch ohne einen einzigen Schlüssel. Eine Zählung von Hebeln können andere nachprüfen, einen Gesamteindruck nicht.',

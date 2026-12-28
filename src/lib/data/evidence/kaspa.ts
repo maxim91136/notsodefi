@@ -77,8 +77,8 @@ export const kaspaEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'The founding company DAGlabs was dissolved, and no company or foundation controls the network. Two levers are held in part: the Kaspa Ecosystem Foundation, announced in March 2024, has given grants to three core developers according to a co-founder (February 2026), and a community fund with four key holders (two must sign) pays for development.',
-      de: 'Die Gründungsfirma DAGlabs wurde aufgelöst, keine Firma oder Stiftung kontrolliert das Netz. Zwei Hebel liegen zum Teil in einer Hand: Die im März 2024 vorgestellte Kaspa Ecosystem Foundation gab laut einem Mitgründer (Februar 2026) Zuschüsse für drei Kernentwickler, und eine Community-Kasse mit vier Schlüsseln (zwei müssen unterschreiben) bezahlt Entwicklung.',
+      en: 'The founding company DAGlabs was dissolved, and no company or foundation controls the network. Two separate groups each hold one lever in part: the Kaspa Ecosystem Foundation, announced in March 2024, has given grants to three core developers according to a co-founder (February 2026), and a community fund with four key holders (two must sign) pays for development. No link between the two is documented, so only the stronger one counts: one lever in part.',
+      de: 'Die Gründungsfirma DAGlabs wurde aufgelöst, keine Firma oder Stiftung kontrolliert das Netz. Zwei getrennte Gruppen halten je einen Hebel zum Teil: Die im März 2024 vorgestellte Kaspa Ecosystem Foundation gab laut einem Mitgründer (Februar 2026) Zuschüsse für drei Kernentwickler, und eine Community-Kasse mit vier Schlüsseln (zwei müssen unterschreiben) bezahlt Entwicklung. Eine Verbindung zwischen beiden ist nicht belegt, deshalb zählt nur die stärkere: ein Hebel zum Teil.',
     },
     sources: [
       { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },

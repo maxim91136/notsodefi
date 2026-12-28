@@ -15,12 +15,22 @@ const headStart = (bounds: readonly number[]): Reading[] => bounds.flatMap((C2) 
 const SETS: Record<string, Reading[][]> = {
   bitcoin: [headStart([5.5, 3, 0])],
   // A1 and A2: half attributed (shown), half whole, third attributed, third whole
-  ethereum: [[{ A1: 3, A2: 66 }, { A1: 10, A2: 40 }, { A1: 1, A2: 66 }, { A1: 4, A2: 40 }], [{ A4: 64 }, { A4: 79 }], [{ C2: 10 }, { C2: 5 }, { C2: 20 }]],
-  monero: [[{ A1: 2, A2: 97 }, { A1: 3, A2: 64 }]],
+  ethereum: [[{ A1: 3, A2: 65 }, { A1: 11, A2: 38 }, { A1: 1, A2: 65 }, { A1: 4, A2: 38 }], [{ A4: 64 }, { A4: 79 }], [{ C2: 10 }, { C2: 5 }, { C2: 20 }]],
+  monero: [[{ A1: 2, A2: 99 }, { A1: 3, A2: 68 }]],
   dogecoin: [[{ A1: 2, A2: 96 }, { A1: 2, A2: 83 }]],
   bitcoincash: [[{ A1: 3, A2: 83 }, { A1: 4, A2: 59 }], headStart([5.5, 3, 0])],
   kaspa: [[{ A1: 2, A2: 91 }, { A1: 3, A2: 71 }], [{ C1: 0 }, { C1: 3 }]],
   etc: [[{ C2: 7.5 }, { C2: 3.75 }, { C2: 15 }]],
+};
+
+/**
+ * Shared early history (model 1.3): a network that split from another takes the reading of that history
+ * from the same draw. Bitcoin Cash shares Bitcoin's first years in full; Ethereum Classic has the same
+ * early allocation as Ethereum, which is three quarters as large a share of its own supply.
+ */
+export const ORIGIN: Record<string, { from: string; share: Record<string, number> }> = {
+  bitcoincash: { from: 'bitcoin', share: { C1: 1, C2: 1 } },
+  etc: { from: 'ethereum', share: { C2: 0.75 } },
 };
 
 /** Networks where some pools use the block templates of another pool: the second reading of A1 is one party less. */

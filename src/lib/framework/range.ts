@@ -19,6 +19,10 @@
  * The range is the 5th to the 95th percentile. A is clearly ahead of B if A scores higher than B in at
  * least 95% of the runs.
  *
+ * Model 1.3 (rules of 28 December 2026): B1 never goes above 9 in a run, because its count starts at 9.
+ * Two networks that share their early history (`origin`) take the reading of that history from the same
+ * draw: in a run both use the same value, never one the low and the other the high one.
+ *
  * Dropped: the first draft also sorted the networks into three groups. The rule was fixed before the
  * first calculation and dropped after its result was seen: it put Litecoin behind although its range
  * almost matched that of Dogecoin, one group higher, and it could not be explained in plain words.
@@ -40,6 +44,8 @@ export const SETTINGS = {
   exponent: [0.7, 1.4],
   judgements: ['B1', 'B2', 'B3'],
   judgementShift: 1,
+  /** Highest value a judgement can take in a run, where its counting rule ends below 10. */
+  judgementCap: { B1: 9 } as Record<string, number>,
   recentShare: 0.5,
   percentiles: [0.05, 0.95],
 } as const;
@@ -51,6 +57,8 @@ export interface RangeInput {
   readings?: Reading[][];
   /** B5 if only events since WINDOW_START counted. */
   b5Recent?: number;
+  /** Shared early history: these criteria take the value drawn for `input` in the same run, times the factor. */
+  origin?: { input: RangeInput; share: Record<string, number> };
 }
 
 export interface Range {
@@ -81,11 +89,13 @@ const JITTER: readonly string[] = SETTINGS.judgements;
 const CATEGORY = ['chain', 'control', 'fairness'] as const;
 
 /** All totals of one network, one per run (not rounded). */
-export function simulate({ id, values, b5Recent, readings = [] }: RangeInput, runs = RUNS, weights?: Record<(typeof CATEGORY)[number], number>): Float64Array {
+export function simulate({ id, values, b5Recent, readings = [], origin }: RangeInput, runs = RUNS, weights?: Record<(typeof CATEGORY)[number], number>, trace?: Reading[]): Float64Array {
   const criteria = getAllCriteria();
   const shared = rng(SEED);
   const own = rng(SEED ^ hash(id));
   const out = new Float64Array(runs);
+  const drawnAtOrigin: Reading[] = [];
+  if (origin) simulate(origin.input, runs, weights, drawnAtOrigin);
 
   // Score of each fixed input, looked up once; only varied inputs are mapped again in every run.
   const fixed = criteria.map((c) => {
@@ -104,6 +114,8 @@ export function simulate({ id, values, b5Recent, readings = [] }: RangeInput, ru
     const count = { chain: 0, control: 0, fairness: 0 };
     let halted = false;
     const read: Reading = Object.assign({}, ...readings.map((sets) => sets[Math.floor(own() * sets.length)]));
+    trace?.push({ ...read });
+    if (origin) for (const [c, factor] of Object.entries(origin.share)) if (drawnAtOrigin[r][c] !== undefined) read[c] = drawnAtOrigin[r][c] * factor;
 
     criteria.forEach((c, i) => {
       const raw = values[c.id];
@@ -112,7 +124,7 @@ export function simulate({ id, values, b5Recent, readings = [] }: RangeInput, ru
         const value = read[c.id] ?? (isBounds(raw) ? raw[Math.floor(own() * raw.length)] : raw);
         if (JITTER.includes(c.id)) {
           const move = (own() * 2 - 1) * SETTINGS.judgementShift;
-          score = getScoreFromMapping(Math.min(10, Math.max(0, value + move)), c.mappings);
+          score = getScoreFromMapping(Math.min(SETTINGS.judgementCap[c.id] ?? 10, Math.max(0, value + move)), c.mappings);
         } else if (value !== raw) score = getScoreFromMapping(value, c.mappings);
       }
       if (c.id === 'B5' && recent && b5Recent !== undefined) score = getScoreFromMapping(b5Recent, c.mappings);

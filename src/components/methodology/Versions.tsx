@@ -6,7 +6,7 @@ import { ARCHIVE, slugOf } from '@/lib/archive';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 import { fmtRange } from '@/lib/range-format';
 import { link } from './shared';
-import { CHANGES_12 } from './changes';
+import { CHANGES_12, CHANGES_13 } from './changes';
 
 export function Versions({ lang }: { lang: Lang }) {
   const de = lang === 'de';
@@ -19,7 +19,12 @@ export function Versions({ lang }: { lang: Lang }) {
   };
   const entries: { v: string; date: string; what: string[]; why: string; slug?: string }[] = [
     {
-      v: '1.2', date: t('27 December 2026, current', '27. Dezember 2026, aktuell'),
+      v: '1.3', date: t('28 December 2026, current', '28. Dezember 2026, aktuell'),
+      what: CHANGES_13.map((c) => `${c[lang][0]} ${c[lang][1]}`),
+      why: t('An independent check of 1.2 found two rules that could reward the wrong thing and one that added up what does not belong together.', 'Eine unabhängige Prüfung von 1.2 fand zwei Regeln, die das Falsche belohnen konnten, und eine, die zusammenzählte, was nicht zusammengehört.'),
+    },
+    {
+      v: '1.2', date: t('27 December 2026', '27. Dezember 2026'), slug: slugOf('1.2'),
       what: CHANGES_12.map((c) => `${c[lang][0]} ${c[lang][1]}`),
       why: t('Counting rules instead of overall impressions, and gaps shown as gaps.', 'Zählregeln statt Gesamteindrücke, und Lücken werden als Lücken gezeigt.'),
     },
@@ -68,7 +73,7 @@ export function Versions({ lang }: { lang: Lang }) {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-white/80">
       <p className="mb-2 text-sm"><Link className={link} href={href('/methodology')}>← {t('Methodology', 'Methodik')}</Link></p>
       <h1 className="mb-4 text-4xl font-bold text-white">{t('Versions of the model', 'Versionen des Modells')}</h1>
-      <p className="mb-8">{t('What changed, when and why. Versions 0.2, 0.3, 1.0 and 1.1 each have their own page with the wording, tables, values and results of the time.', 'Was sich wann und warum geändert hat. Die Versionen 0.2, 0.3, 1.0 und 1.1 haben eine eigene Seite mit Wortlaut, Tabellen, Werten und Ergebnissen von damals.')}</p>
+      <p className="mb-8">{t('What changed, when and why. Versions 0.2, 0.3, 1.0, 1.1 and 1.2 each have their own page with the wording, tables, values and results of the time.', 'Was sich wann und warum geändert hat. Die Versionen 0.2, 0.3, 1.0, 1.1 und 1.2 haben eine eigene Seite mit Wortlaut, Tabellen, Werten und Ergebnissen von damals.')}</p>
 
       <h2 className="mb-3 text-2xl text-white">{t('Results side by side', 'Ergebnisse nebeneinander')}</h2>
       <div className="mb-3 overflow-x-auto" tabIndex={0} role="region" aria-label={t('Results of all versions', 'Ergebnisse aller Versionen')}>
@@ -76,7 +81,7 @@ export function Versions({ lang }: { lang: Lang }) {
           <thead>
             <tr className="border-b border-white/20">
               <th className="py-2 pr-3 text-left">{t('Network', 'Netz')}</th>
-              {['1.2', '1.1', '1.0', '0.3', '0.2'].map((v) => <th key={v} className="py-2 pr-3 text-right">{v}</th>)}
+              {['1.3', '1.2', '1.1', '1.0', '0.3', '0.2'].map((v) => <th key={v} className="py-2 pr-3 text-right">{v}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -84,13 +89,13 @@ export function Versions({ lang }: { lang: Lang }) {
               <tr key={p.id} className="border-b border-white/10">
                 <td className="py-2 pr-3">{projects.find((x) => x.id === p.id)!.name}</td>
                 <td className="whitespace-nowrap py-2 pr-3 text-right font-mono">{fmtRange(lang, p.range)}</td>
-                {['1.1', '1.0', '0.3', '0.2'].map((v) => <td key={v} className="whitespace-nowrap py-2 pr-3 text-right font-mono text-white/60">{result(v, p.id)}</td>)}
+                {['1.2', '1.1', '1.0', '0.3', '0.2'].map((v) => <td key={v} className="whitespace-nowrap py-2 pr-3 text-right font-mono text-white/60">{result(v, p.id)}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mb-10 text-sm text-white/60">{t('0.2 and 0.3 gave one number, 1.0 and later a range. The 1.0 values can also be recalculated from ', '0.2 und 0.3 gaben eine Zahl aus, ab 1.0 eine Spanne. Die Werte von 1.0 lassen sich auch nachrechnen aus ')}<a className={link} href="/scores-1.0.json">scores-1.0.json</a>, {t('those of 1.1 from ', 'die von 1.1 aus ')}<a className={link} href="/scores-1.1.json">scores-1.1.json</a>.</p>
+      <p className="mb-10 text-sm text-white/60">{t('0.2 and 0.3 gave one number, 1.0 and later a range. The 1.0 values can also be recalculated from ', '0.2 und 0.3 gaben eine Zahl aus, ab 1.0 eine Spanne. Die Werte von 1.0 lassen sich auch nachrechnen aus ')}<a className={link} href="/scores-1.0.json">scores-1.0.json</a>, {t('those of 1.1 from ', 'die von 1.1 aus ')}<a className={link} href="/scores-1.1.json">scores-1.1.json</a>, {t('those of 1.2 from ', 'die von 1.2 aus ')}<a className={link} href="/scores-1.2.json">scores-1.2.json</a>.</p>
 
       {entries.map((e) => (
         <section key={e.v} className="border-t border-white/15 py-6">

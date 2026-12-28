@@ -2,7 +2,7 @@ import { projects } from '@/lib/data/projects';
 import { FROZEN_SINCE, RULES_DATE } from '@/components/scores/ModelStatus';
 import { basisOf, evidenceFor, MODEL_VERSION } from '@/lib/data/evidence';
 import { inputOf, ratings } from '@/lib/data/ranges';
-import { MERGES } from '@/lib/data/evidence/readings';
+import { MERGES, ORIGIN } from '@/lib/data/evidence/readings';
 import { RUNS, SEED, SETTINGS } from '@/lib/framework/range';
 import { MERGE_CURVE } from '@/lib/framework/merges';
 import { getAllCriteria, isBounds } from '@/lib/framework';
@@ -50,6 +50,8 @@ export function GET() {
       b5Recent: inputOf(p).b5Recent,
       // Second readings: every group is drawn once per run, every set in it with the same chance.
       readings: inputOf(p).readings,
+      // Shared early history: these criteria take the value drawn for the named network in the same run, times the factor.
+      ...(ORIGIN[p.id] && { origin: ORIGIN[p.id] }),
       chainScore: p.scores.chainScore,
       controlScore: p.scores.controlScore,
       fairnessScore: p.scores.fairnessScore,

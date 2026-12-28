@@ -1,4 +1,4 @@
-/** Objections to the approach and to model 1.2: the answer first, then what stays open. Every objection has its own link. */
+/** Objections to the approach and to model 1.3: the answer first, then what stays open. Every objection has its own link. */
 import Link from 'next/link';
 import { localePath, type Lang } from '@/lib/i18n';
 import { CopyLink } from '@/components/ui/CopyLink';
@@ -197,10 +197,10 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     },
     {
       id: 'versions',
-      q: t('“Three versions in two days. You keep turning the knobs until it fits.”', '„Drei Versionen in zwei Tagen. Ihr dreht, bis es passt.“'),
+      q: t('“Four versions in three days. You keep turning the knobs until it fits.”', '„Vier Versionen in drei Tagen. Ihr dreht, bis es passt.“'),
       a: (
         <p>
-          {t('The model was improved because there was more to learn. What counts is whether it gets better, not how fast. Every version has a date and a reason, and 1.0 and 1.1 stay readable and can be recalculated. The step to 1.2 on 27 December 2026 moved ranges in both directions: Bitcoin and Monero down, Kaspa and Bitcoin Cash up. ', 'Das Modell wurde nachgebessert, weil es dazuzulernen gab. Es zählt, ob es besser wird, nicht wie schnell. Jede Version hat Datum und Grund, 1.0 und 1.1 bleiben abrufbar und nachrechenbar. Der Schritt zu 1.2 am 27. Dezember 2026 hat Spannen in beide Richtungen bewegt: Bitcoin und Monero nach unten, Kaspa und Bitcoin Cash nach oben. ')}
+          {t('The model was improved because there was more to learn. What counts is whether it gets better, not how fast. Every version has a date and a reason, and 1.0, 1.1 and 1.2 stay readable and can be recalculated. The step to 1.2 on 27 December 2026 moved ranges in both directions: Bitcoin and Monero down, Kaspa and Bitcoin Cash up. The step to 1.3 a day later followed an independent check and moved nearly all ranges down by 0.1, Bitcoin included. ', 'Das Modell wurde nachgebessert, weil es dazuzulernen gab. Es zählt, ob es besser wird, nicht wie schnell. Jede Version hat Datum und Grund, 1.0, 1.1 und 1.2 bleiben abrufbar und nachrechenbar. Der Schritt zu 1.2 am 27. Dezember 2026 hat Spannen in beide Richtungen bewegt: Bitcoin und Monero nach unten, Kaspa und Bitcoin Cash nach oben. Der Schritt zu 1.3 einen Tag später folgte auf eine unabhängige Prüfung und hat fast alle Spannen um 0,1 gesenkt, auch die von Bitcoin. ')}
           {own('/methodology', t('Versions and reasons', 'Versionen und Gründe'))}
         </p>
       ),
@@ -247,7 +247,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     <div className="max-w-3xl mx-auto px-5 sm:px-8 py-8">
       <h1>{t('Objections and answers', 'Einwände und Antworten')}</h1>
       <p className="text-[17px] leading-relaxed text-white/70">
-        {t('The strongest objections to this approach and to model 1.2, each with the answer and what stays open. Every objection has its own link.', 'Die stärksten Einwände gegen den Ansatz und gegen das Modell 1.2, jeweils mit der Antwort und dem, was offen bleibt. Jeder Einwand hat seinen eigenen Link.')}
+        {t('The strongest objections to this approach and to model 1.3, each with the answer and what stays open. Every objection has its own link.', 'Die stärksten Einwände gegen den Ansatz und gegen das Modell 1.3, jeweils mit der Antwort und dem, was offen bleibt. Jeder Einwand hat seinen eigenen Link.')}
       </p>
       <p className="mt-3 text-[17px] leading-relaxed text-white/70">
         {t('This is not about being right. The goal is ambitious: to get as close as possible to the truth about decentralization. Whoever finds a mistake helps.', 'Es geht nicht darum, recht zu behalten. Das Ziel ist ambitioniert: der Wahrheit über Dezentralität so nahe wie möglich zu kommen. Wer einen Fehler findet, hilft dabei.')}

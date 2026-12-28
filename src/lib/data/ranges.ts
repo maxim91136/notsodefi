@@ -2,7 +2,7 @@
 /** Ranges of the listed networks. Calculated once, on first use. */
 import { projects } from './projects';
 import { b5Value } from './evidence/events';
-import { readingsOf } from './evidence/readings';
+import { ORIGIN, readingsOf } from './evidence/readings';
 import { rate, simulate, rangeOfRuns, WINDOW_START, type Lead, type Range, type RangeInput, type Rated, type Reading } from '@/lib/framework/range';
 import { isBounds, type Project, type RawValue } from '@/lib/framework';
 import { mid } from '@/lib/range-format';
@@ -11,11 +11,13 @@ export type { Lead, Range, Rated };
 
 export function inputOf(p: Project): RangeInput {
   const values = Object.fromEntries(p.scores.criterionScores.map((c) => [c.criterionId, c.rawValue]));
+  const origin = ORIGIN[p.id];
   return {
     id: p.id,
     values,
     readings: readingsOf(p.id, values.A1),
     b5Recent: b5Value(p.id, WINDOW_START),
+    ...(origin && { origin: { input: inputOf(projects.find((x) => x.id === origin.from)!), share: origin.share } }),
   };
 }
 
@@ -62,5 +64,6 @@ export function rangeOfValues(values: Record<string, RawValue>, variantOf?: stri
   if (listed) return rangeOfRuns(simulate(listed));
   const start = inputs.find((i) => i.id === variantOf);
   if (!start) return rangeOfRuns(simulate({ id: 'own', values, readings: own }));
-  return rangeOfRuns(simulate({ id: start.id, values, readings: [...keep(start.readings!, same(start)), ...own], b5Recent: same(start)('B5') ? start.b5Recent : undefined }));
+  const shared = start.origin && { input: start.origin.input, share: Object.fromEntries(Object.entries(start.origin.share).filter(([id]) => same(start)(id))) };
+  return rangeOfRuns(simulate({ id: start.id, values, readings: [...keep(start.readings!, same(start)), ...own], b5Recent: same(start)('B5') ? start.b5Recent : undefined, origin: shared }));
 }

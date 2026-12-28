@@ -20,7 +20,7 @@ import { formatDate } from '@/lib/utils/formatting';
 import { maxPoints, maxTotal } from '@/lib/framework/maximum';
 import { CRITERIA_TEXT } from './criteria-text';
 import { BandTable, bandsOf, link, num } from './shared';
-import { CHANGES_12 } from './changes';
+import { CHANGES_13 } from './changes';
 import { bySlug } from '@/lib/archive';
 
 const CATEGORY = {
@@ -166,8 +166,10 @@ export function Methodology({ lang }: { lang: Lang }) {
         {t('Every measurement is a judgement. NotSoDeFi puts its judgement in the open.', 'Jede Messung wertet. NotSoDeFi legt die Wertung offen.')}
       </p>
       <p className="mb-6 rounded-md border border-[#e8b85a]/40 px-4 py-3 text-white/85">
-        <strong>{t(`This is model 1.2, rules of ${formatDate(RULES_DATE, lang)}.`, `Hier steht Modell 1.2, Regeln vom ${formatDate(RULES_DATE, lang)}.`)}</strong>{' '}
+        <strong>{t(`This is model 1.3, rules of ${formatDate(RULES_DATE, lang)}.`, `Hier steht Modell 1.3, Regeln vom ${formatDate(RULES_DATE, lang)}.`)}</strong>{' '}
         {t('The model is not finished; findings are collected and come as a new version. Earlier versions stay readable, from 0.2 on in full: ', 'Das Modell ist nicht fertig; Funde werden gesammelt und kommen als neue Version. Frühere Versionen bleiben nachlesbar, ab 0.2 im vollen Wortlaut: ')}
+        <Link className={link} href={href('/methodology/v1-2')}>{t('model 1.2', 'Modell 1.2')}</Link>
+        {', '}
         <Link className={link} href={href('/methodology/v1-1')}>{t('model 1.1', 'Modell 1.1')}</Link>
         {', '}
         <Link className={link} href={href('/methodology/v1-0')}>{t('model 1.0', 'Modell 1.0')}</Link>
@@ -191,7 +193,7 @@ export function Methodology({ lang }: { lang: Lang }) {
         <div id="ten" className="scroll-mt-20 rounded-md border border-[#e8b85a]/50 px-4 py-3">
           <h3 className="text-xl text-[#ffe2a0]">{t('A 10 cannot be reached', 'Die 10 ist nie erreichbar')}</h3>
           <p className="mt-2">{t('The human factor is always there: people write the code, people take it in and people run the sites through which a network is found. The 10 is the upper end of the scale, much as absolute zero is the lower end of temperature: never reached, and yet part of the scale.', 'Der Faktor Mensch ist immer dabei: Menschen schreiben den Code, Menschen übernehmen ihn und Menschen betreiben die Seiten, über die ein Netz gefunden wird. Die 10 ist das obere Ende der Skala, so wie der absolute Nullpunkt das untere Ende der Temperatur ist: nie erreicht, und doch Teil der Skala.')}</p>
-          <p className="mt-2">{t(`In numbers: even with the best value in every criterion, a total of at most ${fmt1(lang, maxTotal())} is possible, because B2 ends at ${num(lang, maxPoints('B2'))} points, B3 at ${num(lang, maxPoints('B3'))} and A3 at ${num(lang, maxPoints('A3'))}. This holds as soon as these three are known.`, `In Zahlen: Selbst mit dem besten Wert in jedem Kriterium ist höchstens ein Gesamtscore von ${fmt1(lang, maxTotal())} möglich, weil B2 bei ${num(lang, maxPoints('B2'))} Punkten endet, B3 bei ${num(lang, maxPoints('B3'))} und A3 bei ${num(lang, maxPoints('A3'))}. Das gilt, sobald diese drei bekannt sind.`)}</p>
+          <p className="mt-2">{t(`In numbers: even with the best value in every criterion, a total of at most ${fmt1(lang, maxTotal())} is possible, because B1 ends at ${num(lang, maxPoints('B1'))} points, B2 at ${num(lang, maxPoints('B2'))}, B3 at ${num(lang, maxPoints('B3'))} and A3 at ${num(lang, maxPoints('A3'))}. This holds as soon as these four are known.`, `In Zahlen: Selbst mit dem besten Wert in jedem Kriterium ist höchstens ein Gesamtscore von ${fmt1(lang, maxTotal())} möglich, weil B1 bei ${num(lang, maxPoints('B1'))} Punkten endet, B2 bei ${num(lang, maxPoints('B2'))}, B3 bei ${num(lang, maxPoints('B3'))} und A3 bei ${num(lang, maxPoints('A3'))}. Das gilt, sobald diese drei bekannt sind.`)}</p>
         </div>
       </Section>
 
@@ -285,7 +287,7 @@ export function Methodology({ lang }: { lang: Lang }) {
         <ul className="list-disc space-y-1 pl-6">
           <li>{t('Weights: Chain 0.3 to 0.5, Control 0.3 to 0.5, Fairness 0.1 to 0.3, scaled to a sum of 1.', 'Gewichte: Chain 0,3 bis 0,5, Control 0,3 bis 0,5, Fairness 0,1 bis 0,3, auf die Summe 1 gebracht.')}</li>
           <li>{t('Tables: the points s of a criterion become 10 × (s/10)^k, k between 0.7 and 1.4. It is drawn separately for each criterion and is the same for all networks. This mimics stricter or milder tables.', 'Tabellen: Aus den Punkten s eines Kriteriums wird 10 × (s/10)^k, k zwischen 0,7 und 1,4. Es wird für jedes Kriterium neu gezogen und gilt für alle Netze gleich. So werden strengere und mildere Tabellen nachgestellt.')}</li>
-          <li>{t('B1, B2, B3: the value is also moved by up to 1 up or down, staying within 0 to 10, because what counts involves judgement.', 'B1, B2, B3: Der Wert wird zusätzlich um bis zu 1 nach oben oder unten verschoben und bleibt zwischen 0 und 10, weil beim Zählen auch geurteilt wird.')}</li>
+          <li>{t('B1, B2, B3: the value is also moved by up to 1 up or down, staying within 0 to 10 (B1: 0 to 9), because what counts involves judgement.', 'B1, B2, B3: Der Wert wird zusätzlich um bis zu 1 nach oben oder unten verschoben und bleibt zwischen 0 und 10 (B1: 0 und 9), weil beim Zählen auch geurteilt wird.')}</li>
           <li>
             {t('Second readings. What stands in one bracket belongs together: each run takes the values at the same position.', 'Zweite Lesarten. Was in einer Klammer steht, gehört zusammen: Je Durchlauf werden die Werte an derselben Stelle genommen.')}
             <ul className="mt-1 space-y-1 text-sm">
@@ -296,7 +298,7 @@ export function Methodology({ lang }: { lang: Lang }) {
           </li>
           <li>{t(`B5: in half of the runs only events since ${formatDate(WINDOW_START, lang)} count.`, `B5: In der Hälfte der Durchläufe zählen nur Ereignisse seit dem ${formatDate(WINDOW_START, lang)}.`)}</li>
         </ul>
-        <p>{t('Values that rest on the same facts are drawn together, A1 with A2, and at Bitcoin and Bitcoin Cash C1 with C2, because both concern the same coins the founder mined. Mixed readings would describe a network that does not exist. For Ethereum the pair A1 and A2 has four readings: more than half or more than one third of the stake, each over known providers only or over all stake.', 'Werte, die auf denselben Tatsachen beruhen, werden gemeinsam gezogen, A1 mit A2, und bei Bitcoin und Bitcoin Cash C1 mit C2, weil es um dieselben vom Gründer geschürften Coins geht. Gemischte Lesarten würden ein Netz beschreiben, das es nicht gibt. Bei Ethereum hat das Paar A1 und A2 vier Lesarten: mehr als die Hälfte oder mehr als ein Drittel des Stakes, jeweils nur über bekannte Anbieter oder über den ganzen Stake.')}</p>
+        <p>{t('Values that rest on the same facts are drawn together, A1 with A2, and at Bitcoin and Bitcoin Cash C1 with C2, because both concern the same coins the founder mined. Mixed readings would describe a network that does not exist. Networks with a shared early history draw it together as well: in a run Bitcoin Cash takes the reading of C1 and C2 drawn for Bitcoin, and Ethereum Classic the reading of C2 drawn for Ethereum (the same early allocation, three quarters as large a share of its own supply). For Ethereum the pair A1 and A2 has four readings: more than half or more than one third of the stake, each over known providers only or over all stake.', 'Werte, die auf denselben Tatsachen beruhen, werden gemeinsam gezogen, A1 mit A2, und bei Bitcoin und Bitcoin Cash C1 mit C2, weil es um dieselben vom Gründer geschürften Coins geht. Gemischte Lesarten würden ein Netz beschreiben, das es nicht gibt. Auch Netze mit gemeinsamer Herkunft ziehen sie gemeinsam: Je Durchlauf übernimmt Bitcoin Cash die für Bitcoin gezogene Lesart von C1 und C2 und Ethereum Classic die für Ethereum gezogene Lesart von C2 (dieselbe frühe Zuteilung, an der eigenen Menge drei Viertel so groß). Bei Ethereum hat das Paar A1 und A2 vier Lesarten: mehr als die Hälfte oder mehr als ein Drittel des Stakes, jeweils nur über bekannte Anbieter oder über den ganzen Stake.')}</p>
         <p>{t(`The range leaves out the most extreme results (5th to 95th percentile): one run in twenty lies below it, one in twenty above. A is clearly ahead of B if A scores higher in at least ${CLEAR * 100}% of the runs. Two ranges can overlap and one network still be clearly ahead, because both move together with the weights.`, `Die Spanne lässt die äußersten Ergebnisse weg (5. bis 95. Perzentil): Einer von zwanzig Durchläufen liegt darunter, einer von zwanzig darüber. A liegt klar vor B, wenn A in mindestens ${CLEAR * 100} % der Durchläufe höher liegt. Zwei Spannen können sich überlappen und ein Netz trotzdem klar vorn liegen, weil sich beide mit den Gewichten gemeinsam bewegen.`)}</p>
         {top && (
           <p>
@@ -320,30 +322,30 @@ export function Methodology({ lang }: { lang: Lang }) {
         </p>
       </Section>
 
-      <Section id="changes" title={t('What 1.2 changes compared with 1.1, and why', 'Was 1.2 gegenüber 1.1 ändert und warum')}>
+      <Section id="changes" title={t('What 1.3 changes compared with 1.2, and why', 'Was 1.3 gegenüber 1.2 ändert und warum')}>
         <ul className="list-disc space-y-2 pl-6">
-          {CHANGES_12.map((c) => <li key={c.en[0]}><strong>{c[lang][0]}</strong> {c[lang][1]}</li>)}
+          {CHANGES_13.map((c) => <li key={c.en[0]}><strong>{c[lang][0]}</strong> {c[lang][1]}</li>)}
         </ul>
-        <p>{t('Formula, weights, the tables of A1 to A5 and C1 to C3, the kill switch and the way the range is drawn from 20,000 runs stay as they were.', 'Formel, Gewichte, die Stufen von A1 bis A5 und C1 bis C3, der Kill-Switch und die Bildung der Spanne aus 20.000 Durchläufen bleiben.')}</p>
+        <p>{t('Formula, weights, all tables, the kill switch and the 20,000 runs stay as they were. The findings came from an independent check of model 1.2.', 'Formel, Gewichte, alle Stufen, der Kill-Switch und die 20.000 Durchläufe bleiben. Die Funde stammen aus einer unabhängigen Prüfung von Modell 1.2.')}</p>
         <table className="w-full max-w-md text-sm">
           <thead>
             <tr className="border-b border-white/20 text-white/60">
               <th className="py-1 pr-3 text-left font-normal">{t('Network', 'Netz')}</th>
-              <th className="py-1 pr-3 text-right font-normal">1.1</th>
-              <th className="py-1 text-right font-normal">1.2</th>
+              <th className="py-1 pr-3 text-right font-normal">1.2</th>
+              <th className="py-1 text-right font-normal">1.3</th>
             </tr>
           </thead>
           <tbody>
             {byRange().map((p) => (
               <tr key={p.id} className="border-b border-white/10">
                 <td className="py-1 pr-3">{p.name}</td>
-                <td className="whitespace-nowrap py-1 pr-3 text-right font-mono text-white/60">{fmtRange(lang, bySlug('v1-1')!.projects.find((x) => x.id === p.id)!.range!)}</td>
+                <td className="whitespace-nowrap py-1 pr-3 text-right font-mono text-white/60">{fmtRange(lang, bySlug('v1-2')!.projects.find((x) => x.id === p.id)!.range!)}</td>
                 <td className="whitespace-nowrap py-1 text-right font-mono">{fmtRange(lang, p.range)}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p><Link className={link} href={href('/methodology/v1-1')}>{t('Read model 1.1 in full', 'Modell 1.1 vollständig lesen')}</Link></p>
+        <p><Link className={link} href={href('/methodology/v1-2')}>{t('Read model 1.2 in full', 'Modell 1.2 vollständig lesen')}</Link></p>
       </Section>
 
       <Section id="weights" title={t('Why these weights and groups', 'Warum diese Gewichte und Gruppen')}>
