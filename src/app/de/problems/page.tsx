@@ -152,7 +152,7 @@ export default function ProblemsPageDe() {
 
       <h1 className="text-4xl font-bold mb-4">Bekannte Probleme</h1>
       <p className="text-white/60 mb-8">
-        Ehrliche Analyse der Grenzen und Zielkonflikte von Blockchains.
+        Bekannte Grenzen und Zielkonflikte von Blockchains.
       </p>
 
       {/* The Trilemma */}
@@ -186,7 +186,7 @@ export default function ProblemsPageDe() {
         <CardContent className="space-y-3 text-white/80">
           <p>
             Dezentralisierung ist ein Ideal, das sich wahrscheinlich nie vollständig erreichen lässt. Jedes System hat Zielkonflikte.
-            Die Frage lautet nicht „Ist es perfekt?“, sondern „Sind die Probleme bekannt und werden sie ehrlich benannt?“
+            Die Frage lautet nicht „Ist es perfekt?“, sondern „Sind die Probleme bekannt und benannt?“
           </p>
           <p className="text-white/60 italic">
             Diese Seite dokumentiert bekannte Probleme von Blockchain-Systemen und bespricht mögliche Lösungen.
@@ -214,7 +214,7 @@ export default function ProblemsPageDe() {
               )}
             </div>
             <p className="text-white/60 italic text-sm">
-              <strong>Ehrliche Grenze:</strong> {p.limit}
+              <strong>Grenze:</strong> {p.limit}
             </p>
           </div>
         </Collapse>
@@ -228,7 +228,7 @@ export default function ProblemsPageDe() {
         <CardContent className="text-white/80">
           <p>
             Perfekte Dezentralisierung gibt es nicht. Jede Lösung schafft neue Zielkonflikte.
-            Den Unterschied zwischen guten und schlechten Systemen macht nicht Perfektion, sondern Ehrlichkeit über die eigenen Grenzen.
+            Es hilft, wenn die Grenzen eines Systems bekannt und benannt sind.
           </p>
         </CardContent>
       </Card>

@@ -5,6 +5,10 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Changed
+- Objections: new entry on Fairness looking at the start, with one documented case and two studies that point the other way. C1, C2 and the methodology say that the first distribution is counted and that today's holdings are not measured.
+- Wording on the pages for known problems and for common terms made plainer. No rule, weight or score changes.
+
+### Changed
 - Start page: the sentence on research says what research does, without limiting whom it is for. No rule or score changes.
 
 ### Changed

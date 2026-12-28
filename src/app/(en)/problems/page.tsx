@@ -15,7 +15,7 @@ export default function ProblemsPage() {
 
       <h1 className="text-4xl font-bold mb-4">Known Problems</h1>
       <p className="text-white/60 mb-8">
-        Honest analysis of blockchain limitations and trade-offs.
+        Known limits and trade-offs of blockchains.
       </p>
 
       {/* The Trilemma */}
@@ -49,7 +49,7 @@ export default function ProblemsPage() {
         <CardContent className="space-y-3 text-white/80">
           <p>
             Decentralization is an ideal that will likely never be fully achieved. Every system has trade-offs.
-            The question is not &ldquo;Is it perfect?&rdquo; but &ldquo;Are the problems known and honestly communicated?&rdquo;
+            The question is not &ldquo;Is it perfect?&rdquo; but &ldquo;Are the problems known and named?&rdquo;
           </p>
           <p className="text-white/60 italic">
             This page documents known problems in blockchain systems and discusses possible solutions.
@@ -75,7 +75,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Someone has to write the initial code. Someone sets checkpoints.
+            <strong>Limit:</strong> Someone has to write the initial code. Someone sets checkpoints.
             Complete development decentralization is probably impossible. The goal is minimization, not elimination.
           </p>
         </div>
@@ -99,7 +99,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Shifts the problem, does not solve it completely.
+            <strong>Limit:</strong> Shifts the problem, does not solve it completely.
             The question becomes &ldquo;Who controls hashrate?&rdquo; instead of &ldquo;Who controls pools?&rdquo;
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Every profitable activity attracts specialization.
+            <strong>Limit:</strong> Every profitable activity attracts specialization.
             The goal is not &ldquo;no ASICs&rdquo; but &ldquo;ASICs have no lasting advantage&rdquo;.
             GPU mining remains possible. Specialization will come – it just becomes expensive and short-lived.
           </p>
@@ -147,7 +147,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> No hard cap anymore.
+            <strong>Limit:</strong> No hard cap anymore.
             Trade-off between absolute scarcity and long-term security.
           </p>
         </div>
@@ -172,7 +172,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Current estimates give decades of buffer.
+            <strong>Limit:</strong> Current estimates give decades of buffer.
             But estimates have been wrong before. Migration is complex.
           </p>
         </div>
@@ -196,7 +196,7 @@ export default function ProblemsPage() {
             </ul>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> 51% attacks still win. Math can only make them expensive, not prevent them.
+            <strong>Limit:</strong> 51% attacks still win. Math can only make them expensive, not prevent them.
             Absolute finality means: Long network partitions split the chain permanently. That is a trade-off, not a bug.
           </p>
         </div>
@@ -218,7 +218,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Someone has to pay. The only question is who and under what conditions.
+            <strong>Limit:</strong> Someone has to pay. The only question is who and under what conditions.
           </p>
         </div>
       </Collapse>
@@ -242,7 +242,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Convenience wins. Users prefer liquid tokens over locked stake.
+            <strong>Limit:</strong> Convenience wins. Users prefer liquid tokens over locked stake.
             Market forces favor concentration.
           </p>
         </div>
@@ -266,7 +266,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> MEV is inherent to ordering transactions.
+            <strong>Limit:</strong> MEV is inherent to ordering transactions.
             Solutions redistribute or obscure it, but do not eliminate it.
           </p>
         </div>
@@ -290,7 +290,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Cheap electricity and friendly regulation attract concentration.
+            <strong>Limit:</strong> Cheap electricity and friendly regulation attract concentration.
             Market forces work against distribution.
           </p>
         </div>
@@ -314,7 +314,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Running nodes is inconvenient.
+            <strong>Limit:</strong> Running nodes is inconvenient.
             Centralized services offer better UX. Convenience wins.
           </p>
         </div>
@@ -339,7 +339,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> External data is inherently trust-dependent.
+            <strong>Limit:</strong> External data is inherently trust-dependent.
             The oracle problem has no perfect solution.
           </p>
         </div>
@@ -363,7 +363,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Humans run the systems.
+            <strong>Limit:</strong> Humans run the systems.
             Social attacks are always possible. The goal is resilience, not immunity.
           </p>
         </div>
@@ -389,7 +389,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Honest limitation:</strong> Users want stability and liquidity.
+            <strong>Limit:</strong> Users want stability and liquidity.
             Centralized collateral is often more liquid. Market pressure favors convenience over purity.
           </p>
         </div>
@@ -403,7 +403,7 @@ export default function ProblemsPage() {
         <CardContent className="text-white/80">
           <p>
             Perfect decentralization does not exist. Every solution creates new trade-offs.
-            The difference between good and bad systems is not perfection – but honesty about their own limitations.
+            What helps is that the limits of a system are known and named.
           </p>
         </CardContent>
       </Card>
