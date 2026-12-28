@@ -31,14 +31,14 @@ export default function RiskIndicatorsPageDe() {
 
       <h1 className="text-3xl font-bold mb-2">Risikoindikatoren</h1>
       <p className="text-gray-400 mb-8">
-        Gängige Marketingbegriffe und beobachtbare Muster. Vergleiche die Versprechen mit den Kennzahlen.
+        Gängige Begriffe und was dahinterstehen kann. Eine Liste von Fragen, kein Urteil über ein Projekt.
       </p>
 
       <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4 mb-8">
         <p className="text-gray-300 text-sm">
-          <strong>Hinweis:</strong> Marketingsprache weicht oft von der technischen Umsetzung ab.
-          Diese Muster sind Verallgemeinerungen, einzelne Projekte unterscheiden sich. Prüfe Aussagen immer mit
-          On-Chain-Daten auf der{' '}
+          <strong>Hinweis:</strong> Jeder dieser Begriffe kann zutreffen. Die rechte Spalte nennt,
+          was auch dahinterstehen kann; ob das bei einem Projekt so ist, muss geprüft werden.
+          Was bei den acht bewerteten Netzen gemessen wird, steht auf der{' '}
           <Link href="/de/projects" className="underline hover:text-white">
             Projektseite
           </Link>.
@@ -46,8 +46,8 @@ export default function RiskIndicatorsPageDe() {
       </div>
 
       <PatternList
-        termHead="Marketingbegriff"
-        patternHead="Beobachtbares Muster"
+        termHead="Begriff"
+        patternHead="Was auch dahinterstehen kann"
         items={marketingPatterns.map((item) => ({ term: <>&bdquo;{item.marketing}&ldquo;</>, pattern: item.pattern }))}
       />
 

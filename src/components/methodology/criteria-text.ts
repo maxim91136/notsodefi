@@ -140,7 +140,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
         'What founders or the founding company demonstrably mined themselves at the start goes into the range as a head start. Where how much that was is documented only in bounds (Bitcoin, and Bitcoin Cash, which inherited its balances), half of the runs count it in C1 with the same number as in C2, the other half count 0.',
       ],
       why: 'Coins handed out before anyone could take part give a head start in money and influence. What was done counts, not what was said.',
-      open: 'Who mined the first blocks is often not known with certainty.',
+      open: 'Who mined the first blocks is often not known with certainty. C1 looks back at the start; it does not show what became of those coins.',
     },
     C2: {
       asks: 'How much of today’s supply demonstrably went to insiders?',
@@ -150,7 +150,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
         'Coins bought on the market or mined later under the same rules as everyone else do not count.',
       ],
       why: 'Large holdings in few insider hands mean influence on price, funding and votes.',
-      open: 'What insiders still hold today is not known for any of the eight networks and is not estimated.',
+      open: 'C2 looks back as well: it counts what went to insiders, not what they hold today. What insiders still hold is not known for any of the eight networks and is not estimated. The name “Token Concentration” suggests more than the criterion measures.',
     },
     C3: {
       asks: 'If coin holders vote: what share of the votes do insiders have?',
@@ -291,7 +291,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
         'Was Gründer oder Gründungsfirma am Anfang nachweislich selbst geschürft haben, geht als Vorsprung in die Spanne ein. Ist nur in Grenzen belegt, wie viel das war (Bitcoin, und Bitcoin Cash, das dessen Guthaben erbte), zählt die Hälfte der Durchläufe es in C1 mit derselben Zahl wie in C2, die andere Hälfte 0.',
       ],
       why: 'Coins, die vergeben werden, bevor alle mitmachen können, sind ein Vorsprung an Geld und Einfluss. Es zählt, was getan wurde, nicht, was gesagt wurde.',
-      open: 'Wer die ersten Blöcke geschürft hat, ist oft nicht sicher bekannt.',
+      open: 'Wer die ersten Blöcke geschürft hat, ist oft nicht sicher bekannt. C1 blickt auf den Start zurück; es zeigt nicht, was aus diesen Coins wurde.',
     },
     C2: {
       asks: 'Wie viel der heutigen Menge ging nachweislich an Insider?',
@@ -301,7 +301,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
         'Am Markt gekaufte oder später nach denselben Regeln wie bei allen geschürfte Coins zählen nicht.',
       ],
       why: 'Große Bestände bei wenigen Insidern bedeuten Einfluss auf Kurs, Finanzierung und Abstimmungen.',
-      open: 'Was Insider heute noch halten, ist bei keinem der acht Netze bekannt und wird nicht geschätzt.',
+      open: 'Auch C2 blickt zurück: Es zählt, was an Insider ging, nicht, was sie heute halten. Was Insider noch halten, ist bei keinem der acht Netze bekannt und wird nicht geschätzt. Der Name „Token Concentration“ verspricht mehr, als das Kriterium misst.',
     },
     C3: {
       asks: 'Falls Coin-Besitzer abstimmen: Welchen Anteil der Stimmen haben Insider?',

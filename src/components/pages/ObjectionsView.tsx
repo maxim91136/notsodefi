@@ -173,6 +173,28 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       open: t('Widely agreed changes count too, while soft forks count for no network. B6 does not measure separately whether somebody could force a change against the will of the operators.', 'Auch breit beschlossene Änderungen zählen, Soft Forks dagegen bei keinem Netz. Ob jemand eine Änderung gegen den Willen der Betreiber durchsetzen könnte, misst B6 nicht gesondert.'),
     },
     {
+      id: 'fairness-start',
+      q: t('“Your Fairness looks at the start. What counts is who holds the coins today.”', '„Eure Fairness schaut auf den Start. Es zählt, wer die Coins heute hält.“'),
+      a: (
+        <>
+          <p>{t('That describes correctly what is measured. C1 and C2 look at the first distribution: what went to insiders before the public start, and what demonstrably went to them at all. Neither measures what insiders hold today. For none of the eight networks is that known, and it is not estimated.', 'Das beschreibt richtig, was gemessen wird. C1 und C2 blicken auf die Erstverteilung: was vor dem öffentlichen Start an Insider ging und was überhaupt nachweislich an sie ging. Keines von beiden misst, was Insider heute halten. Das ist bei keinem der acht Netze bekannt und wird nicht geschätzt.')}</p>
+          <p>
+            {t('The start is counted because it can decide years later who controls a network. One documented case is Steem: according to a study, coins mined before the public start, about 20% of the supply, had been declared non-voting. After the company holding them was sold, all 20 top block producers were replaced within an hour on 2 March 2020, and a fork that excluded those coins followed (', 'Der Start zählt, weil er noch Jahre später darüber entscheiden kann, wer ein Netz kontrolliert. Ein belegter Fall ist Steem: Laut einer Studie waren vorab geschürfte Coins, rund 20 % der Menge, als nicht stimmberechtigt erklärt worden. Nach dem Verkauf der Firma, die sie hielt, wurden am 2. März 2020 binnen einer Stunde alle 20 obersten Blockproduzenten ersetzt, und es folgte eine Abspaltung ohne diese Coins (')}
+            {ext('https://arxiv.org/abs/2407.17825', t('Li et al. 2024', 'Li u. a. 2024'))}
+            {t(').', ').')}
+          </p>
+          <p>
+            {t('Studies across many projects point the other way. Among 52 token protocols the insider share at launch said nothing about concentration today (r = 0.09), while the number of insider wallets among today’s largest holders did (rho = 0.44) (', 'Studien über viele Projekte weisen in die andere Richtung. Bei 52 Token-Protokollen sagte der Insider-Anteil beim Start nichts über die heutige Konzentration (r = 0,09), die Zahl der Insider-Wallets unter den heute größten Haltern dagegen schon (rho = 0,44) (')}
+            {ext('https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2026.1853465/full', 'Zukowski 2026')}
+            {t('). For governance tokens of DeFi protocols, another study finds that the way tokens are handed out changes long-term decentralization little (', '). Für Governance-Token von DeFi-Protokollen findet eine weitere Studie, dass die Art der Verteilung die Dezentralisierung auf lange Sicht wenig ändert (')}
+            {ext('https://arxiv.org/abs/2506.02324', t('Ju et al. 2025', 'Ju u. a. 2025'))}
+            {t(').', ').')}
+          </p>
+        </>
+      ),
+      open: t('Single cases show that the start can matter, not that it usually does. A criterion for what insiders hold today is missing. C2 is called “Token Concentration” but counts what went to insiders, not what they hold now.', 'Einzelfälle zeigen, dass der Start entscheiden kann, nicht, dass er es meist tut. Ein Kriterium dafür, was Insider heute halten, fehlt. C2 heißt „Token Concentration“, zählt aber, was an Insider ging, nicht, was sie jetzt halten.'),
+    },
+    {
       id: 'pow-pos',
       q: t('“You are comparing apples with oranges: mining and staking are two different worlds.”', '„Ihr vergleicht Äpfel mit Birnen: Mining und Staking sind zwei verschiedene Welten.“'),
       a: <p>{t('This is not apples against oranges. Both are asked the same question: how many would have to team up to control the network? Only the place to look differs, mining pools at proof of work, deposited coins (stake) at proof of stake. Every network is marked with its kind. At proof of stake a second threshold goes into the range (more than one third).', 'Das sind nicht Äpfel und Birnen. Beide bekommen dieselbe Frage: Wie viele müssten sich zusammentun, um das Netz zu kontrollieren? Nur der Ort der Antwort ist verschieden, bei Proof of Work die Mining-Pools, bei Proof of Stake die hinterlegten Coins (Stake). An jedem Netz steht seine Art. Bei Proof of Stake geht eine zweite Schwelle (mehr als ein Drittel) in die Spanne ein.')}</p>,

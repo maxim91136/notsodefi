@@ -82,14 +82,14 @@ export default function RiskIndicatorsPage() {
 
       <h1 className="text-3xl font-bold mb-2">Risk Indicators</h1>
       <p className="text-gray-400 mb-8">
-        Common marketing terms and observable patterns. Compare claims against metrics.
+        Common terms and what can stand behind them. A list of questions to ask, not a verdict on any project.
       </p>
 
       <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4 mb-8">
         <p className="text-gray-300 text-sm">
-          <strong>Note:</strong> Marketing language often differs from technical implementation.
-          These patterns are generalizations – individual projects vary. Always verify claims using
-          on-chain data on our{' '}
+          <strong>Note:</strong> Each of these terms can be used correctly. The right-hand column names
+          what can also stand behind it; whether it does in a given project has to be checked.
+          What is measured for the eight rated networks is on the{' '}
           <Link href="/projects" className="underline hover:text-white">
             projects page
           </Link>.
@@ -97,8 +97,8 @@ export default function RiskIndicatorsPage() {
       </div>
 
       <PatternList
-        termHead="Marketing term"
-        patternHead="Observable pattern"
+        termHead="Term"
+        patternHead="What can also stand behind it"
         items={marketingPatterns.map((item) => ({ term: <>&ldquo;{item.marketing}&rdquo;</>, pattern: item.pattern }))}
       />
 
