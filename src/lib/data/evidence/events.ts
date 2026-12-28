@@ -100,8 +100,9 @@ export const B6_RECORD: Record<string, Upgrades> = {
     sources: [src('Dogecoin chain parameters', 'https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp')],
   },
   bitcoincash: {
-    since: '2017-08-01', hardForks: 13,
+    since: '2017-08-01', hardForks: 12,
     interventions: [iv('split 11/2018', 'Spaltung 11/2018'), iv('split 11/2020', 'Spaltung 11/2020')],
+    note: iv('The upgrade of May 2021 changed only relay rules and is not counted.', 'Das Upgrade vom Mai 2021 änderte nur Weiterleitungsregeln und zählt nicht mit.'),
     sources: [src('Bitcoin Cash Node chain parameters', 'https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp')],
   },
   monero: {
