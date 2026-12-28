@@ -131,7 +131,7 @@ export function Methodology({ lang }: { lang: Lang }) {
     ['criteria', t('The 14 criteria', 'Die 14 Kriterien')],
     ['rules', t('Rules that apply everywhere', 'Regeln, die überall gelten')],
     ['range', t('The range', 'Die Spanne')],
-    ['changes', t('What 1.2 changes', 'Was 1.2 ändert')],
+    ['changes', t('What 1.3 changes', 'Was 1.3 ändert')],
     ['weights', t('Why these weights', 'Warum diese Gewichte')],
     ['limits', t('What this does not show', 'Was das nicht zeigt')],
     ['versions', t('Versions', 'Versionen')],
@@ -326,7 +326,7 @@ export function Methodology({ lang }: { lang: Lang }) {
         <ul className="list-disc space-y-2 pl-6">
           {CHANGES_13.map((c) => <li key={c.en[0]}><strong>{c[lang][0]}</strong> {c[lang][1]}</li>)}
         </ul>
-        <p>{t('Formula, weights, all tables, the kill switch and the 20,000 runs stay as they were. The findings came from an independent check of model 1.2.', 'Formel, Gewichte, alle Stufen, der Kill-Switch und die 20.000 Durchläufe bleiben. Die Funde stammen aus einer unabhängigen Prüfung von Modell 1.2.')}</p>
+        <p>{t('Formula, weights, all tables, the kill switch and the 20,000 runs stay as they were. The findings came from testing model 1.2 with counterexamples.', 'Formel, Gewichte, alle Stufen, der Kill-Switch und die 20.000 Durchläufe bleiben. Die Funde stammen aus einer Prüfung von Modell 1.2 mit Gegenbeispielen.')}</p>
         <table className="w-full max-w-md text-sm">
           <thead>
             <tr className="border-b border-white/20 text-white/60">

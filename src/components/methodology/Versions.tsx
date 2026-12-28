@@ -21,7 +21,7 @@ export function Versions({ lang }: { lang: Lang }) {
     {
       v: '1.3', date: t('28 December 2026, current', '28. Dezember 2026, aktuell'),
       what: CHANGES_13.map((c) => `${c[lang][0]} ${c[lang][1]}`),
-      why: t('An independent check of 1.2 found two rules that could reward the wrong thing and one that added up what does not belong together.', 'Eine unabhängige Prüfung von 1.2 fand zwei Regeln, die das Falsche belohnen konnten, und eine, die zusammenzählte, was nicht zusammengehört.'),
+      why: t('A test of 1.2 with counterexamples found two rules that could reward the wrong thing and one that added up what does not belong together.', 'Eine Prüfung von 1.2 mit Gegenbeispielen fand zwei Regeln, die das Falsche belohnen konnten, und eine, die zusammenzählte, was nicht zusammengehört.'),
     },
     {
       v: '1.2', date: t('27 December 2026', '27. Dezember 2026'), slug: slugOf('1.2'),

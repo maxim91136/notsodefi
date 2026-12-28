@@ -37,7 +37,7 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
     description:
       'Anzahl unabhängig entwickelter Full-Node-Programme. Zeigt, wie widerstandsfähig das Netz gegen Fehler in einer einzigen Codebasis und gegen Kontrolle durch einen Beteiligten ist.',
     labels: [
-      'Hervorragend (≥ 3 Clients, keiner > 70 %)',
+      'Hervorragend (≥ 3 Clients)',
       'Gut (2 Clients)',
       'Kritisch (1 dominanter Client)',
     ],
