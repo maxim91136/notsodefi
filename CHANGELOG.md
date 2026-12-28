@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- Wording after model 1.3: the contents list of the methodology page said “What 1.2 changes”; the page called the test behind 1.3 “independent” while stating elsewhere that there is no independent review; the answer on the 10 did not name B1; the label of the top band of A3 named a 70% condition the rule does not apply. News entry for 1.3 added. No rule or score changes.
+
 ### Model 1.3 (rules of 28 December 2026)
 - B1 starts at 9 instead of 10 and counts the strongest single organisation or closed group; levers of separate groups are not added up. The count reaches down to 3, and in the range B1 never goes above 9. Every network moves down by one in B1; Kaspa stays at 8.
 - A4 and A5: the rule that left out a hosting company with more than half of all nodes is dropped. A4 counts all real nodes; in A5 the largest single company counts at most as much as all others together. No value changes through this. Monero now leaves out exactly the nodes its measurement marks as spy nodes (A4 54, A5 3,034).

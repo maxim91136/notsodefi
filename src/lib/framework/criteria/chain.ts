@@ -49,7 +49,7 @@ export const chainCriteria: Criterion[] = [
       'Number of independently developed full-node implementations. Measures resilience against single-codebase bugs and single-entity control.',
     category: 'chain',
     mappings: [
-      { min: 3, max: Infinity, score: [9, 10], label: 'Excellent (≥ 3 clients, none > 70%)' },
+      { min: 3, max: Infinity, score: [9, 10], label: 'Excellent (≥ 3 clients)' },
       { min: 2, max: 3, score: [6, 8], label: 'Good (2 clients)' },
       { min: 0, max: 2, score: [2, 4], label: 'Critical (1 dominant client)' },
     ],
