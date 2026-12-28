@@ -72,13 +72,18 @@ export const noTreasury = (asOf: string, sources: EvidenceSource[] = []): Eviden
     },
   );
 
-export const noTokenVotes = (asOf: string, sources: EvidenceSource[] = []): Evidence =>
+export const noTokenVotes = (
+  asOf: string,
+  sources: EvidenceSource[] = [],
+  /** Who produces the blocks: miners, or validators under proof of stake. */
+  producers = { en: 'miners', de: 'Minern' },
+): Evidence =>
   noLever(
     asOf,
     sources,
     {
-      en: 'There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.',
-      de: 'Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, Minern und Entwicklern, einen Stimmanteil gibt es also nicht zu messen.',
+      en: `There are no votes by token. Rule changes need nodes, ${producers.en} and developers to go along, so there is no share of votes to measure.`,
+      de: `Es gibt keine Abstimmung nach Token. Regeländerungen brauchen die Zustimmung von Nodes, ${producers.de} und Entwicklern, einen Stimmanteil gibt es also nicht zu messen.`,
     },
     {
       en: 'No votes by token were found, but no source that rules them out either.',

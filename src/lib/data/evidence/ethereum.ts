@@ -134,5 +134,5 @@ export const ethereumEvidence: ProjectEvidence = {
   },
   C3: noTokenVotes('2026-12-27', [
     { label: 'ethereum.org, governance', url: 'https://ethereum.org/en/governance/' },
-  ]),
+  ], { en: 'validators', de: 'Validatoren' }),
 };

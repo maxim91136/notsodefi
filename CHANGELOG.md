@@ -4,6 +4,10 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Fixed
+- 28 December 2026: Bitcoin Cash, B6: 12 planned hard forks since launch, not 13. The upgrade of May 2021 changed only relay rules (Bitcoin Cash Node chain parameters). The value moves from 4.01 to 4.10. No range changes.
+- 28 December 2026: Ethereum, C3: the reason named miners; it now names validators. No value changes.
+
 ### Changed
 - Objections: new entry on Fairness looking at the start, with one documented case and two studies that point the other way. C1, C2 and the methodology say that the first distribution is counted and that today's holdings are not measured.
 - Wording on the pages for known problems and for common terms made plainer. No rule, weight or score changes.
