@@ -5,6 +5,9 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Changed
+- Start page: the sentence on research says what research does, without limiting whom it is for. No rule or score changes.
+
+### Changed
 - Methodology: the reason for counting Fairness says that the model is meant for any project, not only the eight rated here, and that an early allocation can give lasting influence. No rule, weight or score changes.
 
 ### Fixed
