@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- Methodology: the reason for counting Fairness says that the model is meant for any project, not only the eight rated here, and that an early allocation can give lasting influence. No rule, weight or score changes.
+
 ### Fixed
 - Wording after model 1.3: the contents list of the methodology page said “What 1.2 changes”; the page called the test behind 1.3 “independent” while stating elsewhere that there is no independent review; the answer on the 10 did not name B1; the label of the top band of A3 named a 70% condition the rule does not apply. News entry for 1.3 added. No rule or score changes.
 
