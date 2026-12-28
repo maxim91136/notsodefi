@@ -51,8 +51,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           <p className="font-display text-[25px] sm:text-[34px] leading-tight text-[#ffe2a0]">{t('How decentralized? No answer without a scale.', 'Wie dezentral? Ohne Skala keine Antwort.')}</p>
           <p className="!max-w-none mt-2 text-[17px] sm:text-[20px] font-semibold leading-snug text-white">
             {t(
-              'Research measures for researchers. NotSoDeFi translates it for everyone who has money in crypto or is thinking of putting it in.',
-              'Forschung misst für Forscher. NotSoDeFi übersetzt es für alle, die Geld in Krypto haben oder hineinstecken wollen.',
+              'Research shows how decentralization can be measured. NotSoDeFi makes it understandable for everyone who has money in crypto or is thinking of putting it in.',
+              'Forschung zeigt, wie sich Dezentralisierung messen lässt. NotSoDeFi macht es verständlich für alle, die Geld in Krypto haben oder hineinstecken wollen.',
             )}
           </p>
           <p className="!max-w-none mt-1.5 text-[14px] sm:text-[16px] leading-snug text-[#e1d2b3]">
