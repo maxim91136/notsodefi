@@ -7,6 +7,7 @@ import v02 from './model-0.2.json';
 import v03 from './model-0.3.json';
 import v10 from './model-1.0.json';
 import v11 from './model-1.1.json';
+import v12 from './model-1.2.json';
 
 export type Lang2 = { en: string; de: string };
 export type Block = ['h' | 'p' | 'li', string] | ['table', string[][]];
@@ -25,11 +26,11 @@ export interface ArchiveVersion {
     chain: number;
     control: number;
     fairness: number;
-    criteria: { id: string; value: number | string | null; score: number | null; asOf?: string; why?: Lang2; sources?: string[] }[];
+    criteria: { id: string; value: number | string | null; state?: 'unknown' | 'does-not-apply'; score: number | null; asOf?: string; why?: Lang2; sources?: string[] }[];
   }[];
 }
 
-export const ARCHIVE = [v11, v10, v03, v02] as unknown as ArchiveVersion[];
+export const ARCHIVE = [v12, v11, v10, v03, v02] as unknown as ArchiveVersion[];
 
 export const slugOf = (version: string) => `v${version.replace('.', '-')}`;
 export const bySlug = (slug: string) => ARCHIVE.find((a) => slugOf(a.version) === slug);

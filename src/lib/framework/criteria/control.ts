@@ -12,12 +12,12 @@ export const controlCriteria: Criterion[] = [
     id: 'B1',
     name: 'Corporate/Foundation Capture',
     description:
-      'How many levers does one organisation or closed group hold? (1) It pays the people who merge code into the most used program. (2) It leads the roadmap or the decision process. (3) It holds the treasury of the project. Start at 10, minus 2 for each lever, minus 1 if it is held only in part (at least a third, or the roadmap without the decision process) or only partly documented. Below 4 only if one organisation can demonstrably change or enforce the rules alone.',
+      'How many levers does the strongest single organisation or closed group hold? (1) It pays the people who merge code into the most used program. (2) It leads the roadmap or the decision process. (3) It holds the treasury of the project. Start at 9, minus 2 for each lever, minus 1 if it is held only in part (at least a third, or the roadmap without the decision process) or only partly documented. Below 3 only if one organisation can demonstrably change or enforce the rules alone.',
     category: 'control',
     mappings: [
-      { min: 9, max: 10, score: [9, 10], label: 'No lever, or one only in part' },
-      { min: 6, max: 9, score: [6, 8], label: 'One or two levers in one hand' },
-      { min: 2, max: 6, score: [2, 5], label: 'Nearly all or all three levers in one hand' },
+      { min: 9, max: 10, score: [9, 10], label: 'No lever' },
+      { min: 6, max: 9, score: [6, 8], label: 'One lever, or two in part' },
+      { min: 2, max: 6, score: [2, 5], label: 'Two or all three levers in one hand' },
       { min: 0, max: 2, score: [0, 2], label: 'One organisation can change the rules alone' },
     ],
     sources: [

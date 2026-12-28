@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Recalculates every NotSoDeFi score from the published inputs and rules, without any code of the site.
 //   node recompute.mjs                  reads https://notsodefi.com/scores.json
-//   node recompute.mjs scores.json      reads a saved copy, also of /scores-1.1.json or /scores-1.0.json
+//   node recompute.mjs scores.json      reads a saved copy, also of /scores-1.2.json, /scores-1.1.json or /scores-1.0.json
 // Needs Node 18 or newer, no packages. The rules are explained on https://notsodefi.com/methodology
 
 /** Points for a value: inside a band the points move evenly from the first to the second number. */
@@ -50,8 +50,12 @@ export function mergeReadings(merges, curve) {
   return [merges.length, 1 / merges.reduce((a, b) => a + (b / total) ** 2, 0)].map((n) => Math.round(at(n) * 100) / 100);
 }
 
-/** The 5th and 95th percentile of the total over all runs. Also reads the files of models 1.0 and 1.1. */
-export function range(project, rules) {
+/**
+ * The 5th and 95th percentile of the total over all runs. Also reads the files of models 1.0 to 1.2.
+ * `projects` is the whole list: since model 1.3 a network with a shared early history (`origin`) takes
+ * the reading of that history from the draw of the network it split from, so both use the same one in a run.
+ */
+export function range(project, rules, projects = [], trace) {
   const values = Object.fromEntries(project.criteria.map((c) => [c.id, c.value]));
   const bounds = Object.fromEntries(project.criteria.map((c) => [c.id, c.bounds]));
   const old = rules.alternatives;
@@ -60,12 +64,17 @@ export function range(project, rules) {
   const totals = new Float64Array(rules.runs);
   const between = (random, [low, high]) => low + (high - low) * random();
   const categories = Object.keys(rules.weights);
+  const atOrigin = [];
+  const origin = project.origin && projects.find((p) => p.id === project.origin.from);
+  if (origin) range(origin, rules, projects, atOrigin);
 
   for (let run = 0; run < rules.runs; run++) {
     const weight = Object.fromEntries(categories.map((c) => [c, between(shared, rules.weights[c])]));
     const exponent = rules.criteria.map(() => between(shared, rules.exponent));
     const recentOnly = shared() < rules.recentShare;
     const read = old ? {} : Object.assign({}, ...project.readings.map((sets) => sets[Math.floor(own() * sets.length)]));
+    trace?.push({ ...read });
+    if (origin) for (const [c, factor] of Object.entries(project.origin.share)) if (atOrigin[run][c] !== undefined) read[c] = atOrigin[run][c] * factor;
     const sum = {};
     const count = {};
     let halted = false;
@@ -76,7 +85,7 @@ export function range(project, rules) {
       if (value !== null || bounds[c.id]) value = read[c.id] ?? value ?? bounds[c.id][Math.floor(own() * bounds[c.id].length)];
       if (rules.judgements.includes(c.id) && (old || value !== null)) {
         const move = (own() * 2 - 1) * rules.judgementShift;
-        if (value !== null) value = Math.min(10, Math.max(0, value + move));
+        if (value !== null) value = Math.min(rules.judgementCap?.[c.id] ?? 10, Math.max(0, value + move));
       }
       const alternatives = old?.[project.id]?.[c.id];
       if (alternatives) value = alternatives[Math.floor(own() * alternatives.length)];
@@ -111,7 +120,7 @@ if (process.argv[1]?.endsWith('recompute.mjs')) {
     : await (await fetch('https://notsodefi.com/scores.json')).json();
   let differs = 0;
   for (const project of data.projects) {
-    const got = range(project, data.rules);
+    const got = range(project, data.rules, data.projects);
     const same = got.low === project.range.low && got.high === project.range.high;
     if (!same) differs++;
     console.log(`${project.name.padEnd(18)} recalculated ${got.low.toFixed(1)} to ${got.high.toFixed(1)}   published ${project.range.low.toFixed(1)} to ${project.range.high.toFixed(1)}   ${same ? 'same' : 'DIFFERENT'}`);

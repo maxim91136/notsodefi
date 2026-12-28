@@ -4,6 +4,14 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Model 1.3 (rules of 28 December 2026)
+- B1 starts at 9 instead of 10 and counts the strongest single organisation or closed group; levers of separate groups are not added up. The count reaches down to 3, and in the range B1 never goes above 9. Every network moves down by one in B1; Kaspa stays at 8.
+- A4 and A5: the rule that left out a hosting company with more than half of all nodes is dropped. A4 counts all real nodes; in A5 the largest single company counts at most as much as all others together. No value changes through this. Monero now leaves out exactly the nodes its measurement marks as spy nodes (A4 54, A5 3,034).
+- Shared early history is drawn together in the range: Bitcoin Cash takes the reading of C1 and C2 drawn for Bitcoin, Ethereum Classic the reading of C2 drawn for Ethereum.
+- Pool and staking shares are shown with all counted shares. Measured again: Ethereum A2 65 (data of 11 December), Monero A2 99 (27 December).
+- Ranges 1.2 → 1.3: Bitcoin 6.2–7.5 → 6.1–7.4, Dogecoin 5.4–6.5 → 5.3–6.4, Monero 5.1–6.4 → 5.1–6.3, Ethereum 5.1–6.3 → 5.0–6.4, Litecoin 5.1–6.3 → 5.0–6.1, Kaspa 4.6–5.9 (unchanged), Bitcoin Cash 4.6–5.8 → 4.5–5.8, Ethereum Classic 4.4–5.5 → 4.3–5.4.
+- Model 1.2 stays readable in full under /methodology/v1-2 and as /scores-1.2.json; recompute.mjs recalculates 1.0 to 1.3. The highest possible total is now 9.6.
+
 ### Fixed
 - Calculator: a link to a variant of a rated network now says which network it started from. Without it the second readings of the unchanged values were lost, and whoever opened the link could see a different range than the one shared (example: Bitcoin with B1 one point lower, 6.1–7.4 shared, 6.1–7.0 opened). Links from before still open as they did. Values with more than four decimals are no longer dropped from links. No rule or score changes.
 

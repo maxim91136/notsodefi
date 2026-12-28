@@ -16,7 +16,7 @@ export { basisOf } from './types';
 export type { Basis, Evidence, EvidenceKind, EvidenceSource, ProjectEvidence } from './types';
 
 /** Version of the scoring model; its rules and changes are listed under "Model versions" on the methodology page. */
-export const MODEL_VERSION = '1.2';
+export const MODEL_VERSION = '1.3';
 
 const BASE: Record<string, ProjectEvidence> = {
   bitcoin: bitcoinEvidence,

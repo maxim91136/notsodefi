@@ -12,7 +12,7 @@ const UNITS: Record<string, { en: string; de: string }> = {
   A3: { en: 'independent clients', de: 'unabhängige Clients' },
   A4: { en: '% in the cloud', de: '% in der Cloud' },
   A5: { en: 'full nodes', de: 'Full Nodes' },
-  B1: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
+  B1: { en: 'points, 0 to 9', de: 'Punkte, 0 bis 9' },
   B2: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
   B3: { en: 'points, 0 to 10', de: 'Punkte, 0 bis 10' },
   B4: { en: 'independent signers', de: 'unabhängige Unterzeichner' },

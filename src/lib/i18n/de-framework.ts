@@ -64,11 +64,11 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   B1: {
     name: 'Zugriff durch Unternehmen oder Stiftung',
     description:
-      'Wie viele Hebel hat eine Organisation oder geschlossene Gruppe in der Hand? (1) Sie bezahlt die Leute, die Code in das meistbenutzte Programm übernehmen. (2) Sie führt den Fahrplan oder den Entscheidungsweg. (3) Sie hält die Kasse des Projekts. Start bei 10, minus 2 je Hebel, minus 1, wenn er nur teilweise (mindestens ein Drittel, oder Fahrplan ohne Entscheidungsweg) oder nur teilweise belegt in einer Hand liegt. Unter 4 nur, wenn eine Organisation die Regeln nachweislich allein ändern oder durchsetzen kann.',
+      'Wie viele Hebel hat die stärkste einzelne Organisation oder geschlossene Gruppe in der Hand? (1) Sie bezahlt die Leute, die Code in das meistbenutzte Programm übernehmen. (2) Sie führt den Fahrplan oder den Entscheidungsweg. (3) Sie hält die Kasse des Projekts. Start bei 9, minus 2 je Hebel, minus 1, wenn er nur teilweise (mindestens ein Drittel, oder Fahrplan ohne Entscheidungsweg) oder nur teilweise belegt in einer Hand liegt. Unter 3 nur, wenn eine Organisation die Regeln nachweislich allein ändern oder durchsetzen kann.',
     labels: [
-      'Kein Hebel oder einer nur teilweise',
-      'Ein oder zwei Hebel in einer Hand',
-      'Fast alle oder alle drei Hebel in einer Hand',
+      'Kein Hebel',
+      'Ein Hebel oder zwei zum Teil',
+      'Zwei oder alle drei Hebel in einer Hand',
       'Eine Organisation kann die Regeln allein ändern',
     ],
   },

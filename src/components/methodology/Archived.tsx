@@ -109,7 +109,7 @@ export function Archived({ lang, data }: { lang: Lang; data: ArchiveVersion }) {
             {p.criteria.map((c) => (
               <li key={c.id} className="border-b border-white/10 pb-2">
                 <p className="text-white">
-                  {c.id} {data.criteria.find((x) => x.id === c.id)?.name[lang]}: {c.value === null ? t('N/A', 'k. A.') : typeof c.value === 'number' ? num(lang, c.value) : c.value}
+                  {c.id} {data.criteria.find((x) => x.id === c.id)?.name[lang]}: {c.state === 'unknown' ? t('unknown', 'unbekannt') : c.state === 'does-not-apply' ? t('does not apply', 'trifft nicht zu') : c.value === null ? t('N/A', 'k. A.') : typeof c.value === 'number' ? num(lang, c.value) : c.value}
                   {c.score !== null && <span className="text-white/60"> → {fmt1(lang, c.score)} {t('points', 'Punkte')}</span>}
                 </p>
                 {c.why && <p className="text-sm">{c.why[lang]}{c.asOf && <span className="text-white/55"> ({t('as of', 'Stand')} {c.asOf})</span>}</p>}

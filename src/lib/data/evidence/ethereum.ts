@@ -7,33 +7,33 @@ export const ethereumEvidence: ProjectEvidence = {
   A1: {
     value: 3,
     kind: 'measured',
-    asOf: '2026-11-06',
+    asOf: '2026-12-11',
     why: {
-      en: 'Staking operators that together hold more than half of the attributed stake: Lido 21.8%, Binance 7.4%, ether.fi 4.0% (shares of the whole stake; of the attributed part together 55%). For 39.1% of the stake no operator is known; these shares are left out. Lido itself spreads its stake over many operators.',
-      de: 'Staking-Anbieter, die zusammen mehr als die Hälfte des zugeordneten Stakes halten: Lido 21,8 %, Binance 7,4 %, ether.fi 4,0 % (Anteile am gesamten Stake; am zugeordneten Teil zusammen 55 %). Bei 39,1 % des Stakes ist kein Anbieter bekannt, dieser Teil bleibt außen vor. Lido selbst verteilt seinen Stake auf viele Betreiber.',
+      en: 'Staking operators that together hold more than half of the attributed stake: Lido, Binance and ether.fi (54%). Shares of the whole stake: Lido 21.8%, Binance 6.3%, ether.fi 4.0%, Kraken 3.1%, Coinbase 3.1%, Figment 3.0%, Blockdaemon 2.1%, Kiln 1.9%, Everstake 1.8%, OKX 1.8%, Upbit 1.6%, P2P.org 1.0%. For 40.6% of the stake no operator is known; these shares are left out. Measured against the whole stake it takes eleven operators. Lido itself spreads its stake over many operators.',
+      de: 'Staking-Anbieter, die zusammen mehr als die Hälfte des zugeordneten Stakes halten: Lido, Binance und ether.fi (54 %). Anteile am gesamten Stake: Lido 21,8 %, Binance 6,3 %, ether.fi 4,0 %, Kraken 3,1 %, Coinbase 3,1 %, Figment 3,0 %, Blockdaemon 2,1 %, Kiln 1,9 %, Everstake 1,8 %, OKX 1,8 %, Upbit 1,6 %, P2P.org 1,0 %. Bei 40,6 % des Stakes ist kein Anbieter bekannt, dieser Teil bleibt außen vor. Gemessen am gesamten Stake braucht es elf Anbieter. Lido selbst verteilt seinen Stake auf viele Betreiber.',
     },
     secondHand: {
       en: 'The assignment of stake to operators comes from the analyst hildobby on Dune. The share of Lido matches a direct reading of the blockchain (21.7%).',
-      de: 'Die Zuordnung des Stakes zu Anbietern stammt vom Analysten hildobby auf Dune. Der Anteil von Lido deckt sich mit einer direkten Auslesung der Blockchain (21,7 %).',
+      de: 'Die Zuordnung des Stakes zu Anbietern stammt vom Analysten hildobby auf Dune. Der Anteil von Lido deckt sich mit einer direkten Auslesung der Blockchain (21,7 %).',
     },
     sources: [
-      { label: 'Who stakes Ethereum? (Dune data, read Nov 6, 2026)', url: 'https://katemgrey.substack.com/p/who-stakes-ethereum' },
+      { label: 'Dune, hildobby: ETH staking (data of Dec 11, 2026)', url: 'https://dune.com/hildobby/eth2-staking' },
     ],
   },
   A2: {
-    value: 66,
+    value: 65,
     kind: 'measured',
-    asOf: '2026-11-06',
+    asOf: '2026-12-11',
     why: {
-      en: 'Share of the five largest staking operators in the attributed stake. Measured against the whole stake, including the unknown part, it is 40%.',
-      de: 'Anteil der fünf größten Staking-Anbieter am zugeordneten Stake. Gemessen am gesamten Stake samt unbekanntem Teil sind es 40 %.',
+      en: 'Share of the five largest staking operators in the attributed stake (all shares at A1). Measured against the whole stake, including the unknown part, it is 38%.',
+      de: 'Anteil der fünf größten Staking-Anbieter am zugeordneten Stake (alle Anteile bei A1). Gemessen am gesamten Stake samt unbekanntem Teil sind es 38 %.',
     },
     secondHand: {
       en: 'The assignment of stake to operators comes from the analyst hildobby on Dune. The share of Lido matches a direct reading of the blockchain (21.7%).',
-      de: 'Die Zuordnung des Stakes zu Anbietern stammt vom Analysten hildobby auf Dune. Der Anteil von Lido deckt sich mit einer direkten Auslesung der Blockchain (21,7 %).',
+      de: 'Die Zuordnung des Stakes zu Anbietern stammt vom Analysten hildobby auf Dune. Der Anteil von Lido deckt sich mit einer direkten Auslesung der Blockchain (21,7 %).',
     },
     sources: [
-      { label: 'Who stakes Ethereum? (Dune data, read Nov 6, 2026)', url: 'https://katemgrey.substack.com/p/who-stakes-ethereum' },
+      { label: 'Dune, hildobby: ETH staking (data of Dec 11, 2026)', url: 'https://dune.com/hildobby/eth2-staking' },
     ],
   },
   A3: {
@@ -76,7 +76,7 @@ export const ethereumEvidence: ProjectEvidence = {
     ],
   },
   B1: {
-    value: 4,
+    value: 3,
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {

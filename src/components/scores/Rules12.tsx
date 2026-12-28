@@ -1,6 +1,6 @@
 import type { Lang } from '@/lib/i18n';
 
-/** Rules of model 1.2 in plain words: head, rule, reason. */
+/** Rules since model 1.2 in plain words, as they stand in model 1.3: head, rule, reason. */
 const RULES: { head: [string, string]; rule: [string, string]; why: [string, string] }[] = [
   {
     head: ['Three states.', 'Drei Zustände.'],
@@ -29,12 +29,12 @@ const RULES: { head: [string, string]; rule: [string, string]; why: [string, str
   },
   {
     head: ['Nodes (A4, A5).', 'Nodes (A4, A5).'],
-    rule: ['Nodes that the cited measurement itself marks as surveillance or fake do not count. The newest measurement counts; a second one from the last two years goes into the range.', 'Nodes, die die zitierte Messung selbst als Überwachungs- oder Scheinknoten ausweist, zählen nicht. Es gilt die jüngste Messung, eine zweite aus den letzten zwei Jahren geht in die Spanne ein.'],
+    rule: ['Nodes that the cited measurement itself marks as surveillance or fake do not count. All other nodes count; in A5 the largest single hosting company counts at most as much as all others together. The newest measurement counts; a second one from the last two years goes into the range.', 'Nodes, die die zitierte Messung selbst als Überwachungs- oder Scheinknoten ausweist, zählen nicht. Alle anderen zählen; in A5 zählt die größte einzelne Hosting-Firma höchstens so viel wie alle übrigen zusammen. Es gilt die jüngste Messung, eine zweite aus den letzten zwei Jahren geht in die Spanne ein.'],
     why: ['Such nodes do not make a network more independent.', 'Solche Nodes machen ein Netz nicht unabhängiger.'],
   },
   {
     head: ['Three levers (B1).', 'Drei Hebel (B1).'],
-    rule: ['Start at 10. Minus 2 for each lever in the hand of one organisation or closed group: it pays the people who merge code, it leads the roadmap or the decision process, it holds the treasury. Minus 1 if a lever is held or documented only in part.', 'Start bei 10. Minus 2 je Hebel in der Hand einer Organisation oder geschlossenen Gruppe: Sie bezahlt die Leute, die Code übernehmen, sie führt Fahrplan oder Entscheidungsweg, sie hält die Kasse. Minus 1, wenn ein Hebel nur teilweise in einer Hand liegt oder nur teilweise belegt ist.'],
+    rule: ['Start at 9. Minus 2 for each lever in the hand of the strongest single organisation or closed group: it pays the people who merge code, it leads the roadmap or the decision process, it holds the treasury. Minus 1 if a lever is held or documented only in part.', 'Start bei 9. Minus 2 je Hebel in der Hand der stärksten einzelnen Organisation oder geschlossenen Gruppe: Sie bezahlt die Leute, die Code übernehmen, sie führt Fahrplan oder Entscheidungsweg, sie hält die Kasse. Minus 1, wenn ein Hebel nur teilweise in einer Hand liegt oder nur teilweise belegt ist.'],
     why: ['A count can be checked by others, an overall impression cannot.', 'Eine Zählung können andere nachprüfen, einen Gesamteindruck nicht.'],
   },
   {

@@ -11,10 +11,27 @@ const data = await GET().json();
 
 test('recompute.mjs gives exactly the published range of every network', () => {
   assert.equal(data.projects.length, 8);
-  for (const p of data.projects) assert.deepEqual(range(p, data.rules), p.range, p.id);
+  for (const p of data.projects) assert.deepEqual(range(p, data.rules, data.projects), p.range, p.id);
 });
 
-for (const version of ['1.0', '1.1']) {
+test('a network with a shared early history takes the reading drawn for the network it split from', () => {
+  const of = (id) => data.projects.find((p) => p.id === id);
+  assert.deepEqual(of('bitcoincash').origin, { from: 'bitcoin', share: { C1: 1, C2: 1 } });
+  assert.deepEqual(of('etc').origin, { from: 'ethereum', share: { C2: 0.75 } });
+  // If Bitcoin's history had only one, bad reading, Bitcoin Cash would get it in every run.
+  const bad = data.projects.map((p) => (p.id === 'bitcoin' ? { ...p, readings: [[{ C1: 100, C2: 100 }]] } : p));
+  assert.ok(range(of('bitcoincash'), data.rules, bad).high < of('bitcoincash').range.low);
+});
+
+test('B1 never counts above 9 in a run', () => {
+  const p = data.projects[0];
+  const at = (value) => range({ ...p, criteria: p.criteria.map((c) => (c.id === 'B1' ? { ...c, value } : c)) }, data.rules, data.projects);
+  assert.equal(data.rules.judgementCap.B1, 9);
+  assert.deepEqual(at(10), at(11));
+  assert.notDeepEqual(at(10), range({ ...p, criteria: p.criteria.map((c) => (c.id === 'B1' ? { ...c, value: 10 } : c)) }, { ...data.rules, judgementCap: {} }, data.projects));
+});
+
+for (const version of ['1.0', '1.1', '1.2']) {
   test(`the archived file of model ${version} still gives its own ranges`, () => {
     const old = JSON.parse(readFileSync(new URL(`../public/scores-${version}.json`, import.meta.url), 'utf8'));
     assert.equal(old.modelVersion, version);

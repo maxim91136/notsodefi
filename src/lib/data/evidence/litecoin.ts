@@ -68,7 +68,7 @@ export const litecoinEvidence: ProjectEvidence = {
     ],
   },
   B1: {
-    value: 9,
+    value: 8,
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {

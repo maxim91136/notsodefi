@@ -59,7 +59,7 @@ export function scorePrompt(lang: Lang, coin = '', rating?: string): string {
       '',
       'Wer hat die Schlüssel? Beantworte am Ende je in einem Satz mit Quelle: Wer kann anhalten oder einfrieren? Wer kann die Regeln ändern? Wer kontrolliert Name und Zugang? Wer hält Kasse und Upgrade-Schlüssel?',
       '',
-      'Stand der Regeln: Modell 1.2 vom 27. Dezember 2026.',
+      'Stand der Regeln: Modell 1.3 vom 28. Dezember 2026.',
       '',
       'Kriterien:',
     );
@@ -87,7 +87,7 @@ export function scorePrompt(lang: Lang, coin = '', rating?: string): string {
       '',
       'Who has the keys? At the end answer each in one sentence with a source: who can halt or freeze? Who can change the rules? Who controls the name and the access? Who holds treasury and upgrade keys?',
       '',
-      'State of the rules: model 1.2 of 27 December 2026.',
+      'State of the rules: model 1.3 of 28 December 2026.',
       '',
       'Criteria:',
     );

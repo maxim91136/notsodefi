@@ -73,7 +73,7 @@ export const bitcoincashEvidence: ProjectEvidence = {
     ],
   },
   B1: {
-    value: 8,
+    value: 7,
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
