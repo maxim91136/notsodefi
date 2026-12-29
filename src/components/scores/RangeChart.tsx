@@ -7,18 +7,6 @@ import { localePath, type Lang } from '@/lib/i18n';
 
 const pct = (n: number, lang: Lang) => n.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US', { maximumFractionDigits: 1 });
 
-/** "Only Bitcoin is clearly ahead of all others", with the share of runs, as long as the numbers say so. */
-export function leadSentence(lang: Lang): string {
-  const l = lead();
-  const de = lang === 'de';
-  if (!l) return de ? 'Kein Netz liegt klar vor allen anderen.' : 'No network is clearly ahead of all others.';
-  const name = byRange().find((p) => p.id === l.id)!.name;
-  const share = pct(Math.floor(l.first * 1000) / 10, lang);
-  return de
-    ? `Nur ${name} liegt klar vor allen anderen: in ${share}\u00a0% der Durchläufe vor jedem einzelnen.`
-    : `Only ${name} is clearly ahead of all others: ahead of every one of them in ${share}% of the runs.`;
-}
-
 /** All ranges as bars on one scale from 0 to 10. Where bars overlap, the order says little. */
 export function RangeChart({ lang, highlight }: { lang: Lang; highlight?: string }) {
   const de = lang === 'de';

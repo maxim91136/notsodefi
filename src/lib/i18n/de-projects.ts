@@ -23,7 +23,6 @@ const DESCRIPTION_DE: Record<string, string> = {
 
 const NOTES_DE: Record<string, string[]> = {
   bitcoin: [
-    'Nach den Kriterien des Modells liegt Bitcoin derzeit klar vor allen anderen gelisteten Netzen.',
     'Die Zahl der Nodes zeigt nur öffentlich erreichbare Nodes (aktueller Tageswert im Verlauf oben). Die wahre Zahl ist höher: Nodes ohne eingehende Verbindungen werden nicht gezählt.',
     'Pool-Konzentration ≠ Miner-Konzentration. Miner können den Pool sofort wechseln.',
   ],

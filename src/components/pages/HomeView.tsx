@@ -131,8 +131,8 @@ export function HomeView({ lang }: { lang: Lang }) {
             <b className="font-mono text-xs tracking-[0.2em] text-[#e8b85a] whitespace-nowrap pt-1">{t('GOOD TO KNOW', 'GUT ZU WISSEN')}</b>
             <span>
               {t(
-                `Even at the top, Bitcoin: ${pools} mining pools currently build more than half of the blocks, the five largest ${top5} percent (mempool.space, as of ${formatDate(autoDate, lang)}). Miners can switch pools at any time, so this is one of several points under “Today” and not a knockout.`,
-                `Auch beim Spitzenreiter Bitcoin bauen derzeit ${pools} Mining-Pools mehr als die Hälfte der Blöcke, die fünf größten ${top5} Prozent (mempool.space, Stand ${formatDate(autoDate, lang)}). Miner können den Pool jederzeit wechseln, deshalb ist das einer von mehreren Punkten unter „Heute“ und kein K.-o.`,
+                `Take Bitcoin: ${pools} mining pools currently build more than half of the blocks, the five largest ${top5} percent (mempool.space, as of ${formatDate(autoDate, lang)}). Miners can switch pools at any time, so this is one of several points under “Today” and not a knockout.`,
+                `Beispiel Bitcoin: Hier bauen derzeit ${pools} Mining-Pools mehr als die Hälfte der Blöcke, die fünf größten ${top5} Prozent (mempool.space, Stand ${formatDate(autoDate, lang)}). Miner können den Pool jederzeit wechseln, deshalb ist das einer von mehreren Punkten unter „Heute“ und kein K.-o.`,
               )}
             </span>
           </aside>
