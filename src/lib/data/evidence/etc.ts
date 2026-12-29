@@ -122,12 +122,12 @@ export const etcEvidence: ProjectEvidence = {
   B5: b5Evidence('etc'),
   B6: b6Evidence('etc'),
   C1: {
-    value: 16.7,
+    value: 16.5,
     kind: 'measured',
     asOf: '2026-12-22',
     why: {
-      en: 'Same start as Ethereum: 12.0 of about 72 million coins went to the foundation and early contributors, the rest was sold publicly in 2014.',
-      de: 'Gleicher Start wie Ethereum: 12,0 von rund 72 Millionen Coins gingen an die Stiftung und frühe Mitwirkende, der Rest wurde 2014 öffentlich verkauft.',
+      en: 'Same start as Ethereum: 11.9 of about 72 million coins went to the foundation and early contributors, the rest was sold publicly in 2014.',
+      de: 'Gleicher Start wie Ethereum: 11,9 von rund 72 Millionen Coins gingen an die Stiftung und frühe Mitwirkende, der Rest wurde 2014 öffentlich verkauft.',
     },
     sources: [
       { label: 'Galaxy Research, supply since genesis', url: 'https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis' },

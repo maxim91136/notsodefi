@@ -1,4 +1,4 @@
-// Modell 2.0 (Entwurf): Heute und Regeltreue. Portiert aus der geprueften Gegenrechnung (Fassung 6).
+// Modell 2.0: Heute und Regeltreue. Portiert aus der geprueften Gegenrechnung (Fassung 6).
 import roh from './daten.json' with { type: 'json' };
 
 // Eingang des Rechners: nur was das Formular selbst liefert, alles andere gilt als unbekannt.
@@ -167,7 +167,7 @@ if (KORREKTUREN) {
 // R-N: Zuteilung am Start, gleich bei ETH und ETC
 const ALT=clone(DATA.projects);for(const p of ALT)if(p.origin)p.alt=1;
 if (fest) {
-  C('ethereum','C2',16.7);C('etc','C2',16.7);
+  C('ethereum','C2',16.5);C('etc','C2',16.5);
   for(const id of ['ethereum','etc'])P(id).readings=P(id).readings.filter(s=>s[0].C2===undefined);
   P('etc').origin.share.C2=1;
 }

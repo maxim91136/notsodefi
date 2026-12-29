@@ -118,12 +118,12 @@ export const ethereumEvidence: ProjectEvidence = {
   B5: b5Evidence('ethereum'),
   B6: b6Evidence('ethereum'),
   C1: {
-    value: 16.7,
+    value: 16.5,
     kind: 'measured',
     asOf: '2026-12-22',
     why: {
-      en: '12.0 of about 72 million ETH at the start went to the foundation and early contributors. The rest was sold in a public sale in 2014.',
-      de: '12,0 von rund 72 Millionen ETH zum Start gingen an die Stiftung und frühe Mitwirkende. Der Rest wurde 2014 öffentlich verkauft.',
+      en: '11.9 of about 72 million ETH at the start went to the foundation and early contributors. The rest was sold in a public sale in 2014.',
+      de: '11,9 von rund 72 Millionen ETH zum Start gingen an die Stiftung und frühe Mitwirkende. Der Rest wurde 2014 öffentlich verkauft.',
     },
     sources: [
       { label: 'Galaxy Research, supply since genesis', url: 'https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis' },

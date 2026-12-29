@@ -37,7 +37,7 @@ const src = (label: string, url: string): EvidenceSource => ({ label, url });
 
 export const B5_EVENTS: Record<string, Intervention[]> = {
   bitcoin: [
-    { date: '2010-08-15', cls: 6, en: 'a block that had created 184 billion coins was discarded', de: 'ein Block, der 184 Milliarden Coins erzeugt hatte, wurde verworfen', by: { en: 'a new client version, taken up by miners', de: 'eine neue Programmversion, von Minern übernommen' }, source: src('BitMEX Research, consensus forks', 'https://www.bitmex.com/blog/bitcoins-consensus-forks') },
+    { date: '2010-08-15', cls: 6, en: 'a block that had created 184 billion coins was discarded', de: 'ein Block, der 184 Milliarden Coins erzeugt hatte, wurde verworfen', by: { en: 'a new client version, taken up by miners', de: 'eine neue Programmversion, von Minern übernommen' }, source: src('BitMEX Research, consensus forks (copy at Farside)', 'https://farside.co.uk/wp-content/uploads/2017/12/2017.12.28-A-complete-history-of-Bitcoins-consensus-forks-.pdf') },
     { date: '2013-03-12', cls: 3, en: 'after an unplanned split, mining pools gave up one chain, including one large double spend', de: 'nach einer ungeplanten Spaltung gaben Mining-Pools eine Kette auf, samt einer großen Doppelzahlung', by: { en: 'mining pools', de: 'Mining-Pools' }, source: src('BIP 50', 'https://bips.dev/50/') },
   ],
   ethereum: [
@@ -83,7 +83,7 @@ const iv = (en: string, de: string) => ({ en, de });
 export const B6_RECORD: Record<string, Upgrades> = {
   bitcoin: {
     since: '2009-01-03', hardForks: 1, interventions: [],
-    sources: [src('BitMEX Research, consensus forks', 'https://www.bitmex.com/blog/bitcoins-consensus-forks'), src('Bitcoin Core chain parameters', 'https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp')],
+    sources: [src('BitMEX Research, consensus forks (copy at Farside)', 'https://farside.co.uk/wp-content/uploads/2017/12/2017.12.28-A-complete-history-of-Bitcoins-consensus-forks-.pdf'), src('Bitcoin Core chain parameters', 'https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp')],
   },
   ethereum: {
     since: '2015-07-30', hardForks: 19,
