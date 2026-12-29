@@ -26,7 +26,7 @@ const HINTS: Record<Method, { label: [string, string]; lines: [string, string][]
     label: ['Token without own chain', 'Token ohne eigene Chain'],
     lines: [
       ['A1 to A5 describe the chain underneath. Say so next to your result.', 'A1 bis A5 beschreiben die Chain darunter. Sag das zu deinem Ergebnis dazu.'],
-      ['B1 to B5 and C1 to C3 mean the project itself: above all, who can pause, freeze or upgrade the contracts.', 'B1 bis B5 und C1 bis C3 meinen das Projekt selbst: vor allem, wer die Verträge anhalten, einfrieren oder austauschen kann.'],
+      ['B1 to B5, C3 and the launch questions mean the project itself: above all, who can pause, freeze or upgrade the contracts.', 'B1 bis B5, C3 und die Fragen zum Start meinen das Projekt selbst: vor allem, wer die Verträge anhalten, einfrieren oder austauschen kann.'],
       ['B6 counts the upgrades of the protocol.', 'B6 zählt die Upgrades des Protokolls.'],
     ],
   },

@@ -1,16 +1,12 @@
 import Link from 'next/link';
-import { getAllCriteria } from '@/lib/framework';
 import { VisitDigest, WhatsNew } from '@/components/data';
 import { VaultWall } from '@/components/projects/VaultWall';
 import { MissingCoin } from '@/components/missing';
-import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
-import { CATEGORIES } from '@/lib/framework';
-import { fmt1, localePath, type Lang } from '@/lib/i18n';
+import { localePath, type Lang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils';
-import { ratings } from '@/lib/data/ranges';
+import { stand } from '@/lib/data/modell20';
 import { fmtRange, mid } from '@/lib/range-format';
 import { loadHero } from '@/networks/heroData';
-import { projects } from '@/lib/data/projects';
 import { autoValues } from '@/lib/data/auto-values';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import { Collapse, VaultDial } from '@/components/ui';
@@ -26,22 +22,13 @@ export function HomeView({ lang }: { lang: Lang }) {
   const de = lang === 'de';
   const t = (en: string, d: string) => (de ? d : en);
   const href = (p: string) => localePath(lang, p);
-  const criteria = getAllCriteria().map((c) => localizeCriterion(c, lang));
-  const cats = (['chain', 'control', 'fairness'] as const).map((k) => ({
-    key: k,
-    ...(de ? CATEGORIES_DE[k] : CATEGORIES[k]),
-    criteria: criteria.filter((c) => c.category === k),
-  }));
-
   const hero = loadHero();
   const auto = autoValues('bitcoin');
   const pools = auto?.values.A1 ?? null;
   const top5 = auto?.values.A2 ?? null;
   const autoDate = auto?.date ?? null;
 
-  const all = ratings();
-  const btc = all.bitcoin;
-  const best = projects.reduce((m, p) => Math.max(m, all[p.id].high), 0);
+  const btc = stand().bitcoin.heute;
 
   return (
     <>
@@ -77,8 +64,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           </h1>
           <p className="mt-5 max-w-[34rem] text-[17px] sm:text-[19px] leading-relaxed text-[#e1d2b3]">
             {t(
-              'Every crypto project is a vault. Decentralized means: nobody can open it alone. Check your own coin with the toolkit: 14 criteria, one open formula, result right away.',
-              'Jedes Krypto-Projekt ist ein Tresor. Dezentral heißt: Niemand kann ihn allein aufsperren. Prüf deinen eigenen Coin mit dem Baukasten: 14 Kriterien, eine offene Formel, Ergebnis sofort.',
+              'Every crypto project is a vault. Decentralized means: nobody can open it alone. Check your own coin with the toolkit: open rules, result right away.',
+              'Jedes Krypto-Projekt ist ein Tresor. Dezentral heißt: Niemand kann ihn allein aufsperren. Prüf deinen eigenen Coin mit dem Baukasten: offene Regeln, Ergebnis sofort.',
             )}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -92,8 +79,8 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
         <VaultDial
           value={fmtRange(lang, btc)}
-          caption="Bitcoin /10"
-          label={t(`Bitcoin: Dreier DeFi Score ${fmtRange(lang, btc)} out of 10`, `Bitcoin: Dreier-DeFi-Score ${fmtRange(lang, btc)} von 10`)}
+          caption={t('BTC today /10', 'BTC heute /10')}
+          label={t(`Bitcoin, today: ${fmtRange(lang, btc)} out of 10`, `Bitcoin, heute: ${fmtRange(lang, btc)} von 10`)}
           arc={btc.low / 10}
           arcTo={btc.high / 10}
           arcColor={scoreGlow(mid(btc))}
@@ -127,13 +114,13 @@ export function HomeView({ lang }: { lang: Lang }) {
           </h2>
           <p className="mt-2 max-w-2xl text-[16px] text-[#b9a684]">
             {t(
-              `The higher the Dreier DeFi Score, the more decentralized a project is by the criteria of the model. A range instead of one number, because reasonable settings give different results. None of the ${projects.length} projects comes near 10: the highest upper end is ${fmt1(lang, best)}.`,
-              `Je höher der Dreier-DeFi-Score, desto dezentraler ist ein Projekt nach den Kriterien des Modells. Eine Spanne statt einer Zahl, weil vertretbare Einstellungen verschiedene Ergebnisse geben. Keins der ${projects.length} Projekte kommt an 10 heran: Das höchste obere Ende ist ${fmt1(lang, best)}.`,
+              'Three answers per network instead of one score: how it stands today, how fair the launch was and whether the rules were kept. Ranges, because reasonable settings give different results.',
+              'Drei Angaben je Netz statt einer Note: wie es heute steht, wie fair der Start war und ob die Regeln gehalten haben. Spannen, weil vertretbare Einstellungen verschiedene Ergebnisse geben.',
             )}
           </p>
           <VaultWall lang={lang} />
           <p className="mt-4 flex flex-wrap justify-between gap-2 text-xs text-white/55">
-            <span>{t('Dreier DeFi Score from 0 to 10. Educational analysis, not financial advice.', 'Dreier-DeFi-Score von 0 bis 10. Bildungsanalyse, keine Anlageberatung.')}</span>
+            <span>{t('Scale 0 to 10, launch 0 to 9. Educational analysis, not financial advice.', 'Skala 0 bis 10, Start 0 bis 9. Bildungsanalyse, keine Anlageberatung.')}</span>
             <Link href={href('/projects')} className="text-blue-400 hover:text-blue-300">{t('Full table', 'Ganze Tabelle')} →</Link>
           </p>
         </section>
@@ -144,8 +131,8 @@ export function HomeView({ lang }: { lang: Lang }) {
             <b className="font-mono text-xs tracking-[0.2em] text-[#e8b85a] whitespace-nowrap pt-1">{t('GOOD TO KNOW', 'GUT ZU WISSEN')}</b>
             <span>
               {t(
-                `Even at the top, Bitcoin: ${pools} mining pools currently build more than half of the blocks, the five largest ${top5} percent (mempool.space, as of ${formatDate(autoDate, lang)}). Miners can switch pools at any time, so this is one of 14 criteria and not a knockout.`,
-                `Auch beim Spitzenreiter Bitcoin bauen derzeit ${pools} Mining-Pools mehr als die Hälfte der Blöcke, die fünf größten ${top5} Prozent (mempool.space, Stand ${formatDate(autoDate, lang)}). Miner können den Pool jederzeit wechseln, deshalb ist das eines von 14 Kriterien und kein K.-o.`,
+                `Even at the top, Bitcoin: ${pools} mining pools currently build more than half of the blocks, the five largest ${top5} percent (mempool.space, as of ${formatDate(autoDate, lang)}). Miners can switch pools at any time, so this is one of several points under “Today” and not a knockout.`,
+                `Auch beim Spitzenreiter Bitcoin bauen derzeit ${pools} Mining-Pools mehr als die Hälfte der Blöcke, die fünf größten ${top5} Prozent (mempool.space, Stand ${formatDate(autoDate, lang)}). Miner können den Pool jederzeit wechseln, deshalb ist das einer von mehreren Punkten unter „Heute“ und kein K.-o.`,
               )}
             </span>
           </aside>
@@ -159,8 +146,8 @@ export function HomeView({ lang }: { lang: Lang }) {
               </h2>
               <ol className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-3 wide-list">
                 {[
-                  [t('Rate 14 criteria', '14 Kriterien bewerten'), t('One value per criterion, from public sources.', 'Für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
-                  [t('See the score at once', 'Score sofort sehen'), t('Same calculation as the vault wall, given as a range.', 'Dieselbe Rechnung wie die Tresorwand, als Spanne.')],
+                  [t('Enter the values', 'Werte eintragen'), t('One value per criterion, from public sources.', 'Für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
+                  [t('See the result at once', 'Ergebnis sofort sehen'), t('Same calculation as the vault wall, given as a range.', 'Dieselbe Rechnung wie die Tresorwand, als Spanne.')],
                   [t('Or let an AI draft it', 'Oder KI vorarbeiten lassen'), t('A ready-made prompt collects sources. Checking stays your job.', 'Ein fertiger Prompt sammelt Quellen. Prüfen bleibt deine Aufgabe.')],
                 ].map(([h, p], i) => (
                   <li key={h} className="border-t border-[#e8b85a]/25 pt-3">
@@ -187,36 +174,32 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
       </Collapse>
 
-      {/* The model in one fold: formula, cap, criteria, scope, why */}
+      {/* The model in one fold: what the three answers are */}
       <Collapse
-        title={t('The model: 14 criteria, one formula', 'Das Modell: 14 Kriterien, eine Formel')}
-        hint={t('0.4 × Chain + 0.4 × Control + 0.2 × Fairness, admin kill switch caps at 1.0', '0,4 × Chain + 0,4 × Control + 0,2 × Fairness, Admin-Kill-Switch deckelt auf 1,0')}
+        title={t('The model: today, launch, rule fidelity', 'Das Modell: Heute, Start, Regeltreue')}
+        hint={t('Three separate answers, no total score', 'Drei getrennte Angaben, keine Gesamtnote')}
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {cats.map((c) => (
-            <div key={c.key} className={`border-t-2 ${CAT_COLOR[c.key].rule} pt-4`}>
-              <h3 className={`${CAT_COLOR[c.key].text}`}>{c.name}</h3>
-              <p className="text-sm text-white/65 mb-4">{c.description}</p>
-              <ul className="space-y-2">
-                {c.criteria.map((k) => (
-                  <li key={k.id} className="flex items-baseline gap-3 text-sm">
-                    <span className="font-mono text-xs text-white/55 w-7 flex-none">{k.id}</span>
-                    <span className="text-white/90">{k.name}</span>
-                  </li>
-                ))}
-              </ul>
+          {([
+            ['chain', t('Today', 'Heute'), t('Who can stop or control the network today: block production, software, nodes and powers over the rules. Unknown counts as the worst value.', 'Wer das Netz heute aufhalten oder lenken kann: Blockproduktion, Software, Knoten und Macht über die Regeln. Unbekanntes zählt wie der schlechteste Wert.')],
+            ['control', t('Launch', 'Start'), t('Advantages of the creators at launch: reserved shares or early own mining, and whether launch time and software were public. 9 points at most.', 'Vorteile der Macher beim Start: reservierte Anteile oder früh selbst Geschürftes, und ob Starttermin und Software öffentlich waren. Höchstens 9 Punkte.')],
+            ['fairness', t('Rule fidelity', 'Regeltreue'), t('Interventions in balances or the chain and mandatory updates, over the whole history and over the last ten years.', 'Eingriffe in Guthaben oder Kette und Pflicht-Updates, über die ganze Geschichte und über die letzten zehn Jahre.')],
+          ] as const).map(([k, name, text]) => (
+            <div key={k} className={`border-t-2 ${CAT_COLOR[k].rule} pt-4`}>
+              <h3 className={CAT_COLOR[k].text}>{name}</h3>
+              <p className="text-sm text-white/65">{text}</p>
             </div>
           ))}
         </div>
         <p className="mt-6 text-sm text-white/65">
           {t(
-            'The framework covers open, permissionless protocols. Some have a foundation (Ethereum, for example); the Dreier DeFi Score weighs how much control it actually has. Decentralization ≠ price.',
-            'Das Modell deckt offene, erlaubnisfreie Protokolle ab. Manche haben eine Stiftung (etwa Ethereum); der Dreier-DeFi-Score misst, wie viel Kontrolle sie tatsächlich hat. Dezentralisierung ≠ Kurs.',
+            'The model covers open, permissionless protocols. Some have a foundation (Ethereum, for example); the model looks at how much control it actually has. Decentralization ≠ price.',
+            'Das Modell deckt offene, erlaubnisfreie Protokolle ab. Manche haben eine Stiftung (etwa Ethereum); das Modell schaut, wie viel Kontrolle sie tatsächlich hat. Dezentralisierung ≠ Kurs.',
           )}
         </p>
         <p className="mt-3 text-sm">
           <Link href={href('/methodology')} className="text-blue-400 hover:text-blue-300 underline underline-offset-4">
-            {t('How the Dreier DeFi Score works', 'So entsteht der Dreier-DeFi-Score')} →
+            {t('How it is calculated', 'So wird gerechnet')} →
           </Link>
         </p>
       </Collapse>

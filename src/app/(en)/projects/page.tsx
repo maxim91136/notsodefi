@@ -5,12 +5,12 @@ import { VaultWall } from '@/components/projects/VaultWall';
 import { MissingCoin } from '@/components/missing';
 import { ApiStatusCard } from '@/components/data';
 import { getProjectsByScore } from '@/lib/data';
-import { ratings } from '@/lib/data/ranges';
+import { stand } from '@/lib/data/modell20';
 import { alternates } from '@/lib/i18n/meta';
 
 export const metadata = {
   title: 'Projects – NotSoDeFi.com',
-  description: 'Compare the Dreier DeFi Score of blockchain projects: decentralization from 0 to 10.',
+  description: 'Blockchain projects compared: Today, Launch and Rule fidelity, each as a range.',
   alternates: alternates('/projects', 'en'),
 };
 
@@ -23,12 +23,11 @@ export default function ProjectsPage() {
       <h1 className="text-[clamp(2.8rem,5vw,4.4rem)] leading-none mb-4">Projects</h1>
       <div className="max-w-2xl space-y-3 text-white/70">
         <p>
-          The Dreier DeFi Score for major blockchain projects. Each score combines 14 criteria in three categories:
-          Chain (technical), Control (governance) and Fairness (premine, token concentration, governance control).
+          Major blockchain projects with three figures side by side: Today (who can steer the running network), Launch (lead of the creators) and
+          Rule fidelity (interventions and rule changes). There is no total score.
         </p>
         <p>
-          Projects with an admin kill switch are capped at 1.0. Click any project to see all 14 criteria with reason, date and source.
-          This is an educational tool, not financial advice.
+          Click any project to see all criteria with reason, date and source. This is an educational tool, not financial advice.
         </p>
       </div>
 
@@ -37,7 +36,7 @@ export default function ProjectsPage() {
       <h2 className="mt-14 mb-4 text-[clamp(1.9rem,3.2vw,2.8rem)] leading-none">Compare and filter</h2>
       <Card>
         <CardContent className="!p-0">
-          <ProjectTable projects={projects} ratings={ratings()} />
+          <ProjectTable projects={projects} stand={stand()} />
         </CardContent>
       </Card>
 

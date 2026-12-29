@@ -26,6 +26,8 @@ export function toDistribution(res: MempoolPools): PoolDistribution | null {
     out[p.name] = (out[p.name] ?? 0) + p.blockCount;
     listed += p.blockCount;
   }
+  // More blocks listed than counted: the source contradicts itself, so no pool figures.
+  if (listed > res.blockCount) return null;
   if (res.blockCount > listed) out.Unknown = (out.Unknown ?? 0) + (res.blockCount - listed);
   return out;
 }

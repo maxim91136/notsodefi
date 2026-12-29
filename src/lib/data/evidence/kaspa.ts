@@ -61,15 +61,15 @@ export const kaspaEvidence: ProjectEvidence = {
     sources: [],
   },
   A5: {
-    value: 692,
-    kind: 'dated',
-    asOf: '2025-01',
+    value: 248,
+    kind: 'measured',
+    asOf: '2026-12-28',
     why: {
-      en: 'Active nodes in January 2025. A newer count was not found, and the source site did not answer on 27 December 2026.',
-      de: 'Aktive Nodes im Januar 2025. Eine neuere Zählung wurde nicht gefunden, und die Quellseite antwortete am 27. Dezember 2026 nicht.',
+      en: 'Publicly reachable nodes on 28 December 2026. The page also lists nodes behind firewalls; they are not counted. The count of 692 from January 2025 used before cannot be checked for its method.',
+      de: 'Öffentlich erreichbare Nodes am 28. Dezember 2026. Die Seite führt auch Nodes hinter Firewalls; sie zählen nicht. Die früher genutzte Zahl 692 vom Januar 2025 ist in ihrer Methode nicht prüfbar.',
     },
     sources: [
-      { label: 'kaspanodes.com', url: 'https://kaspanodes.com' },
+      { label: 'kasnodes.com, network', url: 'https://kasnodes.com/network' },
     ],
   },
   B1: {
@@ -106,8 +106,8 @@ export const kaspaEvidence: ProjectEvidence = {
     kind: 'na',
     asOf: '2026-12-22',
     why: {
-      en: 'The protocol has no treasury and no upgrade keys. The community fund with four key holders (two must sign) pays for development, but has no power over the protocol. Until model 0.2 it was counted here by mistake.',
-      de: 'Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Die Community-Kasse mit vier Schlüsseln (zwei müssen unterschreiben) bezahlt Entwicklung, hat aber keine Macht über das Protokoll. Bis Modell 0.2 zählte sie hier irrtümlich mit.',
+      en: 'The protocol has no treasury and no upgrade keys. The community fund with four key holders (two must sign) pays for development, but no sole decision power over the protocol is documented. Until model 0.2 it was counted here by mistake.',
+      de: 'Das Protokoll hat keine Kasse und keine Upgrade-Schlüssel. Die Community-Kasse mit vier Schlüsseln (zwei müssen unterschreiben) bezahlt Entwicklung, eine alleinige Entscheidung über das Protokoll ist nicht belegt. Bis Modell 0.2 zählte sie hier irrtümlich mit.',
     },
     sources: [
       { label: 'Blockworks, Kaspa disclosures', url: 'https://app.blockworks.com/projects/kaspa/disclosures' },

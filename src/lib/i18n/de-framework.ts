@@ -16,7 +16,7 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   A1: {
     name: 'Nakamoto-Koeffizient',
     description:
-      'Anzahl unabhängiger Beteiligter, die zusammen mehr als die Hälfte der Rechenleistung oder des Stakes halten und bestimmen könnten, welche Blöcke gelten. Bei Proof of Stake reicht schon mehr als ein Drittel, um die Bestätigung anzuhalten; diese Lesart geht in die Spanne ein. Ein Pool ohne Betreiber, bei dem die Miner Blöcke unter sich aufteilen, zählt nicht als Beteiligter. Höher ist besser.',
+      'Anzahl getrennt gezählter Poolnamen oder Anbieter, die zusammen mehr als die Hälfte der Rechenleistung oder des Stakes halten und beeinflussen könnten, welche gültige Kette sich durchsetzt. Braucht die Finalität zwei Drittel des Stimmgewichts, kann mehr als ein Drittel sie durch Nichtteilnahme blockieren; diese Lesart geht in die Spanne ein. Ein Pool ohne Betreiber, bei dem die Miner Blöcke unter sich aufteilen, zählt nicht als Beteiligter. Höher ist besser.',
     labels: [
       'Hervorragend (≥ 40)',
       'Sehr gut (30–39)',

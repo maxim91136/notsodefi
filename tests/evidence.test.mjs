@@ -52,7 +52,7 @@ test('0 to 10 criteria reach the full 10', () => {
 
 test('scores.json carries the evidence and the model version', async () => {
   const body = await GET().json();
-  assert.equal(body.modelVersion, MODEL_VERSION);
+  assert.equal(body.modelVersion, '2.0');
   for (const p of body.projects) {
     assert.equal(p.criteria.length, 14);
     assert.ok(p.criteria.every((c) => c.basis && c.asOf && c.reason && Array.isArray(c.sources)), p.id);

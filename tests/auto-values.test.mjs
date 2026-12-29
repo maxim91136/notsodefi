@@ -75,3 +75,23 @@ test('mempool.space answer becomes block counts per pool, unlisted blocks count 
   assert.equal(unknownShare(d), 30);
   assert.equal(toDistribution({ blockCount: 0, pools: [] }), null);
 });
+
+test('a date in the future or one that does not exist is no measurement', () => {
+  const file = (date) => ({ version: 1, date, values: { bitcoin: { A5: 1 } } });
+  assert.equal(pickAuto(file('2026-12-28'), 'bitcoin', new Date('2026-12-27T12:00:00Z')), null);
+  assert.equal(pickAuto(file('2026-02-30'), 'bitcoin', new Date('2026-03-03T00:00:00Z')), null);
+  assert.ok(pickAuto(file('2026-12-28'), 'bitcoin', new Date('2026-12-28T00:00:00Z')));
+});
+
+test('the limit for unknown blocks is not passed by rounding down', () => {
+  assert.equal(unknownShare({ A: 896, Unknown: 104 }), 11);
+  assert.equal(unknownShare({ A: 90, Unknown: 10 }), 10);
+});
+
+test('a pool response that lists more blocks than it counted gives no pool figures', async () => {
+  const { toDistribution } = await import('../src/lib/data/fetchers/mempool.ts');
+  const res = (blockCount) => ({ blockCount, pools: [{ name: 'A', blockCount: 900 }, { name: 'Unknown', blockCount: 100 }] });
+  assert.equal(toDistribution(res(999)), null);
+  assert.equal(unknownShare(toDistribution(res(1000))), 10);
+  assert.equal(unknownShare(toDistribution(res(1001))), 11);
+});

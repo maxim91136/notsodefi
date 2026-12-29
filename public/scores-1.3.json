@@ -1,0 +1,2571 @@
+{
+  "source": "https://notsodefi.com",
+  "note": "Educational data, not financial advice. Scores are 0-10 and given as a range (5th to 95th percentile); a project with an active admin kill switch is capped at 1.0. Method: https://notsodefi.com/methodology",
+  "modelVersion": "1.3",
+  "frozenSince": "2026-12-26",
+  "rulesDate": "2026-12-28",
+  "range": {
+    "runs": 20000,
+    "seed": 20261226
+  },
+  "recalculate": "https://notsodefi.com/recompute.mjs",
+  "rules": {
+    "runs": 20000,
+    "seed": 20261226,
+    "weights": {
+      "chain": [
+        0.3,
+        0.5
+      ],
+      "control": [
+        0.3,
+        0.5
+      ],
+      "fairness": [
+        0.1,
+        0.3
+      ]
+    },
+    "exponent": [
+      0.7,
+      1.4
+    ],
+    "judgements": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "judgementShift": 1,
+    "judgementCap": {
+      "B1": 9
+    },
+    "recentShare": 0.5,
+    "percentiles": [
+      0.05,
+      0.95
+    ],
+    "mergeCurve": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        10,
+        8
+      ]
+    ],
+    "criteria": [
+      {
+        "id": "A1",
+        "category": "chain",
+        "name": "Nakamoto Coefficient",
+        "bands": [
+          {
+            "from": 0,
+            "below": 4,
+            "points": [
+              1,
+              2
+            ]
+          },
+          {
+            "from": 4,
+            "below": 10,
+            "points": [
+              3,
+              4
+            ]
+          },
+          {
+            "from": 10,
+            "below": 20,
+            "points": [
+              5,
+              6
+            ]
+          },
+          {
+            "from": 20,
+            "below": 30,
+            "points": [
+              7,
+              8
+            ]
+          },
+          {
+            "from": 30,
+            "below": 40,
+            "points": [
+              9,
+              9
+            ]
+          },
+          {
+            "from": 40,
+            "below": null,
+            "points": [
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A2",
+        "category": "chain",
+        "name": "Validator/Miner Concentration",
+        "bands": [
+          {
+            "from": 0,
+            "below": 25,
+            "points": [
+              10,
+              10
+            ]
+          },
+          {
+            "from": 25,
+            "below": 40,
+            "points": [
+              8,
+              7
+            ]
+          },
+          {
+            "from": 40,
+            "below": 60,
+            "points": [
+              6,
+              4
+            ]
+          },
+          {
+            "from": 60,
+            "below": 101,
+            "points": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A3",
+        "category": "chain",
+        "name": "Client Independence",
+        "bands": [
+          {
+            "from": 0,
+            "below": 2,
+            "points": [
+              2,
+              4
+            ]
+          },
+          {
+            "from": 2,
+            "below": 3,
+            "points": [
+              6,
+              8
+            ]
+          },
+          {
+            "from": 3,
+            "below": null,
+            "points": [
+              9,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A4",
+        "category": "chain",
+        "name": "Node Geography & Hosting",
+        "bands": [
+          {
+            "from": 0,
+            "below": 40,
+            "points": [
+              10,
+              9
+            ]
+          },
+          {
+            "from": 40,
+            "below": 70,
+            "points": [
+              8,
+              5
+            ]
+          },
+          {
+            "from": 70,
+            "below": 101,
+            "points": [
+              4,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A5",
+        "category": "chain",
+        "name": "Full Node Decentralization",
+        "bands": [
+          {
+            "from": 0,
+            "below": 100,
+            "points": [
+              0,
+              1
+            ]
+          },
+          {
+            "from": 100,
+            "below": 500,
+            "points": [
+              2,
+              3
+            ]
+          },
+          {
+            "from": 500,
+            "below": 1000,
+            "points": [
+              4,
+              5
+            ]
+          },
+          {
+            "from": 1000,
+            "below": 5000,
+            "points": [
+              6,
+              7
+            ]
+          },
+          {
+            "from": 5000,
+            "below": 10000,
+            "points": [
+              8,
+              9
+            ]
+          },
+          {
+            "from": 10000,
+            "below": null,
+            "points": [
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B1",
+        "category": "control",
+        "name": "Corporate/Foundation Capture",
+        "bands": [
+          {
+            "from": 0,
+            "below": 2,
+            "points": [
+              0,
+              2
+            ]
+          },
+          {
+            "from": 2,
+            "below": 6,
+            "points": [
+              2,
+              5
+            ]
+          },
+          {
+            "from": 6,
+            "below": 9,
+            "points": [
+              6,
+              8
+            ]
+          },
+          {
+            "from": 9,
+            "below": 10,
+            "points": [
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B2",
+        "category": "control",
+        "name": "Repo/Protocol Ownership",
+        "bands": [
+          {
+            "from": 0,
+            "below": 5,
+            "points": [
+              0,
+              5
+            ]
+          },
+          {
+            "from": 5,
+            "below": 8,
+            "points": [
+              5,
+              8
+            ]
+          },
+          {
+            "from": 8,
+            "below": 10,
+            "points": [
+              8,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B3",
+        "category": "control",
+        "name": "Brand & Frontend Control",
+        "bands": [
+          {
+            "from": 0,
+            "below": 3,
+            "points": [
+              1,
+              3
+            ]
+          },
+          {
+            "from": 3,
+            "below": 8,
+            "points": [
+              3,
+              7
+            ]
+          },
+          {
+            "from": 8,
+            "below": 10,
+            "points": [
+              8,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B4",
+        "category": "control",
+        "name": "Treasury & Upgrade Keys",
+        "bands": [
+          {
+            "from": 0,
+            "below": 5,
+            "points": [
+              1,
+              3
+            ]
+          },
+          {
+            "from": 5,
+            "below": 10,
+            "points": [
+              4,
+              7
+            ]
+          },
+          {
+            "from": 10,
+            "below": null,
+            "points": [
+              8,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B5",
+        "category": "control",
+        "name": "Interventions in Balances and Chain",
+        "bands": [
+          {
+            "from": 0,
+            "below": 1,
+            "points": [
+              0,
+              1
+            ]
+          },
+          {
+            "from": 1,
+            "below": 6,
+            "points": [
+              1,
+              6
+            ]
+          },
+          {
+            "from": 6,
+            "below": 10,
+            "points": [
+              6,
+              10
+            ]
+          },
+          {
+            "from": 10,
+            "below": 11,
+            "points": [
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B6",
+        "category": "control",
+        "name": "Forced Upgrades",
+        "bands": [
+          {
+            "from": 0,
+            "below": 3,
+            "points": [
+              0,
+              3
+            ]
+          },
+          {
+            "from": 3,
+            "below": 6,
+            "points": [
+              3,
+              6
+            ]
+          },
+          {
+            "from": 6,
+            "below": 8,
+            "points": [
+              6,
+              8
+            ]
+          },
+          {
+            "from": 8,
+            "below": 10,
+            "points": [
+              8,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "C1",
+        "category": "fairness",
+        "name": "Launch Fairness / Premine",
+        "bands": [
+          {
+            "from": 0,
+            "below": 5,
+            "points": [
+              10,
+              9
+            ]
+          },
+          {
+            "from": 5,
+            "below": 25,
+            "points": [
+              8,
+              6
+            ]
+          },
+          {
+            "from": 25,
+            "below": 50,
+            "points": [
+              5,
+              3
+            ]
+          },
+          {
+            "from": 50,
+            "below": 101,
+            "points": [
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "category": "fairness",
+        "name": "Token Concentration",
+        "bands": [
+          {
+            "from": 0,
+            "below": 20,
+            "points": [
+              10,
+              8
+            ]
+          },
+          {
+            "from": 20,
+            "below": 40,
+            "points": [
+              7,
+              5
+            ]
+          },
+          {
+            "from": 40,
+            "below": 60,
+            "points": [
+              4,
+              2
+            ]
+          },
+          {
+            "from": 60,
+            "below": 101,
+            "points": [
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "category": "fairness",
+        "name": "Governance Control",
+        "bands": [
+          {
+            "from": 0,
+            "below": 20,
+            "points": [
+              10,
+              8
+            ]
+          },
+          {
+            "from": 20,
+            "below": 40,
+            "points": [
+              7,
+              5
+            ]
+          },
+          {
+            "from": 40,
+            "below": 60,
+            "points": [
+              4,
+              2
+            ]
+          },
+          {
+            "from": 60,
+            "below": 101,
+            "points": [
+              2,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "range": {
+        "low": 6.1,
+        "high": 7.4
+      },
+      "b5Recent": 10,
+      "readings": [
+        [
+          {
+            "C2": 4.967,
+            "C1": 0
+          },
+          {
+            "C2": 4.967,
+            "C1": 4.967
+          },
+          {
+            "C2": 3,
+            "C1": 0
+          },
+          {
+            "C2": 3,
+            "C1": 3
+          },
+          {
+            "C2": 0,
+            "C1": 0
+          },
+          {
+            "C2": 0,
+            "C1": 0
+          }
+        ],
+        [
+          {
+            "A1": 3
+          },
+          {
+            "A1": 2
+          }
+        ],
+        [
+          {
+            "B2": 5.5
+          },
+          {
+            "B2": 4.13
+          }
+        ]
+      ],
+      "chainScore": 4.7,
+      "controlScore": 6.8,
+      "fairnessScore": 9.9,
+      "killSwitchActive": false,
+      "lastUpdated": "2026-12-27",
+      "url": "https://notsodefi.com/projects/bitcoin",
+      "criteria": [
+        {
+          "id": "A1",
+          "state": "value",
+          "value": 3,
+          "score": 1.8,
+          "basis": "measured",
+          "asOf": "2026-12-28",
+          "secondary": false,
+          "reason": "Fewest mining pools that together found more than half of all blocks of the last seven days. Measured every day. Miners can switch pools at any time. Several pools use the block templates of another pool; read as one party, the number drops by one. No current share is documented, so this reading only goes into the range.",
+          "sources": [
+            "https://mempool.space/mining",
+            "https://b10c.me/blog/015-bitcoin-mining-centralization/"
+          ]
+        },
+        {
+          "id": "A2",
+          "state": "value",
+          "value": 81,
+          "score": 2,
+          "basis": "measured",
+          "asOf": "2026-12-28",
+          "secondary": false,
+          "reason": "Share of the five largest mining pools in the blocks of the last seven days. Measured every day.",
+          "sources": [
+            "https://mempool.space/mining"
+          ]
+        },
+        {
+          "id": "A3",
+          "state": "value",
+          "value": 1,
+          "score": 3,
+          "basis": "measured",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "Bitcoin Core runs on 21,615 of 23,301 reachable nodes (92.8%). Bitcoin Knots has 7.1%, but builds on the Core code; the independent client btcd runs on 22 nodes. Only code bases of their own with at least 10% count.",
+          "sources": [
+            "https://coin.dance/nodes"
+          ]
+        },
+        {
+          "id": "A4",
+          "state": "value",
+          "value": 53,
+          "score": 6.7,
+          "basis": "measured",
+          "asOf": "2025-11",
+          "secondary": false,
+          "reason": "Share of reachable nodes with an IP address that run at hosting companies, from repeated network crawls in 2025. Nodes behind Tor hide their location and are not in this share.",
+          "sources": [
+            "https://arxiv.org/abs/2511.15388"
+          ]
+        },
+        {
+          "id": "A5",
+          "state": "value",
+          "value": 23109,
+          "score": 10,
+          "basis": "measured",
+          "asOf": "2026-12-28",
+          "secondary": false,
+          "reason": "Publicly reachable full nodes, measured every day. Nodes that do not accept incoming connections are not counted, so the real number is higher.",
+          "sources": [
+            "https://bitnodes.io"
+          ]
+        },
+        {
+          "id": "B1",
+          "state": "value",
+          "value": 8,
+          "score": 7.3,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "One organisation funds two of the five people who can merge code today: one lever in part. None leads a roadmap for the network or holds a treasury.",
+          "sources": [
+            "https://brink.dev/programs",
+            "https://bitcoin.org/en/faq"
+          ]
+        },
+        {
+          "id": "B2",
+          "state": "value",
+          "value": 4.81,
+          "merges": [
+            646,
+            438,
+            247,
+            115,
+            35,
+            12
+          ],
+          "score": 4.8,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "6 people merged code into the main branch of the most used program in the twelve months to 27 December 2026. Merges per person: 646, 438, 247, 115, 35, 12. By heads 5.5, by shares 4.13; the value is the average.",
+          "sources": [
+            "https://github.com/bitcoin/bitcoin"
+          ]
+        },
+        {
+          "id": "B3",
+          "state": "value",
+          "value": 9,
+          "score": 9,
+          "basis": "judgement",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Nobody owns the brand, and there are many independent wallets and websites. There is no official app.",
+          "sources": [
+            "https://bitcoin.org/en/about-us",
+            "https://bitcoin.org/en/faq"
+          ]
+        },
+        {
+          "id": "B4",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+          "sources": [
+            "https://bitcoin.org/en/faq"
+          ]
+        },
+        {
+          "id": "B5",
+          "state": "value",
+          "value": 3,
+          "score": 3,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No admin key and no pause function. Documented interventions: 08/2010: a block that had created 184 billion coins was discarded; 03/2013: after an unplanned split, mining pools gave up one chain, including one large double spend.",
+          "sources": [
+            "https://www.bitmex.com/blog/bitcoins-consensus-forks",
+            "https://bips.dev/50/"
+          ]
+        },
+        {
+          "id": "B6",
+          "state": "value",
+          "value": 10,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Interventions since launch: 0. Planned hard forks: 1 in 18 years, 0.3 per five years. The value is the average of both on the same scale.",
+          "sources": [
+            "https://www.bitmex.com/blog/bitcoins-consensus-forks",
+            "https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp"
+          ]
+        },
+        {
+          "id": "C1",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "No coins were created or sold before the start. In the second reading the coins the founder probably mined at the start count as a head start (see C2).",
+          "sources": [
+            "https://bitcoin.org/bitcoin.pdf",
+            "https://bitcoinmagazine.com/business/new-research-claims-satoshi-mined-far-fewer-bitcoins-previously-thought"
+          ]
+        },
+        {
+          "id": "C2",
+          "state": "value",
+          "value": null,
+          "bounds": [
+            4.967,
+            3,
+            0
+          ],
+          "score": 9.7,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": true,
+          "reason": "No share was set aside for a team, investors or a foundation. How much the founder mined is only estimated: about one million coins (4.967% of today's supply) in the older estimate, 600,000 to 700,000 (about 3%) in the newer one; hard evidence is missing (0%). All three readings go into the range alike.",
+          "sources": [
+            "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyCur&frequency=1d&start_time=2026-12-27&end_time=2026-12-27",
+            "https://bitcoinmagazine.com/business/new-research-claims-satoshi-mined-far-fewer-bitcoins-previously-thought"
+          ]
+        },
+        {
+          "id": "C3",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+          "sources": [
+            "https://bitcoin.org/en/faq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ethereum",
+      "name": "Ethereum",
+      "symbol": "ETH",
+      "range": {
+        "low": 5,
+        "high": 6.4
+      },
+      "b5Recent": 10,
+      "readings": [
+        [
+          {
+            "A1": 3,
+            "A2": 65
+          },
+          {
+            "A1": 11,
+            "A2": 38
+          },
+          {
+            "A1": 1,
+            "A2": 65
+          },
+          {
+            "A1": 4,
+            "A2": 38
+          }
+        ],
+        [
+          {
+            "A4": 64
+          },
+          {
+            "A4": 79
+          }
+        ],
+        [
+          {
+            "C2": 10
+          },
+          {
+            "C2": 5
+          },
+          {
+            "C2": 20
+          }
+        ],
+        [
+          {
+            "B2": 5.5
+          },
+          {
+            "B2": 4.75
+          }
+        ]
+      ],
+      "chainScore": 5.6,
+      "controlScore": 4.3,
+      "fairnessScore": 7.9,
+      "killSwitchActive": false,
+      "lastUpdated": "2026-12-27",
+      "url": "https://notsodefi.com/projects/ethereum",
+      "criteria": [
+        {
+          "id": "A1",
+          "state": "value",
+          "value": 3,
+          "score": 1.8,
+          "basis": "measured",
+          "asOf": "2026-12-11",
+          "secondary": true,
+          "reason": "Staking operators that together hold more than half of the attributed stake: Lido, Binance and ether.fi (54%). Shares of the whole stake: Lido 21.8%, Binance 6.3%, ether.fi 4.0%, Kraken 3.1%, Coinbase 3.1%, Figment 3.0%, Blockdaemon 2.1%, Kiln 1.9%, Everstake 1.8%, OKX 1.8%, Upbit 1.6%, P2P.org 1.0%. For 40.6% of the stake no operator is known; these shares are left out. Measured against the whole stake it takes eleven operators. Lido itself spreads its stake over many operators.",
+          "sources": [
+            "https://dune.com/hildobby/eth2-staking"
+          ]
+        },
+        {
+          "id": "A2",
+          "state": "value",
+          "value": 65,
+          "score": 2.8,
+          "basis": "measured",
+          "asOf": "2026-12-11",
+          "secondary": true,
+          "reason": "Share of the five largest staking operators in the attributed stake (all shares at A1). Measured against the whole stake, including the unknown part, it is 38%.",
+          "sources": [
+            "https://dune.com/hildobby/eth2-staking"
+          ]
+        },
+        {
+          "id": "A3",
+          "state": "value",
+          "value": 4,
+          "score": 9,
+          "basis": "measured",
+          "asOf": "2026-12-15",
+          "secondary": false,
+          "reason": "Four independent execution clients reach 10%: Geth 58.2%, Nethermind 19.0%, Reth 11.9% of the blocks that name their client (about six in ten), and Besu exactly 10.0% (6.6% of the nodes). A client counts from 10% of the nodes or blocks. The best value on this list.",
+          "sources": [
+            "https://blog.stake.fish/ethereum-client-diversity-2026/",
+            "https://ethernodes.org"
+          ]
+        },
+        {
+          "id": "A4",
+          "state": "value",
+          "value": 64,
+          "score": 5.6,
+          "basis": "measured",
+          "asOf": "2026-07",
+          "secondary": false,
+          "reason": "Share of nodes that run at hosting companies, from a study of the University of Cambridge. A second measurement from the last two years finds 79%; it goes into the range.",
+          "sources": [
+            "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/ethereum-after-the-merge-a-change-in-power/",
+            "https://arxiv.org/html/2511.15388"
+          ]
+        },
+        {
+          "id": "A5",
+          "state": "value",
+          "value": 8522,
+          "score": 8.7,
+          "basis": "measured",
+          "asOf": "2026-07",
+          "secondary": false,
+          "reason": "Full nodes found by the Cambridge study. Ethernodes counts about as many (8,204).",
+          "sources": [
+            "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/ethereum-after-the-merge-a-change-in-power/",
+            "https://ethernodes.org"
+          ]
+        },
+        {
+          "id": "B1",
+          "state": "value",
+          "value": 3,
+          "score": 2.8,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "Three levers with the Ethereum Foundation: the team behind Geth, the most used client, is part of it; it coordinates the upgrades that every client then ships; and it holds the treasury from the launch. By its own account it is neither owner nor ruler and cannot force protocol changes.",
+          "sources": [
+            "https://ethereum.foundation/report-2024.pdf",
+            "https://ethereum.org/foundation/mandate/",
+            "https://blog.ethereum.org/2026/05/11/protocol-update-may-26"
+          ]
+        },
+        {
+          "id": "B2",
+          "state": "value",
+          "value": 5.13,
+          "merges": [
+            4,
+            3,
+            2,
+            1,
+            1,
+            1
+          ],
+          "score": 5.1,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "Sample: 12 of 1,005 merges read, at least 6 people. Merges per person: 4, 3, 2, 1, 1, 1. By heads 5.5, by shares 4.75; the value is the average.",
+          "sources": [
+            "https://github.com/ethereum/go-ethereum/pulls?q=is%3Apr+is%3Amerged"
+          ]
+        },
+        {
+          "id": "B3",
+          "state": "value",
+          "value": 6,
+          "score": 5.4,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The foundation holds trademark filings for “Ethereum” in the USA and runs ethereum.org.",
+          "sources": [
+            "https://trademarks.justia.com/owners/stiftung-ethereum-foundation-ethereum-3479392",
+            "https://ethereum.org/content/about/index.md"
+          ]
+        },
+        {
+          "id": "B4",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+          "sources": [
+            "https://ethereum.org/en/governance/"
+          ]
+        },
+        {
+          "id": "B5",
+          "state": "value",
+          "value": 6,
+          "score": 6,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No admin key and no pause function. Documented interventions: 07/2016: the DAO hard fork moved funds that were valid under the code.",
+          "sources": [
+            "https://ethereum.org/history"
+          ]
+        },
+        {
+          "id": "B6",
+          "state": "value",
+          "value": 2.11,
+          "score": 2.1,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Interventions since launch: 5 (block reward cut 2017, block reward cut 2019, fee burn 2021, proof of stake 2022, blob fee burn 2024). Planned hard forks: 19 in 11.4 years, 8.3 per five years. The value is the average of both on the same scale.",
+          "sources": [
+            "https://github.com/ethereum/go-ethereum/blob/master/params/chainspecs/mainnet.json",
+            "https://ethereum.org/history"
+          ]
+        },
+        {
+          "id": "C1",
+          "state": "value",
+          "value": 16.7,
+          "score": 6.8,
+          "basis": "documented",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "12.0 of about 72 million ETH at the start went to the foundation and early contributors. The rest was sold in a public sale in 2014.",
+          "sources": [
+            "https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis"
+          ]
+        },
+        {
+          "id": "C2",
+          "state": "value",
+          "value": 10,
+          "score": 9,
+          "basis": "judgement",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "The coins once given to the foundation and early contributors equal about 10% of today's supply. Many were sold since; the foundation itself holds well under 1%. How much insiders bought in the public sale is not known.",
+          "sources": [
+            "https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis"
+          ]
+        },
+        {
+          "id": "C3",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "There are no votes by token. Rule changes need nodes, validators and developers to go along, so there is no share of votes to measure.",
+          "sources": [
+            "https://ethereum.org/en/governance/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "litecoin",
+      "name": "Litecoin",
+      "symbol": "LTC",
+      "range": {
+        "low": 5,
+        "high": 6.1
+      },
+      "b5Recent": 6,
+      "readings": [
+        [
+          {
+            "B2": 3
+          },
+          {
+            "B2": 2.03
+          }
+        ]
+      ],
+      "chainScore": 2.9,
+      "controlScore": 6.2,
+      "fairnessScore": 10,
+      "killSwitchActive": false,
+      "lastUpdated": "2026-12-27",
+      "url": "https://notsodefi.com/projects/litecoin",
+      "criteria": [
+        {
+          "id": "A1",
+          "state": "value",
+          "value": 2,
+          "score": 1.5,
+          "basis": "measured",
+          "asOf": "2026-12-28",
+          "secondary": false,
+          "reason": "Fewest mining pools that together found more than half of the blocks of the last seven days. Read from the Litecoin blockchain every day. In December 2026 the two largest were F2Pool and AntPool.",
+          "sources": [
+            "https://litecoinspace.org/api/v1/mining/pools/1w",
+            "https://www.litecoinpool.org/pools"
+          ]
+        },
+        {
+          "id": "A2",
+          "state": "value",
+          "value": 90,
+          "score": 1.5,
+          "basis": "measured",
+          "asOf": "2026-12-28",
+          "secondary": false,
+          "reason": "Share of the five largest mining pools in the blocks of the last seven days. Blocks without a known pool (about 4% in December 2026) count in the total. Measured every day.",
+          "sources": [
+            "https://litecoinspace.org/api/v1/mining/pools/1w",
+            "https://www.litecoinpool.org/pools"
+          ]
+        },
+        {
+          "id": "A3",
+          "state": "value",
+          "value": 1,
+          "score": 3,
+          "basis": "judgement",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Practically all nodes run Litecoin Core. An independent client with a share worth mentioning is not known.",
+          "sources": [
+            "https://blockchair.com/litecoin/nodes",
+            "https://github.com/litecoin-project/litecoin"
+          ]
+        },
+        {
+          "id": "A4",
+          "state": "value",
+          "value": 75,
+          "score": 3.5,
+          "basis": "measured",
+          "asOf": "2025-11",
+          "secondary": false,
+          "reason": "Share of reachable nodes that run at hosting companies, from network crawls in 2025.",
+          "sources": [
+            "https://arxiv.org/abs/2511.15388"
+          ]
+        },
+        {
+          "id": "A5",
+          "state": "value",
+          "value": 857,
+          "score": 4.7,
+          "basis": "measured",
+          "asOf": "2026-12-28",
+          "secondary": false,
+          "reason": "Reachable full nodes, measured every day.",
+          "sources": [
+            "https://blockchair.com/litecoin/nodes"
+          ]
+        },
+        {
+          "id": "B1",
+          "state": "value",
+          "value": 8,
+          "score": 7.3,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The Litecoin Foundation lists Litecoin developers in its team and collects donations, but has no power over the protocol: one lever in part.",
+          "sources": [
+            "https://litecoin.com/litecoin-foundation",
+            "https://app.blockworks.com/projects/litecoin/disclosures"
+          ]
+        },
+        {
+          "id": "B2",
+          "state": "value",
+          "value": 2.51,
+          "merges": [
+            176,
+            3
+          ],
+          "score": 2.5,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "2 people merged code into the main branch of the most used program in the twelve months to 27 December 2026. Merges per person: 176, 3. By heads 3, by shares 2.03; the value is the average.",
+          "sources": [
+            "https://github.com/litecoin-project/litecoin"
+          ]
+        },
+        {
+          "id": "B3",
+          "state": "value",
+          "value": 6,
+          "score": 5.4,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The trademark is registered to the Litecoin Foundation. The main site carries its name but does not say who runs it.",
+          "sources": [
+            "https://trademarks.justia.com/905/76/litecoin-90576703.html",
+            "https://litecoin.com"
+          ]
+        },
+        {
+          "id": "B4",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+          "sources": [
+            "https://litecoin.com/what-is-litecoin"
+          ]
+        },
+        {
+          "id": "B5",
+          "state": "value",
+          "value": 6,
+          "score": 6,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No admin key and no pause function. Documented interventions: 03/2026: after a flaw had been used to create about 85,000 coins, developers and mining pools froze the attacker’s coins.",
+          "sources": [
+            "https://litecoin.com/news/litecoin-mweb-security-incident-postmortem"
+          ]
+        },
+        {
+          "id": "B6",
+          "state": "value",
+          "value": 10,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Interventions since launch: 0. Planned hard forks: 0 in 15.2 years, 0 per five years. The value is the average of both on the same scale.",
+          "sources": [
+            "https://github.com/litecoin-project/litecoin/blob/master/src/chainparams.cpp"
+          ]
+        },
+        {
+          "id": "C1",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "No premine and no sale before the start in 2011.",
+          "sources": [
+            "https://app.blockworks.com/projects/litecoin/disclosures"
+          ]
+        },
+        {
+          "id": "C2",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "judgement",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "No share was set aside for a team, investors or the foundation.",
+          "sources": [
+            "https://app.blockworks.com/projects/litecoin/disclosures"
+          ]
+        },
+        {
+          "id": "C3",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+          "sources": [
+            "https://litecoin.com/what-is-litecoin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monero",
+      "name": "Monero",
+      "symbol": "XMR",
+      "range": {
+        "low": 5.1,
+        "high": 6.3
+      },
+      "b5Recent": 10,
+      "readings": [
+        [
+          {
+            "A1": 2,
+            "A2": 99
+          },
+          {
+            "A1": 3,
+            "A2": 68
+          }
+        ],
+        [
+          {
+            "B2": 3
+          },
+          {
+            "B2": 2.02
+          }
+        ]
+      ],
+      "chainScore": 3.7,
+      "controlScore": 5.2,
+      "fairnessScore": 10,
+      "killSwitchActive": false,
+      "lastUpdated": "2026-12-27",
+      "url": "https://notsodefi.com/projects/monero",
+      "criteria": [
+        {
+          "id": "A1",
+          "state": "value",
+          "value": 2,
+          "score": 1.5,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": true,
+          "reason": "Two mining pools hold more than half of the attributed hashrate. Shares of the whole network: SupportXMR 26.3%, Nanopool 21.6%, HashVault 9.2%, C3Pool 6.6%, MoneroOcean 4.0%, HeroMiners 0.5%; P2Pool, a pool without an operator, 8.1%; other and solo miners 23.9%. Pools with an operator hold 68.0% together; of that part SupportXMR and Nanopool have 70%. Measured against the whole network it takes three pools (57%).",
+          "sources": [
+            "https://xmrlist.com/tools/mining-pools",
+            "https://github.com/SChernykh/p2pool"
+          ]
+        },
+        {
+          "id": "A2",
+          "state": "value",
+          "value": 99,
+          "score": 1.1,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": true,
+          "reason": "Share of the five largest pools in the attributed hashrate (67.5 of 68.0 percentage points; all shares at A1). Measured against the whole network it is 68%. P2Pool has no operator, so it is not a party and counts as unattributed.",
+          "sources": [
+            "https://xmrlist.com/tools/mining-pools",
+            "https://github.com/SChernykh/p2pool"
+          ]
+        },
+        {
+          "id": "A3",
+          "state": "value",
+          "value": 1,
+          "score": 3,
+          "basis": "judgement",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "All nodes run monerod. A second, independent client (Cuprate) is still being developed.",
+          "sources": [
+            "https://github.com/Cuprate/cuprate"
+          ]
+        },
+        {
+          "id": "A4",
+          "state": "value",
+          "value": 54,
+          "score": 6.6,
+          "basis": "measured",
+          "asOf": "2026-02-24",
+          "secondary": false,
+          "reason": "Of the 3,034 reachable nodes that count, 54% run at hosting companies. The measurement itself marks another 13,420 of the 16,454 reachable nodes as spy nodes, all at one provider; marked nodes count neither here nor in A5.",
+          "sources": [
+            "https://probelab.io/blog/peering-into-privacy-a-deep-dive-into-the-monero-network-topology/"
+          ]
+        },
+        {
+          "id": "A5",
+          "state": "value",
+          "value": 3034,
+          "score": 6.5,
+          "basis": "measured",
+          "asOf": "2026-02-24",
+          "secondary": false,
+          "reason": "Reachable nodes (16,454) without the 13,420 that the measurement itself marks as spy nodes. Such nodes do not make a network more independent.",
+          "sources": [
+            "https://probelab.io/blog/peering-into-privacy-a-deep-dive-into-the-monero-network-topology/"
+          ]
+        },
+        {
+          "id": "B1",
+          "state": "value",
+          "value": 7,
+          "score": 6.7,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "A closed group, joined by invitation only, stewards the infrastructure and the general fund: one lever. It is unpaid and leads no roadmap; work is paid through public donations.",
+          "sources": [
+            "https://web.getmonero.org/community/team/",
+            "https://getmonero.org/2019/12/03/core-team-general-fund.html",
+            "https://ccs.getmonero.org"
+          ]
+        },
+        {
+          "id": "B2",
+          "state": "value",
+          "value": 2.51,
+          "merges": [
+            943,
+            8
+          ],
+          "score": 2.5,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "2 people merged code into the main branch of the most used program in the twelve months to 27 December 2026. Merges per person: 943, 8. By heads 3, by shares 2.02; the value is the average.",
+          "sources": [
+            "https://github.com/monero-project/monero"
+          ]
+        },
+        {
+          "id": "B3",
+          "state": "value",
+          "value": 8,
+          "score": 8,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The same closed group manages the domains and the main site. No registered trademark claimed for the network was found.",
+          "sources": [
+            "https://web.getmonero.org/community/team/"
+          ]
+        },
+        {
+          "id": "B4",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+          "sources": [
+            "https://web.getmonero.org/get-started/faq/"
+          ]
+        },
+        {
+          "id": "B5",
+          "state": "value",
+          "value": 6,
+          "score": 6,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No admin key and no pause function. Documented interventions: 09/2014: after an attack on the network, one side of the split chain was discarded (a borderline case).",
+          "sources": [
+            "https://beta.getmonero.org/resources/research-lab/pubs/MRL-0002.pdf"
+          ]
+        },
+        {
+          "id": "B6",
+          "state": "value",
+          "value": 2.78,
+          "score": 2.8,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Interventions since launch: 5 (mining algorithm 04/2018, mining algorithm 10/2018, mining algorithm 03/2019, mining algorithm 11/2019, permanent emission added after launch). Planned hard forks: 11 in 12.7 years, 4.3 per five years. The value is the average of both on the same scale.",
+          "sources": [
+            "https://github.com/monero-project/monero/blob/master/src/hardforks/hardforks.cpp",
+            "https://github.com/monero-project/monero/blob/v0.8.8.6/src/cryptonote_config.h",
+            "https://github.com/monero-project/monero/blob/v0.9.0/src/cryptonote_config.h"
+          ]
+        },
+        {
+          "id": "C1",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No premine and no sale before the start in 2014.",
+          "sources": [
+            "https://web.getmonero.org/resources/about/",
+            "https://www.getmonero.org"
+          ]
+        },
+        {
+          "id": "C2",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "judgement",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No share was set aside. Holdings cannot be seen on the blockchain, so concentration today cannot be measured.",
+          "sources": [
+            "https://web.getmonero.org/resources/about/",
+            "https://www.getmonero.org"
+          ]
+        },
+        {
+          "id": "C3",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+          "sources": [
+            "https://web.getmonero.org/get-started/faq/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dogecoin",
+      "name": "Dogecoin",
+      "symbol": "DOGE",
+      "range": {
+        "low": 5.3,
+        "high": 6.4
+      },
+      "b5Recent": 10,
+      "readings": [
+        [
+          {
+            "A1": 2,
+            "A2": 96
+          },
+          {
+            "A1": 2,
+            "A2": 83
+          }
+        ],
+        [
+          {
+            "B2": 4
+          },
+          {
+            "B2": 3.03
+          }
+        ]
+      ],
+      "chainScore": 2.9,
+      "controlScore": 6.9,
+      "fairnessScore": 10,
+      "killSwitchActive": false,
+      "lastUpdated": "2026-12-27",
+      "url": "https://notsodefi.com/projects/dogecoin",
+      "criteria": [
+        {
+          "id": "A1",
+          "state": "value",
+          "value": 2,
+          "score": 1.5,
+          "basis": "measured",
+          "asOf": "2026-11-05",
+          "secondary": true,
+          "reason": "Two mining pools found more than half of the attributed blocks of one week: F2Pool and ViaBTC. Dogecoin is mined together with Litecoin, so the same pools dominate.",
+          "sources": [
+            "https://asicprofit.com/pools/DOGE"
+          ]
+        },
+        {
+          "id": "A2",
+          "state": "value",
+          "value": 96,
+          "score": 1.2,
+          "basis": "measured",
+          "asOf": "2026-11-05",
+          "secondary": true,
+          "reason": "Share of the five largest pools in the attributed blocks. 13.6% of the 5,037 blocks have no known pool; with them in the total it is 83%.",
+          "sources": [
+            "https://asicprofit.com/pools/DOGE"
+          ]
+        },
+        {
+          "id": "A3",
+          "state": "value",
+          "value": 1,
+          "score": 3,
+          "basis": "judgement",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Practically all nodes run Dogecoin Core. An independent client with a share worth mentioning is not known.",
+          "sources": [
+            "https://github.com/dogecoin/dogecoin/blob/master/src/clientversion.cpp",
+            "https://blockchair.com/dogecoin/nodes",
+            "https://github.com/dogecoin/dogecoin"
+          ]
+        },
+        {
+          "id": "A4",
+          "state": "value",
+          "value": 61,
+          "score": 5.9,
+          "basis": "measured",
+          "asOf": "2025-11",
+          "secondary": false,
+          "reason": "Share of reachable nodes that run at hosting companies, from network crawls in 2025.",
+          "sources": [
+            "https://arxiv.org/abs/2511.15388"
+          ]
+        },
+        {
+          "id": "A5",
+          "state": "value",
+          "value": 435,
+          "score": 2.8,
+          "basis": "measured",
+          "asOf": "2026-12-28",
+          "secondary": false,
+          "reason": "Reachable full nodes, measured every day.",
+          "sources": [
+            "https://blockchair.com/dogecoin/nodes"
+          ]
+        },
+        {
+          "id": "B1",
+          "state": "value",
+          "value": 7,
+          "score": 6.7,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The foundation publishes a roadmap but cannot enforce it. It takes part in the developer fund (5 million DOGE, set up on 31 December 2022): three of five signatures are needed, and in 2022 two of the five were held by board members of the foundation. Whether this is still so today is not documented. Two levers in part.",
+          "sources": [
+            "https://foundation.dogecoin.com/announcements/2022-12-31-corefund/",
+            "https://foundation.dogecoin.com/trailmap/"
+          ]
+        },
+        {
+          "id": "B2",
+          "state": "value",
+          "value": 3.51,
+          "merges": [
+            25,
+            7,
+            6
+          ],
+          "score": 3.5,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "3 people merged code into the main branch of the most used program in the twelve months to 27 December 2026. Merges per person: 25, 7, 6. By heads 4, by shares 3.03; the value is the average.",
+          "sources": [
+            "https://github.com/dogecoin/dogecoin"
+          ]
+        },
+        {
+          "id": "B3",
+          "state": "value",
+          "value": 6,
+          "score": 5.4,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The foundation registered the trademarks and runs the main site.",
+          "sources": [
+            "https://dogecoin.com/trademarks"
+          ]
+        },
+        {
+          "id": "B4",
+          "state": "unknown",
+          "value": null,
+          "score": null,
+          "basis": "unknown",
+          "asOf": "2025-12-24",
+          "secondary": false,
+          "reason": "No treasury and no upgrade keys with power over the protocol were found, but no source that rules them out either.",
+          "sources": []
+        },
+        {
+          "id": "B5",
+          "state": "value",
+          "value": 10,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No admin key and no pause function. No deliberate intervention in balances or in the chain was found; only English sources were searched.",
+          "sources": [
+            "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
+          ]
+        },
+        {
+          "id": "B6",
+          "state": "value",
+          "value": 9,
+          "score": 9,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Interventions since launch: 1 (merged mining with Litecoin 2014). Planned hard forks: 2 in 13.1 years, 0.8 per five years. The value is the average of both on the same scale.",
+          "sources": [
+            "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
+          ]
+        },
+        {
+          "id": "C1",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "No premine and no sale before the start in December 2013.",
+          "sources": [
+            "https://trezor.io/learn/supported-assets/other-cryptocurrencies/what-is-dogecoin"
+          ]
+        },
+        {
+          "id": "C2",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "judgement",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "No share was set aside for a team, investors or the foundation. Some addresses hold a lot; who owns them is not known.",
+          "sources": [
+            "https://trezor.io/learn/supported-assets/other-cryptocurrencies/what-is-dogecoin"
+          ]
+        },
+        {
+          "id": "C3",
+          "state": "unknown",
+          "value": null,
+          "score": null,
+          "basis": "unknown",
+          "asOf": "2025-12-24",
+          "secondary": false,
+          "reason": "No votes by token were found, but no source that rules them out either.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "bitcoincash",
+      "name": "Bitcoin Cash",
+      "symbol": "BCH",
+      "range": {
+        "low": 4.5,
+        "high": 5.8
+      },
+      "b5Recent": 3,
+      "readings": [
+        [
+          {
+            "A1": 3,
+            "A2": 83
+          },
+          {
+            "A1": 4,
+            "A2": 59
+          }
+        ],
+        [
+          {
+            "C2": 4.967,
+            "C1": 0
+          },
+          {
+            "C2": 4.967,
+            "C1": 4.967
+          },
+          {
+            "C2": 3,
+            "C1": 0
+          },
+          {
+            "C2": 3,
+            "C1": 3
+          },
+          {
+            "C2": 0,
+            "C1": 0
+          },
+          {
+            "C2": 0,
+            "C1": 0
+          }
+        ],
+        [
+          {
+            "B2": 5
+          },
+          {
+            "B2": 3.48
+          }
+        ]
+      ],
+      "origin": {
+        "from": "bitcoin",
+        "share": {
+          "C1": 1,
+          "C2": 1
+        }
+      },
+      "chainScore": 2.9,
+      "controlScore": 5.2,
+      "fairnessScore": 9.9,
+      "killSwitchActive": false,
+      "lastUpdated": "2026-12-27",
+      "url": "https://notsodefi.com/projects/bitcoincash",
+      "criteria": [
+        {
+          "id": "A1",
+          "state": "value",
+          "value": 3,
+          "score": 1.8,
+          "basis": "measured",
+          "asOf": "2026-12-22",
+          "secondary": true,
+          "reason": "Three mining pools found more than half of the attributed blocks of the last seven days.",
+          "sources": [
+            "https://asicprofit.com/pools/BCH"
+          ]
+        },
+        {
+          "id": "A2",
+          "state": "value",
+          "value": 83,
+          "score": 1.9,
+          "basis": "measured",
+          "asOf": "2026-12-22",
+          "secondary": true,
+          "reason": "Share of the five largest pools in the attributed blocks. 28.9% of the 1,020 blocks have no known pool; with them in the total it is 59%.",
+          "sources": [
+            "https://asicprofit.com/pools/BCH"
+          ]
+        },
+        {
+          "id": "A3",
+          "state": "value",
+          "value": 1,
+          "score": 3,
+          "basis": "measured",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "BCHN runs on 97.7% of 519 nodes. The independent client Knuth has 1.2%. Only clients with at least 10% count.",
+          "sources": [
+            "https://nodemap.cash"
+          ]
+        },
+        {
+          "id": "A4",
+          "state": "value",
+          "value": 75,
+          "score": 3.5,
+          "basis": "measured",
+          "asOf": "2025-11",
+          "secondary": false,
+          "reason": "Share of reachable nodes that run at hosting companies, from network crawls in 2025. The study measures Bitcoin Cash together with its offshoots.",
+          "sources": [
+            "https://arxiv.org/abs/2511.15388"
+          ]
+        },
+        {
+          "id": "A5",
+          "state": "value",
+          "value": 602,
+          "score": 4.2,
+          "basis": "measured",
+          "asOf": "2026-12-28",
+          "secondary": false,
+          "reason": "Reachable full nodes, measured every day.",
+          "sources": [
+            "https://blockchair.com/bitcoin-cash/nodes"
+          ]
+        },
+        {
+          "id": "B1",
+          "state": "value",
+          "value": 7,
+          "score": 6.7,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The most used client has its own fund (three of five signatures) that pays its developers: two levers in part. No organisation leads the decision process.",
+          "sources": [
+            "https://bitcoincashnode.org/en/newsroom/BCHN_multisig_and_ft_announcement"
+          ]
+        },
+        {
+          "id": "B2",
+          "state": "value",
+          "value": 4.24,
+          "merges": [
+            99,
+            47,
+            14,
+            11,
+            4
+          ],
+          "score": 4.2,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "5 people merged code into the main branch of the most used program in the twelve months to 27 December 2026. Merges per person: 99, 47, 14, 11, 4. By heads 5, by shares 3.48; the value is the average.",
+          "sources": [
+            "https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node"
+          ]
+        },
+        {
+          "id": "B3",
+          "state": "value",
+          "value": 8,
+          "score": 8,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "No registered trademark claimed for the network was found. Who runs the main site is not stated there, which costs one point.",
+          "sources": [
+            "https://bitcoincash.org"
+          ]
+        },
+        {
+          "id": "B4",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The protocol has no treasury and no upgrade keys. The lever does not exist, so the criterion does not count.",
+          "sources": [
+            "https://bitcoincashresearch.org/t/chip-2021-02-cash-improvement-process/1992"
+          ]
+        },
+        {
+          "id": "B5",
+          "state": "value",
+          "value": 3,
+          "score": 3,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No admin key and no pause function. Documented interventions: 05/2019: two mining pools rewrote blocks and reversed payments.",
+          "sources": [
+            "https://www.coindesk.com/bitcoin-cash-miners-undo-attackers-transactions-with-51-attack/"
+          ]
+        },
+        {
+          "id": "B6",
+          "state": "value",
+          "value": 4.1,
+          "score": 4.1,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Interventions since launch: 2 (split 11/2018, split 11/2020). Planned hard forks: 12 in 9.4 years, 6.4 per five years. The value is the average of both on the same scale. The upgrade of May 2021 changed only relay rules and is not counted.",
+          "sources": [
+            "https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp"
+          ]
+        },
+        {
+          "id": "C1",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Took over Bitcoin's ledger: whoever held Bitcoin in August 2017 got the same amount. No extra coins for a team. In the second reading the coins the Bitcoin founder probably mined at the start count as a head start (see C2).",
+          "sources": [
+            "https://fortune.com/2017/07/30/bitcoin-cash-fork/",
+            "https://bitcoincash.org"
+          ]
+        },
+        {
+          "id": "C2",
+          "state": "value",
+          "value": null,
+          "bounds": [
+            4.967,
+            3,
+            0
+          ],
+          "score": 9.7,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": true,
+          "reason": "The balances were inherited from Bitcoin, including the coins its founder mined. How much that founder mined is only estimated: about one million coins (4.967% of today's supply) in the older estimate, 600,000 to 700,000 (about 3%) in the newer one; hard evidence is missing (0%). All three readings go into the range alike.",
+          "sources": [
+            "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyCur&frequency=1d&start_time=2026-12-27&end_time=2026-12-27",
+            "https://bitcoinmagazine.com/business/new-research-claims-satoshi-mined-far-fewer-bitcoins-previously-thought",
+            "https://fortune.com/2017/07/30/bitcoin-cash-fork/"
+          ]
+        },
+        {
+          "id": "C3",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+          "sources": [
+            "https://bitcoincashresearch.org/t/chip-2021-02-cash-improvement-process/1992"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kaspa",
+      "name": "Kaspa",
+      "symbol": "KAS",
+      "range": {
+        "low": 4.6,
+        "high": 5.9
+      },
+      "b5Recent": 6,
+      "readings": [
+        [
+          {
+            "A1": 2,
+            "A2": 91
+          },
+          {
+            "A1": 3,
+            "A2": 71
+          }
+        ],
+        [
+          {
+            "C1": 0
+          },
+          {
+            "C1": 3
+          }
+        ],
+        [
+          {
+            "B6": 4.36
+          },
+          {
+            "B6": 5.36
+          }
+        ],
+        [
+          {
+            "B2": 5
+          },
+          {
+            "B2": 4.72
+          }
+        ]
+      ],
+      "chainScore": 2.6,
+      "controlScore": 6.1,
+      "fairnessScore": 9.1,
+      "killSwitchActive": false,
+      "lastUpdated": "2026-12-27",
+      "url": "https://notsodefi.com/projects/kaspa",
+      "criteria": [
+        {
+          "id": "A1",
+          "state": "value",
+          "value": 2,
+          "score": 1.5,
+          "basis": "measured",
+          "asOf": "2026-12-17",
+          "secondary": true,
+          "reason": "Two mining pools found more than half of the attributed blocks in the sample of one week: F2Pool and Humpool.",
+          "sources": [
+            "https://asicprofit.com/pools/KAS",
+            "https://miningboard.com/pool-stats/kaspa"
+          ]
+        },
+        {
+          "id": "A2",
+          "state": "value",
+          "value": 91,
+          "score": 1.5,
+          "basis": "measured",
+          "asOf": "2026-12-17",
+          "secondary": true,
+          "reason": "Share of the five largest pools in the attributed blocks. 21.4% of the 2,575 blocks in the sample have no known pool; with them in the total it is 71%.",
+          "sources": [
+            "https://asicprofit.com/pools/KAS",
+            "https://miningboard.com/pool-stats/kaspa"
+          ]
+        },
+        {
+          "id": "A3",
+          "state": "value",
+          "value": 1,
+          "score": 3,
+          "basis": "judgement",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "One client: rusty-kaspa. The older Go version is marked as deprecated by its developers.",
+          "sources": [
+            "https://github.com/kaspanet/kaspad"
+          ]
+        },
+        {
+          "id": "A4",
+          "state": "unknown",
+          "value": null,
+          "score": null,
+          "basis": "unknown",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "No reliable measurement found. A gap is better than an estimate, so the criterion does not count until there is one.",
+          "sources": []
+        },
+        {
+          "id": "A5",
+          "state": "value",
+          "value": 692,
+          "score": 4.4,
+          "basis": "measured",
+          "asOf": "2025-01",
+          "secondary": false,
+          "reason": "Active nodes in January 2025. A newer count was not found, and the source site did not answer on 27 December 2026.",
+          "sources": [
+            "https://kaspanodes.com"
+          ]
+        },
+        {
+          "id": "B1",
+          "state": "value",
+          "value": 8,
+          "score": 7.3,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The founding company DAGlabs was dissolved, and no company or foundation controls the network. Two separate groups each hold one lever in part: the Kaspa Ecosystem Foundation, announced in March 2024, has given grants to three core developers according to a co-founder (February 2026), and a community fund with four key holders (two must sign) pays for development. No link between the two is documented, so only the stronger one counts: one lever in part.",
+          "sources": [
+            "https://app.blockworks.com/projects/kaspa/disclosures",
+            "https://wiki.kaspa.org/en/prehistory",
+            "https://bitcointalk.org/index.php?topic=5490039.0",
+            "https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402"
+          ]
+        },
+        {
+          "id": "B2",
+          "state": "value",
+          "value": 4.86,
+          "merges": [
+            17,
+            9,
+            8,
+            8,
+            8
+          ],
+          "score": 4.9,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "Sample: 50 of 119 merges read, at least 5 people. Merges per person: 17, 9, 8, 8, 8. By heads 5, by shares 4.72; the value is the average.",
+          "sources": [
+            "https://github.com/kaspanet/rusty-kaspa/pulls?q=is%3Apr+is%3Amerged"
+          ]
+        },
+        {
+          "id": "B3",
+          "state": "value",
+          "value": 8,
+          "score": 8,
+          "basis": "judgement",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No registered trademark claimed for the network was found. Who runs the main site is not documented here, which costs one point.",
+          "sources": [
+            "https://medium.com/kaspa-currency/kaspa-wallets-non-custodial-options-for-kas-798702bfbc74",
+            "https://kaspa.org"
+          ]
+        },
+        {
+          "id": "B4",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "The protocol has no treasury and no upgrade keys. The community fund with four key holders (two must sign) pays for development, but has no power over the protocol. Until model 0.2 it was counted here by mistake.",
+          "sources": [
+            "https://app.blockworks.com/projects/kaspa/disclosures"
+          ]
+        },
+        {
+          "id": "B5",
+          "state": "value",
+          "value": 6,
+          "score": 6,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No admin key and no pause function. Documented interventions: 11/2021: the chain was restarted shortly after launch, keeping balances (a borderline case and weakly documented: date and cause only from an unofficial source; the code shows that today’s first block already carries balances).",
+          "sources": [
+            "https://pow-protocol-university.web.app/kaspa-genesis-v3",
+            "https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/core/src/config/genesis.rs"
+          ]
+        },
+        {
+          "id": "B6",
+          "state": "value",
+          "value": 4.36,
+          "score": 4.4,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Interventions since launch: 2 (restart 11/2021, new emission schedule 05/2022). Planned hard forks: 5 in 5.1 years, 4.9 per five years. The value is the average of both on the same scale. The hard forks: new emission schedule (released 12/2021), 04/2022, 09/2022, 05/2025 and 06/2026. The restart also counts in B5; the second reading leaves it out here.",
+          "sources": [
+            "https://github.com/kaspanet/kaspad/blob/master/changelog.txt",
+            "https://kaspa.org/lore",
+            "https://medium.com/kaspa-currency/the-chromatic-symphony-of-kaspa-3b1e72796977",
+            "https://github.com/kaspanet/rusty-kaspa/blob/master/consensus/core/src/config/params.rs"
+          ]
+        },
+        {
+          "id": "C1",
+          "state": "value",
+          "value": 0,
+          "score": 10,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "What was done counts, not what was announced: there were no pre-created coins at launch. In December 2020 the founder had announced that the founding company would be the largest miner on day one. The second reading counts what this company mined itself after the start: at most 3% of the maximum supply according to the community wiki, not independently verified.",
+          "sources": [
+            "https://github.com/kaspagang/kaspad-py-explorer/blob/main/src/genesis_proof.ipynb",
+            "https://kaspa.org/lore",
+            "https://wiki.kaspa.org/en/prehistory",
+            "https://hashdag.medium.com/in-which-i-love-my-truly-truly-fair-60e74cbaaf7b"
+          ]
+        },
+        {
+          "id": "C2",
+          "state": "value",
+          "value": null,
+          "bounds": [
+            3,
+            9,
+            30
+          ],
+          "score": 8.3,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "An insider share is not documented, only bounds. At most 3%: mined by the founding company (community figure, not independently verified). About 9%: together with three large holders whose role is open. About 30%: everything mined until May 2022, the upper bound, as a share of today's supply (own calculation from the emission schedule). All three go into the range alike.",
+          "sources": [
+            "https://wiki.kaspa.org/en/prehistory",
+            "https://bitcoin-takeover.com/transcripts/s16-e45-shai-wyborski-on-bitcoin-kaspa-proof-of-work-research/",
+            "https://medium.com/kaspa-currency/tokenomics-emission-and-mining-6653cc473a7a"
+          ]
+        },
+        {
+          "id": "C3",
+          "state": "unknown",
+          "value": null,
+          "score": null,
+          "basis": "unknown",
+          "asOf": "2026-01-06",
+          "secondary": false,
+          "reason": "No votes by token were found, but no source that rules them out either.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "etc",
+      "name": "Ethereum Classic",
+      "symbol": "ETC",
+      "range": {
+        "low": 4.3,
+        "high": 5.4
+      },
+      "b5Recent": 10,
+      "readings": [
+        [
+          {
+            "C2": 7.5
+          },
+          {
+            "C2": 3.75
+          },
+          {
+            "C2": 15
+          }
+        ],
+        [
+          {
+            "B2": 4
+          },
+          {
+            "B2": 2.13
+          }
+        ]
+      ],
+      "origin": {
+        "from": "ethereum",
+        "share": {
+          "C2": 0.75
+        }
+      },
+      "chainScore": 2.1,
+      "controlScore": 6.4,
+      "fairnessScore": 8,
+      "killSwitchActive": false,
+      "lastUpdated": "2026-12-27",
+      "url": "https://notsodefi.com/projects/etc",
+      "criteria": [
+        {
+          "id": "A1",
+          "state": "value",
+          "value": 2,
+          "score": 1.5,
+          "basis": "measured",
+          "asOf": "2026-12-12",
+          "secondary": true,
+          "reason": "Two mining pools found more than half of the blocks of one week: F2Pool 45.0%, 2Miners 38.4%.",
+          "sources": [
+            "https://asicprofit.com/pools/ETC",
+            "https://miningboard.com/en/pool-stats/ethereum-classic"
+          ]
+        },
+        {
+          "id": "A2",
+          "state": "value",
+          "value": 99,
+          "score": 1.1,
+          "basis": "measured",
+          "asOf": "2026-12-12",
+          "secondary": true,
+          "reason": "Share of the five largest pools in 44,780 blocks. Only 0.4% of the blocks have no known pool.",
+          "sources": [
+            "https://asicprofit.com/pools/ETC",
+            "https://miningboard.com/en/pool-stats/ethereum-classic"
+          ]
+        },
+        {
+          "id": "A3",
+          "state": "value",
+          "value": 1,
+          "score": 3,
+          "basis": "measured",
+          "asOf": "2026-09-16",
+          "secondary": false,
+          "reason": "More than 90% of the reachable nodes run on the code base of core-geth.",
+          "sources": [
+            "https://classix.dev/260916-rogue-core-geth-release"
+          ]
+        },
+        {
+          "id": "A4",
+          "state": "unknown",
+          "value": null,
+          "score": null,
+          "basis": "unknown",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "No reliable measurement found. A gap is better than an estimate, so the criterion does not count until there is one.",
+          "sources": []
+        },
+        {
+          "id": "A5",
+          "state": "value",
+          "value": 387,
+          "score": 2.7,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "Nodes counted on 27 December 2026.",
+          "sources": [
+            "https://etcnodes.com"
+          ]
+        },
+        {
+          "id": "B1",
+          "state": "value",
+          "value": 7,
+          "score": 6.7,
+          "basis": "judgement",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "The ETC Cooperative paid developers, owned the repository of the most used program and published a roadmap. In July 2026 its closure was a topic of the developer call, and on 6 December 2026 it wound down. Both levers, payment and roadmap, still count in part.",
+          "sources": [
+            "https://docs.coregeth.com/etc-cooperative-transition/",
+            "https://cc.ethereumclassic.org/calls/57"
+          ]
+        },
+        {
+          "id": "B2",
+          "state": "value",
+          "value": 3.07,
+          "merges": [
+            255,
+            16,
+            1
+          ],
+          "score": 3.1,
+          "basis": "measured",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "3 people merged code into the main branch of the most used program in the twelve months to 27 December 2026. Merges per person: 255, 16, 1. By heads 4, by shares 2.13; the value is the average.",
+          "sources": [
+            "https://gitlab.com/ethereumclassic/core-geth"
+          ]
+        },
+        {
+          "id": "B3",
+          "state": "value",
+          "value": 8,
+          "score": 8,
+          "basis": "judgement",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No registered trademark claimed for the network was found. Who runs the main site is not documented here, which costs one point.",
+          "sources": [
+            "https://ethereumclassic.org"
+          ]
+        },
+        {
+          "id": "B4",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "The protocol has no treasury today. An upgrade with a treasury (Olympia) is planned but not active. Until model 0.2 a value was entered here by mistake.",
+          "sources": [
+            "https://olympiatreasury.org/upgrade"
+          ]
+        },
+        {
+          "id": "B5",
+          "state": "value",
+          "value": 10,
+          "score": 10,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "No admin key and no pause function. No deliberate intervention in balances or in the chain was found; only English sources were searched.",
+          "sources": [
+            "https://ethereumclassic.org/knowledge/forks"
+          ]
+        },
+        {
+          "id": "B6",
+          "state": "value",
+          "value": 4.29,
+          "score": 4.3,
+          "basis": "documented",
+          "asOf": "2026-12-26",
+          "secondary": false,
+          "reason": "Interventions since launch: 2 (cap on the money supply 2017, new mining algorithm 2020). Planned hard forks: 12 in 11.4 years, 5.3 per five years. The value is the average of both on the same scale.",
+          "sources": [
+            "https://ethereumclassic.org/knowledge/forks",
+            "https://github.com/etclabscore/core-geth/blob/master/params/config_classic.go"
+          ]
+        },
+        {
+          "id": "C1",
+          "state": "value",
+          "value": 16.7,
+          "score": 6.8,
+          "basis": "documented",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "Same start as Ethereum: 12.0 of about 72 million coins went to the foundation and early contributors, the rest was sold publicly in 2014.",
+          "sources": [
+            "https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis"
+          ]
+        },
+        {
+          "id": "C2",
+          "state": "value",
+          "value": 7.5,
+          "score": 9.3,
+          "basis": "judgement",
+          "asOf": "2026-12-22",
+          "secondary": false,
+          "reason": "The coins once given to the foundation and early contributors equal about 7.5% of today's supply of 159 million, counted as for Ethereum. How much insiders bought in the public sale is not known.",
+          "sources": [
+            "https://www.galaxy.com/insights/research/breakdown-of-ethereum-supply-distribution-since-genesis",
+            "https://coingecko.com/coins/ethereum-classic"
+          ]
+        },
+        {
+          "id": "C3",
+          "state": "does-not-apply",
+          "value": null,
+          "score": null,
+          "basis": "na",
+          "asOf": "2026-12-27",
+          "secondary": false,
+          "reason": "There are no votes by token. Rule changes need nodes, miners and developers to go along, so there is no share of votes to measure.",
+          "sources": [
+            "https://ecips.ethereumclassic.org/ECIPs/ecip-1000"
+          ]
+        }
+      ]
+    }
+  ]
+}

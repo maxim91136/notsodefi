@@ -15,8 +15,8 @@ export function MissingCoin({ lang = 'en', compact = false }: { lang?: Lang; com
       <h2 id="missing-coin" className="text-xl sm:text-2xl font-semibold mb-2">{t('Your coin is missing? Score it yourself.', 'Dein Coin fehlt? Rechne ihn selbst.')}</h2>
       <p className="text-white/75 max-w-2xl mb-4">
         {t(
-          'The list stays short on purpose. With the calculator you enter the 14 criteria and get the Dreier DeFi Score with the same formula as here.',
-          'Die Liste bleibt mit Absicht kurz. Im Rechner gibst du die 14 Kriterien ein und bekommst den Dreier-DeFi-Score mit derselben Formel wie hier.',
+          'The list stays short on purpose. With the calculator you enter the values and get Today, Launch and Rule fidelity with the same rules as here.',
+          'Die Liste bleibt mit Absicht kurz. Im Rechner gibst du die Werte ein und bekommst Heute, Start und Regeltreue mit denselben Regeln wie hier.',
         )}
       </p>
       </>}

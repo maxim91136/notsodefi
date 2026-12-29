@@ -2,6 +2,9 @@
 import { isBounds, type Criterion, type RawValue, type ScoreMapping } from '@/lib/framework';
 import { mergeCurve, mergeValue } from '@/lib/framework/merges';
 import type { Lang } from '@/lib/i18n';
+import type { Range } from '@/lib/framework/range';
+import { ALLEIN, URL_MAX, rechne, webAdresse } from '@/lib/model20/rechnung.mjs';
+import { NETZE, eingabe, start } from '@/lib/model20/start.mjs';
 
 /** Number, documented bounds, 'unknown' or null (does not apply). A missing entry is not answered yet. Only numbers and bounds count. */
 export type CalcValues = Record<string, RawValue>;
@@ -164,4 +167,91 @@ export function whose(coin: string, values: CalcValues, startedFrom: string | nu
   const start = networks.find((n) => n.id === startedFrom);
   if (named) return { kind: start === named ? 'variant' : 'own', network: named };
   return start ? { kind: 'variant', network: start } : { kind: 'other' };
+}
+
+/* Model 2.0: what the calculator asks beyond the criteria, and the three figures it shows. */
+
+/** The criteria that count in 2.0. B4, C1 and C2 are not asked for. */
+export const CALC_IDS = ['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'C3', 'B5', 'B6'];
+
+/** Launch and "one party alone". Shares are kept as typed: an empty field is unknown, "0" is a documented zero. */
+export interface Extra { zu: string; sm: string; f1: boolean; f2: boolean; heimlich: boolean; allein: boolean; url: string; teil: boolean }
+export const EMPTY_EXTRA: Extra = { zu: '', sm: '', f1: false, f2: false, heimlich: false, allein: false, url: '', teil: false };
+
+/** A typed share in percent, or null if the field is empty or holds no share from 0 to 100. */
+export function share(text: string): number | null {
+  try {
+    return eingabe(text);
+  } catch {
+    return null;
+  }
+}
+
+/** Launch points. Without the allocation there is no figure; early mining left empty counts as the Bitcoin estimate. */
+export function startFigure(e: Extra): Range | null {
+  const zuteilung = share(e.zu);
+  if (!e.heimlich && zuteilung === null) return null;
+  if (e.sm.trim() !== '' && share(e.sm) === null) return null;
+  const points = start({ zuteilung: zuteilung ?? 0, schuerfen: share(e.sm) as null, offen: (e.f1 ? 0 : 1) + (e.f2 ? 0 : 1), heimlich: e.heimlich, teil: e.teil });
+  const value = Math.round(points * 10) / 10;
+  return { low: value, high: value };
+}
+
+/** "Today" and "Rule fidelity" from the entries alone, with the calculation of the published figures. */
+export function figures(values: CalcValues, e: Extra): { heute: Range | null; regel: Range } {
+  const criteria = CALC_IDS.map((id) => {
+    const v = values[id];
+    return typeof v === 'number' ? { id, state: 'value', value: v } : v === null ? { id, state: 'does-not-apply', value: null } : { id, state: 'unknown', value: null };
+  });
+  const own = (rechne({ criteria, allein: e.allein ? 'nein' : 'unbekannt', alleinQuelle: { url: e.url } }) as Record<string, { heute: Range | null; regelAlle: Range }>).eigen;
+  return { heute: own.heute, regel: own.regelAlle };
+}
+
+/** Is "one party alone: no" backed by a web address? Without one the cap at 1.0 stays. */
+export function backed(e: Extra): boolean {
+  return e.allein && webAdresse(e.url.trim());
+}
+
+/** The entries of a rated network, as the published figures use them. */
+export function networkEntries(id: string, raw: CalcValues): { values: CalcValues; extra: Extra } {
+  const values: CalcValues = {};
+  for (const c of CALC_IDS) if (raw[c] !== undefined) values[c] = raw[c];
+  // No vote by token exists at these two, documented for model 2.0.
+  if (id === 'dogecoin' || id === 'kaspa') values.C3 = null;
+  const n: { zuteilung?: number; schuerfen?: number[]; offen?: number } = NETZE[id as keyof typeof NETZE] ?? {};
+  const num = (x: number) => String(Math.round(x * 100) / 100);
+  const offen = n.offen ?? 0;
+  // With one open question it is the start time at Bitcoin and Bitcoin Cash, the software at Litecoin and Monero.
+  const timeOpen = offen === 2 || (offen === 1 && (id === 'bitcoin' || id === 'bitcoincash'));
+  const softwareOpen = offen === 2 || (offen === 1 && !timeOpen);
+  const url = (ALLEIN as Record<string, string>)[id] ?? '';
+  return { values, extra: { zu: num(n.zuteilung ?? 0), sm: n.schuerfen ? num(Math.max(...n.schuerfen)) : '', f1: !timeOpen, f2: !softwareOpen, heimlich: false, allein: url !== '', url, teil: false } };
+}
+
+/** Compared as a link carries them: "5,45" is 5.45 and "0.00" is 0; an empty field stays different from 0. */
+export const sameExtra = (a: Extra, b: Extra) => {
+  const norm = (e: Extra, k: keyof Extra) => (k === 'zu' || k === 'sm' ? (e[k].trim() === '' ? '' : (share(e[k]) ?? e[k])) : k === 'url' ? e.url.trim() : e[k]);
+  return (Object.keys(EMPTY_EXTRA) as (keyof Extra)[]).every((k) => norm(a, k) === norm(b, k));
+};
+
+/** A link would silently drop a share that is not a number from 0 to 100, or an overlong address, and show another result. */
+export const shareable = (e: Extra): boolean => e.url.trim().length <= URL_MAX && [e.zu, e.sm].every((t) => t.trim() === '' || share(t) !== null);
+
+/** The part of a link for launch and "one party alone"; empty if nothing was entered. */
+export function extraToHash(e: Extra): string {
+  const list: string[] = [];
+  if (share(e.zu) !== null) list.push(`za=${share(e.zu)}`);
+  if (share(e.sm) !== null) list.push(`sm=${share(e.sm)}`);
+  const flags = [e.f1, e.f2, e.heimlich, e.allein, e.teil].map(Number).join('');
+  if (flags !== '00000') list.push(`f=${flags}`);
+  if (e.url.trim()) list.push(`u=${encodeURIComponent(e.url.trim())}`);
+  return list.join('&');
+}
+
+export function extraFromHash(hash: string): Extra {
+  const p = new URLSearchParams(hash.replace(/^#/, ''));
+  const number = (key: string) => (share(p.get(key) ?? '') === null ? '' : String(share(p.get(key)!)));
+  const flags = /^[01]{4,5}$/.test(p.get('f') ?? '') ? p.get('f')! : '00000';
+  const url = p.get('u') ?? '';
+  return { zu: number('za'), sm: number('sm'), f1: flags[0] === '1', f2: flags[1] === '1', heimlich: flags[2] === '1', allein: flags[3] === '1', url: url.length <= URL_MAX && /^https?:\/\//i.test(url) ? url : '', teil: flags[4] === '1' };
 }

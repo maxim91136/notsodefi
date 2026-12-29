@@ -15,6 +15,10 @@ Covered by this license (not by the MIT license of the code, see LICENSE):
   - The Networks measurement (Dreier-DeFi-Score Networks) and its data
     (data/networks/, /networks/data/)
 
+Not covered: figures taken from third parties. They remain under the terms of
+their source, for example supply data from Coin Metrics
+(https://coinmetrics.io, CC BY-NC 4.0, non-commercial).
+
 You may share and adapt this material for any purpose, including commercially,
 under the terms of CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 

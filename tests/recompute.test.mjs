@@ -1,13 +1,24 @@
-// A stranger's recalculation (public/recompute.mjs, no site code) must give the published numbers.
+// A stranger's recalculation (public/recompute.mjs for 2.0, recompute-1.3.mjs for the archive) must give the published numbers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const { GET } = await import('../src/app/scores.json/route.ts');
-const { mergeReadings, points, range } = await import('../public/recompute.mjs');
+const { mergeReadings, points, range } = await import('../public/recompute-1.3.mjs');
 const { getScoreFromMapping, getAllCriteria } = await import('../src/lib/framework/index.ts');
 
-const data = await GET().json();
+const data = JSON.parse(readFileSync(new URL('../public/scores-1.3.json', import.meta.url), 'utf8'));
+const now = await GET().json();
+
+test('recompute.mjs is up to date and gives exactly the published figures of model 2.0', async () => {
+  const { recompute } = await import('../scripts/make-recompute.mjs');
+  assert.equal(readFileSync(new URL('../public/recompute.mjs', import.meta.url), 'utf8'), recompute(), 'run node scripts/make-recompute.mjs');
+  const own = await import('../public/recompute.mjs');
+  own.load(now.calculation);
+  const result = own.rechne();
+  assert.equal(now.projects.length, 8);
+  for (const p of now.projects) assert.deepEqual([result[p.id].heute, own.startSpanne(p.id), result[p.id].regelAlle, result[p.id].regelZehn], [p.today, p.launch, p.ruleFidelity.all, p.ruleFidelity.lastTenYears], p.id);
+});
 
 test('recompute.mjs gives exactly the published range of every network', () => {
   assert.equal(data.projects.length, 8);
@@ -31,7 +42,7 @@ test('B1 never counts above 9 in a run', () => {
   assert.notDeepEqual(at(10), range({ ...p, criteria: p.criteria.map((c) => (c.id === 'B1' ? { ...c, value: 10 } : c)) }, { ...data.rules, judgementCap: {} }, data.projects));
 });
 
-for (const version of ['1.0', '1.1', '1.2']) {
+for (const version of ['1.0', '1.1', '1.2', '1.3']) {
   test(`the archived file of model ${version} still gives its own ranges`, () => {
     const old = JSON.parse(readFileSync(new URL(`../public/scores-${version}.json`, import.meta.url), 'utf8'));
     assert.equal(old.modelVersion, version);

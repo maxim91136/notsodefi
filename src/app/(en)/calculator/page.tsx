@@ -9,61 +9,56 @@ import { Card, CardContent, CardHeader, VaultDial } from '@/components/ui';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import {
   getAllCriteria,
-  getCriteriaByCategory,
-  calculateProjectScores,
   isBounds,
   pointsOf,
-  CATEGORIES,
   type RawValue,
 } from '@/lib/framework';
 import { bandValue, b2FromPeople, completeness, fromHash, mergesFromHash, startFromHash, parseMerges, toHash, inBand, unitOf, valuesFromScores, withValue, cleanName, networkByName, whose, type CalcValues, type RatedNetwork } from '@/lib/calculator';
+import { CALC_IDS, EMPTY_EXTRA, backed, extraFromHash, extraToHash, figures, networkEntries, sameExtra, share, shareable, startFigure, type Extra } from '@/lib/calculator';
+import type { Range } from '@/lib/framework/range';
+import { stand } from '@/lib/data/modell20';
 import { getProjectsByScore } from '@/lib/data';
-import { rangeOfValues, ratings } from '@/lib/data/ranges';
-import { MODEL_VERSION } from '@/lib/data/evidence';
 import { mergeValue } from '@/lib/framework/merges';
 import { fmtRange, mid } from '@/lib/range-format';
 import { getScoreTextColor } from '@/lib/utils';
 import { ModelStatus } from '@/components/scores/ModelStatus';
 import { useLang } from '@/components/layout/LangProvider';
-import { CATEGORIES_DE, localizeCriterion } from '@/lib/i18n/de-framework';
+import { localizeCriterion } from '@/lib/i18n/de-framework';
 import { MethodHint } from '@/components/calculator/MethodHint';
 import { scorePrompt } from '@/lib/framework/prompt';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 
-/** The listed networks with their raw values, to tell a rating of NotSoDeFi from the reader's own result. */
-const RATED: RatedNetwork[] = getProjectsByScore().map((p) => ({ id: p.id, name: p.name, symbol: p.symbol, values: valuesFromScores(p.scores.criterionScores) }));
+/** The listed networks with their entries, to tell a rating of NotSoDeFi from the reader's own result. */
+const RATED: (RatedNetwork & { extra: Extra })[] = getProjectsByScore().map((p) => {
+  const { values, extra } = networkEntries(p.id, valuesFromScores(p.scores.criterionScores));
+  return { id: p.id, name: p.name, symbol: p.symbol, values, extra };
+});
 
-/** The range takes 20,000 runs, so it follows the input with a short delay. */
-function useRange(values: CalcValues, variantOf: string | undefined, merges: number[]) {
-  const deferred = useDeferredValue(values);
-  return useMemo(
-    () => rangeOfValues(deferred, variantOf, merges.length ? [mergeValue(merges).readings.map((B2) => ({ B2 }))] : []),
-    [deferred, variantOf, merges],
-  );
-}
+const CALC_CRITERIA = getAllCriteria().filter((c) => CALC_IDS.includes(c.id));
+const MODEL = '2.0';
 
 export default function CalculatorPage() {
   const lang = useLang();
   const de = lang === 'de';
-  const CAT = de ? CATEGORIES_DE : CATEGORIES;
   const [values, setValues] = useState<CalcValues>({});
+  const [extra, setExtra] = useState<Extra>(EMPTY_EXTRA);
   // The reader's own count behind B2; any other entry for B2 replaces it.
   const [merges, setMerges] = useState<number[]>([]);
 
   const [name, setName] = useState('');
   const coin = cleanName(name);
 
-  const chainCriteria = getCriteriaByCategory('chain');
-  const controlCriteria = getCriteriaByCategory('control');
-  const fairnessCriteria = getCriteriaByCategory('fairness');
+  const byId = (...ids: string[]) => ids.map((id) => CALC_CRITERIA.find((c) => c.id === id)!);
 
   const [shared, setShared] = useState(false);
   const [startedFrom, setStartedFrom] = useState<string | null>(null);
   useEffect(() => {
-    const fromLink = fromHash(window.location.hash, getAllCriteria());
-    if (Object.keys(fromLink).length === 0) return;
+    const fromLink = fromHash(window.location.hash, CALC_CRITERIA);
+    const extraLink = extraFromHash(window.location.hash);
+    if (Object.keys(fromLink).length === 0 && sameExtra(extraLink, EMPTY_EXTRA)) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the hash exists only in the browser, after the first render
     setValues(fromLink);
+    setExtra(extraLink);
     setMerges(mergesFromHash(window.location.hash, fromLink));
     setStartedFrom(startFromHash(window.location.hash, RATED));
     setShared(true);
@@ -77,8 +72,9 @@ export default function CalculatorPage() {
     setMerges(list);
     setValues((prev) => withValue(prev, 'B2', list.length ? mergeValue(list).value : undefined));
   };
-  const load = (n: RatedNetwork) => {
+  const load = (n: (typeof RATED)[number]) => {
     setValues(n.values);
+    setExtra(n.extra);
     setMerges([]);
     setStartedFrom(n.id);
     setShared(false);
@@ -87,33 +83,46 @@ export default function CalculatorPage() {
   };
 
   const named = networkByName(coin, RATED);
-  const owner = whose(coin, values, startedFrom, RATED);
+  let owner = whose(coin, values, startedFrom, RATED);
+  // Unchanged criteria but another launch is no longer the rating of NotSoDeFi.
+  if (owner.kind === 'rating') {
+    const { network } = owner;
+    if (!sameExtra(extra, RATED.find((n) => n.id === network.id)!.extra)) owner = { kind: 'variant', network };
+  }
   const shownName = (owner.kind === 'other' ? coin : owner.network.name) || (de ? 'Dein Coin' : 'Your coin');
   const symbol = COIN_NAMES.find(([n]) => n.toLowerCase() === coin.toLowerCase())?.[1];
 
-  const scores = calculateProjectScores(values);
   const variantOf = owner.kind === 'variant' ? owner.network.id : undefined;
-  const range = useRange(values, variantOf, merges);
-  const { rated, total, unknown, open, enough } = completeness(values, getAllCriteria());
-  const hasAnyValue = rated + unknown > 0;
+  // 20,000 runs, so the result follows the input with a short delay.
+  const deferredValues = useDeferredValue(values);
+  const deferredExtra = useDeferredValue(extra);
+  const own = useMemo(() => figures(deferredValues, deferredExtra), [deferredValues, deferredExtra]);
+  // A rating shows exactly the published figures, with all their second readings.
+  const official = owner.kind === 'rating' ? stand()[owner.network.id] : null;
+  const heute = official ? official.heute : own.heute;
+  const startRange = official ? official.start : startFigure(extra);
+  const regel = official ? official.regelAlle : own.regel;
+  const { rated, total, unknown, open } = completeness(values, CALC_CRITERIA);
+  const hasAnyValue = rated + unknown > 0 || !sameExtra(extra, EMPTY_EXTRA);
+  const link = [toHash(values, CALC_CRITERIA, merges, variantOf), extraToHash(extra)].filter(Boolean).join('&');
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-      <h1 className="text-4xl font-bold mb-4">{de ? 'Rechner für den Dreier-DeFi-Score' : 'Dreier DeFi Score Calculator'}</h1>
+      <h1 className="text-4xl font-bold mb-4">{de ? 'Rechner: Heute, Start, Regeltreue' : 'Calculator: Today, Launch, Rule fidelity'}</h1>
       <ModelStatus lang={lang} className="mb-4" />
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sich sofort mit. Fehlt dir die Quelle, wähle „Unbekannt“: Das bringt keine Punkte und kostet keine. „Trifft nicht zu“ gilt nur, wenn ein Beleg zeigt, dass es den Hebel nicht gibt.'
-          : 'Tap the band that fits each criterion, or enter the exact value. The result updates right away. If you have no source, choose “Unknown”: it brings no points and costs none. “Does not apply” is only for a lever that a source shows does not exist.'}
+          ? 'Tippe je Kriterium die passende Stufe an oder gib den genauen Wert ein. Das Ergebnis rechnet sich sofort mit. Fehlt dir die Quelle, wähle „Unbekannt“ oder lass das Feld leer: Es zählt wie der schlechteste Wert. „Trifft nicht zu“ gibt es nur, wo ein Beleg zeigt, dass es keine Abstimmung gibt.'
+          : 'Tap the band that fits each criterion, or enter the exact value. The result updates right away. If you have no source, choose “Unknown” or leave the field empty: it counts as the worst value. “Does not apply” exists only where a source shows that there is no vote.'}
       </p>
 
       {shared && (
         <p className="mb-6 border-l-[3px] border-[#e8b85a] bg-[#e8b85a]/[0.06] px-5 py-4 text-[15px] text-[#d9c9a8]">
           {owner.kind === 'rating'
             ? de
-              ? `Dieser Link enthält unverändert die Werte, mit denen NotSoDeFi ${owner.network.name} bewertet (Modell ${MODEL_VERSION}).`
-              : `This link holds, unchanged, the values with which NotSoDeFi rates ${owner.network.name} (model ${MODEL_VERSION}).`
+              ? `Dieser Link enthält unverändert die Werte, mit denen NotSoDeFi ${owner.network.name} bewertet (Modell ${MODEL}).`
+              : `This link holds, unchanged, the values with which NotSoDeFi rates ${owner.network.name} (model ${MODEL}).`
             : de
             ? 'Diese Werte kommen aus einem Link, den jemand geteilt hat. Sie sind keine Bewertung von NotSoDeFi. Prüf sie, bevor du ihnen traust.'
             : 'These values come from a link somebody shared. They are not a NotSoDeFi rating. Check them before you trust them.'}
@@ -132,7 +141,7 @@ export default function CalculatorPage() {
           <div className="mt-4 flex flex-col gap-3 border-t border-[#e8b85a]/25 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <NetworkRating network={named} lang={lang} />
             {owner.kind !== 'rating' && (
-              <button type="button" onClick={() => load(named)} className="btn-ghost min-h-11 flex-none rounded-sm px-4 text-sm font-semibold">
+              <button type="button" onClick={() => load(RATED.find((n) => n.id === named.id)!)} className="btn-ghost min-h-11 flex-none rounded-sm px-4 text-sm font-semibold">
                 {de ? 'Diese Werte laden' : 'Load these values'}
               </button>
             )}
@@ -156,8 +165,8 @@ export default function CalculatorPage() {
       </div>
       <p className="mb-4 -mt-2 text-xs text-white/55">
         {de
-          ? 'Getestet am 27.12.2026 mit Gemini in der Standardeinstellung: Die KI sucht damit im Web. Bei anderen KIs die Websuche einschalten. Prüf die Quellen, nicht jede belegt die genannte Zahl, und rechne die Note im Rechner nach, die KI kann sich verrechnen.'
-          : 'Tested on 27 December 2026 with Gemini in its default setting: the AI searches the web with it. With other assistants, switch web search on. Check the sources, not every one backs the number it gives, and check the score in the calculator, an AI can miscalculate.'}
+          ? 'Getestet am 27.12.2026 mit Gemini in der Standardeinstellung: Die KI sucht damit im Web. Bei anderen KIs die Websuche einschalten. Prüf die Quellen, nicht jede belegt die genannte Zahl, und trag die Werte hier ein, rechnen kann die KI sie nicht zuverlässig.'
+          : 'Tested on 27 December 2026 with Gemini in its default setting: the AI searches the web with it. With other assistants, switch web search on. Check the sources, not every one backs the number it gives, and enter the values here, an AI cannot calculate the figures reliably.'}
       </p>
 
       <div className="mb-6 flex flex-col gap-3 rounded-sm border border-white/15 p-4 sm:flex-row sm:items-end sm:justify-between">
@@ -182,7 +191,7 @@ export default function CalculatorPage() {
         </label>
         <button
           type="button"
-          onClick={() => { setValues({}); setMerges([]); setName(''); setStartedFrom(null); setShared(false); }}
+          onClick={() => { setValues({}); setExtra(EMPTY_EXTRA); setMerges([]); setName(''); setStartedFrom(null); setShared(false); }}
           disabled={!hasAnyValue && !name}
           className="btn-ghost min-h-11 rounded-sm px-4 text-sm font-semibold disabled:opacity-40"
         >
@@ -194,30 +203,32 @@ export default function CalculatorPage() {
         {/* Input Forms */}
         <div className="lg:col-span-3 space-y-6">
           <CriteriaForm
-            title="Chain Score"
-            description={CAT.chain.description}
+            title={de ? 'Heute: Kette' : 'Today: chain'}
+            description={de ? 'Das laufende Netz' : 'The running network'}
             lang={lang}
-            criteria={chainCriteria}
+            criteria={byId('A1', 'A2', 'A3', 'A4', 'A5')}
             values={values}
             onChange={handleChange}
             color="blue"
           />
           <CriteriaForm
-            title="Control Score"
-            description={CAT.control.description}
+            title={de ? 'Heute: Macht' : 'Today: power'}
+            description={de ? 'Wer steuern kann' : 'Who can steer'}
             lang={lang}
-            criteria={controlCriteria}
+            criteria={byId('B1', 'B2', 'B3', 'C3')}
             merges={merges}
             onMerges={handleMerges}
             values={values}
             onChange={handleChange}
             color="purple"
           />
+          <AloneForm lang={lang} extra={extra} onChange={setExtra} />
+          <LaunchForm lang={lang} extra={extra} onChange={setExtra} />
           <CriteriaForm
-            title="Fairness Score"
-            description={CAT.fairness.description}
+            title={de ? 'Regeltreue' : 'Rule fidelity'}
+            description={de ? 'Eingriffe und Regeländerungen' : 'Interventions and rule changes'}
             lang={lang}
-            criteria={fairnessCriteria}
+            criteria={byId('B5', 'B6')}
             values={values}
             onChange={handleChange}
             color="green"
@@ -233,7 +244,7 @@ export default function CalculatorPage() {
                 {(owner.kind === 'variant' || owner.kind === 'own') && <span className="block text-xs text-white/60">{ownLabel(owner.kind, de, shared)}</span>}
               </span>
               <span className="text-xs text-white/50">{rated} / {total}</span>
-              <span className={`font-mono text-xl font-semibold ${getScoreTextColor(mid(range))}`}>{fmtRange(lang, range)}</span>
+              <span className={`font-mono text-xl font-semibold ${heute ? getScoreTextColor(mid(heute)) : 'text-white/60'}`}>{de ? 'Heute' : 'Today'} {heute ? fmtRange(lang, heute) : '–'}</span>
             </div>
           </div>
         )}
@@ -251,12 +262,12 @@ export default function CalculatorPage() {
                     <div>
                       <p className="mb-3 break-words text-center text-2xl font-semibold text-white">{shownName}</p>
                       <VaultDial
-                        value={fmtRange(lang, range)}
-                        caption={de ? 'von 10' : 'out of 10'}
-                        label={`${shownName}, ${de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}: ${fmtRange(lang, range)} ${de ? 'von' : 'out of'} 10`}
-                        arc={range.low / 10}
-                        arcTo={range.high / 10}
-                        arcColor={scoreGlow(mid(range))}
+                        value={heute ? fmtRange(lang, heute) : '–'}
+                        caption={de ? 'Heute, von 10' : 'Today, out of 10'}
+                        label={`${shownName}, ${de ? 'Heute' : 'Today'}: ${heute ? fmtRange(lang, heute) : (de ? 'zu wenig Angaben' : 'too few entries')}`}
+                        arc={(heute?.low ?? 0) / 10}
+                        arcTo={(heute?.high ?? 0) / 10}
+                        arcColor={scoreGlow(heute ? mid(heute) : 0)}
                         detail="small"
                         className="max-w-[220px] mx-auto"
                       />
@@ -266,33 +277,37 @@ export default function CalculatorPage() {
                       {de ? `${rated} von ${total} Kriterien mit Wert` : `${rated} of ${total} criteria with a value`}
                       {unknown > 0 && (de ? `, ${unknown} unbekannt` : `, ${unknown} unknown`)}
                       {open > 0 && (de ? `, ${open} noch offen` : `, ${open} still open`)}.
-                      {!enough && (
+                      {!heute && (
                         <span className="mt-1 block text-yellow-400">
-                          {de ? 'Noch unvollständig: Jede Kategorie braucht für mindestens die Hälfte der zutreffenden Kriterien einen Wert.' : 'Still incomplete: each category needs a value for at least half of the criteria that apply.'}
+                          {de ? '„Heute“ braucht mindestens 3 Werte zur Kette und 2 zur Macht.' : '“Today” needs at least 3 values on the chain and 2 on power.'}
+                        </span>
+                      )}
+                      {heute && !official && !backed(extra) && (
+                        <span className="mt-1 block text-yellow-400">
+                          {de ? '„Heute“ ist auf 1,0 begrenzt, solange „keine Stelle allein“ nicht mit Quelle belegt ist.' : '“Today” is capped at 1.0 until “no single party” is backed by a source.'}
                         </span>
                       )}
                     </p>
                     <div className="space-y-3">
-                      <ScoreRow label="Chain" score={scores.chainScore} color="blue" lang={lang} />
-                      <ScoreRow
-                        label="Control"
-                        score={scores.controlScore}
-                        color="purple"
-                        lang={lang}
-                      />
-                      <ScoreRow
-                        label="Fairness"
-                        score={scores.fairnessScore}
-                        color="green"
-                        lang={lang}
-                      />
+                      <ScoreRow label="Start" range={startRange} missing={de ? 'Zuteilung fehlt' : 'allocation missing'} lang={lang} />
+                      <ScoreRow label={de ? 'Regeltreue' : 'Rule fidelity'} range={regel} missing="" lang={lang} />
+                      {official && fmtRange(lang, official.regelZehn) !== fmtRange(lang, official.regelAlle) && (
+                        <ScoreRow label={de ? 'Regeltreue, 10 Jahre' : 'Rule fidelity, 10 years'} range={official.regelZehn} missing="" lang={lang} />
+                      )}
                     </div>
+                    {(owner.kind === 'variant' || owner.kind === 'own') && (
+                      <p className="text-center text-xs text-white/60">{de ? 'Eigene Werte werden ohne die zweiten Lesarten der Netzseite gerechnet, deshalb kann mehr abweichen als nur das Geänderte.' : 'Your own values are calculated without the second readings of the network page, so more than your change can differ.'}</p>
+                    )}
                     <div className="text-center">
+                      {shareable(extra) ? (
                       <CopyButton
-                        text={`https://notsodefi.com${de ? '/de' : ''}/calculator#${toHash(values, getAllCriteria(), merges, variantOf)}`}
+                        text={`https://notsodefi.com${de ? '/de' : ''}/calculator#${link}`}
                         label={de ? 'Link zu diesen Werten kopieren' : 'Copy a link to these values'}
                         done={de ? 'Kopiert' : 'Copied'}
                       />
+                      ) : (
+                        <p className="text-sm text-yellow-400">{de ? 'Ein Anteil beim Start ist keine Zahl von 0 bis 100, oder die Quelle ist länger als 300 Zeichen. Erst korrigieren, dann lässt sich der Link kopieren.' : 'A share at the launch is not a number from 0 to 100, or the source is longer than 300 characters. Correct it to copy the link.'}</p>
+                      )}
                       <p className="mt-2 text-xs text-white/60">
                         {variantOf
                           ? de ? 'Die Werte und das Netz, mit dem du begonnen hast, stehen nur im Link. Nichts wird gespeichert oder veröffentlicht.' : 'The values and the network you started from are only in the link. Nothing is stored or published.'
@@ -300,9 +315,7 @@ export default function CalculatorPage() {
                       </p>
                     </div>
                     <div className="pt-4 border-t border-white/10">
-                      <p className="text-xs text-white/40 text-center">
-                        {de ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'}
-                      </p>
+                      <p className="text-xs text-white/40 text-center">{de ? 'Es gibt keine Gesamtnote.' : 'There is no total score.'}</p>
                     </div>
                   </>
                 ) : (
@@ -327,9 +340,9 @@ function NetworkRating({ network, lang }: { network: RatedNetwork; lang: Lang })
   const de = lang === 'de';
   return (
     <p className="text-sm text-white/80">
-      {de ? `NotSoDeFi bewertet ${network.name} mit ` : `NotSoDeFi rates ${network.name} at `}
-      <strong className="whitespace-nowrap font-mono text-[#ffe2a0]">{fmtRange(lang, ratings()[network.id])}</strong>
-      {de ? ` von 10 (Modell ${MODEL_VERSION}). ` : ` out of 10 (model ${MODEL_VERSION}). `}
+      {de ? `NotSoDeFi bewertet ${network.name}: Heute ` : `NotSoDeFi rates ${network.name}: Today `}
+      <strong className="whitespace-nowrap font-mono text-[#ffe2a0]">{fmtRange(lang, stand()[network.id].heute)}</strong>
+      {de ? `, Start ${fmtRange(lang, stand()[network.id].start)}, Regeltreue ${fmtRange(lang, stand()[network.id].regelAlle)} (Modell ${MODEL}). ` : `, Launch ${fmtRange(lang, stand()[network.id].start)}, Rule fidelity ${fmtRange(lang, stand()[network.id].regelAlle)} (model ${MODEL}). `}
       <Link href={localePath(lang, `/projects/${network.id}`)} className="text-[#e8b85a] underline hover:text-[#ffe2a0]">
         {de ? 'Zur Bewertung' : 'See the rating'} →
       </Link>
@@ -350,7 +363,7 @@ function WhoseNote({ owner, lang, shared }: { owner: ReturnType<typeof whose>; l
   if (owner.kind === 'rating') {
     return (
       <p className="mt-3 text-center text-sm text-[#ffe2a0]">
-        {de ? `Bewertung von NotSoDeFi, Modell ${MODEL_VERSION}` : `Rating by NotSoDeFi, model ${MODEL_VERSION}`}
+        {de ? `Bewertung von NotSoDeFi, Modell ${MODEL}` : `Rating by NotSoDeFi, model ${MODEL}`}
         <Link href={localePath(lang, `/projects/${owner.network.id}`)} className="mt-1 block text-[#e8b85a] underline hover:text-[#ffe2a0]">
           {de ? 'Mit Begründung und Quellen' : 'With reasons and sources'} →
         </Link>
@@ -471,7 +484,7 @@ function CriteriaForm({
                   );
                 })}
                 <div className="grid grid-cols-2 gap-1">
-                  {([['unknown', de ? 'Unbekannt' : 'Unknown', de ? 'zählt nicht' : 'not counted'], [null, de ? 'Trifft nicht zu' : 'Does not apply', de ? 'zählt nicht' : 'not counted']] as const).map(([state, label, effect]) => (
+                  {([['unknown', de ? 'Unbekannt' : 'Unknown', de ? 'schlechtester Wert' : 'worst value'], [null, de ? 'Trifft nicht zu' : 'Does not apply', de ? 'zählt nicht' : 'not counted']] as const).filter(([state]) => state === 'unknown' || criterion.id === 'C3').map(([state, label, effect]) => (
                     <button
                       key={label}
                       type="button"
@@ -537,29 +550,77 @@ function MergeInput({ merges, onMerges, onPeople, de }: { merges: number[]; onMe
   );
 }
 
-function ScoreRow({
-  label,
-  score,
-  color,
-  lang,
-}: {
-  lang: Lang;
-  label: string;
-  score: number;
-  color: 'blue' | 'purple' | 'green';
-}) {
-  const textColors = {
-    blue: 'text-blue-400',
-    purple: 'text-purple-400',
-    green: 'text-yellow-400',
-  };
-
+function ScoreRow({ label, range, missing, lang }: { label: string; range: Range | null; missing: string; lang: Lang }) {
   return (
-    <div className="flex items-center justify-between">
-      <span className={`text-sm ${textColors[color]}`}>{label}</span>
-      <span className={`font-bold ${getScoreTextColor(score)}`}>
-        {fmt1(lang, score)}
-      </span>
+    <div className="flex items-center justify-between gap-3">
+      <span className="text-sm text-white/70">{label}</span>
+      {range
+        ? <span className={`whitespace-nowrap font-mono font-bold ${getScoreTextColor(mid(range))}`}>{fmtRange(lang, range)}</span>
+        : <span className="text-right text-xs text-white/60">{missing}</span>}
     </div>
+  );
+}
+
+const box = 'h-5 w-5 flex-none rounded border-white/30 bg-white/5 accent-[#e8b85a]';
+const textField = 'min-h-11 w-full rounded-sm border border-white/20 bg-[#1b140d] px-3 font-mono text-white';
+
+function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: string }) {
+  return (
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-white/80">
+      <input type="checkbox" className={box} checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span>{children}</span>
+    </label>
+  );
+}
+
+/** Today: can one party alone change or stop the rules? */
+function AloneForm({ lang, extra, onChange }: { lang: Lang; extra: Extra; onChange: (e: Extra) => void }) {
+  const de = lang === 'de';
+  return (
+    <Card className="border-purple-500/30">
+      <CardHeader>
+        <h2 className="font-semibold text-purple-400">{de ? 'Heute: Kann es einer allein?' : 'Today: can one party do it alone?'}</h2>
+        <p className="text-sm text-white/50">{de ? 'Schlüssel oder Amt, mit dem eine Stelle allein die Regeln ändern oder anhalten kann' : 'A key or office with which one party alone can change or stop the rules'}</p>
+      </CardHeader>
+      <CardContent className="space-y-3 max-sm:!px-4">
+        <Check checked={extra.allein} onChange={(allein) => onChange({ ...extra, allein })}>{de ? 'Nein, in den Unterlagen ist keine solche Stelle ausgewiesen.' : 'No, the documents show no such party.'}</Check>
+        <label className="grid gap-1 text-sm text-white/80">
+          {de ? 'Quelle (Webadresse)' : 'Source (web address)'}
+          <input type="url" inputMode="url" value={extra.url} onChange={(e) => onChange({ ...extra, url: e.target.value })} placeholder="https://" className={textField} />
+        </label>
+        {extra.allein && !backed(extra) && <p className="text-xs text-yellow-400">{de ? 'Ohne gültige Webadresse zählt die Antwort nicht.' : 'Without a valid web address the answer does not count.'}</p>}
+      </CardContent>
+    </Card>
+  );
+}
+
+function LaunchForm({ lang, extra, onChange }: { lang: Lang; extra: Extra; onChange: (e: Extra) => void }) {
+  const de = lang === 'de';
+  const field = (key: 'zu' | 'sm', label: string, hint: string) => (
+    <label className="grid content-start gap-1 text-sm text-white/80">
+      {label}
+      <input type="text" inputMode="decimal" value={extra[key]} onChange={(e) => onChange({ ...extra, [key]: e.target.value })} placeholder="–" className={textField} />
+      <span className={`text-xs ${extra[key].trim() !== '' && share(extra[key]) === null ? 'text-yellow-400' : 'text-white/60'}`}>
+        {extra[key].trim() !== '' && share(extra[key]) === null ? (de ? 'Bitte eine Zahl von 0 bis 100.' : 'Please a number from 0 to 100.') : hint}
+      </span>
+    </label>
+  );
+  return (
+    <Card className="border-yellow-500/30">
+      <CardHeader>
+        <h2 className="font-semibold text-yellow-400">{de ? 'Start' : 'Launch'}</h2>
+        <p className="text-sm text-white/50">{de ? 'Vorsprung der Macher, höchstens 9 Punkte' : 'Lead of the creators, 9 points at most'}</p>
+      </CardHeader>
+      <CardContent className="space-y-3 max-sm:!px-4">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {field('zu', de ? 'Für die Macher reserviert, % beim Start' : 'Reserved for the creators, % at launch', de ? '0, wenn belegt nichts reserviert war.' : '0 if it is documented that nothing was reserved.')}
+          {field('sm', de ? 'Früh selbst geschürft, % von heute' : 'Mined early by them, % of today', de ? 'Leer: Es gilt die Bitcoin-Schätzung von 5,45 %.' : 'Empty: the Bitcoin estimate of 5.45% applies.')}
+        </div>
+        <Check checked={extra.teil} onChange={(teil) => onChange({ ...extra, teil })}>{de ? 'Das frühe Schürfen ist nur zum Teil gemessen.' : 'The early mining is only measured in part.'}</Check>
+        <Check checked={extra.f1} onChange={(f1) => onChange({ ...extra, f1 })}>{de ? 'Belegt: Der Starttermin war vorher öffentlich angekündigt.' : 'Documented: the launch time was publicly announced in advance.'}</Check>
+        <Check checked={extra.f2} onChange={(f2) => onChange({ ...extra, f2 })}>{de ? 'Belegt: Die Software war spätestens zum ersten Block öffentlich.' : 'Documented: the software was public by the first block.'}</Check>
+        <Check checked={extra.heimlich} onChange={(heimlich) => onChange({ ...extra, heimlich })}>{de ? 'Es wurde heimlich vor dem öffentlichen Start gestartet.' : 'It was started in secret before the public launch.'}</Check>
+      </CardContent>
+    </Card>
   );
 }

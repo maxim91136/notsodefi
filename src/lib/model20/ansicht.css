@@ -1,0 +1,9 @@
+/* Eingebettete Texte des Stresstests, in den Farben des Tresor-Designs */
+.m20-text { overflow-wrap: anywhere; color: var(--cream); font-size: 15px; line-height: 1.6; }
+.m20-text p { margin: 0 0 12px; max-width: 80ch; }
+.m20-text a { color: var(--teal-light); text-decoration: underline; text-underline-offset: 3px; }
+.m20-text .t { margin: 18px 0 4px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-light); }
+.m20-text .q { border-top: 1px solid var(--line); padding: 8px 0; }
+.m20-text .q span { display: block; font-size: 13px; color: var(--dim); }
+.m20-text .q em { display: block; margin-top: 3px; font-style: normal; }
+.m20-text .v { margin-top: 10px; font-size: 13px; color: var(--dim); }

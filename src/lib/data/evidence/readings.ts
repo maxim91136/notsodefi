@@ -39,17 +39,22 @@ const SHARED_TEMPLATES: readonly string[] = ['bitcoin'];
 /** B2: merges into the main branch of the most used program per person, 27 Dec 2025 to 27 Dec 2026. Numbers only. */
 export const MERGES: Record<string, readonly number[]> = {
   bitcoin: [646, 438, 247, 115, 35, 12],
-  ethereum: [4, 3, 2, 1, 1, 1],
   litecoin: [176, 3],
   monero: [943, 8],
   dogecoin: [25, 7, 6],
   bitcoincash: [99, 47, 14, 11, 4],
-  kaspa: [17, 9, 8, 8, 8],
-  etc: [255, 16, 1],
+  kaspa: [56, 26, 18, 10, 9],
+  etc: [16],
 };
 
 /** Merges in the period where only a sample could be read: GitHub shows who merged only on each pull request. */
-const SAMPLE_OF: Record<string, number> = { ethereum: 1005, kaspa: 119 };
+const SAMPLE_OF: Record<string, number> = {};
+
+/**
+ * Networks where the full count is read but the list per account is not kept here: by heads, then by shares.
+ * Ethereum: 1,022 merges by 11 accounts, 4.48 people by shares.
+ */
+const COUNTED: Record<string, readonly [number, number]> = { ethereum: [8, 4.74] };
 
 /** B2 from the merges per person. */
 export function b2Evidence(id: string, sources: EvidenceSource[]): Evidence {
@@ -73,6 +78,7 @@ export function readingsOf(id: string, a1?: unknown): Reading[][] {
   const groups = [...(SETS[id] ?? [])];
   if (SHARED_TEMPLATES.includes(id) && typeof a1 === 'number') groups.push([{ A1: a1 }, { A1: Math.max(1, a1 - 1) }]);
   if (B6_RECORD[id]?.disputed) groups.push([{ B6: b6Parts(id).value }, { B6: b6Parts(id, true).value }]);
-  if (MERGES[id]) groups.push(mergeValue(MERGES[id]).readings.map((B2) => ({ B2 })));
+  const b2 = COUNTED[id] ?? (MERGES[id] && mergeValue(MERGES[id]).readings);
+  if (b2) groups.push(b2.map((B2) => ({ B2 })));
   return groups;
 }

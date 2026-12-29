@@ -70,7 +70,7 @@ test('badge svg: escaped name, score and color by range', async () => {
   const { badgeSvg, badgeColor } = await import('../src/lib/badge.ts');
   const svg = badgeSvg('A<B>&"C', { low: 7.6, high: 8.64 });
   assert.ok(svg.startsWith('<svg '));
-  assert.ok(svg.includes('A&lt;B&gt;&amp;&quot;C 7.6–8.6/10'));
+  assert.ok(svg.includes('A&lt;B&gt;&amp;&quot;C today 7.6–8.6/10'));
   assert.ok(!/<script|javascript:|on[a-z]+=/i.test(svg));
   assert.equal(badgeColor(9), '#2ea043');
   assert.equal(badgeColor(5), '#c69026');

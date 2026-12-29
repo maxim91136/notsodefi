@@ -17,13 +17,13 @@ import type { Lang } from '@/lib/i18n';
 const SITE = {
   en: {
     description:
-      'The Dreier DeFi Score: open decentralization metrics for blockchain networks and protocols from Chain Score, Control Score and Fairness Score.',
+      'The Dreier DeFi Score: open decentralization metrics for blockchain networks and protocols: three figures side by side, Today, Launch and Rule fidelity.',
     noscript:
       'NotSoDeFi scores how decentralized crypto projects really are. Live data and the calculator load only with JavaScript; without it you see the static pages.',
   },
   de: {
     description:
-      'Der Dreier-DeFi-Score: offene Dezentralisierungs-Kennzahlen für Blockchain-Netze und Protokolle aus Chain Score, Control Score und Fairness Score.',
+      'Der Dreier-DeFi-Score: offene Dezentralisierungs-Kennzahlen für Blockchain-Netze und Protokolle: drei Angaben nebeneinander, Heute, Start und Regeltreue.',
     noscript:
       'NotSoDeFi bewertet, wie dezentral Krypto-Projekte wirklich sind. Live-Daten und der Rechner laden erst mit JavaScript; ohne siehst du nur die festen Seiten.',
   },

@@ -7,11 +7,11 @@ import { Project, ConsensusType, ProjectCategory } from '@/lib/framework';
 import { scoreGlow } from '@/components/ui/ScoreRing';
 import { useLang } from '@/components/layout/LangProvider';
 import { fmtRange, mid } from '@/lib/range-format';
-import type { Rated } from '@/lib/framework/range';
-import { fmt1, localePath } from '@/lib/i18n';
+import type { Stand } from '@/lib/data/modell20';
+import { localePath } from '@/lib/i18n';
 
 interface ProjectTableProps {
-  ratings: Record<string, Rated>;
+  stand: Record<string, Stand>;
   projects: Project[];
 }
 
@@ -52,7 +52,15 @@ function getAvailableFilters(projects: Project[]) {
   };
 }
 
-type SortField = 'name' | 'chain' | 'control' | 'fairness';
+type SortField = 'name' | 'heute' | 'start' | 'regel' | 'zehn';
+
+/** The four figures of model 2.0, in the order of the columns. */
+const COLUMNS = [
+  { field: 'heute', key: 'heute', en: 'Today', de: 'Heute', enTitle: 'Today: who can steer the running network (A1 to A5, B1 to B3, C3)', deTitle: 'Heute: wer das laufende Netz steuern kann (A1 bis A5, B1 bis B3, C3)' },
+  { field: 'start', key: 'start', en: 'Launch', de: 'Start', enTitle: 'Launch: lead of the creators at the start, at most 9', deTitle: 'Start: Vorsprung der Macher am Start, höchstens 9' },
+  { field: 'regel', key: 'regelAlle', en: 'Rules', de: 'Regeltreue', enTitle: 'Rule fidelity, all events (B5, B6)', deTitle: 'Regeltreue, alle Eingriffe (B5, B6)' },
+  { field: 'zehn', key: 'regelZehn', en: 'Rules, 10 y.', de: 'Regeltreue 10 J.', enTitle: 'Rule fidelity, last ten years only', deTitle: 'Regeltreue, nur die letzten zehn Jahre' },
+] as const;
 type SortDir = 'asc' | 'desc';
 
 function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: SortField; sortDir: SortDir }) {
@@ -60,7 +68,7 @@ function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: 
   return <span className="ml-1">{sortDir === 'asc' ? '↑' : '↓'}</span>;
 }
 
-export function ProjectTable({ ratings, projects }: ProjectTableProps) {
+export function ProjectTable({ stand, projects }: ProjectTableProps) {
   const router = useRouter();
   const lang = useLang();
   const de = lang === 'de';
@@ -95,19 +103,14 @@ export function ProjectTable({ ratings, projects }: ProjectTableProps) {
         case 'name':
           cmp = a.name.localeCompare(b.name);
           break;
-        case 'chain':
-          cmp = a.scores.chainScore - b.scores.chainScore;
-          break;
-        case 'control':
-          cmp = a.scores.controlScore - b.scores.controlScore;
-          break;
-        case 'fairness':
-          cmp = a.scores.fairnessScore - b.scores.fairnessScore;
-          break;
+        default: {
+          const key = COLUMNS.find((c) => c.field === sortField)!.key;
+          cmp = mid(stand[a.id][key]) - mid(stand[b.id][key]);
+        }
       }
       return sortDir === 'asc' ? cmp : -cmp;
     });
-  }, [projects, searchQuery, selectedCategories, selectedConsensus, sortField, sortDir]);
+  }, [projects, stand, searchQuery, selectedCategories, selectedConsensus, sortField, sortDir]);
 
   const toggleCategory = (cat: ProjectCategory) => {
     setSelectedCategories((prev) => {
@@ -315,10 +318,11 @@ export function ProjectTable({ ratings, projects }: ProjectTableProps) {
                     )}
                   </div>
                 </div>
-                <span
-                  style={{ color: scoreGlow(mid(ratings[project.id])) }} className="font-display text-[24px] leading-none whitespace-nowrap"
-                >
-                  {fmtRange(lang, ratings[project.id])}
+                <span className="text-right">
+                  <span style={{ color: scoreGlow(mid(stand[project.id].heute)) }} className="font-display text-[24px] leading-none whitespace-nowrap">
+                    {fmtRange(lang, stand[project.id].heute)}
+                  </span>
+                  <span className="block text-xs text-white/50">{de ? 'Heute' : 'Today'}</span>
                 </span>
               </div>
               <div className="flex items-center gap-2 mt-2">
@@ -330,10 +334,10 @@ export function ProjectTable({ ratings, projects }: ProjectTableProps) {
                 </span>
               </div>
               <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-xs text-white/50">
-                <div className="flex gap-3">
-                  <span>Chain: <span className="text-[#e8c477]">{fmt1(lang, project.scores.chainScore)}</span></span>
-                  <span>Control: <span className="text-[#e8c477]">{fmt1(lang, project.scores.controlScore)}</span></span>
-                  <span>Fairness: <span className="text-[#e8c477]">{fmt1(lang, project.scores.fairnessScore)}</span></span>
+                <div className="flex flex-wrap gap-x-3">
+                  {COLUMNS.slice(1).map((c) => (
+                    <span key={c.key}>{de ? c.de : c.en}: <span className="whitespace-nowrap text-[#e8c477]">{fmtRange(lang, stand[project.id][c.key])}</span></span>
+                  ))}
                 </div>
                 <span className="text-white/30">→</span>
               </div>
@@ -368,35 +372,17 @@ export function ProjectTable({ ratings, projects }: ProjectTableProps) {
             <th className="hidden md:table-cell text-center py-3 px-4 text-sm font-medium text-white/50">
               {de ? 'Konsens' : 'Consensus'}
             </th>
-            <th
-              className="text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50"
-              title={de ? 'Spanne des Dreier-DeFi-Score, 5. bis 95. Perzentil' : 'Range of the Dreier DeFi Score, 5th to 95th percentile'}>
-              {de ? 'Dreier-DeFi-Score' : 'Dreier DeFi Score'}
-            </th>
-            <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50"
-              aria-sort={sortField === 'chain' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-              title={de ? 'Technische Dezentralisierung (40 %): Nakamoto-Koeffizient, Stake-Konzentration, Client-Vielfalt, Infrastruktur' : 'Technical Decentralization (40%): Nakamoto Coefficient, Stake Concentration, Client Diversity, Infrastructure'}>
-              <button type="button" onClick={() => toggleSort('chain')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
-                Chain<SortIcon field="chain" sortField={sortField} sortDir={sortDir} />
-              </button>
-            </th>
-            <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50"
-              aria-sort={sortField === 'control' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-              title={de ? 'Dezentralisierung der Kontrolle (40 %): Einfluss von Organisationen, Codekontrolle, Marke, Treasury, Kill-Switch' : 'Governance Decentralization (40%): Org Influence, Code Control, Brand, Treasury, Kill Switch'}>
-              <button type="button" onClick={() => toggleSort('control')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
-                Control<SortIcon field="control" sortField={sortField} sortDir={sortDir} />
-              </button>
-            </th>
-            <th
-              className="hidden lg:table-cell text-center py-3 px-4 text-sm font-medium text-white/50"
-              aria-sort={sortField === 'fairness' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-              title={de ? 'Fairness der Token-Verteilung (20 %): Insider-Anteile, Zugang zur Governance' : 'Token Distribution Fairness (20%): Insider Allocation, Governance Accessibility'}>
-              <button type="button" onClick={() => toggleSort('fairness')} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
-                Fairness<SortIcon field="fairness" sortField={sortField} sortDir={sortDir} />
-              </button>
-            </th>
+            {COLUMNS.map((c, i) => (
+              <th
+                key={c.key}
+                className={`${i ? 'hidden lg:table-cell ' : ''}text-center py-3 px-2 sm:px-4 text-sm font-medium text-white/50`}
+                aria-sort={sortField === c.field ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                title={de ? c.deTitle : c.enTitle}>
+                <button type="button" onClick={() => toggleSort(c.field)} className="inline-flex min-h-6 items-center uppercase tracking-[inherit] hover:text-white">
+                  {de ? c.de : c.en}<SortIcon field={c.field} sortField={sortField} sortDir={sortDir} />
+                </button>
+              </th>
+            ))}
             <td className="w-6 sm:w-8"></td>
           </tr>
         </thead>
@@ -442,38 +428,15 @@ export function ProjectTable({ ratings, projects }: ProjectTableProps) {
                 </span>
               </td>
               <td className="py-3 sm:py-4 px-2 sm:px-4 text-center">
-                <span
-                  style={{ color: scoreGlow(mid(ratings[project.id])) }}
-                  className="font-display cursor-help text-[20px] sm:text-[26px] leading-none whitespace-nowrap"
-                  title={`${fmt1(lang, project.scores.chainScore)}×40% + ${fmt1(lang, project.scores.controlScore)}×40% + ${fmt1(lang, project.scores.fairnessScore)}×20%${project.scores.killSwitchActive ? (de ? ' (auf 1,0 begrenzt)' : ' (capped at 1.0)') : ''}`}
-                >
-                  {fmtRange(lang, ratings[project.id])}
+                <span style={{ color: scoreGlow(mid(stand[project.id].heute)) }} className="font-display text-[20px] sm:text-[26px] leading-none whitespace-nowrap">
+                  {fmtRange(lang, stand[project.id].heute)}
                 </span>
               </td>
-              <td className="hidden lg:table-cell py-4 px-4 text-center">
-                <span
-                  className="font-mono text-[#e8c477] cursor-help"
-                  title={de ? 'Validatoren, Stake-Verteilung, Client-Vielfalt, Infrastruktur' : 'Validators, Stake Distribution, Client Diversity, Infrastructure'}
-                >
-                  {fmt1(lang, project.scores.chainScore)}
-                </span>
-              </td>
-              <td className="hidden lg:table-cell py-4 px-4 text-center">
-                <span
-                  className="font-mono text-[#e8c477] cursor-help"
-                  title={de ? 'Einfluss von Organisationen, Codekontrolle, Marke, Treasury, Kill-Switch' : 'Org Influence, Code Control, Brand, Treasury, Kill Switch'}
-                >
-                  {fmt1(lang, project.scores.controlScore)}
-                </span>
-              </td>
-              <td className="hidden lg:table-cell py-4 px-4 text-center">
-                <span
-                  className="font-mono text-[#e8c477] cursor-help"
-                  title={de ? 'Insider-Anteile, Zugang zur Governance' : 'Insider Allocation, Governance Access'}
-                >
-                  {fmt1(lang, project.scores.fairnessScore)}
-                </span>
-              </td>
+              {COLUMNS.slice(1).map((c) => (
+                <td key={c.key} className="hidden lg:table-cell py-4 px-4 text-center">
+                  <span className="font-mono whitespace-nowrap text-[#e8c477]">{fmtRange(lang, stand[project.id][c.key])}</span>
+                </td>
+              ))}
               <td className="py-3 sm:py-4 px-1 sm:px-2 text-center">
                 <span className="text-white/30 group-hover:text-white/60 transition-colors">
                   →
@@ -504,23 +467,17 @@ export function ProjectTable({ ratings, projects }: ProjectTableProps) {
                 <div key={p.id} className="flex items-center gap-3 bg-white/5 rounded-lg px-3 py-2 border border-white/10 sm:block sm:p-3">
                   <div className="flex flex-1 items-center justify-between sm:mb-2">
                     <span className="font-medium text-white">{p.name}</span>
-                    <span style={{ color: scoreGlow(mid(ratings[p.id])) }} className="font-display text-2xl leading-none whitespace-nowrap">
-                      {fmtRange(lang, ratings[p.id])}
+                    <span style={{ color: scoreGlow(mid(stand[p.id].heute)) }} className="font-display text-2xl leading-none whitespace-nowrap" title={de ? 'Heute' : 'Today'}>
+                      {fmtRange(lang, stand[p.id].heute)}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-3 text-xs sm:gap-2">
-                    <div className="text-center">
-                      <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.chainScore)}</div>
-                      <div className="text-white/60">Chain</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.controlScore)}</div>
-                      <div className="text-white/60">Control</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-[#e8c477] font-mono">{fmt1(lang, p.scores.fairnessScore)}</div>
-                      <div className="text-white/60">Fairness</div>
-                    </div>
+                    {COLUMNS.slice(1).map((c) => (
+                      <div key={c.key} className="text-center">
+                        <div className="text-[#e8c477] font-mono whitespace-nowrap">{fmtRange(lang, stand[p.id][c.key])}</div>
+                        <div className="text-white/60">{de ? c.de : c.en}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               ))}

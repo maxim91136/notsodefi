@@ -7,13 +7,14 @@ import { getAllCriteria } from '../src/lib/framework/scoring.ts';
 import { projects } from '../src/lib/data/projects/index.ts';
 
 for (const lang of ['en', 'de']) {
-  test(`prompt carries all criteria, weights and the kill switch (${lang})`, () => {
+  test(`prompt carries the criteria of 2.0 and the launch questions, and no total (${lang})`, () => {
     const p = scorePrompt(lang);
-    for (const c of getAllCriteria()) assert.match(p, new RegExp(`^${c.id} \\(`, 'm'), c.id);
-    assert.ok(p.includes(lang === 'de' ? '0,4 × Chain + 0,4 × Control + 0,2 × Fairness' : '0.4 × Chain + 0.4 × Control + 0.2 × Fairness'));
-    assert.match(p, lang === 'de' ? /höchstens 1,0/ : /capped at 1\.0/);
-    assert.match(p, lang === 'de' ? /bringt keine Punkte und kostet keine/ : /brings no points and costs none/);
-    assert.doesNotMatch(p, /N\/A/);
+    const counted = ['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B5', 'B6', 'C3'];
+    for (const c of getAllCriteria()) assert.equal(new RegExp(`^${c.id} \\(`, 'm').test(p), counted.includes(c.id), c.id);
+    assert.match(p, lang === 'de' ? /Zeigen die Unterlagen eine Stelle, die allein/ : /a party that alone can change or stop/);
+    assert.match(p, lang === 'de' ? /in Prozent der Menge beim Start/ : /percent of the supply at launch/);
+    assert.match(p, lang === 'de' ? /zählt wie der schlechteste Wert/ : /counts as the worst value/);
+    assert.doesNotMatch(p, /0[.,]4 × Chain|N\/A/);
     assert.match(p, lang === 'de' ? /\[NAME DES COINS\]/ : /\[NAME OF THE COIN\]/);
     assert.match(p, lang === 'de' ? /keine Bewertung von NotSoDeFi/ : /not a NotSoDeFi rating/);
     assert.match(p, /Steve Dreier, Dreier Labs/);
@@ -40,11 +41,11 @@ test('prompt ends with the CC BY 4.0 credit line', async () => {
   }
 });
 
-test('prompt asks to flag thinly backed categories and gives no score without enough values', () => {
+test('prompt asks to flag thinly backed groups and forbids calculating', () => {
   assert.match(scorePrompt('de'), /weniger als die Hälfte belegt.*unsicher/);
   assert.match(scorePrompt('en'), /fewer than half are backed.*uncertain/);
-  assert.match(scorePrompt('de'), /KEINEN Dreier-DeFi-Score als Zahl.*unvollständig/);
-  assert.match(scorePrompt('en'), /NO Dreier DeFi Score as a number.*incomplete/);
+  assert.match(scorePrompt('de'), /Rechne nichts aus.*keine Gesamtnote/);
+  assert.match(scorePrompt('en'), /Do not calculate anything.*no total score/);
 });
 
 test('prompt asks for full source URLs', () => {

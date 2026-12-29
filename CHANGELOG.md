@@ -4,6 +4,15 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-29
+
+### Changed
+- Model 2.0. There is no total score any more. Each network has three figures side by side, each as a range: Today (who can steer the running network), Launch (at most 9) and Rule fidelity (all interventions, and again with balance or chain interventions of the last ten years only). Ranges of 1.3 and 2.0 cannot be compared directly; 1.3 stays readable in full.
+- Unknown counts like the worst case. Launch rates possible advantages of the creators: same time, same conditions.
+- Project pages: a stress test per network (special rights, block production, way out, incidents, large holdings) and sourced notes on who decides who the maintainers are (not part of any score).
+- Methodology, objections, calculator, finder, AI prompt, badges, preview images and scores.json follow model 2.0.
+- Wording on several pages narrowed to what the sources say.
+
 ### Fixed
 - 29 December 2026: Bitcoin and Bitcoin Cash, C2: about one million coins are 4.967% of today's supply (20,130,848 BTC, Coin Metrics, 27 December 2026), not 5.5%. No range or score changes; the share of runs in which Bitcoin is ahead of every other network moves from 99.1% to 99.5%.
 - 28 December 2026: Bitcoin Cash, B6: 12 planned hard forks since launch, not 13. The upgrade of May 2021 changed only relay rules (Bitcoin Cash Node chain parameters). The value moves from 4.01 to 4.10. No range changes.

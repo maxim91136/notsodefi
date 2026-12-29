@@ -1,7 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTreasury, noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
-import { b2Evidence } from './readings';
 
 export const ethereumEvidence: ProjectEvidence = {
   A1: {
@@ -25,8 +24,8 @@ export const ethereumEvidence: ProjectEvidence = {
     kind: 'measured',
     asOf: '2026-12-11',
     why: {
-      en: 'Share of the five largest staking operators in the attributed stake (all shares at A1). Measured against the whole stake, including the unknown part, it is 38%.',
-      de: 'Anteil der fünf größten Staking-Anbieter am zugeordneten Stake (alle Anteile bei A1). Gemessen am gesamten Stake samt unbekanntem Teil sind es 38 %.',
+      en: 'Share of the five largest staking operators in the attributed stake (all shares at A1). Measured against the whole stake, including the unknown part, it is 38%. The one-decimal shares shown allow 64 to 65%; 65% is used, the ranges are the same with 64%.',
+      de: 'Anteil der fünf größten Staking-Anbieter am zugeordneten Stake (alle Anteile bei A1). Gemessen am gesamten Stake samt unbekanntem Teil sind es 38 %. Die auf eine Stelle gerundeten Anteile erlauben 64 bis 65 %; gerechnet wird mit 65 %, mit 64 % sind die Spannen gleich.',
     },
     secondHand: {
       en: 'The assignment of stake to operators comes from the analyst hildobby on Dune. The share of Lido matches a direct reading of the blockchain (21.7%).',
@@ -89,7 +88,17 @@ export const ethereumEvidence: ProjectEvidence = {
       { label: 'Ethereum Foundation, protocol update, May 2026', url: 'https://blog.ethereum.org/2026/05/11/protocol-update-may-26' },
     ],
   },
-  B2: b2Evidence('ethereum', [{ label: 'go-ethereum, pull requests', url: 'https://github.com/ethereum/go-ethereum/pulls?q=is%3Apr+is%3Amerged' }]),
+  B2: {
+    value: 6.37,
+    kind: 'measured',
+    basis: 'measured',
+    asOf: '2026-12-27',
+    why: {
+      en: 'All 1,022 merges into the main branch of go-ethereum in the period read, by 11 accounts; counted by shares 4.48 people. By heads 8, by shares 4.74; the value is the average.',
+      de: 'Alle 1.022 Übernahmen in den Hauptzweig von go-ethereum im Zeitraum gelesen, von 11 Konten; nach Anteilen 4,48 Personen. Nach Köpfen 8, nach Anteilen 4,74; der Wert ist das Mittel.',
+    },
+    sources: [{ label: 'go-ethereum, pull requests', url: 'https://github.com/ethereum/go-ethereum/pulls?q=is%3Apr+is%3Amerged' }],
+  },
   B3: {
     value: 6,
     kind: 'assessed',

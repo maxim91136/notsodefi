@@ -1,7 +1,6 @@
 // Dreier-DeFi-Score methodology: CC BY 4.0, Steve Dreier (Dreier Labs), see LICENSE-METHODOLOGY (not covered by the repo's MIT license)
 import { noTokenVotes, type ProjectEvidence } from './types';
 import { b5Evidence, b6Evidence } from './events';
-import { b2Evidence } from './readings';
 
 export const etcEvidence: ProjectEvidence = {
   A1: {
@@ -61,12 +60,12 @@ export const etcEvidence: ProjectEvidence = {
     sources: [],
   },
   A5: {
-    value: 387,
+    value: 120,
     kind: 'measured',
-    asOf: '2026-12-27',
+    asOf: '2026-12-29',
     why: {
-      en: 'Nodes counted on 27 December 2026.',
-      de: 'Nodes laut Zählung vom 27. Dezember 2026.',
+      en: 'Nodes that can be reached from outside, on 29 December 2026. Nodes that were only seen do not count.',
+      de: 'Von außen erreichbare Nodes am 29. Dezember 2026. Nur gesehene Nodes zählen nicht.',
     },
     sources: [
       { label: 'etcnodes.com', url: 'https://etcnodes.com' },
@@ -85,7 +84,17 @@ export const etcEvidence: ProjectEvidence = {
       { label: 'Ethereum Classic developer call, 24 July 2026', url: 'https://cc.ethereumclassic.org/calls/57' },
     ],
   },
-  B2: b2Evidence('etc', [{ label: 'Core-Geth repository', url: 'https://gitlab.com/ethereumclassic/core-geth' }]),
+  B2: {
+    value: 2,
+    kind: 'measured',
+    basis: 'measured',
+    asOf: '2026-12-27',
+    why: {
+      en: 'Only the most used line of the software counts: all 16 merges read there came from one account.',
+      de: 'Es zählt nur die meistgenutzte Linie der Software: Alle 16 dort gelesenen Übernahmen kamen von einem Konto.',
+    },
+    sources: [{ label: 'etclabscore/core-geth', url: 'https://github.com/etclabscore/core-geth' }],
+  },
   B3: {
     value: 8,
     kind: 'assessed',
