@@ -5,6 +5,7 @@ All notable changes to the NotSoDeFi.com Framework.
 ## [Unreleased]
 
 ### Fixed
+- 29 December 2026: Bitcoin and Bitcoin Cash, C2: about one million coins are 4.967% of today's supply (20,130,848 BTC, Coin Metrics, 27 December 2026), not 5.5%. No range or score changes; the share of runs in which Bitcoin is ahead of every other network moves from 99.1% to 99.5%.
 - 28 December 2026: Bitcoin Cash, B6: 12 planned hard forks since launch, not 13. The upgrade of May 2021 changed only relay rules (Bitcoin Cash Node chain parameters). The value moves from 4.01 to 4.10. No range changes.
 - 28 December 2026: Ethereum, C3: the reason named miners; it now names validators. No value changes.
 

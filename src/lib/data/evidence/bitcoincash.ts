@@ -117,18 +117,19 @@ export const bitcoincashEvidence: ProjectEvidence = {
   },
   C2: {
     value: null,
-    bounds: [5.5, 3, 0],
+    bounds: [4.967, 3, 0],
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'The balances were inherited from Bitcoin, including the coins its founder mined. How much that founder mined is only estimated: about one million coins (5.5% of today\'s supply) in the older estimate, 600,000 to 700,000 (about 3%) in the newer one; hard evidence is missing (0%). All three readings go into the range alike.',
-      de: 'Die Bestände wurden von Bitcoin geerbt, auch die Coins, die dessen Gründer schürfte. Wie viel dieser selbst schürfte, ist nur geschätzt: rund eine Million Coins (5,5 % der heutigen Menge) nach der älteren, 600.000 bis 700.000 (rund 3 %) nach der neueren Schätzung; ein harter Beleg fehlt (0 %). Alle drei Lesarten gehen gleichberechtigt in die Spanne ein.',
+      en: 'The balances were inherited from Bitcoin, including the coins its founder mined. How much that founder mined is only estimated: about one million coins (4.967% of today\'s supply) in the older estimate, 600,000 to 700,000 (about 3%) in the newer one; hard evidence is missing (0%). All three readings go into the range alike.',
+      de: 'Die Bestände wurden von Bitcoin geerbt, auch die Coins, die dessen Gründer schürfte. Wie viel dieser selbst schürfte, ist nur geschätzt: rund eine Million Coins (4,967 % der heutigen Menge) nach der älteren, 600.000 bis 700.000 (rund 3 %) nach der neueren Schätzung; ein harter Beleg fehlt (0 %). Alle drei Lesarten gehen gleichberechtigt in die Spanne ein.',
     },
     secondHand: {
       en: 'The estimates come from a report on the research, not from the blockchain itself.',
       de: 'Die Schätzungen stammen aus einem Bericht über die Untersuchung, nicht aus der Blockchain selbst.',
     },
     sources: [
+      { label: 'Coin Metrics, supply on 27 December 2026: 20,130,848 BTC (one million is 4.967%)', url: 'https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyCur&frequency=1d&start_time=2026-12-27&end_time=2026-12-27' },
       { label: 'Bitcoin Magazine on the BitMEX Research estimate', url: 'https://bitcoinmagazine.com/business/new-research-claims-satoshi-mined-far-fewer-bitcoins-previously-thought' },
       { label: 'Fortune, the 2017 split', url: 'https://fortune.com/2017/07/30/bitcoin-cash-fork/' },
     ],

@@ -112,18 +112,19 @@ export const bitcoinEvidence: ProjectEvidence = {
   },
   C2: {
     value: null,
-    bounds: [5.5, 3, 0],
+    bounds: [4.967, 3, 0],
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'No share was set aside for a team, investors or a foundation. How much the founder mined is only estimated: about one million coins (5.5% of today\'s supply) in the older estimate, 600,000 to 700,000 (about 3%) in the newer one; hard evidence is missing (0%). All three readings go into the range alike.',
-      de: 'Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert. Wie viel der Gründer selbst schürfte, ist nur geschätzt: rund eine Million Coins (5,5 % der heutigen Menge) nach der älteren, 600.000 bis 700.000 (rund 3 %) nach der neueren Schätzung; ein harter Beleg fehlt (0 %). Alle drei Lesarten gehen gleichberechtigt in die Spanne ein.',
+      en: 'No share was set aside for a team, investors or a foundation. How much the founder mined is only estimated: about one million coins (4.967% of today\'s supply) in the older estimate, 600,000 to 700,000 (about 3%) in the newer one; hard evidence is missing (0%). All three readings go into the range alike.',
+      de: 'Für Team, Geldgeber oder Stiftung wurde kein Anteil reserviert. Wie viel der Gründer selbst schürfte, ist nur geschätzt: rund eine Million Coins (4,967 % der heutigen Menge) nach der älteren, 600.000 bis 700.000 (rund 3 %) nach der neueren Schätzung; ein harter Beleg fehlt (0 %). Alle drei Lesarten gehen gleichberechtigt in die Spanne ein.',
     },
     secondHand: {
       en: 'The estimates come from a report on the research, not from the blockchain itself.',
       de: 'Die Schätzungen stammen aus einem Bericht über die Untersuchung, nicht aus der Blockchain selbst.',
     },
     sources: [
+      { label: 'Coin Metrics, supply on 27 December 2026: 20,130,848 BTC (one million is 4.967%)', url: 'https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyCur&frequency=1d&start_time=2026-12-27&end_time=2026-12-27' },
       { label: 'Bitcoin Magazine on the BitMEX Research estimate', url: 'https://bitcoinmagazine.com/business/new-research-claims-satoshi-mined-far-fewer-bitcoins-previously-thought' },
     ],
   },
