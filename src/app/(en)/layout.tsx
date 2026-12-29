@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://notsodefi.com'),
   title: 'NotSoDeFi.com – Measuring Real Decentralization',
   description:
-    'The Dreier DeFi Score: an open framework for measuring blockchain and protocol decentralization from Chain Score, Control Score and Fairness Score.',
+    'The Dreier DeFi Score: an open framework for measuring blockchain and protocol decentralization: three figures side by side, Today, Launch and Rule fidelity.',
   keywords: ['decentralization', 'blockchain', 'crypto', 'DeFi', 'analysis'],
   openGraph: {
     title: 'NotSoDeFi.com – Measuring Real Decentralization',

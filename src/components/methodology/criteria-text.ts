@@ -13,7 +13,7 @@ export interface CriterionText {
 export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> = {
   en: {
     A1: {
-      asks: 'How many independent parties does it take to have more than half of the block production?',
+      asks: 'How many separately counted pool names or providers does it take to have more than half of the block production?',
       counted: [
         'With proof of work the parties are mining pools: the fewest pools that together found more than half of the blocks. With proof of stake they are staking providers: the fewest that together hold more than half of the stake.',
         'A pool without an operator, where the miners share blocks among themselves (P2Pool), is not a party: nobody decides there for the others. It counts as part of the blocks with no known party.',
@@ -164,7 +164,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
   },
   de: {
     A1: {
-      asks: 'Wie viele unabhängige Beteiligte braucht es für mehr als die Hälfte der Blockproduktion?',
+      asks: 'Wie viele getrennt gezählte Poolnamen oder Anbieter braucht es für mehr als die Hälfte der Blockproduktion?',
       counted: [
         'Bei Proof of Work sind die Beteiligten Mining-Pools: die kleinste Zahl von Pools, die zusammen mehr als die Hälfte der Blöcke fanden. Bei Proof of Stake sind es Staking-Anbieter: die kleinste Zahl, die zusammen mehr als die Hälfte des Stakes hält.',
         'Ein Pool ohne Betreiber, in dem die Miner sich die Blöcke untereinander teilen (P2Pool), ist kein Beteiligter: Dort entscheidet niemand für die anderen. Er zählt zum Teil ohne bekannten Beteiligten.',

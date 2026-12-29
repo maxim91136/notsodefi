@@ -86,7 +86,7 @@ export function KeysView({ lang }: { lang: Lang }) {
               ))}
             </dl>
             <p className="mt-4 text-sm">
-              <Link className={link} href={localePath(lang, `/projects/${p.id}`)}>{t(`All 14 criteria of ${p.name}`, `Alle 14 Kriterien von ${p.name}`)} →</Link>
+              <Link className={link} href={localePath(lang, `/projects/${p.id}`)}>{t(`All criteria of ${p.name}`, `Alle Kriterien von ${p.name}`)} →</Link>
             </p>
           </Collapse>
         );

@@ -1,0 +1,1511 @@
+{
+ "rules": {
+  "runs": 20000,
+  "seed": 20261226,
+  "weights": {
+   "chain": [
+    0.3,
+    0.5
+   ],
+   "control": [
+    0.3,
+    0.5
+   ],
+   "fairness": [
+    0.1,
+    0.3
+   ]
+  },
+  "exponent": [
+   0.7,
+   1.4
+  ],
+  "judgements": [
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "judgementShift": 1,
+  "judgementCap": {
+   "B1": 9
+  },
+  "recentShare": 0.5,
+  "percentiles": [
+   0.05,
+   0.95
+  ],
+  "mergeCurve": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    10,
+    8
+   ]
+  ],
+  "criteria": [
+   {
+    "id": "A1",
+    "category": "chain",
+    "name": "Nakamoto Coefficient",
+    "bands": [
+     {
+      "from": 0,
+      "below": 4,
+      "points": [
+       1,
+       2
+      ]
+     },
+     {
+      "from": 4,
+      "below": 10,
+      "points": [
+       3,
+       4
+      ]
+     },
+     {
+      "from": 10,
+      "below": 20,
+      "points": [
+       5,
+       6
+      ]
+     },
+     {
+      "from": 20,
+      "below": 30,
+      "points": [
+       7,
+       8
+      ]
+     },
+     {
+      "from": 30,
+      "below": 40,
+      "points": [
+       9,
+       9
+      ]
+     },
+     {
+      "from": 40,
+      "below": null,
+      "points": [
+       10,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A2",
+    "category": "chain",
+    "name": "Validator/Miner Concentration",
+    "bands": [
+     {
+      "from": 0,
+      "below": 25,
+      "points": [
+       10,
+       10
+      ]
+     },
+     {
+      "from": 25,
+      "below": 40,
+      "points": [
+       8,
+       7
+      ]
+     },
+     {
+      "from": 40,
+      "below": 60,
+      "points": [
+       6,
+       4
+      ]
+     },
+     {
+      "from": 60,
+      "below": 101,
+      "points": [
+       3,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A3",
+    "category": "chain",
+    "name": "Client Independence",
+    "bands": [
+     {
+      "from": 0,
+      "below": 2,
+      "points": [
+       2,
+       4
+      ]
+     },
+     {
+      "from": 2,
+      "below": 3,
+      "points": [
+       6,
+       8
+      ]
+     },
+     {
+      "from": 3,
+      "below": null,
+      "points": [
+       9,
+       9
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A4",
+    "category": "chain",
+    "name": "Node Geography & Hosting",
+    "bands": [
+     {
+      "from": 0,
+      "below": 40,
+      "points": [
+       10,
+       9
+      ]
+     },
+     {
+      "from": 40,
+      "below": 70,
+      "points": [
+       8,
+       5
+      ]
+     },
+     {
+      "from": 70,
+      "below": 101,
+      "points": [
+       4,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "id": "A5",
+    "category": "chain",
+    "name": "Full Node Decentralization",
+    "bands": [
+     {
+      "from": 0,
+      "below": 100,
+      "points": [
+       0,
+       1
+      ]
+     },
+     {
+      "from": 100,
+      "below": 500,
+      "points": [
+       2,
+       3
+      ]
+     },
+     {
+      "from": 500,
+      "below": 1000,
+      "points": [
+       4,
+       5
+      ]
+     },
+     {
+      "from": 1000,
+      "below": 5000,
+      "points": [
+       6,
+       7
+      ]
+     },
+     {
+      "from": 5000,
+      "below": 10000,
+      "points": [
+       8,
+       9
+      ]
+     },
+     {
+      "from": 10000,
+      "below": null,
+      "points": [
+       10,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "id": "B1",
+    "category": "control",
+    "name": "Corporate/Foundation Capture",
+    "bands": [
+     {
+      "from": 0,
+      "below": 2,
+      "points": [
+       0,
+       2
+      ]
+     },
+     {
+      "from": 2,
+      "below": 6,
+      "points": [
+       2,
+       5
+      ]
+     },
+     {
+      "from": 6,
+      "below": 9,
+      "points": [
+       6,
+       8
+      ]
+     },
+     {
+      "from": 9,
+      "below": 10,
+      "points": [
+       9,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "id": "B2",
+    "category": "control",
+    "name": "Repo/Protocol Ownership",
+    "bands": [
+     {
+      "from": 0,
+      "below": 5,
+      "points": [
+       0,
+       5
+      ]
+     },
+     {
+      "from": 5,
+      "below": 8,
+      "points": [
+       5,
+       8
+      ]
+     },
+     {
+      "from": 8,
+      "below": 10,
+      "points": [
+       8,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "id": "B3",
+    "category": "control",
+    "name": "Brand & Frontend Control",
+    "bands": [
+     {
+      "from": 0,
+      "below": 3,
+      "points": [
+       1,
+       3
+      ]
+     },
+     {
+      "from": 3,
+      "below": 8,
+      "points": [
+       3,
+       7
+      ]
+     },
+     {
+      "from": 8,
+      "below": 10,
+      "points": [
+       8,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "id": "B4",
+    "category": "control",
+    "name": "Treasury & Upgrade Keys",
+    "bands": [
+     {
+      "from": 0,
+      "below": 5,
+      "points": [
+       1,
+       3
+      ]
+     },
+     {
+      "from": 5,
+      "below": 10,
+      "points": [
+       4,
+       7
+      ]
+     },
+     {
+      "from": 10,
+      "below": null,
+      "points": [
+       8,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "id": "B5",
+    "category": "control",
+    "name": "Interventions in Balances and Chain",
+    "bands": [
+     {
+      "from": 0,
+      "below": 1,
+      "points": [
+       0,
+       1
+      ]
+     },
+     {
+      "from": 1,
+      "below": 6,
+      "points": [
+       1,
+       6
+      ]
+     },
+     {
+      "from": 6,
+      "below": 10,
+      "points": [
+       6,
+       10
+      ]
+     },
+     {
+      "from": 10,
+      "below": 11,
+      "points": [
+       10,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "id": "B6",
+    "category": "control",
+    "name": "Forced Upgrades",
+    "bands": [
+     {
+      "from": 0,
+      "below": 3,
+      "points": [
+       0,
+       3
+      ]
+     },
+     {
+      "from": 3,
+      "below": 6,
+      "points": [
+       3,
+       6
+      ]
+     },
+     {
+      "from": 6,
+      "below": 8,
+      "points": [
+       6,
+       8
+      ]
+     },
+     {
+      "from": 8,
+      "below": 10,
+      "points": [
+       8,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C1",
+    "category": "fairness",
+    "name": "Launch Fairness / Premine",
+    "bands": [
+     {
+      "from": 0,
+      "below": 5,
+      "points": [
+       10,
+       9
+      ]
+     },
+     {
+      "from": 5,
+      "below": 25,
+      "points": [
+       8,
+       6
+      ]
+     },
+     {
+      "from": 25,
+      "below": 50,
+      "points": [
+       5,
+       3
+      ]
+     },
+     {
+      "from": 50,
+      "below": 101,
+      "points": [
+       2,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "category": "fairness",
+    "name": "Token Concentration",
+    "bands": [
+     {
+      "from": 0,
+      "below": 20,
+      "points": [
+       10,
+       8
+      ]
+     },
+     {
+      "from": 20,
+      "below": 40,
+      "points": [
+       7,
+       5
+      ]
+     },
+     {
+      "from": 40,
+      "below": 60,
+      "points": [
+       4,
+       2
+      ]
+     },
+     {
+      "from": 60,
+      "below": 101,
+      "points": [
+       2,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C3",
+    "category": "fairness",
+    "name": "Governance Control",
+    "bands": [
+     {
+      "from": 0,
+      "below": 20,
+      "points": [
+       10,
+       8
+      ]
+     },
+     {
+      "from": 20,
+      "below": 40,
+      "points": [
+       7,
+       5
+      ]
+     },
+     {
+      "from": 40,
+      "below": 60,
+      "points": [
+       4,
+       2
+      ]
+     },
+     {
+      "from": 60,
+      "below": 101,
+      "points": [
+       2,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "projects": [
+  {
+   "id": "bitcoin",
+   "b5Recent": 10,
+   "readings": [
+    [
+     {
+      "C2": 5.5,
+      "C1": 0
+     },
+     {
+      "C2": 5.5,
+      "C1": 5.5
+     },
+     {
+      "C2": 3,
+      "C1": 0
+     },
+     {
+      "C2": 3,
+      "C1": 3
+     },
+     {
+      "C2": 0,
+      "C1": 0
+     },
+     {
+      "C2": 0,
+      "C1": 0
+     }
+    ],
+    [
+     {
+      "A1": 3
+     },
+     {
+      "A1": 2
+     }
+    ],
+    [
+     {
+      "B2": 5.5
+     },
+     {
+      "B2": 4.13
+     }
+    ]
+   ],
+   "published": {
+    "low": 6.1,
+    "high": 7.4
+   },
+   "criteria": [
+    {
+     "id": "A1",
+     "state": "value",
+     "value": 3
+    },
+    {
+     "id": "A2",
+     "state": "value",
+     "value": 81
+    },
+    {
+     "id": "A3",
+     "state": "value",
+     "value": 1
+    },
+    {
+     "id": "A4",
+     "state": "value",
+     "value": 53
+    },
+    {
+     "id": "A5",
+     "state": "value",
+     "value": 23109
+    },
+    {
+     "id": "B1",
+     "state": "value",
+     "value": 8
+    },
+    {
+     "id": "B2",
+     "state": "value",
+     "value": 4.81
+    },
+    {
+     "id": "B3",
+     "state": "value",
+     "value": 9
+    },
+    {
+     "id": "B4",
+     "state": "does-not-apply",
+     "value": null
+    },
+    {
+     "id": "B5",
+     "state": "value",
+     "value": 3
+    },
+    {
+     "id": "B6",
+     "state": "value",
+     "value": 10
+    },
+    {
+     "id": "C1",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C2",
+     "state": "value",
+     "value": null,
+     "bounds": [
+      5.5,
+      3,
+      0
+     ]
+    },
+    {
+     "id": "C3",
+     "state": "does-not-apply",
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "ethereum",
+   "b5Recent": 10,
+   "readings": [
+    [
+     {
+      "A1": 3,
+      "A2": 65
+     },
+     {
+      "A1": 11,
+      "A2": 38
+     },
+     {
+      "A1": 1,
+      "A2": 65
+     },
+     {
+      "A1": 4,
+      "A2": 38
+     }
+    ],
+    [
+     {
+      "A4": 64
+     },
+     {
+      "A4": 79
+     }
+    ],
+    [
+     {
+      "C2": 10
+     },
+     {
+      "C2": 5
+     },
+     {
+      "C2": 20
+     }
+    ],
+    [
+     {
+      "B2": 5.5
+     },
+     {
+      "B2": 4.75
+     }
+    ]
+   ],
+   "published": {
+    "low": 5,
+    "high": 6.4
+   },
+   "criteria": [
+    {
+     "id": "A1",
+     "state": "value",
+     "value": 3
+    },
+    {
+     "id": "A2",
+     "state": "value",
+     "value": 65
+    },
+    {
+     "id": "A3",
+     "state": "value",
+     "value": 4
+    },
+    {
+     "id": "A4",
+     "state": "value",
+     "value": 64
+    },
+    {
+     "id": "A5",
+     "state": "value",
+     "value": 8522
+    },
+    {
+     "id": "B1",
+     "state": "value",
+     "value": 3
+    },
+    {
+     "id": "B2",
+     "state": "value",
+     "value": 5.13
+    },
+    {
+     "id": "B3",
+     "state": "value",
+     "value": 6
+    },
+    {
+     "id": "B4",
+     "state": "does-not-apply",
+     "value": null
+    },
+    {
+     "id": "B5",
+     "state": "value",
+     "value": 6
+    },
+    {
+     "id": "B6",
+     "state": "value",
+     "value": 2.11
+    },
+    {
+     "id": "C1",
+     "state": "value",
+     "value": 16.7
+    },
+    {
+     "id": "C2",
+     "state": "value",
+     "value": 10
+    },
+    {
+     "id": "C3",
+     "state": "does-not-apply",
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "litecoin",
+   "b5Recent": 6,
+   "readings": [
+    [
+     {
+      "B2": 3
+     },
+     {
+      "B2": 2.03
+     }
+    ]
+   ],
+   "published": {
+    "low": 5,
+    "high": 6.1
+   },
+   "criteria": [
+    {
+     "id": "A1",
+     "state": "value",
+     "value": 2
+    },
+    {
+     "id": "A2",
+     "state": "value",
+     "value": 90
+    },
+    {
+     "id": "A3",
+     "state": "value",
+     "value": 1
+    },
+    {
+     "id": "A4",
+     "state": "value",
+     "value": 75
+    },
+    {
+     "id": "A5",
+     "state": "value",
+     "value": 857
+    },
+    {
+     "id": "B1",
+     "state": "value",
+     "value": 8
+    },
+    {
+     "id": "B2",
+     "state": "value",
+     "value": 2.51
+    },
+    {
+     "id": "B3",
+     "state": "value",
+     "value": 6
+    },
+    {
+     "id": "B4",
+     "state": "does-not-apply",
+     "value": null
+    },
+    {
+     "id": "B5",
+     "state": "value",
+     "value": 6
+    },
+    {
+     "id": "B6",
+     "state": "value",
+     "value": 10
+    },
+    {
+     "id": "C1",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C2",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C3",
+     "state": "does-not-apply",
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "monero",
+   "b5Recent": 10,
+   "readings": [
+        [{ "A5": 3034 }, { "A5": 5217 }],
+    [
+     {
+      "A1": 2,
+      "A2": 99
+     },
+     {
+      "A1": 3,
+      "A2": 68
+     }
+    ],
+    [
+     {
+      "B2": 3
+     },
+     {
+      "B2": 2.02
+     }
+    ]
+   ],
+   "published": {
+    "low": 5.1,
+    "high": 6.3
+   },
+   "criteria": [
+    {
+     "id": "A1",
+     "state": "value",
+     "value": 2
+    },
+    {
+     "id": "A2",
+     "state": "value",
+     "value": 99
+    },
+    {
+     "id": "A3",
+     "state": "value",
+     "value": 1
+    },
+    {
+     "id": "A4",
+     "state": "value",
+     "value": 54
+    },
+    {
+     "id": "A5",
+     "state": "value",
+     "value": 3034
+    },
+    {
+     "id": "B1",
+     "state": "value",
+     "value": 7
+    },
+    {
+     "id": "B2",
+     "state": "value",
+     "value": 2.51
+    },
+    {
+     "id": "B3",
+     "state": "value",
+     "value": 8
+    },
+    {
+     "id": "B4",
+     "state": "does-not-apply",
+     "value": null
+    },
+    {
+     "id": "B5",
+     "state": "value",
+     "value": 6
+    },
+    {
+     "id": "B6",
+     "state": "value",
+     "value": 2.78
+    },
+    {
+     "id": "C1",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C2",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C3",
+     "state": "does-not-apply",
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "dogecoin",
+   "b5Recent": 10,
+   "readings": [
+    [
+     {
+      "A1": 2,
+      "A2": 96
+     },
+     {
+      "A1": 2,
+      "A2": 83
+     }
+    ],
+    [
+     {
+      "B2": 4
+     },
+     {
+      "B2": 3.03
+     }
+    ]
+   ],
+   "published": {
+    "low": 5.3,
+    "high": 6.4
+   },
+   "criteria": [
+    {
+     "id": "A1",
+     "state": "value",
+     "value": 2
+    },
+    {
+     "id": "A2",
+     "state": "value",
+     "value": 96
+    },
+    {
+     "id": "A3",
+     "state": "value",
+     "value": 1
+    },
+    {
+     "id": "A4",
+     "state": "value",
+     "value": 61
+    },
+    {
+     "id": "A5",
+     "state": "value",
+     "value": 435
+    },
+    {
+     "id": "B1",
+     "state": "value",
+     "value": 7
+    },
+    {
+     "id": "B2",
+     "state": "value",
+     "value": 3.51
+    },
+    {
+     "id": "B3",
+     "state": "value",
+     "value": 6
+    },
+    {
+     "id": "B4",
+     "state": "unknown",
+     "value": null
+    },
+    {
+     "id": "B5",
+     "state": "value",
+     "value": 10
+    },
+    {
+     "id": "B6",
+     "state": "value",
+     "value": 9
+    },
+    {
+     "id": "C1",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C2",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C3",
+     "state": "unknown",
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "bitcoincash",
+   "b5Recent": 3,
+   "readings": [
+    [
+     {
+      "A1": 3,
+      "A2": 83
+     },
+     {
+      "A1": 4,
+      "A2": 59
+     }
+    ],
+    [
+     {
+      "C2": 5.5,
+      "C1": 0
+     },
+     {
+      "C2": 5.5,
+      "C1": 5.5
+     },
+     {
+      "C2": 3,
+      "C1": 0
+     },
+     {
+      "C2": 3,
+      "C1": 3
+     },
+     {
+      "C2": 0,
+      "C1": 0
+     },
+     {
+      "C2": 0,
+      "C1": 0
+     }
+    ],
+    [
+     {
+      "B2": 5
+     },
+     {
+      "B2": 3.48
+     }
+    ]
+   ],
+   "origin": {
+    "from": "bitcoin",
+    "share": {
+     "C1": 1,
+     "C2": 1
+    }
+   },
+   "published": {
+    "low": 4.5,
+    "high": 5.8
+   },
+   "criteria": [
+    {
+     "id": "A1",
+     "state": "value",
+     "value": 3
+    },
+    {
+     "id": "A2",
+     "state": "value",
+     "value": 83
+    },
+    {
+     "id": "A3",
+     "state": "value",
+     "value": 1
+    },
+    {
+     "id": "A4",
+     "state": "value",
+     "value": 75
+    },
+    {
+     "id": "A5",
+     "state": "value",
+     "value": 602
+    },
+    {
+     "id": "B1",
+     "state": "value",
+     "value": 7
+    },
+    {
+     "id": "B2",
+     "state": "value",
+     "value": 4.24
+    },
+    {
+     "id": "B3",
+     "state": "value",
+     "value": 8
+    },
+    {
+     "id": "B4",
+     "state": "does-not-apply",
+     "value": null
+    },
+    {
+     "id": "B5",
+     "state": "value",
+     "value": 3
+    },
+    {
+     "id": "B6",
+     "state": "value",
+     "value": 4.01
+    },
+    {
+     "id": "C1",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C2",
+     "state": "value",
+     "value": null,
+     "bounds": [
+      5.5,
+      3,
+      0
+     ]
+    },
+    {
+     "id": "C3",
+     "state": "does-not-apply",
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "kaspa",
+   "b5Recent": 6,
+   "readings": [
+    [
+     {
+      "A1": 2,
+      "A2": 91
+     },
+     {
+      "A1": 3,
+      "A2": 71
+     }
+    ],
+    [
+     {
+      "C1": 0
+     },
+     {
+      "C1": 3
+     }
+    ],
+    [
+     {
+      "B6": 4.36
+     },
+     {
+      "B6": 5.36
+     }
+    ],
+    [
+     {
+      "B2": 5
+     },
+     {
+      "B2": 4.72
+     }
+    ]
+   ],
+   "published": {
+    "low": 4.6,
+    "high": 5.9
+   },
+   "criteria": [
+    {
+     "id": "A1",
+     "state": "value",
+     "value": 2
+    },
+    {
+     "id": "A2",
+     "state": "value",
+     "value": 91
+    },
+    {
+     "id": "A3",
+     "state": "value",
+     "value": 1
+    },
+    {
+     "id": "A4",
+     "state": "unknown",
+     "value": null
+    },
+    {
+     "id": "A5",
+     "state": "value",
+     "value": 248
+    },
+    {
+     "id": "B1",
+     "state": "value",
+     "value": 8
+    },
+    {
+     "id": "B2",
+     "state": "value",
+     "value": 4.86
+    },
+    {
+     "id": "B3",
+     "state": "value",
+     "value": 8
+    },
+    {
+     "id": "B4",
+     "state": "does-not-apply",
+     "value": null
+    },
+    {
+     "id": "B5",
+     "state": "value",
+     "value": 6
+    },
+    {
+     "id": "B6",
+     "state": "value",
+     "value": 4.36
+    },
+    {
+     "id": "C1",
+     "state": "value",
+     "value": 0
+    },
+    {
+     "id": "C2",
+     "state": "value",
+     "value": null,
+     "bounds": [
+      3,
+      9,
+      30
+     ]
+    },
+    {
+     "id": "C3",
+     "state": "unknown",
+     "value": null
+    }
+   ]
+  },
+  {
+   "id": "etc",
+   "b5Recent": 10,
+   "readings": [
+    [
+     {
+      "C2": 7.5
+     },
+     {
+      "C2": 3.75
+     },
+     {
+      "C2": 15
+     }
+    ],
+    [
+     {
+      "B2": 4
+     },
+     {
+      "B2": 2.13
+     }
+    ]
+   ],
+   "origin": {
+    "from": "ethereum",
+    "share": {
+     "C2": 0.75
+    }
+   },
+   "published": {
+    "low": 4.3,
+    "high": 5.4
+   },
+   "criteria": [
+    {
+     "id": "A1",
+     "state": "value",
+     "value": 2
+    },
+    {
+     "id": "A2",
+     "state": "value",
+     "value": 99
+    },
+    {
+     "id": "A3",
+     "state": "value",
+     "value": 1
+    },
+    {
+     "id": "A4",
+     "state": "unknown",
+     "value": null
+    },
+    {
+     "id": "A5",
+     "state": "value",
+     "value": 120
+    },
+    {
+     "id": "B1",
+     "state": "value",
+     "value": 7
+    },
+    {
+     "id": "B2",
+     "state": "value",
+     "value": 3.07
+    },
+    {
+     "id": "B3",
+     "state": "value",
+     "value": 8
+    },
+    {
+     "id": "B4",
+     "state": "does-not-apply",
+     "value": null
+    },
+    {
+     "id": "B5",
+     "state": "value",
+     "value": 10
+    },
+    {
+     "id": "B6",
+     "state": "value",
+     "value": 4.29
+    },
+    {
+     "id": "C1",
+     "state": "value",
+     "value": 16.7
+    },
+    {
+     "id": "C2",
+     "state": "value",
+     "value": 7.5
+    },
+    {
+     "id": "C3",
+     "state": "does-not-apply",
+     "value": null
+    }
+   ]
+  }
+ ]
+}

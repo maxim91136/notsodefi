@@ -1,36 +1,54 @@
 'use client';
 
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui';
 import { projects } from '@/lib/data/projects';
 import { useLang } from '@/components/layout/LangProvider';
 import { localePath } from '@/lib/i18n';
-import { rangesForWeights, ratings } from '@/lib/data/ranges';
+import { stand } from '@/lib/data/modell20';
 import { fmtRange, mid } from '@/lib/range-format';
 import { ModelStatus } from '@/components/scores/ModelStatus';
-import { DEFAULT_WEIGHTS, PRESETS, normalizeWeights, isOfficial, type Weights } from '@/lib/finder';
 
-const SLIDERS: { key: keyof Weights; label: string; hint: string; labelDe: string; hintDe: string; color: string }[] = [
-  { key: 'chain', label: 'Network', hint: 'Nodes, miners or validators, client diversity', labelDe: 'Netzwerk', hintDe: 'Nodes, Miner oder Validatoren, Client-Vielfalt', color: 'accent-[#e8b85a]' },
-  { key: 'control', label: 'Control', hint: 'Who can change, stop or steer the project', labelDe: 'Kontrolle', hintDe: 'Wer das Projekt ändern, stoppen oder steuern kann', color: 'accent-[#e8b85a]' },
-  { key: 'fairness', label: 'Fair launch', hint: 'Premine, token concentration, governance', labelDe: 'Fairer Start', hintDe: 'Premine, Token-Konzentration, Governance', color: 'accent-[#e8b85a]' },
+type Part = 'heute' | 'start' | 'regel';
+type Weights = Record<Part, number>;
+
+const SLIDERS: { key: Part; label: string; hint: string; labelDe: string; hintDe: string }[] = [
+  { key: 'heute', label: 'Today', hint: 'Who can steer the running network', labelDe: 'Heute', hintDe: 'Wer das laufende Netz steuern kann' },
+  { key: 'start', label: 'Launch', hint: 'Lead of the creators at the start', labelDe: 'Start', hintDe: 'Vorsprung der Macher am Start' },
+  { key: 'regel', label: 'Rule fidelity', hint: 'Interventions and rule changes', labelDe: 'Regeltreue', hintDe: 'Eingriffe und Regeländerungen' },
 ];
+
+const EQUAL: Weights = { heute: 0.5, start: 0.5, regel: 0.5 };
+const PRESETS: { id: string; label: string; de: string; weights: Weights }[] = [
+  { id: 'equal', label: 'All equal', de: 'Alle gleich', weights: EQUAL },
+  { id: 'today', label: 'Today first', de: 'Heute zuerst', weights: { heute: 0.7, start: 0.15, regel: 0.15 } },
+  { id: 'launch', label: 'Fair launch', de: 'Fairer Start', weights: { heute: 0.2, start: 0.6, regel: 0.2 } },
+  { id: 'rules', label: 'Rules first', de: 'Regeltreue zuerst', weights: { heute: 0.2, start: 0.2, regel: 0.6 } },
+];
+
+/** Shares that add up to 1; with all sliders at zero everything counts the same. */
+function share(w: Weights): Weights {
+  const sum = w.heute + w.start + w.regel;
+  const x = sum > 0 ? w : EQUAL;
+  const n = sum > 0 ? sum : 3;
+  return { heute: x.heute / n, start: x.start / n, regel: x.regel / n };
+}
 
 export default function FinderPage() {
   const lang = useLang();
   const de = lang === 'de';
-  const [weights, setWeights] = useState<Weights>(DEFAULT_WEIGHTS);
-  const normalized = normalizeWeights(weights);
-  const deferred = useDeferredValue(weights);
+  const [weights, setWeights] = useState<Weights>(EQUAL);
+  const normalized = share(weights);
   const ranked = useMemo(() => {
-    const w = normalizeWeights(deferred);
-    // The official mix shows exactly the published ranges; own weights replace the varied weights.
-    const ranges = isOfficial(w) ? ratings() : rangesForWeights(w);
+    const w = share(weights);
+    const figures = stand();
+    const mix = (id: string, edge: 'low' | 'high') =>
+      Math.round((w.heute * figures[id].heute[edge] + w.start * figures[id].start[edge] + w.regel * figures[id].regelAlle[edge]) * 10) / 10;
     return projects
-      .map((project) => ({ project, range: ranges[project.id] }))
+      .map((project) => ({ project, range: { low: mix(project.id, 'low'), high: mix(project.id, 'high') } }))
       .sort((a, b) => mid(b.range) - mid(a.range) || a.project.name.localeCompare(b.project.name));
-  }, [deferred]);
+  }, [weights]);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -38,8 +56,8 @@ export default function FinderPage() {
       <h1 className="text-4xl font-bold mb-4">Finder</h1>
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Welches Projekt passt zu dem, was dir wichtig ist? Bewege die Regler, und die Spannen verschieben sich. Das ist deine persönliche Sicht auf dieselben Kriterien. Der offizielle Dreier-DeFi-Score und seine Gewichte bleiben auf den Projektseiten unverändert. Keine Anlageberatung.'
-          : 'Which project fits what you care about? Move the sliders and the ranges shift. This is your personal view of the same criteria. The official Dreier DeFi Score and its weights stay as they are on the project pages. Not financial advice.'}
+          ? 'Welches Projekt passt zu dem, was dir wichtig ist? Bewege die Regler: Heute, Start und Regeltreue werden nach deinen Gewichten gemischt. Das ist deine persönliche Sicht und keine Note von NotSoDeFi, die Seite selbst zählt die drei Angaben nicht zusammen. Keine Anlageberatung.'
+          : 'Which project fits what you care about? Move the sliders: Today, Launch and Rule fidelity are mixed by your weights. This is your personal view and not a score by NotSoDeFi, which does not add the three up. Not financial advice.'}
       </p>
 
       <ModelStatus lang={lang} className="mb-6" />
@@ -49,11 +67,10 @@ export default function FinderPage() {
           <button
             key={p.id}
             type="button"
-            title={de && p.de ? p.de.description : p.description}
             onClick={() => setWeights(p.weights)}
             className="px-3 py-1.5 rounded-full bg-white/5 border border-white/15 text-sm text-white/80 hover:bg-white/10"
           >
-            {de && p.de ? p.de.label : p.label}
+            {de ? p.de : p.label}
           </button>
         ))}
       </div>
@@ -76,7 +93,7 @@ export default function FinderPage() {
                 step={5}
                 value={Math.round(weights[s.key] * 100)}
                 onChange={(e) => setWeights({ ...weights, [s.key]: Number(e.target.value) / 100 })}
-                className={`w-full ${s.color}`}
+                className="w-full accent-[#e8b85a]"
               />
               <p className="text-xs text-white/40">{de ? s.hintDe : s.hint}</p>
             </div>
@@ -96,13 +113,10 @@ export default function FinderPage() {
             <div className="relative mt-2 h-1.5 rounded bg-white/10" aria-hidden="true">
               <div className="absolute inset-y-0 rounded bg-gradient-to-r from-[#f0c56c] to-[#b07a2c]" style={{ left: `${r.range.low * 10}%`, width: `${(r.range.high - r.range.low) * 10}%` }} />
             </div>
-            {r.project.scores.killSwitchActive && (
-              <p className="mt-1 text-xs text-amber-400/80">{de ? 'Admin-Kill-Switch: auf 1,0 begrenzt, egal welche Gewichte.' : 'Admin kill switch: capped at 1.0 whatever the weights.'}</p>
-            )}
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-white/50">{de ? 'Geordnet nach der Mitte der Spanne. Bei eigenen Gewichten 4.000 Durchläufe.' : 'Ordered by the middle of the range. With own weights 4,000 runs.'}</p>
+      <p className="mt-3 text-xs text-white/50">{de ? 'Geordnet nach der Mitte der Spanne. Die Ränder sind das gewichtete Mittel der Ränder der drei Angaben.' : 'Ordered by the middle of the range. Its edges are the weighted mean of the edges of the three figures.'}</p>
     </div>
   );
 }

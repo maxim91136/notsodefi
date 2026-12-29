@@ -8,7 +8,7 @@ const DESCRIPTION_DE: Record<string, string> = {
   ethereum:
     'Dezentrale Plattform für Smart Contracts. Wechsel von Proof-of-Work zu Proof-of-Stake im Jahr 2022.',
   litecoin:
-    'Bitcoin-Fork mit schnelleren Blockzeiten und Scrypt-Proof-of-Work. Fairer Start, kein Premine. Kein Kill-Switch.',
+    'Bitcoin-Fork mit schnelleren Blockzeiten und Scrypt-Proof-of-Work. Keine Teamzuteilung belegt; laut Ankündigung 150 LTC vorab erzeugt. Kein Kill-Switch.',
   dogecoin:
     'Vom Meme-Coin zur ernstzunehmenden Kryptowährung. Scrypt-Proof-of-Work mit Merged Mining zusammen mit Litecoin. Fairer Start, kein Premine.',
   bitcoincash:
@@ -16,7 +16,7 @@ const DESCRIPTION_DE: Record<string, string> = {
   monero:
     'Kryptowährung mit Fokus auf Privatsphäre, Proof-of-Work mit RandomX (CPU-freundlich). Fairer Start, kein Premine, von der Community betrieben.',
   kaspa:
-    'Proof-of-Work-BlockDAG mit GHOSTDAG-Konsens. Kein technischer Premine, aber das von Investoren finanzierte DAGlabs (rund 8 Mio. $, vor allem von Polychain) schürfte nach dem Start laut Kaspa-Wiki bis zu 3 % der maximalen Menge. Gründer Sompolinsky im Dezember 2020, vor dem Start: „Kaspa is neither attempting nor pretending to be a fair launch coin“ (siehe Quellen).',
+    'Proof-of-Work-BlockDAG mit GHOSTDAG-Konsens. Kein technischer Premine, aber das von Investoren finanzierte DAGlabs (rund 8 Mio. $, vor allem von Polychain) schürfte nach dem Start laut Kaspa-Wiki bis zu 3 % der maximalen Menge. Gründer Sompolinsky hielt im Dezember 2020, vor dem Start, den Begriff „fairer Start“ für subjektiv (siehe Quellen).',
   etc:
     'Die ursprüngliche Ethereum-Chain, die nach dem DAO-Fork 2016 weiterlief. Hält an der Philosophie „Code is Law“ fest, mit unveränderlichem Ledger und Proof-of-Work-Konsens.',
 };

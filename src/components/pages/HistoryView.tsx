@@ -30,8 +30,8 @@ export function HistoryView({ lang }: { lang: Lang }) {
       </p>
       <p className="max-w-2xl border-l-2 border-[#e8b85a] pl-3 mb-3 text-sm text-white/70">
         {de
-          ? 'Modellwechsel: Seit Modell 1.0 (fest seit dem 26. Dezember 2026) steht der Dreier-DeFi-Score als Spanne. Die Netzwerkzahlen auf dieser Seite sind davon nicht betroffen. '
-          : 'Model change: since model 1.0 (frozen since 26 December 2026) the Dreier DeFi Score is given as a range. The network figures on this page are not affected. '}
+          ? 'Modellwechsel: Modell 2.0 ersetzt die Gesamtnote durch drei Angaben nebeneinander (Heute, Start, Regeltreue). Die Netzwerkzahlen auf dieser Seite sind davon nicht betroffen. '
+          : 'Model change: model 2.0 replaces the total score with three figures side by side (Today, Launch, Rule fidelity). The network figures on this page are not affected. '}
         <Link href={localePath(lang, '/methodology')} className="text-blue-400 hover:text-blue-300 underline">{de ? 'Methodik' : 'Methodology'}</Link>
       </p>
       <p className="text-sm text-white/40 mb-8">

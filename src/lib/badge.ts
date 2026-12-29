@@ -1,4 +1,4 @@
-/** Small SVG badge ("Dreier DeFi Score | Bitcoin 7.5/10") that other sites can embed. */
+/** Small SVG badge ("Dreier DeFi Score | Bitcoin today 5.3–6.3/10") that other sites can embed. */
 
 const CHAR_WIDTH = 6.6; // average width of the 11 px sans-serif text, good enough for a badge
 const PAD = 10;
@@ -17,7 +17,7 @@ function esc(text: string): string {
 export function badgeSvg(name: string, range: { low: number; high: number }): string {
   const score = (range.low + range.high) / 2;
   const label = 'Dreier DeFi Score';
-  const value = `${name} ${range.low.toFixed(1)}–${range.high.toFixed(1)}/10`;
+  const value = `${name} today ${range.low.toFixed(1)}–${range.high.toFixed(1)}/10`;
   const lw = Math.round(label.length * CHAR_WIDTH + PAD * 2);
   const vw = Math.round(value.length * CHAR_WIDTH + PAD * 2);
   const w = lw + vw;

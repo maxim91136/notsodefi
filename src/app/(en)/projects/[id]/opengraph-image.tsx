@@ -2,9 +2,10 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getProjectById, projects } from '@/lib/data';
-import { ratings } from '@/lib/data/ranges';
+import { stand } from '@/lib/data/modell20';
+import { fmtRange } from '@/lib/range-format';
 
-// Own share card per project (1200x630): name, total score and the three scores, drawn from the published numbers.
+// Own share card per project (1200x630): name, “Today” in the dial and the three figures, drawn from the published numbers.
 // No third-party images or logos. Built once at export time.
 export const dynamic = 'force-static';
 export const alt = 'Dreier DeFi Score on NotSoDeFi.com';
@@ -28,17 +29,17 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     readFile(join(dir, 'inter-latin-400-normal.woff')),
     readFile(join(dir, 'inter-latin-800-normal.woff')),
   ]);
-  const s = p?.scores;
-  const range = p ? ratings()[p.id] : undefined;
+  const s = p ? stand()[p.id] : undefined;
+  const range = s?.heute;
   const parts = s
     ? [
-        ['Chain', s.chainScore],
-        ['Control', s.controlScore],
-        ['Fairness', s.fairnessScore],
+        ['Today', fmtRange('en', s.heute)],
+        ['Launch', fmtRange('en', s.start)],
+        ['Rule fidelity', fmtRange('en', s.regelAlle)],
       ]
     : [];
   const circ = 2 * Math.PI * 150;
-  const col = s ? glow((range!.low + range!.high) / 2) : GOLD;
+  const col = range ? glow((range!.low + range!.high) / 2) : GOLD;
   return new ImageResponse(
     (
       <div
@@ -65,11 +66,11 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             <div style={{ display: 'flex', fontSize: 84, fontWeight: 800, letterSpacing: -2 }}>{p?.name ?? 'NotSoDeFi.com'}</div>
             <div style={{ display: 'flex', fontSize: 30, color: MUTED, marginTop: 6 }}>{p ? `${p.symbol} · last criterion review ${p.lastUpdated}` : ''}</div>
           </div>
-          <div style={{ display: 'flex', gap: 40, fontSize: 32 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 32 }}>
             {parts.map(([label, v]) => (
-              <div key={label as string} style={{ display: 'flex' }}>
-                <span style={{ color: MUTED, marginRight: 12 }}>{label}</span>
-                <span style={{ color: GOLD, fontWeight: 800 }}>{(v as number).toFixed(1)}</span>
+              <div key={label} style={{ display: 'flex' }}>
+                <span style={{ color: MUTED, width: 230 }}>{label}</span>
+                <span style={{ color: GOLD, fontWeight: 800 }}>{v}</span>
               </div>
             ))}
           </div>
@@ -100,7 +101,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             )}
           </svg>
           <div style={{ position: 'absolute', left: 0, top: 0, width: 420, height: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ display: 'flex', fontSize: 56, fontWeight: 800 }}>{range ? `${range.low.toFixed(1)}–${range.high.toFixed(1)}` : '?'}</div>
+            <div style={{ display: 'flex', fontSize: 46, fontWeight: 800 }}>{range ? `${range.low.toFixed(1)}–${range.high.toFixed(1)}` : '?'}</div>
             <div style={{ display: 'flex', fontSize: 22, color: MUTED, letterSpacing: 3 }}>/ 10</div>
           </div>
         </div>

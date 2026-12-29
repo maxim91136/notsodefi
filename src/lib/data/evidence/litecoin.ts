@@ -72,8 +72,8 @@ export const litecoinEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-27',
     why: {
-      en: 'The Litecoin Foundation lists Litecoin developers in its team and collects donations, but has no power over the protocol: one lever in part.',
-      de: 'Die Litecoin Foundation führt Litecoin-Entwickler in ihrem Team und sammelt Spenden, hat aber keine Macht über das Protokoll: ein Hebel zum Teil.',
+      en: 'The Litecoin Foundation lists Litecoin developers in its team and collects donations, but no sole decision power over the protocol is documented: one lever in part.',
+      de: 'Die Litecoin Foundation führt Litecoin-Entwickler in ihrem Team und sammelt Spenden, eine alleinige Entscheidung über das Protokoll ist nicht belegt: ein Hebel zum Teil.',
     },
     sources: [
       { label: 'Litecoin Foundation', url: 'https://litecoin.com/litecoin-foundation' },
@@ -104,10 +104,11 @@ export const litecoinEvidence: ProjectEvidence = {
     kind: 'assessed',
     asOf: '2026-12-22',
     why: {
-      en: 'No premine and no sale before the start in 2011.',
-      de: 'Kein Premine und kein Verkauf vor dem Start im Jahr 2011.',
+      en: 'No sale and no team allocation documented before the start in 2011; the announcement names 150 premined LTC (genesis block and two check blocks).',
+      de: 'Vor dem Start 2011 sind kein Verkauf und keine Teamzuteilung belegt; die Ankündigung nennt 150 vorab erzeugte LTC (Startblock und zwei Prüfblöcke).',
     },
     sources: [
+      { label: 'Litecoin announcement, 2011', url: 'https://bitcointalk.org/index.php?topic=47417.0' },
       { label: 'Blockworks, Litecoin disclosures', url: 'https://app.blockworks.com/projects/litecoin/disclosures' },
     ],
   },

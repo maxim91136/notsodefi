@@ -33,10 +33,10 @@ export function top5Share(pools: PoolDistribution): number | null {
   return Math.round((counts.slice(0, 5).reduce((a, b) => a + b, 0) / total) * 100);
 }
 
-/** Share of all blocks without a known pool, in whole percent. High values make the pool figures unreliable. */
+/** Share of all blocks without a known pool, rounded up to whole percent, so 10.4 % does not pass a limit of 10. */
 export function unknownShare(pools: PoolDistribution): number | null {
   const { total, counts } = sortedPools(pools);
   if (total <= 0) return null;
   const known = counts.reduce((a, b) => a + b, 0);
-  return Math.round(((total - known) / total) * 100);
+  return Math.ceil(((total - known) * 100) / total);
 }

@@ -27,6 +27,6 @@ export const kaspa: Project = {
   consensusType: 'pow',
   website: 'https://kaspa.org',
   description:
-    'PoW blockDAG with GHOSTDAG consensus. No technical premine, but VC-funded DAGlabs (about $8M, mainly Polychain) mined up to 3% of the maximum supply after the start, according to the Kaspa wiki. Founder Sompolinsky in December 2020, before the start: “Kaspa is neither attempting nor pretending to be a fair launch coin” (see sources).',
+    'PoW blockDAG with GHOSTDAG consensus. No technical premine, but VC-funded DAGlabs (about $8M, mainly Polychain) mined up to 3% of the maximum supply after the start, according to the Kaspa wiki. In December 2020, before the start, founder Sompolinsky described the term “fair launch” as subjective (see sources).',
   ...projectFields('kaspa'),
 };

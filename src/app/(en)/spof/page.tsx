@@ -5,7 +5,7 @@ import { projects } from '@/lib/data/projects';
 import { evidenceFor, type Evidence } from '@/lib/data/evidence';
 import { useLang } from '@/components/layout/LangProvider';
 import { localePath } from '@/lib/i18n';
-import { ratings } from '@/lib/data/ranges';
+import { stand } from '@/lib/data/modell20';
 import { fmtRange, mid } from '@/lib/range-format';
 import { formatDate } from '@/lib/utils/formatting';
 import { ModelStatus } from '@/components/scores/ModelStatus';
@@ -22,8 +22,8 @@ const ROWS = [
 export default function SPOFPage() {
   const lang = useLang();
   const de = lang === 'de';
-  const range = ratings();
-  const list = [...projects].sort((a, b) => mid(range[b.id]) - mid(range[a.id]));
+  const range = stand();
+  const list = [...projects].sort((a, b) => mid(range[b.id].heute) - mid(range[a.id].heute));
   // B5 is below 1 only where a single party can halt or freeze.
   const stoppable = list.filter((p) => (evidenceFor(p.id).B5.value ?? 10) < 1);
 
@@ -64,7 +64,7 @@ export default function SPOFPage() {
                 <h2 className="text-xl font-bold">
                   <Link href={localePath(lang, `/projects/${p.id}`)} className="hover:text-blue-400">{p.name} <span className="text-gray-500">({p.symbol})</span></Link>
                 </h2>
-                <span className="font-mono whitespace-nowrap">{fmtRange(lang, range[p.id])}</span>
+                <span className="font-mono whitespace-nowrap">{de ? 'Heute' : 'Today'} {fmtRange(lang, range[p.id].heute)}</span>
               </div>
               <dl className="mt-2 divide-y divide-white/10 text-sm">
                 {ROWS.map((r) => (

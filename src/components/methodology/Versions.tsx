@@ -1,12 +1,11 @@
 /** Overview of all versions of the model: what changed, when and why, with the results side by side. */
 import Link from 'next/link';
-import { projects } from '@/lib/data/projects';
-import { byRange } from '@/lib/data/ranges';
+import { nachHeute } from '@/lib/data/modell20';
 import { ARCHIVE, slugOf } from '@/lib/archive';
 import { fmt1, localePath, type Lang } from '@/lib/i18n';
 import { fmtRange } from '@/lib/range-format';
 import { link } from './shared';
-import { CHANGES_12, CHANGES_13 } from './changes';
+import { CHANGES_12, CHANGES_13, CHANGES_20 } from './changes';
 
 export function Versions({ lang }: { lang: Lang }) {
   const de = lang === 'de';
@@ -19,7 +18,12 @@ export function Versions({ lang }: { lang: Lang }) {
   };
   const entries: { v: string; date: string; what: string[]; why: string; slug?: string }[] = [
     {
-      v: '1.3', date: t('28 December 2026, current', '28. Dezember 2026, aktuell'),
+      v: '2.0', date: t('29 December 2026', '29. Dezember 2026'),
+      what: CHANGES_20.map((c) => `${c[lang][0]} ${c[lang][1]}`),
+      why: t('One total score mixed the state today with the start and the history. The ranges of 1.3 and 2.0 cannot be compared directly.', 'Eine Gesamtnote vermischte den heutigen Stand mit Start und Geschichte. Die Spannen aus 1.3 und 2.0 sind nicht direkt vergleichbar.'),
+    },
+    {
+      v: '1.3', date: t('28 December 2026', '28. Dezember 2026'), slug: slugOf('1.3'),
       what: CHANGES_13.map((c) => `${c[lang][0]} ${c[lang][1]}`),
       why: t('A test of 1.2 with counterexamples found two rules that could reward the wrong thing and one that added up what does not belong together.', 'Eine Prüfung von 1.2 mit Gegenbeispielen fand zwei Regeln, die das Falsche belohnen konnten, und eine, die zusammenzählte, was nicht zusammengehört.'),
     },
@@ -73,9 +77,9 @@ export function Versions({ lang }: { lang: Lang }) {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-white/80">
       <p className="mb-2 text-sm"><Link className={link} href={href('/methodology')}>← {t('Methodology', 'Methodik')}</Link></p>
       <h1 className="mb-4 text-4xl font-bold text-white">{t('Versions of the model', 'Versionen des Modells')}</h1>
-      <p className="mb-8">{t('What changed, when and why. Versions 0.2, 0.3, 1.0, 1.1 and 1.2 each have their own page with the wording, tables, values and results of the time.', 'Was sich wann und warum geändert hat. Die Versionen 0.2, 0.3, 1.0, 1.1 und 1.2 haben eine eigene Seite mit Wortlaut, Tabellen, Werten und Ergebnissen von damals.')}</p>
+      <p className="mb-8">{t('What changed, when and why. Versions 0.2, 0.3, 1.0, 1.1, 1.2 and 1.3 each have their own page with the wording, tables, values and results of the time.', 'Was sich wann und warum geändert hat. Die Versionen 0.2, 0.3, 1.0, 1.1, 1.2 und 1.3 haben eine eigene Seite mit Wortlaut, Tabellen, Werten und Ergebnissen von damals.')}</p>
 
-      <h2 className="mb-3 text-2xl text-white">{t('Results side by side', 'Ergebnisse nebeneinander')}</h2>
+      <h2 className="mb-3 text-2xl text-white">{t('Total scores of earlier versions', 'Gesamtnoten früherer Versionen')}</h2>
       <div className="mb-3 overflow-x-auto" tabIndex={0} role="region" aria-label={t('Results of all versions', 'Ergebnisse aller Versionen')}>
         <table className="w-full text-sm">
           <thead>
@@ -85,17 +89,16 @@ export function Versions({ lang }: { lang: Lang }) {
             </tr>
           </thead>
           <tbody>
-            {byRange().map((p) => (
+            {nachHeute().map((p) => (
               <tr key={p.id} className="border-b border-white/10">
-                <td className="py-2 pr-3">{projects.find((x) => x.id === p.id)!.name}</td>
-                <td className="whitespace-nowrap py-2 pr-3 text-right font-mono">{fmtRange(lang, p.range)}</td>
-                {['1.2', '1.1', '1.0', '0.3', '0.2'].map((v) => <td key={v} className="whitespace-nowrap py-2 pr-3 text-right font-mono text-white/60">{result(v, p.id)}</td>)}
+                <td className="py-2 pr-3">{p.name}</td>
+                {['1.3', '1.2', '1.1', '1.0', '0.3', '0.2'].map((v) => <td key={v} className="whitespace-nowrap py-2 pr-3 text-right font-mono text-white/60">{result(v, p.id)}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mb-10 text-sm text-white/60">{t('0.2 and 0.3 gave one number, 1.0 and later a range. The 1.0 values can also be recalculated from ', '0.2 und 0.3 gaben eine Zahl aus, ab 1.0 eine Spanne. Die Werte von 1.0 lassen sich auch nachrechnen aus ')}<a className={link} href="/scores-1.0.json">scores-1.0.json</a>, {t('those of 1.1 from ', 'die von 1.1 aus ')}<a className={link} href="/scores-1.1.json">scores-1.1.json</a>, {t('those of 1.2 from ', 'die von 1.2 aus ')}<a className={link} href="/scores-1.2.json">scores-1.2.json</a>.</p>
+      <p className="mb-10 text-sm text-white/60">{t('0.2 and 0.3 gave one number, 1.0 and later a range. The 1.0 values can also be recalculated from ', '0.2 und 0.3 gaben eine Zahl aus, ab 1.0 eine Spanne. Die Werte von 1.0 lassen sich auch nachrechnen aus ')}<a className={link} href="/scores-1.0.json">scores-1.0.json</a>, {t('those of 1.1 from ', 'die von 1.1 aus ')}<a className={link} href="/scores-1.1.json">scores-1.1.json</a>, {t('those of 1.2 from ', 'die von 1.2 aus ')}<a className={link} href="/scores-1.2.json">scores-1.2.json</a>, {t('those of 1.3 from ', 'die von 1.3 aus ')}<a className={link} href="/scores-1.3.json">scores-1.3.json</a>. {t('2.0 has no total score, its figures are on the methodology page.', '2.0 hat keine Gesamtnote, seine Angaben stehen auf der Methodikseite.')}</p>
 
       {entries.map((e) => (
         <section key={e.v} className="border-t border-white/15 py-6">

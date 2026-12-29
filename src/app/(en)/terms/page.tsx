@@ -59,7 +59,8 @@ export default function TermsPage() {
           <h2 className="text-xl font-bold text-white mb-4">6. Intellectual Property</h2>
           <p>
             The methodology, formula, criteria and project analyses are licensed CC BY 4.0 (attribution required, commercial
-            use allowed); the code is licensed MIT. Details are in the repository. The NotSoDeFi name and visual identity are
+            use allowed); the code is licensed MIT. Figures taken from third parties are not covered and remain under the terms of
+            their source, for example Coin Metrics data (CC BY-NC 4.0, non-commercial). Details are in the repository. The NotSoDeFi name and visual identity are
             not covered. Results you create with your own values in the calculator or with the AI prompt are your own statements, not
             NotSoDeFi ratings.
           </p>

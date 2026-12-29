@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { byRange, lead } from '@/lib/data/ranges';
+import { nachHeute } from '@/lib/data/modell20';
 import { ModelStatus } from './ModelStatus';
 import { fmtRange } from '@/lib/range-format';
 import { localePath, type Lang } from '@/lib/i18n';
@@ -25,7 +26,7 @@ export function RangeChart({ lang, highlight }: { lang: Lang; highlight?: string
     <figure className="mb-6">
       {!highlight && <ModelStatus lang={lang} className="mb-3" />}
       <ul className="wide-list space-y-1.5">
-        {byRange().map((p) => {
+        {nachHeute().map((p) => {
           const on = !highlight || highlight === p.id;
           return (
             <li key={p.id} className="!mt-0 !max-w-none">
@@ -35,11 +36,11 @@ export function RangeChart({ lang, highlight }: { lang: Lang; highlight?: string
                 className="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 py-0.5 sm:grid-cols-[9.5rem_1fr_5rem]"
               >
                 <span className={`text-sm group-hover:text-blue-300 ${on ? 'text-white' : 'text-white/55'}`}>{p.name}</span>
-                <span className={`text-right font-mono text-sm sm:order-3 ${on ? 'text-[#f0c56c]' : 'text-white/55'}`}>{fmtRange(lang, p.range)}</span>
+                <span className={`text-right font-mono text-sm sm:order-3 ${on ? 'text-[#f0c56c]' : 'text-white/55'}`}>{fmtRange(lang, p.stand.heute)}</span>
                 <span className="relative col-span-2 h-2 rounded-sm bg-white/10 sm:order-2 sm:col-span-1" aria-hidden="true">
                   <span
                     className={`absolute inset-y-0 rounded-sm ${on ? 'bg-gradient-to-r from-[#f0c56c] to-[#b07a2c]' : 'bg-white/30'}`}
-                    style={{ left: `${p.range.low * 10}%`, width: `${(p.range.high - p.range.low) * 10}%` }}
+                    style={{ left: `${p.stand.heute.low * 10}%`, width: `${(p.stand.heute.high - p.stand.heute.low) * 10}%` }}
                   />
                 </span>
               </Link>
@@ -51,7 +52,7 @@ export function RangeChart({ lang, highlight }: { lang: Lang; highlight?: string
         <span>0</span><span>5</span><span>10</span>
       </div>
       <figcaption className="mt-2 text-sm text-white/65">
-        {leadSentence(lang)} {de ? 'Wo sich Balken überlappen, sagt die Reihenfolge wenig.' : 'Where bars overlap, the order says little.'}
+        {de ? 'Die Balken zeigen „Heute“. Wo sie sich überlappen, sagt die Reihenfolge wenig.' : 'The bars show “Today”. Where they overlap, the order says little.'}
       </figcaption>
     </figure>
   );

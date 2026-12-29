@@ -67,7 +67,8 @@ export default function TermsPageDe() {
           <h2 className="text-xl font-bold text-white mb-4">6. Geistiges Eigentum</h2>
           <p>
             Methodik, Formel, Kriterien und Projektanalysen stehen unter CC BY 4.0 (Namensnennung Pflicht, auch kommerziell
-            nutzbar), der Code unter der MIT-Lizenz; Einzelheiten im Repository. Name und Erscheinungsbild von NotSoDeFi sind
+            nutzbar), der Code unter der MIT-Lizenz. Von Dritten übernommene Zahlen sind davon nicht erfasst und bleiben unter den
+            Bedingungen ihrer Quelle, zum Beispiel Daten von Coin Metrics (CC BY-NC 4.0, nicht kommerziell). Einzelheiten im Repository. Name und Erscheinungsbild von NotSoDeFi sind
             davon nicht erfasst. Ergebnisse, die du mit eigenen Werten im Rechner oder mit dem KI-Prompt erstellst, sind deine eigenen Aussagen,
             keine Bewertungen von NotSoDeFi.
           </p>

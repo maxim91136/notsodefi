@@ -4,7 +4,7 @@
  *
  * Bitcoin fork launched in 2011 by Charlie Lee.
  * Proof of Work (Scrypt) - ASIC resistant originally, now ASIC mining.
- * Fair launch with no premine.
+ * No team allocation documented; 150 LTC premined according to the announcement.
  */
 
 import type { Project } from '@/lib/framework';
@@ -18,6 +18,6 @@ export const litecoin: Project = {
   consensusType: 'pow',
   website: 'https://litecoin.org',
   description:
-    'Bitcoin fork with faster block times and Scrypt PoW. Fair launch, no premine. No kill switch.',
+    'Bitcoin fork with faster block times and Scrypt PoW. No team allocation documented; 150 LTC premined according to the announcement. No kill switch.',
   ...projectFields('litecoin'),
 };
