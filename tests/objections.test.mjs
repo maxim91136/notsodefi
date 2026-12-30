@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 test('the shared links of the objections stay as they are', () => {
   const src = readFileSync(new URL('../src/components/pages/ObjectionsView.tsx', import.meta.url), 'utf8');
   assert.deepEqual([...src.matchAll(/^      id: '([a-z0-9-]+)',$/gm)].map((m) => m[1]), [
-    'one-quantity', 'measure-only', 'weights', 'precision',
+    'one-quantity', 'resilience', 'measure-only', 'weights', 'precision',
     'overlap', 'ten', 'selection', 'one-program', 'eight', 'one-rater', 'not-uncertainty', 'missing', 'a1-a2', 'rule-changes', 'fairness-start', 'pow-pos', 'data', 'author', 'versions', 'review',
   ]);
 });
