@@ -184,3 +184,24 @@ test('a shared variant gives the same range when it is opened again', async () =
   // Long decimals survive the trip
   assert.deepEqual(fromHash(toHash({ A2: 66.66666666666667 }, all), all), { A2: 66.66666666666667 });
 });
+
+test('every listed coin says how it is secured, with a source, and the prompt carries it', async () => {
+  const { COIN_NAMES, securityOf } = await import('../src/lib/data/coin-names.ts');
+  const { SECURITY } = await import('../src/lib/data/coin-security.ts');
+  const { scorePrompt } = await import('../src/lib/framework/prompt.ts');
+  assert.deepEqual(Object.keys(SECURITY).sort(), COIN_NAMES.map(([, s]) => s).sort());
+  for (const [name, symbol] of COIN_NAMES) {
+    const known = securityOf(name);
+    assert.equal(known, SECURITY[symbol], name);
+    assert.match(known.source, /^https:\/\//);
+    for (const lang of ['de', 'en']) {
+      const p = scorePrompt(lang, name, undefined, known);
+      assert.ok(p.includes(known.label[lang]) && p.includes(known.source), name);
+    }
+  }
+  assert.equal(securityOf('tao').kind, 'other');
+  assert.equal(securityOf('Testcoin'), undefined);
+  // The rated networks: seven with mining, Ethereum with staking.
+  for (const p of projects) assert.equal(securityOf(p.name).kind, p.id === 'ethereum' ? 'pos' : 'pow', p.name);
+  assert.doesNotMatch(scorePrompt('de', 'Testcoin'), /Stand am 30\.12\.2026/);
+});

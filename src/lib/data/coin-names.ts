@@ -1,3 +1,5 @@
+import { SECURITY, type Security } from './coin-security';
+
 /** Names and ticker symbols offered in the calculator as an input aid. No values, no rating. Alphabetical by name. */
 export const COIN_NAMES: readonly [name: string, symbol: string][] = ([
   ['Aave', 'AAVE'], ['Algorand', 'ALGO'], ['Aptos', 'APT'], ['Arbitrum', 'ARB'], ['Avalanche', 'AVAX'], ['Bitcoin', 'BTC'],
@@ -23,4 +25,10 @@ export function matchCoins(typed: string): readonly (readonly [string, string])[
   const exact = exactCoin(q);
   const hits = COIN_NAMES.filter(([n, s]) => n.toLowerCase().includes(q) || s.toLowerCase().includes(q));
   return exact ? [exact, ...hits.filter((h) => h !== exact)] : hits;
+}
+
+/** How a listed coin is secured; nothing for a name that is not on the list. */
+export function securityOf(typed: string): Security | undefined {
+  const coin = exactCoin(typed);
+  return coin && SECURITY[coin[1]];
 }
