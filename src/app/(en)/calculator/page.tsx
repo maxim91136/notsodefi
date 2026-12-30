@@ -135,7 +135,7 @@ export default function CalculatorPage() {
         </label>
         <CoinPicker value={name} onChange={setName} de={de} />
         <p id="calc-name-note" className="mt-2 text-xs text-white/60">
-          {de ? 'Freiwillig. Die Liste ist eine Eingabehilfe, bewertet sind davon acht Netze. Der eingetippte Name bleibt in deinem Browser und steht nicht im Link zum Teilen.' : 'Optional. The list is an input aid; eight of its networks are rated. The name you type stays in your browser and is not part of the share link.'}
+          {de ? 'Freiwillig. Die Liste ist eine Eingabehilfe, bewertet sind davon nur acht Netze. Der eingetippte Name bleibt in deinem Browser und steht nicht im Link zum Teilen.' : 'Optional. The list is an input aid; eight of its networks are rated. The name you type stays in your browser and is not part of the share link.'}
         </p>
         {named && (
           <div className="mt-4 flex flex-col gap-3 border-t border-[#e8b85a]/25 pt-4 sm:flex-row sm:items-center sm:justify-between">
@@ -159,7 +159,7 @@ export default function CalculatorPage() {
         />
         <p className="text-xs text-white/60">
           {de
-            ? `In die KI deiner Wahl einfügen, sie sammelt die Werte zu ${coin || 'deinem Coin, den du dort noch einträgst'}. Prüf sie danach selbst, eine KI kann sich irren.`
+            ? `Füg den Prompt in eine KI deiner Wahl ein, sie sammelt die Werte zu ${coin || 'deinem Coin, den du dort noch einträgst'}. Prüf sie danach selbst, eine KI kann sich irren.`
             : `Paste it into the AI of your choice and it collects the values for ${coin || 'your coin, which you add there'}. Check them yourself afterwards, an AI can be wrong.`}
         </p>
       </div>

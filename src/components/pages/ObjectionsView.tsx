@@ -54,7 +54,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       q: t('“The weights are arbitrary. You mix the criteria as you like.”', '„Die Gewichte sind willkürlich. Ihr mischt die Kriterien, wie es euch passt.“'),
       a: (
         <>
-          <p>{t(`The result does not hang on one set of weights. “Today” is calculated ${num(RUNS)} times with other weights (chain and power 0.3 to 0.5 each), other scales and shifted judgements. “Rule fidelity” is calculated as often with other scales, B5 and B6 always counting equally. Both are shown as ranges. “Launch” is not drawn.`, `Das Ergebnis hängt nicht an einem einzigen Satz Gewichte. „Heute“ wird ${num(RUNS)}-mal mit anderen Gewichten (Kette und Macht je 0,3 bis 0,5), anderen Stufen und verschobenen Einschätzungen gerechnet. „Regeltreue“ wird ebenso oft mit anderen Stufen gerechnet, B5 und B6 zählen dabei immer gleich viel. Beides wird als Spanne gezeigt. Der „Start“ wird nicht gelost.`)}</p>
+          <p>{t(`The result does not hang on one set of weights. “Today” is calculated ${num(RUNS)} times with other weights (chain and power 0.3 to 0.5 each), other scales and shifted judgements. “Rule fidelity” is calculated as often with other scales, B5 and B6 always counting equally. Both are shown as ranges. “Launch” is not drawn.`, `Das Ergebnis hängt nicht an einem einzigen Satz Gewichte. „Heute“ wird ${num(RUNS)}-mal mit anderen Gewichten (Kette und Macht je 0,3 bis 0,5), anderen Stufen und verschobenen Einschätzungen gerechnet. „Regeltreue“ wird ebenso oft mit anderen Stufen gerechnet, B5 und B6 zählen dabei immer gleich viel. Beides wird als Spanne gezeigt. Beim „Start“ wird nichts zufällig verändert.`)}</p>
           <p>
             {t('Anyone who wants to weigh “Today”, “Launch” and “Rule fidelity” against each other can do that in the ', 'Wer „Heute“, „Start“ und „Regeltreue“ gegeneinander gewichten will, stellt das im ')}
             {own('/finder', 'Finder')}
@@ -66,7 +66,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     },
     {
       id: 'precision',
-      q: t('“Your numbers pretend to be more exact than they are.”', '„Eure Zahlen tun genauer, als sie sind.“'),
+      q: t('“Your numbers pretend to be more exact than they are.”', '„Eure Zahlen wirken genauer, als sie sind.“'),
       a: <p>{t('That is why there is no single number here: every network gets a range and no place in a ranking.', 'Deshalb steht hier keine einzelne Zahl: Jedes Netz bekommt eine Spanne und keinen Platz in einer Rangliste.')}</p>,
       open: t('For a single number with a decimal the objection is right. The range, too, is the result of a model, not a reading from nature.', 'Für eine einzelne Kommazahl stimmt der Einwand. Auch die Spanne ist das Ergebnis eines Modells, kein Messwert aus der Natur.'),
     },
@@ -76,7 +76,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     {
       id: 'overlap',
       q: t('“The ranges overlap. So the model says nothing.”', '„Die Spannen überlappen sich. Dann sagt das Modell nichts.“'),
-      a: <p>{t(`Overlapping ranges only say that the results reach into each other, not that the networks are equally decentralized. Compared run by run, ${CLEAR_PAIRS} of 28 pairs keep the same order in “Today” in at least 95% of the runs, under every reading of who mined the blocks. The other ${28 - CLEAR_PAIRS} do not.`, `Überlappende Spannen sagen nur, dass die Ergebnisse ineinanderreichen, nicht dass die Netze gleich dezentral sind. Durchlauf für Durchlauf verglichen behalten bei „Heute“ ${CLEAR_PAIRS} von 28 Paaren in mindestens 95 % der Durchläufe dieselbe Reihenfolge, in jeder Lesart der Blockzuordnung. Die übrigen ${28 - CLEAR_PAIRS} nicht.`)}</p>,
+      a: <p>{t(`Overlapping ranges only say that the results reach into each other, not that the networks are equally decentralized. Compared run by run, ${CLEAR_PAIRS} of 28 pairs keep the same order in “Today” in at least 95% of the runs, under every reading of who mined the blocks. The other ${28 - CLEAR_PAIRS} do not.`, `Überlappende Spannen sagen nur, dass sich die Ergebnisse teilweise decken, nicht dass die Netze gleich dezentral sind. Vergleicht man Durchlauf für Durchlauf, bleibt bei „Heute“ für ${CLEAR_PAIRS} von 28 Paaren die Reihenfolge in mindestens 95 % der Durchläufe gleich, in jeder Lesart der Blockzuordnung. Für die übrigen ${28 - CLEAR_PAIRS} nicht.`)}</p>,
       open: t('Where two networks cannot be told apart, the model gives no order for them.', 'Wo sich zwei Netze nicht trennen lassen, liefert das Modell für sie keine Reihenfolge.'),
     },
     {
@@ -84,7 +84,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       q: t('“No network can reach a 10. Then the scale is wrong.”', '„Eine 10 kann kein Netz erreichen. Dann stimmt die Skala nicht.“'),
       a: (
         <p>
-          {t('The 10 is the upper end of the scale, much as absolute zero is the lower end of temperature. “Today” and “Launch” stay below it, because people are always involved: they write the code, merge it and start the network. “Launch” allows at most 9. “Rule fidelity” can reach 10, because it asks what has demonstrably happened: Bitcoin does when only interventions of the last ten years count. ', 'Die 10 ist das obere Ende der Skala, so wie der absolute Nullpunkt das untere Ende der Temperatur ist. „Heute“ und „Start“ bleiben darunter, weil immer Menschen dabei sind: Sie schreiben den Code, übernehmen ihn und starten das Netz. „Start“ erlaubt höchstens 9. „Regeltreue“ kann 10 erreichen, weil sie fragt, was nachweislich passiert ist: Bitcoin schafft das, wenn nur Eingriffe der letzten zehn Jahre zählen. ')}
+          {t('The 10 is the upper end of the scale, much as absolute zero is the lower end of temperature. “Today” and “Launch” stay below it, because someone always makes the start, human or AI: someone writes the code, merges it and starts the network. “Launch” allows at most 9. “Rule fidelity” can reach 10, because it asks what has demonstrably happened: Bitcoin does when only interventions of the last ten years count. ', 'Die 10 ist das obere Ende der Skala, so wie der absolute Nullpunkt das untere Ende der Temperatur ist. „Heute“ und „Start“ bleiben darunter, weil immer jemand den Anfang macht, ob Mensch oder KI: Jemand schreibt den Code, übernimmt ihn und startet das Netz. „Start“ erlaubt höchstens 9. „Regeltreue“ kann 10 erreichen, weil sie fragt, was nachweislich passiert ist: Bitcoin schafft das, wenn nur Eingriffe der letzten zehn Jahre zählen. ')}
           {own('/methodology', t('How this is calculated', 'So ist das gerechnet'))}
         </p>
       ),
@@ -97,7 +97,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
         <p>
           {t('The criteria and the reason for each are on the ', 'Die Kriterien und ihre Begründung stehen offen in der ')}
           {own('/methodology', t('methodology page', 'Methodik'))}
-          {t('. Anyone can see what happens without one: load a network’s values and empty a field in the ', '. Was ohne eines passiert, kann jeder ansehen: die Werte eines Netzes laden und ein Feld leeren, im ')}
+          {t('. Anyone can try how much a single one matters: load a network’s values and change one in the ', '. Wie stark ein einzelnes Kriterium wirkt, kann jeder ausprobieren: die Werte eines Netzes laden und einen davon ändern, im ')}
           {own('/calculator', t('calculator', 'Rechner'))}
           {t('.', '.')}
         </p>
@@ -121,7 +121,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       q: t('“Only eight networks. Who picked them?”', '„Nur acht Netze. Wer hat die ausgesucht?“'),
       a: (
         <p>
-          {t('We did, by the risk of being sued. Anyone who grades crypto projects in public can be hit with lawsuits, including unfounded ones. A small project cannot survive that. That is why there are eight here. Anyone can check any other coin with the same rules in the ', 'Wir selbst, und zwar nach Klagerisiko. Wer Krypto-Projekte öffentlich benotet, kann mit Klagen überzogen werden, auch mit unberechtigten. Ein kleines Projekt hält das nicht durch. Deshalb stehen hier acht. Jedes andere kann jeder selbst mit denselben Regeln prüfen, im ')}
+          {t('We did, by the risk of being sued. Anyone who grades crypto projects in public can be hit with lawsuits, including unfounded ones. A small project cannot survive that. That is why there are eight here. Anyone can check any other coin with the same rules in the ', 'Wir selbst, und zwar nach Klagerisiko. Wer Krypto-Projekte öffentlich benotet, kann mit Klagen überzogen werden, auch mit unberechtigten. Ein kleines Projekt hält das nicht durch. Deshalb stehen hier acht. Jeden anderen Coin kann man mit denselben Regeln selbst prüfen, im ')}
           {own('/calculator', t('calculator', 'Rechner'))}.
         </p>
       ),
@@ -148,7 +148,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
           <a className={link} href="/recompute.mjs" download>recompute.mjs</a>.
         </p>
       ),
-      open: t('Other limits give another width. And if a starting value is wrong, the range does not necessarily notice.', 'Andere Grenzen geben eine andere Breite. Und ist ein Ausgangswert falsch, merkt die Spanne das nicht unbedingt.'),
+      open: t('Other limits give another width. And if a starting value is wrong, the range does not necessarily notice.', 'Andere Grenzen geben eine andere Breite. Und ist ein Ausgangswert falsch, fällt das an der Spanne nicht unbedingt auf.'),
     },
     {
       id: 'missing',
@@ -160,7 +160,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       id: 'a1-a2',
       q: t('“You count the same thing twice: how much power a few big ones hold.”', '„Ihr zählt dieselbe Sache zweimal: wie viel Macht bei wenigen Großen liegt.“'),
       a: <p>{t('This is about criteria A1 and A2. They ask two different questions: how many does it take for more than half, and how much do the five largest hold together. Where the sources allow two readings of the shares, both criteria always use the same one.', 'Gemeint sind die Kriterien A1 und A2. Sie stellen zwei verschiedene Fragen: Wie viele braucht es für mehr als die Hälfte, und wie viel halten die fünf größten zusammen. Lassen die Quellen zwei Lesarten der Anteile zu, nutzen beide Kriterien immer dieselbe.')}</p>,
-      open: t('Both rest on the same shares. By the value shown, all eight networks currently fall into the lowest band of A1, and A1 counts names of pools: who stands behind a name is not always known.', 'Beide beruhen auf denselben Anteilen. Nach dem angezeigten Wert liegen bei A1 derzeit alle acht Netze in der untersten Stufe, und A1 zählt Poolnamen: Wer dahintersteht, ist nicht immer bekannt.'),
+      open: t('Both rest on the same shares. By the value shown, all eight networks currently fall into the lowest band of A1, and A1 counts names of pools: who stands behind a name is not always known.', 'Beide beruhen auf denselben Anteilen. Mit den angezeigten Werten landen bei A1 derzeit alle acht Netze in der untersten Stufe, und A1 zählt Poolnamen: Wer dahintersteht, ist nicht immer bekannt.'),
     },
     {
       id: 'rule-changes',
@@ -193,7 +193,7 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     {
       id: 'pow-pos',
       q: t('“You are comparing apples with oranges: mining and staking are two different worlds.”', '„Ihr vergleicht Äpfel mit Birnen: Mining und Staking sind zwei verschiedene Welten.“'),
-      a: <p>{t('This is not apples against oranges. Both are asked the same question: how many would have to team up to control the network? Only the place to look differs, mining pools at proof of work, deposited coins (stake) at proof of stake. Every network is marked with its kind. At Ethereum a second threshold goes into the range (more than one third).', 'Das sind nicht Äpfel und Birnen. Beide bekommen dieselbe Frage: Wie viele müssten sich zusammentun, um das Netz zu kontrollieren? Nur der Ort der Antwort ist verschieden, bei Proof of Work die Mining-Pools, bei Proof of Stake die hinterlegten Coins (Stake). An jedem Netz steht seine Art. Bei Ethereum geht eine zweite Schwelle (mehr als ein Drittel) in die Spanne ein.')}</p>,
+      a: <p>{t('This is not apples against oranges. Both are asked the same question: how many would have to team up to control the network? Only the place to look differs, mining pools at proof of work, deposited coins (stake) at proof of stake. Every network is marked with its kind. At Ethereum a second threshold goes into the range (more than one third).', 'Das sind nicht Äpfel und Birnen. Beide bekommen dieselbe Frage: Wie viele müssten sich zusammentun, um das Netz zu kontrollieren? Verschieden ist nur, wo man die Antwort findet, bei Proof of Work die Mining-Pools, bei Proof of Stake die hinterlegten Coins (Stake). An jedem Netz steht seine Art. Bei Ethereum geht eine zweite Schwelle (mehr als ein Drittel) in die Spanne ein.')}</p>,
       open: t('Only one of the eight networks is proof of stake, so the model does not support a general verdict on one method against the other.', 'Nur eines der acht Netze arbeitet mit Proof of Stake. Ein allgemeines Urteil über die eine oder andere Methode trägt das Modell deshalb nicht.'),
     },
     {
@@ -215,21 +215,21 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
     },
     {
       id: 'versions',
-      q: t('“Five versions in a few days. You keep turning the knobs until it fits.”', '„Fünf Versionen in wenigen Tagen. Ihr dreht, bis es passt.“'),
+      q: t('“Five versions in a few days? You keep changing the rules until the result suits you.”', '„Fünf Versionen in wenigen Tagen? Ihr ändert die Regeln, bis euch das Ergebnis passt.“'),
       a: (
         <p>
-          {t('The model was improved because there was more to learn. What counts is whether it gets better, not how fast. Every version has a date and a reason, and earlier versions stay readable and can be recalculated. Version 2.0 is the largest step so far: it replaces the total score with three figures side by side, so old and new numbers cannot be compared directly. ', 'Das Modell wurde nachgebessert, weil es dazuzulernen gab. Es zählt, ob es besser wird, nicht wie schnell. Jede Version hat Datum und Grund, frühere Versionen bleiben abrufbar und nachrechenbar. Version 2.0 ist der bisher größte Schritt: Sie ersetzt die Gesamtnote durch drei Angaben nebeneinander, alte und neue Zahlen lassen sich deshalb nicht direkt vergleichen. ')}
+          {t('We improved the model because we learned more. What matters is whether it gets better, not how long that takes. Every version has a date and a reason, and all earlier versions can still be read and recalculated. Version 2.0 is the largest step so far: it replaces the total score with three figures side by side, so old and new numbers cannot be compared directly. ', 'Wir haben nachgebessert, weil wir dazugelernt haben. Entscheidend ist, ob das Modell besser wird, nicht wie lange das dauert. Jede Version hat ein Datum und eine Begründung, und alle früheren kann man weiterhin lesen und nachrechnen. Version 2.0 ist der bisher größte Schritt: Statt einer Gesamtnote stehen jetzt drei Angaben nebeneinander. Alte und neue Zahlen lassen sich deshalb nicht direkt vergleichen. ')}
           {own('/methodology', t('Versions and reasons', 'Versionen und Gründe'))}
         </p>
       ),
-      open: t('A model that changes this fast is not finished.', 'Ein Modell, das sich so schnell ändert, ist nicht fertig.'),
+      open: t('A model that changes this fast is not finished.', 'Ein Modell, das sich so schnell ändert, ist noch nicht fertig.'),
     },
     {
       id: 'review',
       q: t('“Nobody independent has reviewed this.”', '„Das hat niemand Unabhängiges geprüft.“'),
       a: (
         <p>
-          {t('Anyone can check it, without asking: inputs and rules are open in ', 'Jeder kann es prüfen, ohne zu fragen: Eingangswerte und Regeln liegen offen in ')}
+          {t('Anyone can check it, without asking: inputs and rules are open in ', 'Jeder kann es prüfen, ohne um Erlaubnis zu bitten: Eingangswerte und Regeln liegen offen in ')}
           <a className={link} href="/scores.json">scores.json</a>
           {t(' and ', ' und ')}
           <a className={link} href="/recompute.mjs" download>recompute.mjs</a>.

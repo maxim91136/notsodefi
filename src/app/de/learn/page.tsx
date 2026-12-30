@@ -8,7 +8,7 @@ const LEVELS = [
   { title: 'Niemand', text: 'Kein Schlüssel, kein Schalter, kein Admin. Die Regeln ändern sich nur, wenn sich fast alle einig sind.' },
   { title: 'Viele', text: 'Eine große, unabhängige Gruppe muss zustimmen, bevor etwas angehalten oder geändert werden kann.' },
   { title: 'Wenige', text: 'Eine kleine Gruppe von Schlüsselinhabern (eine Multisig) kann anhalten, Updates einspielen oder Mittel bewegen.' },
-  { title: 'Einer', text: 'Ein einzelnes Unternehmen oder eine einzelne Person kann das System anhalten oder einfrieren. Das ist der Kill-Switch, den das Modell auf 1,0 begrenzt.' },
+  { title: 'Einer', text: 'Ein einzelnes Unternehmen oder eine einzelne Person kann das System anhalten oder einfrieren. Gibt es so einen Notausschalter, bleibt „Heute“ höchstens bei 1,0.' },
 ];
 
 export default function LearnPageDe() {
@@ -18,7 +18,7 @@ export default function LearnPageDe() {
       <h1 className="text-4xl font-bold mb-4">Dezentralisierung in fünf Minuten</h1>
       <p className="text-white/70 mb-10">
         &bdquo;Dezentral&ldquo; klingt nach einem Ja-oder-Nein-Etikett. Das stimmt nicht. Es ist eine Frage: <em>Wie viele Beteiligte müssten zusammenarbeiten,
-        um dieses Netzwerk zu stoppen, zu ändern oder zu übernehmen?</em> Je größer diese Zahl, desto schwerer lässt sich das Netz herumschubsen.
+        um dieses Netzwerk zu stoppen, zu ändern oder zu übernehmen?</em> Je größer diese Zahl, desto schwerer lässt sich das Netz unter Druck setzen.
       </p>
 
       <section aria-labelledby="game-heading" className="mb-12">

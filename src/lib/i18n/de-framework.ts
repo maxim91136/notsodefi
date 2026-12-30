@@ -104,7 +104,7 @@ const CRITERIA_DE: Record<string, CriterionDe> = {
   },
   B5: {
     name: 'Eingriffe in Guthaben und Kette',
-    description: 'Haben Menschen bewusst Guthaben gesperrt oder verschoben, gültige Zahlungen rückgängig gemacht, die laufende Kette bewusst angehalten, eine Kette verworfen oder neu gestartet? Ein Neustart, bei dem alle Guthaben erhalten bleiben, zählt nicht als Stopp. Angriffe von außen zählen nicht. 0, wenn eine Stelle allein anhalten oder einfrieren kann.',
+    description: 'Wurden bewusst Guthaben gesperrt oder verschoben, gültige Zahlungen rückgängig gemacht, die laufende Kette angehalten, eine Kette verworfen oder neu gestartet? Ein Neustart, bei dem alle Guthaben erhalten bleiben, zählt nicht als Stopp. Angriffe von außen zählen nicht. 0, wenn eine Stelle allein anhalten oder einfrieren kann.',
     labels: ['Kein dokumentierter Eingriff', 'Kleiner Kreis, nur Fehler- oder Angreifer-Coins, oder breiter Hard Fork auf gültige Guthaben', 'Kleiner Kreis macht gültige Zahlungen rückgängig oder hält die ganze Kette an', 'Eine Stelle allein kann anhalten oder einfrieren'],
   },
   B6: {

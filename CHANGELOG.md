@@ -4,6 +4,13 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Changed
+- Wording pass over the German texts (and the same places in English). Where the site said that people are always involved, it now says that someone always makes the start, human or AI. No rule, value or figure changes.
+
+### Fixed
+- Objections: emptying a field in the calculator does not show the result without that criterion, because unknown counts as the worst value. The text now says to change one value.
+- "What's new" was missing the entry for model 2.0.
+
 ## [4.0.0] - 2026-12-29
 
 ### Changed

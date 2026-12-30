@@ -363,7 +363,7 @@ export default function ProblemsPage() {
             </p>
           </div>
           <p className="text-white/60 italic text-sm">
-            <strong>Limit:</strong> Humans run the systems.
+            <strong>Limit:</strong> Someone runs every system, human or AI, and can be influenced.
             Social attacks are always possible. The goal is resilience, not immunity.
           </p>
         </div>

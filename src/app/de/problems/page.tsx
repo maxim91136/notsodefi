@@ -133,7 +133,7 @@ const PROBLEMS: Problem[] = [
     approach:
       'Die Angriffsfläche der Governance klein halten. Protokollregeln statt sozialem Konsens. Weniger Entscheidungen, die Koordination brauchen, verkleinern die Angriffsfläche.',
     limit:
-      'Menschen betreiben die Systeme. Soziale Angriffe sind immer möglich. Ziel ist Widerstandsfähigkeit, nicht Unverwundbarkeit.',
+      'Hinter jedem System steht jemand, ob Mensch oder KI, und der lässt sich beeinflussen. Soziale Angriffe sind immer möglich. Ziel ist Widerstandsfähigkeit, nicht Unverwundbarkeit.',
   },
   {
     title: '14. Ansteckung über Sicherheiten',
