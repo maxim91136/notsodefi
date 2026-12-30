@@ -69,7 +69,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       counted: [
         'Three levers: it pays the people who merge code into the most used program; it leads the roadmap or the decision process; it holds the treasury of the project.',
         'What counts is the strongest single organisation or closed group. Levers of separate groups are not added up unless a link between them is documented.',
-        'Start at 9, because people are always involved: someone pays, plans or keeps the money. Minus 2 for each lever in one hand. Minus 1 if it is held only in part (for example it pays at least a third of these people, or leads the roadmap but not the decision process) or only partly documented. A treasury that several parties hold together with several keys counts only in part.',
+        'Start at 9, because someone is always involved, human or AI: someone pays, plans or keeps the money. Minus 2 for each lever in one hand. Minus 1 if it is held only in part (for example it pays at least a third of these people, or leads the roadmap but not the decision process) or only partly documented. A treasury that several parties hold together with several keys counts only in part.',
         'Counting levers goes no lower than 3. Below 3 only if one organisation can demonstrably change or enforce the rules of the network alone.',
         'Trademark and website count only in B3, who merges code only in B2.',
       ],
@@ -220,12 +220,12 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       counted: [
         'Drei Hebel: Sie bezahlt die Leute, die im meistbenutzten Programm Code übernehmen; sie führt den Fahrplan oder den Entscheidungsweg; sie hält die Kasse des Projekts.',
         'Es zählt die stärkste einzelne Organisation oder geschlossene Gruppe. Hebel getrennter Gruppen werden nicht zusammengezählt, solange keine Verbindung zwischen ihnen belegt ist.',
-        'Start bei 9, weil immer Menschen beteiligt sind: Jemand bezahlt, plant oder verwaltet das Geld. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (zum Beispiel bezahlt sie mindestens ein Drittel dieser Leute, oder führt den Fahrplan, aber nicht den Entscheidungsweg) oder nur teilweise belegt ist. Eine Kasse, die mehrere gemeinsam mit mehreren Schlüsseln halten, zählt nur zum Teil.',
-        'Weiter als bis 3 geht die Zählung der Hebel nicht. Unter 3 geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
+        'Start bei 9, weil immer jemand beteiligt ist, ob Mensch oder KI: Jemand bezahlt, plant oder verwaltet das Geld. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (zum Beispiel bezahlt sie mindestens ein Drittel dieser Leute, oder führt den Fahrplan, aber nicht den Entscheidungsweg) oder nur teilweise belegt ist. Eine Kasse, die mehrere gemeinsam mit mehreren Schlüsseln halten, zählt nur zum Teil.',
+        'Allein durch die Hebel fällt der Wert nie unter 3. Darunter geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
         'Marke und Webseite zählen nur in B3, wer Code übernimmt nur in B2.',
       ],
       why: 'Wer die Entwickler bezahlt, den Plan vorgibt oder das Geld hält, kann die Richtung ändern, auch ohne einen einzigen Schlüssel. Eine Zählung von Hebeln können andere nachprüfen, einen Gesamteindruck nicht.',
-      open: 'Was als Hebel zählt und ob er belegt ist, entscheidet weiter eine Person. Ein zweiter Bewerter hat das nicht geprüft.',
+      open: 'Was als Hebel zählt und ob er belegt ist, entscheidet weiterhin eine Person. Ein zweiter Bewerter hat das nicht geprüft.',
     },
     B2: {
       asks: 'Wie viele Personen übernehmen Code in das Programm, das die meisten Nodes benutzen?',
@@ -236,14 +236,14 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
         'Zeigt die öffentliche Geschichte nicht, wer übernommen hat, wird eine Stichprobe aus den einzelnen Änderungen gelesen. Der Eintrag sagt das dann und nennt die Größe der Stichprobe.',
         'Weitere Programme zählen nur in A3, wer die Personen bezahlt nur in B1.',
       ],
-      why: 'Code, den nur wenige ändern können, ist ein kurzer Weg, das Netz zu ändern, auch wenn die Node-Betreiber ihn noch installieren müssen. Köpfe allein verdecken, dass eine Person fast alles macht.',
+      why: 'Code, den nur wenige ändern können, ist ein kurzer Weg, das Netz zu ändern, auch wenn die Node-Betreiber ihn noch installieren müssen. Die reine Kopfzahl verdeckt, wenn eine Person fast alles macht.',
       open: 'Eine Stichprobe zeigt, wie viele mindestens übernehmen, nicht alle. Den Knopf zum Übernehmen zu drücken ist nicht dasselbe wie zu entscheiden: Die Prüfung davor wird nicht gezählt. Wer das Recht hat, es in den zwölf Monaten aber nicht nutzte, zählt auch nicht.',
     },
     B3: {
       asks: 'Wem gehören Name und wichtigste Webseite des Netzes?',
       counted: [
         'Start bei 9. Minus 2, wenn eine Organisation die Marke eingetragen hat und für das Netz beansprucht. Minus 1, wenn eine Organisation, eine geschlossene Gruppe oder ein unbekannter Betreiber die Hauptseite betreibt. Ein nicht erkennbarer Betreiber zählt, weil es eine Beobachtung ist, dass sich niemand benennen lässt.',
-        'Weiter als bis 6 geht die Zählung nicht. Unter 6 geht es nur, wenn Name und alle wesentlichen Zugänge einer Organisation gehören.',
+        'Allein durch diese Abzüge fällt der Wert nie unter 6. Darunter geht es nur, wenn Name und alle wesentlichen Zugänge einer Organisation gehören.',
       ],
       why: 'Wer Name und wichtigste Webseite besitzt, kann mitbestimmen, was als „das“ Netz gilt und was Nutzer sehen. Beides lässt sich nachschlagen.',
       open: 'Markenrechte sind von Land zu Land verschieden und wurden nicht überall geprüft. Wallets und weitere Webseiten werden nicht gezählt.',

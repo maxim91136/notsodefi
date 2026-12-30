@@ -73,7 +73,7 @@ export const controlCriteria: Criterion[] = [
     id: 'B5',
     name: 'Interventions in Balances and Chain',
     description:
-      'Have people deliberately frozen or moved balances, reversed valid payments, deliberately stopped the running chain, or discarded or restarted a chain? A restart that keeps all balances is not counted as a stop. Attacks from outside do not count. 0 if one single party can halt or freeze.',
+      'Have balances been deliberately frozen or moved, valid payments reversed, the running chain deliberately stopped, or a chain discarded or restarted? A restart that keeps all balances is not counted as a stop. Attacks from outside do not count. 0 if one single party can halt or freeze.',
     category: 'control',
     mappings: [
       { min: 10, max: 11, score: 10, label: 'No documented intervention' },

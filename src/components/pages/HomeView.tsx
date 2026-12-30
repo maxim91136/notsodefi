@@ -114,8 +114,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           </h2>
           <p className="mt-2 max-w-2xl text-[16px] text-[#b9a684]">
             {t(
-              'Three answers per network instead of one score: how it stands today, how fair the launch was and whether the rules were kept. Ranges, because reasonable settings give different results.',
-              'Drei Angaben je Netz statt einer Note: wie es heute steht, wie fair der Start war und ob die Regeln gehalten haben. Spannen, weil vertretbare Einstellungen verschiedene Ergebnisse geben.',
+              'Three answers per network instead of one score: how it stands today, how fair the launch was and whether the rules were kept. Each figure is a range. It shows how the result changes with the assumptions.',
+              'Drei Angaben je Netz statt einer Note: wie es heute steht, wie fair der Start war und ob die Regeln gehalten haben. Jede Angabe ist eine Spanne. Sie zeigt, wie sich das Ergebnis je nach Annahmen verändert.',
             )}
           </p>
           <VaultWall lang={lang} />
@@ -131,8 +131,8 @@ export function HomeView({ lang }: { lang: Lang }) {
             <b className="font-mono text-xs tracking-[0.2em] text-[#e8b85a] whitespace-nowrap pt-1">{t('GOOD TO KNOW', 'GUT ZU WISSEN')}</b>
             <span>
               {t(
-                `Take Bitcoin: ${pools} mining pools currently build more than half of the blocks, the five largest ${top5} percent (mempool.space, as of ${formatDate(autoDate, lang)}). Miners can switch pools at any time, so this is one of several points under “Today” and not a knockout.`,
-                `Beispiel Bitcoin: Hier bauen derzeit ${pools} Mining-Pools mehr als die Hälfte der Blöcke, die fünf größten ${top5} Prozent (mempool.space, Stand ${formatDate(autoDate, lang)}). Miner können den Pool jederzeit wechseln, deshalb ist das einer von mehreren Punkten unter „Heute“ und kein K.-o.`,
+                `Take Bitcoin: ${pools} mining pools currently build more than half of the blocks, the five largest ${top5} percent (mempool.space, as of ${formatDate(autoDate, lang)}). Miners can switch pools at any time. The first number shows how many pools make a majority, the second the share of the five largest. Both count in “Today”, next to other criteria, and neither decides alone.`,
+                `Beispiel Bitcoin: Hier bauen derzeit ${pools} Mining-Pools mehr als die Hälfte der Blöcke, die fünf größten ${top5} Prozent (mempool.space, Stand ${formatDate(autoDate, lang)}). Miner können den Pool jederzeit wechseln. Die erste Zahl zeigt, wie viele Pools zusammen die Mehrheit erreichen, die zweite den Anteil der fünf größten. Beide zählen bei „Heute“, neben anderen Kriterien, und keine entscheidet allein.`,
               )}
             </span>
           </aside>
@@ -148,7 +148,7 @@ export function HomeView({ lang }: { lang: Lang }) {
                 {[
                   [t('Enter the values', 'Werte eintragen'), t('One value per criterion, from public sources.', 'Für jedes Kriterium ein Wert aus öffentlichen Quellen.')],
                   [t('See the result at once', 'Ergebnis sofort sehen'), t('Same calculation as the vault wall, given as a range.', 'Dieselbe Rechnung wie die Tresorwand, als Spanne.')],
-                  [t('Or let an AI draft it', 'Oder KI vorarbeiten lassen'), t('A ready-made prompt collects sources. Checking stays your job.', 'Ein fertiger Prompt sammelt Quellen. Prüfen bleibt deine Aufgabe.')],
+                  [t('Or let an AI draft it', 'Oder KI vorarbeiten lassen'), t('With this template an AI searches for sources. Checking stays your job.', 'Mit dieser Vorlage sucht eine KI nach Quellen. Prüfen bleibt deine Aufgabe.')],
                 ].map(([h, p], i) => (
                   <li key={h} className="border-t border-[#e8b85a]/25 pt-3">
                     <span className="font-mono text-xs tracking-[0.2em] text-[#e8b85a]">0{i + 1}</span>
@@ -181,7 +181,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {([
-            ['chain', t('Today', 'Heute'), t('Who can stop or control the network today: block production, software, nodes and powers over the rules. Unknown counts as the worst value.', 'Wer das Netz heute aufhalten oder lenken kann: Blockproduktion, Software, Knoten und Macht über die Regeln. Unbekanntes zählt wie der schlechteste Wert.')],
+            ['chain', t('Today', 'Heute'), t('Who can stop or control the network today: block production, software, nodes and powers over the rules. Unknown counts as the worst value.', 'Wer das Netz heute anhalten oder lenken kann: Blockproduktion, Software, Knoten und Macht über die Regeln. Unbekanntes zählt wie der schlechteste Wert.')],
             ['control', t('Launch', 'Start'), t('Advantages of the creators at launch: reserved shares or early own mining, and whether launch time and software were public. 9 points at most.', 'Vorteile der Macher beim Start: reservierte Anteile oder früh selbst Geschürftes, und ob Starttermin und Software öffentlich waren. Höchstens 9 Punkte.')],
             ['fairness', t('Rule fidelity', 'Regeltreue'), t('Interventions in balances or the chain and mandatory updates, over the whole history and over the last ten years.', 'Eingriffe in Guthaben oder Kette und Pflicht-Updates, über die ganze Geschichte und über die letzten zehn Jahre.')],
           ] as const).map(([k, name, text]) => (

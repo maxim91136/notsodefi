@@ -56,7 +56,7 @@ export default function FinderPage() {
       <h1 className="text-4xl font-bold mb-4">Finder</h1>
       <p className="text-white/60 max-w-2xl mb-8">
         {de
-          ? 'Welches Projekt passt zu dem, was dir wichtig ist? Bewege die Regler: Heute, Start und Regeltreue werden nach deinen Gewichten gemischt. Das ist deine persönliche Sicht und keine Note von NotSoDeFi, die Seite selbst zählt die drei Angaben nicht zusammen. Keine Anlageberatung.'
+          ? 'Welches Projekt passt zu dem, was dir wichtig ist? Beweg die Regler: Heute, Start und Regeltreue werden nach deinen Gewichten gemischt. Das ist deine persönliche Sicht und keine Note von NotSoDeFi, die Seite selbst zählt die drei Angaben nicht zusammen. Keine Anlageberatung.'
           : 'Which project fits what you care about? Move the sliders: Today, Launch and Rule fidelity are mixed by your weights. This is your personal view and not a score by NotSoDeFi, which does not add the three up. Not financial advice.'}
       </p>
 
@@ -116,7 +116,7 @@ export default function FinderPage() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-white/50">{de ? 'Geordnet nach der Mitte der Spanne. Die Ränder sind das gewichtete Mittel der Ränder der drei Angaben.' : 'Ordered by the middle of the range. Its edges are the weighted mean of the edges of the three figures.'}</p>
+      <p className="mt-3 text-xs text-white/50">{de ? 'Geordnet nach der Mitte der Spanne. Unter- und Obergrenze sind jeweils das gewichtete Mittel der Grenzen aus den drei Angaben.' : 'Ordered by the middle of the range. Its edges are the weighted mean of the edges of the three figures.'}</p>
     </div>
   );
 }
