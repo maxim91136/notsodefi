@@ -221,7 +221,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
         'Drei Hebel: Sie bezahlt die Leute, die im meistbenutzten Programm Code übernehmen; sie führt den Fahrplan oder den Entscheidungsweg; sie hält die Kasse des Projekts.',
         'Es zählt die stärkste einzelne Organisation oder geschlossene Gruppe. Hebel getrennter Gruppen werden nicht zusammengezählt, solange keine Verbindung zwischen ihnen belegt ist.',
         'Start bei 9, weil immer jemand beteiligt ist, ob Mensch oder KI: Jemand bezahlt, plant oder verwaltet das Geld. Minus 2 je Hebel in einer Hand. Minus 1, wenn er nur teilweise in einer Hand liegt (zum Beispiel bezahlt sie mindestens ein Drittel dieser Leute, oder führt den Fahrplan, aber nicht den Entscheidungsweg) oder nur teilweise belegt ist. Eine Kasse, die mehrere gemeinsam mit mehreren Schlüsseln halten, zählt nur zum Teil.',
-        'Durch die Hebel allein sinkt der Wert höchstens auf 3. Darunter geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
+        'Allein durch die Hebel fällt der Wert nie unter 3. Darunter geht es nur, wenn eine Organisation die Regeln des Netzes nachweislich allein ändern oder durchsetzen kann.',
         'Marke und Webseite zählen nur in B3, wer Code übernimmt nur in B2.',
       ],
       why: 'Wer die Entwickler bezahlt, den Plan vorgibt oder das Geld hält, kann die Richtung ändern, auch ohne einen einzigen Schlüssel. Eine Zählung von Hebeln können andere nachprüfen, einen Gesamteindruck nicht.',
@@ -243,7 +243,7 @@ export const CRITERIA_TEXT: Record<'en' | 'de', Record<string, CriterionText>> =
       asks: 'Wem gehören Name und wichtigste Webseite des Netzes?',
       counted: [
         'Start bei 9. Minus 2, wenn eine Organisation die Marke eingetragen hat und für das Netz beansprucht. Minus 1, wenn eine Organisation, eine geschlossene Gruppe oder ein unbekannter Betreiber die Hauptseite betreibt. Ein nicht erkennbarer Betreiber zählt, weil es eine Beobachtung ist, dass sich niemand benennen lässt.',
-        'Durch diese Zählung sinkt der Wert höchstens auf 6. Darunter geht es nur, wenn Name und alle wesentlichen Zugänge einer Organisation gehören.',
+        'Allein durch diese Abzüge fällt der Wert nie unter 6. Darunter geht es nur, wenn Name und alle wesentlichen Zugänge einer Organisation gehören.',
       ],
       why: 'Wer Name und wichtigste Webseite besitzt, kann mitbestimmen, was als „das“ Netz gilt und was Nutzer sehen. Beides lässt sich nachschlagen.',
       open: 'Markenrechte sind von Land zu Land verschieden und wurden nicht überall geprüft. Wallets und weitere Webseiten werden nicht gezählt.',

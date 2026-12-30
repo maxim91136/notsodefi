@@ -24,8 +24,8 @@ export const SECURING: Record<string, { short: Text; long: Text; url?: string }>
   ethereum: {
     short: ['2022 from proof of work to proof of stake', '2022 von Proof of Work auf Proof of Stake'],
     long: [
-      'On 15 September 2022 Ethereum switched from proof of work to proof of stake. Miners no longer produce blocks; whoever stakes ETH does. There was no coin vote: protocol changes are decided in an informal process off the chain, mainly among protocol developers; node operators can refuse to adopt them.',
-      'Am 15. September 2022 wechselte Ethereum von Proof of Work auf Proof of Stake. Blöcke erzeugen seitdem nicht mehr die Miner, sondern alle, die ETH einsetzen. Eine Abstimmung nach Coins gab es nicht: Protokolländerungen werden in einem informellen Verfahren außerhalb der Kette entschieden, vor allem unter Protokollentwicklern; Node-Betreiber können die Übernahme verweigern.',
+      'On 15 September 2022 Ethereum switched from proof of work to proof of stake. Blocks are no longer proposed by miners but by validators, who have deposited ETH for it. There was no coin vote: protocol changes are decided in an informal process off the chain, mainly among protocol developers; node operators can refuse to adopt them.',
+      'Am 15. September 2022 wechselte Ethereum von Proof of Work auf Proof of Stake. Blöcke schlagen seitdem nicht mehr Miner vor, sondern Validatoren, die dafür ETH hinterlegt haben. Eine Abstimmung nach Coins gab es nicht: Protokolländerungen werden in einem informellen Verfahren außerhalb der Kette entschieden, vor allem unter Protokollentwicklern; Node-Betreiber können die Übernahme verweigern.',
     ],
     url: 'https://ethereum.org/governance/',
   },
