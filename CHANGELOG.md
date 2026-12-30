@@ -4,6 +4,9 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ## [Unreleased]
 
+### Added
+- Objections: a new one, whether this is just resilience.
+
 ### Changed
 - Wording pass over the German texts (and the same places in English). Where the site said that people are always involved, it now says that someone always makes the start, human or AI. No rule, value or figure changes.
 - The German objections page is rewritten in short spoken sentences.
