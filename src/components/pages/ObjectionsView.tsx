@@ -44,23 +44,6 @@ export function ObjectionsView({ lang }: { lang: Lang }) {
       open: t('Decentralization is not a single quantity. How its parts are combined is a choice, here as with the “feels like” temperature.', 'Stimmt, Dezentralität ist nicht nur eine Größe. Wie man die Teile zusammenrechnet, muss man festlegen. Das ist bei der gefühlten Temperatur genauso.'),
     },
     {
-      id: 'resilience',
-      q: t('“What you measure is just resilience.”', '„Was ihr messt, ist doch einfach Resilienz.“'),
-      a: (
-        <>
-          <p>{t('No, but the two are connected. Resilience means the network keeps running even when something breaks. Decentralization means nobody can decide over the network alone.', 'Nein, aber beides hängt zusammen. Resilienz heißt: Das Netz läuft weiter, auch wenn etwas kaputtgeht. Dezentralität heißt: Niemand kann allein über das Netz bestimmen.')}</p>
-          <p>
-            {t('Decentralization helps to survive failures. If one part drops out, the others carry on. (', 'Dezentralität hilft dabei, Ausfälle zu überstehen. Fällt ein Teil aus, machen die anderen weiter. (')}
-            {ext('https://arxiv.org/abs/2211.01291', t('Source', 'Quelle'))}
-            {')'}
-          </p>
-          <p>{t('Still, you can have one without the other. A company with many data centres almost never goes down, but its boss can switch everything off. The other way round, a network can belong to thousands of people and still stop, if they all use the same program with the same bug.', 'Trotzdem gibt es das eine ohne das andere. Eine Firma mit vielen Rechenzentren fällt fast nie aus, aber ihr Chef kann alles abschalten. Umgekehrt kann ein Netz Tausenden gehören und trotzdem stehen bleiben, wenn alle dasselbe Programm mit demselben Fehler benutzen.')}</p>
-          <p>{t('That is why NotSoDeFi asks first: who is in control?', 'NotSoDeFi fragt deshalb zuerst: Wer hat die Kontrolle?')}</p>
-        </>
-      ),
-      open: t('We do not measure how fast a network recovers from a failure.', 'Wie schnell sich ein Netz von einem Ausfall erholt, messen wir nicht.'),
-    },
-    {
       id: 'measure-only',
       q: t('“Measure all you like, but you have no business grading it.”', '„Messen ja, aber benoten dürft ihr das nicht.“'),
       a: <p>{t('A coefficient is a score too. Even for the Nakamoto coefficient somebody sets the threshold: more than one third or more than half. With the same data, that choice changes the number. A score states its judgement, so it can be checked and corrected.', 'Auch eine Messzahl wertet schon. Ein Beispiel ist der Nakamoto-Koeffizient. Er zählt, wie viele sich zusammentun müssten, um ein Netz zu beherrschen. Reicht dafür mehr als ein Drittel, oder erst mehr als die Hälfte? Das legt jemand fest, und davon hängt die Zahl ab. Bei einer Note steht die Wertung offen da. Deshalb kann man sie prüfen und korrigieren.')}</p>,
