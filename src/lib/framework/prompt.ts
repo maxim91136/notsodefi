@@ -5,6 +5,7 @@ import type { Criterion, ScoreMapping } from './types';
 import { localizeCriterion } from '@/lib/i18n/de-framework';
 import type { Lang } from '@/lib/i18n';
 import { citation } from './citation';
+import type { Security, SecurityKind } from '@/lib/data/coin-security';
 
 /** The criteria of model 2.0 and the figure each belongs to. B4, C1 and C2 do not count. */
 const GROUP: Record<string, { en: string; de: string }> = Object.fromEntries([
@@ -19,11 +20,42 @@ function band(m: ScoreMapping, lang: Lang): string {
   return `${m.label} = ${s}`;
 }
 
+/** One more instruction where the general rules below do not say how to count. */
+const HOW: Partial<Record<SecurityKind, { en: string; de: string }>> = {
+  other: {
+    en: 'The counting rule below covers mining pools and staking providers only. Count the operators who decide on blocks, say how you counted, and mark A1 and A2 "unsure".',
+    de: 'Die Zählregel unten deckt nur Mining-Pools und Staking-Anbieter ab. Zähle die Betreiber, die über Blöcke entscheiden, schreib dazu, wie du gezählt hast, und kennzeichne A1 und A2 als „unsicher“.',
+  },
+  layer2: {
+    en: 'This is a layer 2. For A1 to A5 say whether you mean the layer 2 itself or the chain underneath, and mark them "unsure".',
+    de: 'Das ist eine Layer 2. Schreib bei A1 bis A5 dazu, ob du die Layer 2 selbst oder die Chain darunter meinst, und kennzeichne sie als „unsicher“.',
+  },
+  both: {
+    en: 'It exists as a token and as the coin of a chain of its own. Say at the top which of the two A1 to A5 describe.',
+    de: 'Es gibt ihn als Token und als Coin einer eigenen Chain. Sag ganz oben, was von beidem A1 bis A5 beschreiben.',
+  },
+};
+
+/** The first task of the prompt: how the network is secured. A listed coin brings the answer along, to be checked. */
+function securityLine(lang: Lang, known?: Security): string {
+  const de = lang === 'de';
+  if (!known) {
+    return de
+      ? 'Zuerst: Wie ist das Netz gesichert? Sag im ersten Absatz, ob Proof of Work (Algorithmus), Proof of Stake, ein anderes Verfahren oder eine Mischform (welche), oder keine eigene Chain (Token oder Protokoll).'
+      : 'First: how is the network secured? Say in the first paragraph whether it is proof of work (which algorithm), proof of stake, another method or a hybrid (which), or no chain of its own (a token or protocol).';
+  }
+  const how = HOW[known.kind]?.[lang];
+  return (de
+    ? `Zuerst: Wie ist das Netz gesichert? Stand am 30.12.2026: ${known.label.de}. Quelle: ${known.source} . Prüf das und sag es im ersten Absatz. Findest du etwas Neueres oder anderes, gilt deine Quelle, und du sagst es.`
+    : `First: how is the network secured? As of 30 December 2026: ${known.label.en}. Source: ${known.source} . Check this and say it in the first paragraph. If you find something newer or different, your source counts, and you say so.`)
+    + (how ? ` ${how}` : '');
+}
+
 /**
  * The full prompt text in one language. Without a name the reader fills in the placeholder.
  * For a listed network `rating` is the page of its rating. The prompt gives no number, so the AI is not steered towards it.
  */
-export function scorePrompt(lang: Lang, coin = '', rating?: string): string {
+export function scorePrompt(lang: Lang, coin = '', rating?: string, security?: Security): string {
   const de = lang === 'de';
   const crit = getAllCriteria().filter((c) => GROUP[c.id]).map((c) => localizeCriterion(c, lang));
   const lines: string[] = [];
@@ -43,7 +75,7 @@ export function scorePrompt(lang: Lang, coin = '', rating?: string): string {
       '',
       `Projekt: ${name}`,
       '',
-      'Zuerst: Wie ist das Netz gesichert? Sag im ersten Absatz, ob Proof of Work (Algorithmus), Proof of Stake, ein anderes Verfahren oder keine eigene Chain (Token oder Protokoll).',
+      securityLine(lang, security),
       '',
       'Regeln:',
       '- Arbeite mit dem, was du findest. Am besten sind Primärquellen (Projekt-Doku, Code, Explorer, offizielle Dashboards, Governance-Foren). Gute Zweitquellen (etablierte Daten- und Analyseseiten, Fachmedien) sind ausdrücklich erlaubt. Keine KI-generierten Seiten. Hinter jeder Zahl steht die Seite, auf der genau diese Zahl zu lesen ist.',
@@ -71,7 +103,7 @@ export function scorePrompt(lang: Lang, coin = '', rating?: string): string {
       '',
       `Project: ${name}`,
       '',
-      'First: how is the network secured? Say in the first paragraph whether it is proof of work (which algorithm), proof of stake, another method, or no chain of its own (a token or protocol).',
+      securityLine(lang, security),
       '',
       'Rules:',
       '- Work with what you find. Primary sources are best (project docs, code, explorers, official dashboards, governance forums). Good secondary sources (established data and analysis sites, trade media) are explicitly allowed. No AI-generated pages. Next to every number stands the page where exactly that number can be read.',

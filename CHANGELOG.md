@@ -6,6 +6,7 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ### Added
 - Objections: a new one, whether this is just resilience.
+- Calculator: a listed coin now shows how it is secured, with the source (read on 30 December 2026), and the AI prompt takes it along. The choice by hand stays only for other names, with "something else or a hybrid" and "not sure". No rule, value or figure changes.
 
 ### Changed
 - Wording pass over the German texts (and the same places in English). Where the site said that people are always involved, it now says that someone always makes the start, human or AI. No rule, value or figure changes.

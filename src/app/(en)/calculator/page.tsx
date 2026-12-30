@@ -3,7 +3,7 @@
 import { useEffect, useState, useDeferredValue, useMemo } from 'react';
 import Link from 'next/link';
 import { CoinPicker } from '@/components/calculator/CoinPicker';
-import { COIN_NAMES } from '@/lib/data/coin-names';
+import { COIN_NAMES, securityOf } from '@/lib/data/coin-names';
 import { CopyButton } from '@/components/missing/CopyButton';
 import { Card, CardContent, CardHeader, VaultDial } from '@/components/ui';
 import { scoreGlow } from '@/components/ui/ScoreRing';
@@ -149,11 +149,11 @@ export default function CalculatorPage() {
         )}
       </div>
 
-      <MethodHint lang={lang} />
+      <MethodHint lang={lang} coin={coin} />
 
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <CopyButton
-          text={scorePrompt(lang, symbol && symbol !== coin ? `${coin} (${symbol})` : coin, named && `https://notsodefi.com${localePath(lang, `/projects/${named.id}`)}`)}
+          text={scorePrompt(lang, symbol && symbol !== coin ? `${coin} (${symbol})` : coin, named && `https://notsodefi.com${localePath(lang, `/projects/${named.id}`)}`, securityOf(coin))}
           label={de ? 'KI-Prompt kopieren' : 'Copy AI prompt'}
           done={de ? 'Kopiert' : 'Copied'}
         />
