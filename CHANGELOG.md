@@ -6,6 +6,7 @@ All notable changes to the NotSoDeFi.com Framework.
 
 ### Changed
 - Wording pass over the German texts (and the same places in English). Where the site said that people are always involved, it now says that someone always makes the start, human or AI. No rule, value or figure changes.
+- The German objections page is rewritten in short spoken sentences.
 
 ### Fixed
 - Objections: emptying a field in the calculator does not show the result without that criterion, because unknown counts as the worst value. The text now says to change one value.
